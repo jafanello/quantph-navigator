@@ -1,0 +1,542 @@
+{
+  "schema_version": 1,
+  "id": "2612.12161",
+  "version": 1,
+  "title": "HINT: Reducing Memory Overheads in a Disaggregated Quantum Memory Hierarchy",
+  "authors": [
+    "Suhas Vittal",
+    "Moinuddin Qureshi"
+  ],
+  "abstract": "Fault-Tolerant Quantum Computers (FTQCs) use error correction to protect program qubits throughout program execution. Modern FTQC architectures use the surface code for computation. However, as the surface code inefficiently stores program qubits, FTQCs instead use Quantum Low Density Parity Check (QLDPC) codes for efficiently storing idle program qubits. The surface code compute subsystem and QLDPC code memory subsystem form a memory hierarchy. Ideally, the compute subsystem should be fast to maximize performance. The memory subsystem should have high capacity to store many program qubits. Unfortunately, no single hardware platform currently supports both high instruction throughput and high capacity. In this paper, we study FTQCs with a disaggregated memory hierarchy, where the compute subsystem is implemented using hardware capable of high instruction throughput (e.g., superconducting) and the memory subsystem is implemented using hardware capable of achieving high capacity (e.g., neutral atom). In a disaggregated FTQC (DA-FTQC), the memory subsystem is 1000x slower than the compute subsystem. Our studies find that high memory access latency coupled with suboptimal memory access scheduling causes DA-FTQCs to be 13.4x slower than an idealized (fast and high capacity) FTQC. To this end, we propose the High-Intensity (HINT) memory access scheduler. HINT optimizes the memory stream for (1) compute intensity, or the amount of computation done per memory access, and (2) memory-level parallelism, or the amount of memory accesses done concurrently. HINT reduces the slowdown of a DA-FTQC relative to ideal from 13.4x to 1.8x, bridging 93.7% of the performance gap.",
+  "categories": [
+    "quant-ph",
+    "cs.AR"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-09",
+  "submitted": "2026-12-07T22:24:46Z",
+  "license": null,
+  "comment": "Appeared in MICRO 2026 in November. Extended version of MICRO 2026 paper that discusses memory-level parallelism in more detail and has additional evaluations with benchmarks produced after submission",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 68294,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "compilation-architecture",
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors study a fault-tolerant quantum computer whose fast compute subsystem and dense memory subsystem run on different hardware, so each memory access is roughly a thousand times slower than a compute cycle. They propose a memory access scheduler that orders loads and stores to increase the computation done per access and the number of accesses issued concurrently. In simulation, the scheduler cuts the slowdown relative to an idealised machine from 13.4 times to 1.8 times.",
+    "key_facts": {
+      "main_claim": "A disaggregated fault-tolerant architecture is 13.4 times slower than an idealised machine under a greedy scheduler, and the HINT scheduler reduces this to 1.8 times.",
+      "method": "A compiler scheduler builds a compute set tree over pending instructions, coalesces disjoint nodes to raise memory-level parallelism, and picks the decision with the best combined compute-intensity and parallelism score, evaluated with a cycle-level simulator.",
+      "platform_or_code": "Disaggregated FTQC with a superconducting compute subsystem using surface codes and a neutral-atom memory subsystem using bivariate bicycle QLDPC codes",
+      "headline_numbers": [
+        {
+          "quantity": "slowdown of disaggregated FTQC with the greedy EIF scheduler relative to ideal",
+          "value": "13.4x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "slowdown of disaggregated FTQC with the HINT scheduler relative to ideal",
+          "value": "1.8x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "share of the performance gap closed by HINT",
+          "value": "93.7%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "memory subsystem speed relative to compute subsystem",
+          "value": "1000x slower",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "compute intensity improvement of HINT over EIF",
+          "value": "7.4x",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "memory-level parallelism improvement of HINT over EIF",
+          "value": "2.2x",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "memory access scheduling",
+      "disaggregated FTQC",
+      "compute intensity",
+      "memory-level parallelism",
+      "compute set tree",
+      "bivariate bicycle codes",
+      "EIF"
+    ],
+    "builds_on": "Extends the Earliest Instruction First greedy memory scheduler of qSIEVE, HetEC and LSQCA, which uses no lookahead and was studied for monolithic machines, by adding a lookahead scheduler that targets high-latency memory."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-07-16-296"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1801723115"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1619152114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-04-15-433"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2308.07915"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2308.03750"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.22071"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.03057"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.26078"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2003.01293"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.03914"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.23519"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.18294"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.15917"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.11457"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.28627"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.28846"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.05625"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2406.02704"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.03094"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2311.16980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2408.13687"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.04337"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2312.04522"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/42w2-6ccy"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.17286"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2501.05598"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2504.05567"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2407.18393"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1707.03429"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1403.2975"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2412.15434"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2504.07258"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.25982"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.32152"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/gj8x-n5gg"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.39874"
+      ],
+      "dois": []
+    }
+  ]
+}

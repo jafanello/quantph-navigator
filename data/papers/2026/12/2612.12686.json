@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "id": "2612.12686",
+  "version": 1,
+  "title": "Laplacian Moment Features for Graph Neural Networks with Applications to Telecommunications Fraud Detection",
+  "authors": [
+    "Satoshi Kanno",
+    "Hiroki Goto",
+    "Yoshi-aki Shimada",
+    "Adam Connolly",
+    "Ahmed Bhayat",
+    "Cahit Kargı",
+    "Colin Krawchuk",
+    "Ifan Williams",
+    "Ismail Akhalwaya",
+    "Kevin Xie",
+    "Kentaro Yamamoto",
+    "Nikhil Khatri",
+    "Pranav Kalidindi",
+    "Stephen Clark"
+  ],
+  "abstract": "Graph neural networks (GNNs) have achieved strong performance on graph-structured data, but standard message-passing architectures can struggle to distinguish structures with similar local neighborhoods. We introduce finite-power Laplacian moments derived from the Hodge Laplacian as multiscale, higher-order structural features for augmenting GNN representations. Unlike Betti numbers, which describe global topology, finite-power Laplacian moments retain information from low-eigenvalue spectral components and can therefore capture structural characteristics at intermediate scales. As the power increases, they converge to normalized Betti numbers, linking finite-scale spectral information with global topological invariants. From a diffusion-like perspective, the simplicial order determines the structural dimension being observed, while the power controls the observation scale. We compute these features on node-centered ego-graphs and concatenate them with conventional node features before GNN training. Experiments on stochastic block models show that Laplacian moments capture mesoscale community structure. Synthetic experiments using motifs that are indistinguishable by the one-dimensional Weisfeiler-Leman test demonstrate that the proposed features provide structural information that standard message passing cannot readily capture. On a telecommunications fraud-detection benchmark, adding Laplacian moments consistently improves GNN performance across multiple evaluation metrics. These results demonstrate that finite-power Laplacian moments are practical spectral-topological features for graph-based learning and motivate their future use in quantum-assisted feature generation for high-order and polynomially increasing scale problems.",
+  "categories": [
+    "cs.LG",
+    "cs.CG",
+    "math.AG",
+    "quant-ph"
+  ],
+  "primary_category": "cs.LG",
+  "is_cross_list": true,
+  "announced": "2026-12-09",
+  "submitted": "2026-12-08T08:01:56Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 66630,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "other"
+      ],
+      "application_area": [],
+      "impact_field": [
+        "telecommunications"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "low",
+      "nature": "high"
+    },
+    "summary": "Finite-power Laplacian moments of the Hodge Laplacian are computed on node ego-graphs and appended to standard node features before graph neural network training. They keep mesoscale structure that the Betti-number limit discards, and they let the network separate motifs that the one-dimensional Weisfeiler-Leman test cannot. On a telecommunications fraud benchmark they give small gains in all reported metrics, and all computation is classical.",
+    "key_facts": {
+      "main_claim": "Adding finite-power Laplacian moments to node features improves GraphSAGE fraud detection on a telecom benchmark across all reported metrics, and lets it separate 1-WL-indistinguishable motifs.",
+      "method": "Normalized Hodge-Laplacian moments are computed on node-centred ego-graphs, concatenated with the original node features and passed to GraphSAGE, then compared with a baseline over ten random seeds.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "Macro AUC with Laplacian-moment features (mean over ten seeds)",
+          "value": "0.9243 ± 0.0169",
+          "section": "5.4 Comparison of GNN Detection Performance"
+        },
+        {
+          "quantity": "Macro recall with Laplacian-moment features (mean over ten seeds)",
+          "value": "0.8449 ± 0.0237",
+          "section": "5.4 Comparison of GNN Detection Performance"
+        },
+        {
+          "quantity": "p-value of the two-sample t-test on recall",
+          "value": "0.026",
+          "section": "5.4 Comparison of GNN Detection Performance"
+        },
+        {
+          "quantity": "Classification accuracy with Laplacian-moment features on synthetic motifs",
+          "value": "100%",
+          "section": "4.3 Validation with Synthetic Data"
+        },
+        {
+          "quantity": "Classification accuracy without Laplacian-moment features on synthetic motifs",
+          "value": "50%",
+          "section": "4.3 Validation with Synthetic Data"
+        },
+        {
+          "quantity": "Vertices in the synthetic background graph",
+          "value": "208 vertices",
+          "section": "4.3 Validation with Synthetic Data"
+        }
+      ]
+    },
+    "keywords": [
+      "Laplacian moments",
+      "Hodge Laplacian",
+      "ego-graph",
+      "clique complex",
+      "1-WL indistinguishable motifs",
+      "GraphSAGE",
+      "telecom fraud detection"
+    ],
+    "builds_on": "Earlier work that uses Laplacian moments to estimate Betti numbers; here finite powers are kept as node features rather than treated only as an approximation of the Betti-number limit."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2408.16934"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-10-31-1901"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010319"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2110.07875"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2010.03633"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02566245"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.13032"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.21258"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.02726"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.future.2022.07.020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1609.02907"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2003.04078"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2110.09193"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1908.02591"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1810.00826"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.23169"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

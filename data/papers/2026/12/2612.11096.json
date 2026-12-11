@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "id": "2612.11096",
+  "version": 1,
+  "title": "Quantum Memory Advantage for Nonadaptive Unitary Tomography",
+  "authors": [
+    "Congcong Zheng",
+    "Kun Wang",
+    "Xutao Yu",
+    "Zaichen Zhang"
+  ],
+  "abstract": "There are two known ways to learn a $d$-dimensional unitary channel to diamond distance $\\varepsilon$ with optimal query complexity $Θ(d^2/\\varepsilon)$. One makes coherent queries sequentially with adaptive feedback [Haah, Kothari, O'Donnell, and Tang, FOCS 2023, arXiv:2302.14066], while the other makes them in parallel with substantial quantum memory [He, Li, and Yang, arXiv:2609.38145]. Can longer sequences of coherent queries attain the same optimum with limited quantum memory and no feedback? We show that at high precision, a dimension-dependent query overhead persists even with unrestricted coherent query depth. We construct a nonadaptive algorithm that uses $O(\\min\\{d^2/\\varepsilon^2,d^{5/2}/\\varepsilon\\})$ queries without ancillary memory. For $\\varepsilon=O(d^{-1/2})$, it achieves Heisenberg scaling with an $O(d^{1/2})$ query overhead relative to the optimum. Our lower bound shows that this overhead is unavoidable up to logarithmic factors in $d$, even when the ancillary dimension is polynomial in $d$. In this regime, attaining the optimum without feedback requires ancillary dimension at least $\\exp[Ω(d)]$. We show that sufficient memory restores the optimum by compressing the parallel algorithm into a nonadaptive sequential implementation. Our results show that in nonadaptive unitary tomography, coherent queries can recover Heisenberg scaling, while additional quantum memory yields a query advantage that grows with the system dimension.",
+  "categories": [
+    "quant-ph",
+    "cs.IT"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-08",
+  "submitted": "2026-12-07T13:48:11Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 177542,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "control-characterisation",
+        "quantum-algorithms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors study how many coherent queries to an unknown d-dimensional unitary are needed to learn it to a given diamond-distance accuracy when the experiments are nonadaptive and the quantum memory is limited. They give an ancilla-free algorithm that reaches Heisenberg scaling in precision with a sqrt(d) overhead over the known optimum, together with a matching-up-to-logarithms lower bound. They also show that a large ancilla register lets a sequential circuit reproduce the optimal parallel algorithm.",
+    "key_facts": {
+      "main_claim": "A nonadaptive, ancilla-free algorithm learns a d-dimensional unitary with O(min{d^2/eps^2, d^(5/2)/eps}) queries, and any nonadaptive algorithm with polynomial ancilla needs nearly this many queries, so a quantum memory advantage exists.",
+      "method": "Nonadaptive experiments interleave a fixed number of coherent queries with a Haar-random control, and classical post-processing refines the estimate with an amplified error signal; the lower bound compares the information per experiment against Holevo and sensitivity bounds.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "query complexity of the ancilla-free nonadaptive algorithm",
+          "value": "O(min{d^2/eps^2, d^(5/2)/eps}) queries",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "ancillary dimension needed for optimal query complexity without feedback",
+          "value": "exp[Omega(d)]",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "optimal query complexity of unitary tomography",
+          "value": "Theta(d^2/eps)",
+          "section": "Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "unitary tomography",
+      "diamond distance",
+      "nonadaptive algorithm",
+      "Heisenberg scaling",
+      "ancilla-free",
+      "quantum memory advantage",
+      "coherent queries"
+    ],
+    "builds_on": "The adaptive ancilla-free algorithm of Haah, Kothari, O'Donnell and Tang (FOCS 2023), which needs feedback, and the parallel algorithm of He, Li and Yang, which needs substantial quantum memory; this work asks whether nonadaptive coherent sequences with limited memory reach the same optimum."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-020-0186-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-10-05-557"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.12064"
+      ],
+      "dois": [
+        "10.1103/prxquantum.6.030202"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0702131"
+      ],
+      "dois": [
+        "10.1103/physreva.77.032322"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.09693"
+      ],
+      "dois": [
+        "10.1103/92c4-g7qs"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.10465"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2303.13911"
+      ],
+      "dois": [
+        "10.1038/s41534-023-00797-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/jkf7-wfcn"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.40623"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.96.010401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/11/7/073023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.032435"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.13476"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs57990.2023.00028"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.38145"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/9781316848142"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.80.022339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-05-08-1340"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.23752"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bfb0095676"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/19-sts716"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/047174882x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jfa.2014.09.016"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.17369"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.210501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.13638"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.36127"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/isit54713.2023.10206538"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.10214"
+      ],
+      "dois": [
+        "10.1038/s41567-026-03499-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2301.09192"
+      ],
+      "dois": [
+        "10.1109/tit.2025.3527902"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2309.14326"
+      ],
+      "dois": [
+        "10.1103/prxquantum.6.020323"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0002-9947-01-02800-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/wccm-zys6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-0-387-48116-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511804441"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1112.3853"
+      ],
+      "dois": [
+        "10.1103/physreva.85.032333"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.170502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/oso/9780198534891.001.0001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10208-011-9099-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3519935.3519974"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2201.05142"
+      ],
+      "dois": [
+        "10.1007/s00039-024-00692-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/9781108231596"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1208.0161"
+      ],
+      "dois": [
+        "10.1063/1.4769269"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "math/0008079"
+      ],
+      "dois": [
+        "10.1007/s00440-002-0250-2"
+      ]
+    }
+  ]
+}

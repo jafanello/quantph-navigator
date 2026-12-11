@@ -1,0 +1,520 @@
+{
+  "schema_version": 1,
+  "id": "2612.17286",
+  "version": 1,
+  "title": "Sampling Pauli-Propagated Operators with Neural Quantum States: Real-Time Correlations and Excitation Spectra of 2D Quantum Magnets",
+  "authors": [
+    "Arnab Bachhar",
+    "Tushar Kumar Jain",
+    "Raghav G. Jha",
+    "Alexander F. Kemper",
+    "Nicholas J. Mayhall"
+  ],
+  "abstract": "The excitation spectrum of a quantum magnet, which neutron scattering measures, follows from its real-time ground-state spin correlations. Computing these correlations in 2D is hard because it requires both an accurate correlated ground state and its time evolution. Quantum Monte Carlo (QMC) has a sign problem for frustrated magnets and yields only imaginary-time data, while matrix-product states (MPS) are limited by entanglement across the lattice width. Neural quantum states (NQS) describe frustrated ground states well but accumulate errors when evolved in time. We introduce PP-NQS, which splits the problem: Pauli propagation (PP), developed for quantum-circuit simulation, evolves the spin operator, while an NQS represents the ground state and is never evolved. The two are joined by a Monte Carlo average that needs only ratios of NQS amplitudes. Because Pauli strings that flip the same spins share one ratio, the network is evaluated once per group of strings rather than once per string, reducing the number of evaluations significantly. For the exact operator, the per-sample variance of this estimator is at most one at all times, however many strings the operator contains. Because the NQS is exactly translation invariant, one propagated operator yields every momentum. For sign-problem-free models (lattices of up to 900 spins for critical transverse field Ising model), PP-NQS follows published QMC and neural-network results, including the few-percent zone-boundary dip of the square Heisenberg lattice. For the frustrated J1-J2 model at J2/J1 = 0.5, it follows the exact real-time signal of the 6x6 lattice and recovers the known gap at M on 10x10 lattice beyond the reach of exact diagonalization and QMC.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.str-el",
+    "hep-lat"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T18:47:06Z",
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "comment": "36 pages, 12 figures, 6 tables (13 pages main text and references, 23 pages appendices); 26-page Supplemental Material included as an ancillary file",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 153365,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "many-body-physics"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors compute real-time spin correlations in two-dimensional quantum magnets, which set the excitation spectra that neutron scattering measures. They evolve the spin operator with Pauli propagation while a fixed, trained neural network represents the ground state, and join the two with a Monte Carlo average over sampled configurations. The method matches published results on sign-problem-free models and gives spectra for a frustrated model on lattices too large for exact diagonalization.",
+    "key_facts": {
+      "main_claim": "Combining Pauli propagation of the operator with a fixed neural quantum state gives real-time correlations and excitation energies for 2D quantum magnets, including frustrated models with a sign problem.",
+      "method": "A Monte Carlo average over ratios of neural-network amplitudes weights the Pauli strings of the propagated operator, and two-line Prony fits extract the lowest excitation energies from short real-time signals.",
+      "platform_or_code": "Restricted Boltzmann machine neural quantum state with Pauli propagation (PauliOperators.jl)",
+      "headline_numbers": [
+        {
+          "quantity": "system size, critical transverse-field Ising model",
+          "value": "up to 900 spins",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "largest J1-J2 lattice with a gap at M",
+          "value": "10x10 lattice",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "gap at Gamma, transverse-field Ising model on 24x24 lattice",
+          "value": "0.208(7)",
+          "section": "Critical transverse-field Ising model"
+        },
+        {
+          "quantity": "ratio omega(pi,0)/omega(pi/2,pi/2), square-lattice Heisenberg model on 8x8 lattice",
+          "value": "0.935(7)",
+          "section": "Square-lattice Heisenberg model"
+        }
+      ]
+    },
+    "keywords": [
+      "PP-NQS",
+      "Pauli propagation",
+      "neural quantum states",
+      "real-time correlations",
+      "dynamical structure factor",
+      "J1-J2 model",
+      "sign problem"
+    ],
+    "builds_on": "Extends sparse Pauli dynamics (Pauli propagation) by pairing it with a fixed neural quantum state instead of the TDVP time evolution of the neural state used in earlier work, so the state is never evolved and errors do not accumulate in time."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.95.1374"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9781139107808"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.56.11678"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.95.207203"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.20189"
+      ],
+      "dois": [
+        "10.1088/1742-5468/ae4f80"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.94.170201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0370-1573(95)00074-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.69.2863"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-conmatphys-020911-125018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.076401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aag2302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.100.125124"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.031034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.108.054410"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02566-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.02665"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.100503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.12.5.165"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-10-10-1131"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.046501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.81.214509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.97.235103"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.99.165121"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.101.195109"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.08449"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.98.100405"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2306.16372"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adk4321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.062337"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.160402"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.21606"
+      ],
+      "dois": [
+        "10.1103/6vd7-l9bn"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.020302"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.24924"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/kq3v-whcq"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/p7xt-s9nz"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.66.066110"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1955.0200"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.96.205152"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/9781316417041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.132.160403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/29.56027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.041072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.92.245137"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.102.014417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.0703293104"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.71.184440"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.86.528"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys3172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep08(2016)036"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.88.060402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-024-01732-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.021021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1051/jp1:1996236"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adg9774"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.80.4558"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf03014795"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf03014794"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1111/j.1365-246x.1973.tb03424.x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/29.32276"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.475324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.115.207202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.39.9760"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.86.694"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.69.2590"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.040502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.94.165116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.98.155102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.85.165146"
+      ]
+    }
+  ]
+}

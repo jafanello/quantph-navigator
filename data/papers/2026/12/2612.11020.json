@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "id": "2612.11020",
+  "version": 1,
+  "title": "Fault-tolerant quantum simulation of diatomic molecule--surface reactive scattering on fitted potential energy surfaces",
+  "authors": [
+    "Yingjian Liu",
+    "César Feniou",
+    "Emiel Koridon",
+    "Jordi Tura",
+    "Stefano Polla"
+  ],
+  "abstract": "We present an end-to-end quantum algorithm with explicit fault-tolerant resource estimates for simulating the full six-dimensional nuclear dynamics of a diatomic molecule scattering from a metal surface on a classically fitted potential energy surface. Its central component is a quantum circuit that coherently evaluates the corrugation-reducing procedure (CRP) interpolant, an established representation of molecule--surface potentials, with a Toffoli count that scales polynomially with the number of qubits per spatial dimension. The first-quantized encoding thus retains its exponential compression, with a qubit count logarithmic in the grid size. For the benchmark H$_2$/Cu(111) system, exact gate-level simulation shows that the compiled circuit reproduces the floating-point evaluation of the tabulated CRP surface within the 43 meV chemical-accuracy scale at all tested configurations, and the circuit requires fewer than 2,000 peak logical qubits, $1.8 \\times 10^5$ Toffoli gates per time step, and about $1.1 \\times 10^9$ Toffoli gates per propagation shot. Our work opens the possibility of simulating nuclear quantum dynamics on realistic fitted potentials in higher-dimensional regimes inaccessible to conventional wave-packet methods, extending fault-tolerant quantum simulation of chemistry beyond electronic structure.",
+  "categories": [
+    "quant-ph",
+    "physics.chem-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-08",
+  "submitted": "2026-12-07T13:08:44Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 111496,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-simulation",
+        "resource-estimation",
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors build a fault-tolerant quantum circuit that evaluates a fitted molecule-surface potential, the corrugation-reducing procedure interpolant, coherently inside a first-quantized simulation of nuclear wave-packet dynamics. The circuit is applied to H2 scattering from Cu(111), and an executable Qualtran implementation gives the gate and qubit counts. Exact gate-level simulation checks the fixed-point potential against floating-point values within the 43 meV chemical-accuracy scale.",
+    "key_facts": {
+      "main_claim": "A fault-tolerant circuit can evaluate a CRP molecule-surface potential coherently, and for the H2/Cu(111) benchmark one propagation step needs fewer than 2,000 peak logical qubits.",
+      "method": "Gate-level exact simulation of the compiled potential propagator on sampled configurations, combined with a gate and qubit count from the executable Qualtran implementation of one Trotter step.",
+      "platform_or_code": "Qualtran 0.7.0; benchmark system H2/Cu(111)",
+      "headline_numbers": [
+        {
+          "quantity": "peak logical qubits",
+          "value": "fewer than 2,000",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Toffoli gates per time step",
+          "value": "1.8 × 10^5",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Toffoli gates per propagation shot",
+          "value": "about 1.1 × 10^9",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "agreement with floating-point CRP surface (chemical-accuracy scale)",
+          "value": "43 meV",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "largest deviation of the Optimized precision profile",
+          "value": "23.41 meV",
+          "section": "IV.2 Precision requirements"
+        }
+      ]
+    },
+    "keywords": [
+      "corrugation-reducing procedure",
+      "first-quantized encoding",
+      "Toffoli count",
+      "QROM",
+      "phase kickback",
+      "wave-packet dynamics",
+      "sticking probability"
+    ],
+    "builds_on": "The corrugation-reducing procedure of Ref. [8] and the classical time-dependent wave-packet calculations of H2/Cu(111); here the CRP potential is evaluated on the fly in a quantum circuit instead of being tabulated over the full grid."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.73.1400"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1178722"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0034-4885/58/12/001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.474520"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1446852"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5096869"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.4c01586"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.481377"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/c001956a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1506141"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.0808245105"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0199-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040332"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-11-17-860"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010343"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.19007"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.16264"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2317772121"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00896-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.abo7484"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/d6dd00002a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae0828"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jpclett.6c01867"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-07-10-1049"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-00987-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae9d1b"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/376238a0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.433134"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.431250"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.146101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.97.056102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/c6cp07174k"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511976667"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0021-9991(82)90091-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.100.160501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-06-18-74"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-0257-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-09-02-2200"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0310018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.020502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/conm/305/05215"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.210501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/jp4042183"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2004.03.002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0094985"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.04643"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-12-02-208"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0035830"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0112036"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0217639"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0231559"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.98.146401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4817187"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.52202/068431-0830"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.99.014104"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2478/qic-2025-0001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/14/11/115023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.1.020312"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2410.00899"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tetc.2019.2910870"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/iscas58744.2024.10557991"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3264816"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1457838.1457886"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2411.14434"
+      ],
+      "dois": []
+    }
+  ]
+}

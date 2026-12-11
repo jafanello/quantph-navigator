@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "id": "2612.16703",
+  "version": 1,
+  "title": "Quantum Memory beyond Classical Bounds for Long-Context Language Models",
+  "authors": [
+    "Maida Wang",
+    "Xiao Xue",
+    "Minh Chung",
+    "Tobias Guggemos",
+    "Peter V. Coveney"
+  ],
+  "abstract": "How language models retain an ever growing context within limited memory is a major challenge in long-context tasks. This paper explores the potential of quantum memory as a contextual resource for language models, specifically by encoding relational information from history into quantum states, with the retrieval method determined by subsequent queries. In a controlled long-context relational task, we rigorously establish an upper bound on accuracy achievable by any classical memory given a fixed capacity and surpass this limit on the Quantinuum H2 trapped-ion processor. When storing relationships among 64 and 128 people, the single shot accuracy was 0.965 and 0.882, respectively, higher than that of any classical memory of the same scale. Frozen language models can turn this quantum readout directly into natural language answers. Scaling further to 12 qubits, we stored context comprising over 100,000 tokens. With error correction, a history of a few million tokens would fit in a few dozen logical qubits. This demonstration provides verifiable experimental evidence for context-specific quantum memory and offers a new starting point for future memory architectures in language models that integrate quantum and classical systems.",
+  "categories": [
+    "quant-ph",
+    "cs.AI"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T13:02:58Z",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "comment": "10 pages, 5 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 31257,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "complexity",
+        "hardware-trapped-ions",
+        "quantum-machine-learning"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "computing-ai"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors store the team membership of people in a long story as relative phases in a few qubits of a trapped-ion processor, and a frozen language model turns the measured answer into text. They derive an upper bound on the accuracy that any classical memory of the same size can reach on this relational recall task, and report single-shot accuracy above that bound for 64 and 128 people. The quantum register grows only logarithmically with the number of people, so the gap widens for longer histories.",
+    "key_facts": {
+      "main_claim": "A register of log2(n) qubits answers relational queries about stored facts more accurately than any classical memory of the same size, demonstrated on the Quantinuum H2 trapped-ion processor for 64 and 128 people.",
+      "method": "Team bits are encoded as signs of a uniform superposition over person labels, the query selects the measurement basis after storage, and an Ising-model union bound with a graph-extremality argument gives the classical limit.",
+      "platform_or_code": "Quantinuum H2-2 trapped-ion processor; frozen language models Qwen2.5, gpt-oss-20b and DeepSeek-LLM-7B",
+      "headline_numbers": [
+        {
+          "quantity": "single-shot accuracy for 64 people stored",
+          "value": "0.965",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "single-shot accuracy for 128 people stored",
+          "value": "0.882",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "upper bound on accuracy of any classical memory at n=128",
+          "value": "0.799",
+          "section": "Classical limit"
+        },
+        {
+          "quantity": "context stored in 12 qubits",
+          "value": "over 100,000 tokens",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "single-shot success probability at n=256 on hardware",
+          "value": "0.758",
+          "section": "Hardware protocol"
+        },
+        {
+          "quantity": "classical bits needed for exact answers with 12 qubits",
+          "value": "at least 90 classical bits",
+          "section": "V.1 Scaling"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum memory",
+      "relational queries",
+      "Hidden Matching",
+      "trapped-ion processor",
+      "Ising model bound",
+      "long-context language models"
+    ],
+    "builds_on": "Extends the Hidden Matching quantum-memory separation (refs 6, 19, 10) by placing it inside a working language-model pipeline with an explicit classical bound, unlike the photonic Hidden Matching run of ref 32."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-65836-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/060651835"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.82.665"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-63099-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/cpa.3160280102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0031-8914%2872%2990045-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/070706550"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1705219"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01904874"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1993636.1993642"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/13/11/113011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-019-12139-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3600006.3613165"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-37587-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1162/tacl%5fa%5f00638"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.041052"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sffcs.1999.814608"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/301250.301343"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adu9991"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.aec5049"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "id": "2612.12947",
+  "version": 1,
+  "title": "Probabilistic imaginary-time evolution as a sampler for sample-based quantum diagonalization: an equal-shot and gate-cost benchmark",
+  "authors": [
+    "Sumit Tapas Chongder"
+  ],
+  "abstract": "Sample-based quantum diagonalization (SQD) diagonalizes a Hamiltonian in the subspace spanned by sampled electronic configurations, so its cost depends on how the sampled state distributes its weight. We test whether probabilistic imaginary-time evolution (PITE), whose first-order step with ancilla post-selection is a cosine filter of the Hamiltonian, is a better source of samples than a coupled-cluster-initialized local unitary cluster Jastrow (LUCJ) circuit or sample-based Krylov diagonalization (SKQD). Samplers are compared at equal numbers of circuit executions, rejected PITE shots included, on Fermi-Hubbard rings (20 and 28 qubits), N2 and H2O active spaces (24 qubits) and an N2 active space with 32 qubits, with settings chosen on separate sample sets, bootstrap confidence intervals and a decision rule fixed before the main runs. PITE needs fewer executions than LUCJ to reach 1.6 mHa for stretched N2 (ratio 4.25, 95% CI 3.47-5.57) and, marginally, for H2O at equilibrium (1.53, CI 1.32-1.82); in an N2 bond scan the ratio is 0.35 at 1.10 Angstrom and 1.5-11.3 from 1.30 to 2.40 Angstrom. SKQD needs fewer executions than PITE on every system. The number of distinct configurations a sampler finds is predicted to within 1.3% (median) by its string distribution, and LUCJ circuits with large ground-state overlap stall at 15-44 mHa even after $10^6$ executions. Counting two-qubit gates on a heavy-hex device model reverses the comparison with LUCJ: with lower-bound circuits, PITE needs 10-68 times more executions x gates on the molecules. On two IBM Heron processors (12-qubit Hubbard ring) the PITE ancilla accepted about half of the shots but did not flag particle-number errors, and PITE samples gave the largest errors.",
+  "categories": [
+    "quant-ph",
+    "physics.chem-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-09",
+  "submitted": "2026-12-08T11:09:21Z",
+  "license": null,
+  "comment": "11 pages, 5 figures, 9 tables. Code and analysis scripts: https://github.com/Sumitchongder/pite-sqd ; data archive attached to release v1.0",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 37395,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-algorithms",
+        "resource-estimation",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "chemistry",
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The author compares three sample sources for sample-based quantum diagonalization at equal numbers of circuit executions, counting rejected shots: probabilistic imaginary-time evolution, a coupled-cluster-initialised LUCJ circuit, and Krylov sampling. Exact-simulation benchmarks on Hubbard rings and small molecules, with a 12-qubit IBM hardware test, find PITE ahead of LUCJ only for stretched N2 and marginally for H2O at equilibrium. The advantage never holds against Krylov sampling and disappears once two-qubit gates are counted.",
+    "key_facts": {
+      "main_claim": "PITE needs fewer circuit executions than the coupled-cluster-initialised LUCJ sampler for stretched N2 but not elsewhere, never beats Krylov sampling, and loses once two-qubit gates are counted.",
+      "method": "An equal-shot protocol with separate selection and evaluation sample sets, bootstrap confidence intervals and exact simulation of the samplers, followed by two-qubit gate counts on a heavy-hex device model and two IBM Heron hardware runs.",
+      "platform_or_code": "qiskit-addon-sqd and ffsim for simulation; IBM Heron processors ibm_fez and ibm_kingston for the 12-qubit hardware test",
+      "headline_numbers": [
+        {
+          "quantity": "LUCJ/PITE ratio of executions to reach 1.6 mHa for N2 at 2.00 Å",
+          "value": "4.25 (95% CI 3.47-5.57)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Cost penalty of PITE relative to LUCJ, executions times two-qubit gates, on the molecules",
+          "value": "10-68 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Median relative deviation of predicted distinct strings from measured",
+          "value": "1.3%",
+          "section": "III.3 Mechanism"
+        },
+        {
+          "quantity": "Qubits in the hardware test Hubbard ring",
+          "value": "12",
+          "section": "II.6 Hardware"
+        },
+        {
+          "quantity": "PITE ancilla acceptance on the hardware runs",
+          "value": "49.5% and 49.9%",
+          "section": "III.5 Hardware"
+        }
+      ]
+    },
+    "keywords": [
+      "probabilistic imaginary-time evolution",
+      "sample-based quantum diagonalization",
+      "LUCJ sampler",
+      "Krylov sampling",
+      "cosine filter",
+      "heavy-hex gate count"
+    ],
+    "builds_on": "Compares PITE, the first-order imaginary-time filter of Refs. [7, 13], with the coupled-cluster-initialised LUCJ sampler and sample-based Krylov diagonalization, at equal circuit executions rather than at equal circuit cost."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/2s2p-kvcx"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.033121"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/75pv-hbrx"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0704-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/d3sc02516k"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-021-00416-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.043048"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.l022041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c00375"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adu9991"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0006074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

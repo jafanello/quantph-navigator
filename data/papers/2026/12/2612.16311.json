@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "id": "2612.16311",
+  "version": 1,
+  "title": "Streaming Neural Decoding of Quantum LDPC Codes with Delayed Erasures Information",
+  "authors": [
+    "Ming-Yuan Liang",
+    "Hao-Wen Cheng",
+    "Yu-Hao Deng",
+    "Cheng-Cheng Yu",
+    "Zi-Han Chen",
+    "Chao-Yang Lu",
+    "Jian-Wei Pan"
+  ],
+  "abstract": "Atom loss provides a valuable source of error information for fault-tolerant neutral-atom quantum computing. In practice, however, loss is often detected only at readout, leaving its occurrence time and associated error propagation uncertain. Here we introduce \\texttt{LA-CNN}, a loss-aware neural decoder that directly infers logical errors from syndromes and delayed erasure heralds, eliminating the need for shot-dependent error-model reconstruction and iterative decoding. In circuit-level simulations of the \\bbcode{} bivariate bicycle quantum LDPC code, \\texttt{LA-CNN} achieves a per-round, per-logical-qubit error rate of $3.9\\times 10^{-8}$ at a physical error rate of $10^{-3}$ with a 60\\% loss fraction, outperforming uniform-mixture Relay-BP by a factor of 4.4 and approaching the performance of an oracle decoder with access to exact loss timing. A fixed computational graph enables single-shot decoding of six syndrome rounds on a consumer GPU with a mean latency of $0.249\\,\\mathrm{ms}$ and a 99th-percentile latency of $0.306\\,\\mathrm{ms}$. Furthermore, stateless sliding-window inference sustains decoding over 9,216 rounds with constant inference memory and no appreciable degradation in the effective per-round logical error rate. These results demonstrate the potential of learned decoding to reconcile accuracy, predictable latency, and continuous operation in loss-dominated, high-rate quantum error correction.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T08:09:18Z",
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 21344,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "hardware-neutral-atoms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The paper introduces a convolutional neural decoder for a bivariate bicycle quantum LDPC code in which atom loss is heralded only at readout, so the loss time is unknown. In circuit-level simulations it gives a lower logical error rate than a uniform-mixture Relay-BP decoder and runs with sub-millisecond latency on one GPU. A sliding-window version keeps decoding stable over thousands of rounds.",
+    "key_facts": {
+      "main_claim": "A loss-aware neural decoder with delayed erasure heralds achieves a per-round, per-logical-qubit error rate of 3.9 x 10^-8 at physical error rate 10^-3 with 60% loss, a factor 4.4 lower than uniform-mixture Relay-BP.",
+      "method": "A convolutional network takes syndromes and delayed loss flags and predicts logical flips, trained on circuit-level stim-loss simulations; a sliding-window version with joint local and global supervision handles long records.",
+      "platform_or_code": "Neutral-atom processors with loss-resolving readout; [[72,12,6]] bivariate bicycle quantum LDPC code (BB72)",
+      "headline_numbers": [
+        {
+          "quantity": "per-round, per-logical-qubit error rate",
+          "value": "3.9 x 10^-8 at physical error rate 10^-3 with 60% loss",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction factor over uniform-mixture Relay-BP",
+          "value": "4.4",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean decoding latency, single shot on consumer GPU",
+          "value": "0.249 ms",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "rounds decoded by sliding-window inference",
+          "value": "9,216 rounds",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "neural decoder",
+      "quantum LDPC codes",
+      "atom loss",
+      "erasure heralds",
+      "sliding-window decoding",
+      "Relay-BP"
+    ],
+    "builds_on": "Extends uniform-mixture Relay-BP with per-shot DEM updates by replacing the iterative, shot-dependent decoding with a fixed-weight convolutional network that takes loss heralds as input."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02479-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/mgkt-ctv8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.12.021049"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06481-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09848-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-32094-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06516-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06438-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-026-03309-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-10-13-1884"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/ycwc-3myc"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.04156"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/msbj-fxw7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.29603"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/allerton63246.2024.10735275"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/isit62367.2026.11654048"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.24237"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.38283"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.01779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08148-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.14269"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/vjn1-mbxl"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.08358"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-42482-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.09921"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.040343"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/zchg-x177"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06927-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.012453"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2403.18901"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2303.04846"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.34891"
+      ],
+      "dois": []
+    }
+  ]
+}

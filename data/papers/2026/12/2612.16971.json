@@ -1,0 +1,628 @@
+{
+  "schema_version": 1,
+  "id": "2612.16971",
+  "version": 1,
+  "title": "Quantum Reinforcement Learning for Time-Efficient Critical Metrology",
+  "authors": [
+    "Rong-Hang Chen",
+    "Guo-Hao Yang"
+  ],
+  "abstract": "Quantum criticality enhances the sensitivity of quantum probes to physical parameters. However, the closing excitation gap slows down adiabatic probe preparation. We use quantum reinforcement learning (QRL) to directly prepare near-critical ground states of the quantum Rabi model as probes for local estimation of the dimensionless coupling $g$ and the atomic transition frequency $\\omega_0$. The learned hardware-compatible gate sequences prepare the probes with high fidelity. For equal preparation times, QRL yields substantially higher preparation fidelity than local adiabatic evolution. At the same preparation fidelity, its time-normalized quantum Fisher information (QFI) is approximately five to six orders of magnitude higher for both estimation tasks. These advantages are observed in ideal simulations and persist when QRL is trained and evaluated using a calibration-derived noise model. The QRL therefore retains the enhanced near-critical sensitivity while increasing the information obtained within a fixed sensing time.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T15:51:26Z",
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 45730,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "sensing-metrology",
+        "quantum-machine-learning",
+        "control-characterisation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors train a reinforcement-learning agent to write short gate sequences that prepare near-critical ground states of the quantum Rabi model, which are then used as probes for estimating the coupling and the atomic transition frequency. The sequences are learned in ideal and in calibration-noise simulations, and they are compared with a slow adiabatic sweep. Per the paper, the learned probes reach higher preparation fidelity at equal time and give a time-normalised Fisher information several orders of magnitude larger.",
+    "key_facts": {
+      "main_claim": "Reinforcement-learned gate sequences prepare near-critical quantum Rabi ground states faster than local adiabatic evolution, raising the time-normalised quantum Fisher information by about five to six orders of magnitude at matched preparation fidelity.",
+      "method": "A target-conditioned, GRPO-style reinforcement-learning policy proposes single-qubit U3 and CNOT gates on an eight-qubit encoding, with a monotonic fidelity filter, trained in ideal and density-matrix simulations.",
+      "platform_or_code": "Quantum Rabi model probes; noise model from an IBM Boston calibration snapshot (simulated, eight-qubit linear chain)",
+      "headline_numbers": [
+        {
+          "quantity": "qubits in the register encoding the probe",
+          "value": "8 qubits",
+          "section": "III Quantum reinforcement learning probes"
+        },
+        {
+          "quantity": "bosonic Fock space truncation",
+          "value": "N_b = 128 levels",
+          "section": "III Quantum reinforcement learning probes"
+        },
+        {
+          "quantity": "gate proposals per trajectory",
+          "value": "32",
+          "section": "III Quantum reinforcement learning probes"
+        },
+        {
+          "quantity": "time-normalised QFI ratio, QRL over local adiabatic preparation",
+          "value": "on the order of 10^5 to 10^6",
+          "section": "V Numerical results"
+        },
+        {
+          "quantity": "cumulative preparation fidelity of the example sequence after three blocks",
+          "value": "approximately 0.986",
+          "section": "V Numerical results"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum Rabi model",
+      "quantum reinforcement learning",
+      "time-normalised quantum Fisher information",
+      "critical quantum metrology",
+      "ground-state preparation",
+      "GRPO"
+    ],
+    "builds_on": "Extends the optimised local adiabatic schedule for the quantum Rabi model (ref. 33 of the paper) by replacing the slow sweep with learned short gate sequences, and adopts the effective-QFI estimate of the reinforcement-learning critical metrology work of ref. 81."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.90.015002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.87.013826"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.116.230503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.101.076801"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-12-10-1555"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8113/42/36/365303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.107.100401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-017-00894-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.90.035006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.72.3439"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/12/7/075008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.031086"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-21425-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.118.100601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.84.022326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.240501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.23.1693"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.100.041801"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/gbcp-2crx"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.104.063002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.033279"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.043191"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.126.010502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/aa86c6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.89.035002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.109.115703"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.190501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00018732.2010.514702"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.040404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.91.025005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.031084"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.121.020402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.120504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.042620"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1104149"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.96.010401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphoton.2011.35"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s0217979210056335"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.91.045001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjqt/s40507-021-00119-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/cxvs-5pb1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.115.180404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.97.013825"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.78.042106"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.2798382"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.043002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jmr.2004.11.004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3236685"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/yd3b-r78m"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/ab5d4d"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-021-00507-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2011.08.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/18/2/023023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0141-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.89.188301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/srep15472"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.90.035005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.88.040102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.72.161201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-06-28-747"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-019-0169-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.118.073001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021022"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-42901-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.080502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.65.042308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2021.08.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ab6f1f"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1619826114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.12.011059"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.109.042417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8113/47/42/424006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.042303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0953-4075/40/18/r01"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.46.r6797"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-021-00513-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0198-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.120803"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/e24081015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.76.022101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/34yc-wj82"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.99.100603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.78.042105"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.74.031123"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0201-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.193604"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.95.105701"
+      ]
+    }
+  ]
+}

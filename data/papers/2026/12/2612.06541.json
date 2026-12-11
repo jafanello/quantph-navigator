@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "id": "2612.06541",
+  "version": 1,
+  "title": "VQuEST: A Benchmarking Protocol for Optimizing Quantum Circuit Compilation",
+  "authors": [
+    "Thomas A. Searles",
+    "Thomas DeSouza",
+    "Ryan T. Glasser"
+  ],
+  "abstract": "Evaluating quantum circuit optimizers on noisy hardware is confounded by calibration drift, differences in qubit placement, and gates added by routing. Here, we introduce VQuEST, a five-step, same-job hardware benchmarking protocol that verifies every output circuit, quantifies gate counts with open-source tools, executes the jobs on hardware, separates the measured gain by stage, and tests how well a per-gate error model fitted to the baseline predicts the result. We apply the protocol to QuantufAi's QoreIQ optimizer on five circuits of 4 to 10 qubits across four IBM Heron processors. QoreIQ achieved higher success rates than Qiskit's highest transpiler optimization level (Level 3) in all 25 comparisons, by 38.8 percentage points on average, of which 26.2 came from the rewrite and 12.6 from post-compilation gate reduction. A per-gate error model fitted only to Qiskit's circuits (effective error 0.29-0.56% per two-qubit gate) predicted QoreIQ's success with a median observed-to-predicted ratio of 0.97. Because the protocol requires only an optimizer's output, it is reusable across optimizers and hardware providers. To demonstrate this, we also evaluate it on Rigetti Cepheus-1-108Q and IQM Emerald hardware, observing gains of 36.8 and 48.4 percentage points, respectively.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-07",
+  "submitted": "2026-12-03T21:08:50Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 56025,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:51+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors propose a five-step protocol for measuring whether a circuit optimizer improves the share of correct answers on real hardware, rather than only gate counts. They apply it to a commercial optimizer on small circuits run on several superconducting processors, in the same jobs as Qiskit presets. The optimizer's programs gave higher success rates than Qiskit's highest optimization level in all 25 comparisons on IBM hardware, and a per-gate error model fitted to Qiskit's programs predicted the gain.",
+    "key_facts": {
+      "main_claim": "The optimizer's programs returned the correct answer more often than Qiskit optimization level 3 in all 25 IBM comparisons, by 38.8 percentage points on average, and this gain is accounted for to first order by the two-qubit gates removed.",
+      "method": "A five-step same-job hardware benchmark: each output is checked against the original unitary, gate counts are compared with open tools, programs are run on IBM processors beside Qiskit presets, the gain is split by stage, and a per-gate error model fitted to Qiskit's programs is tested.",
+      "platform_or_code": "IBM Heron 156-qubit processors, with Qiskit optimization presets; QuantufAi QoreIQ optimizer",
+      "headline_numbers": [
+        {
+          "quantity": "mean success-rate gain over Qiskit level 3 across 25 IBM comparisons",
+          "value": "38.8 percentage points",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "effective error per two-qubit gate",
+          "value": "0.29-0.56%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "median observed-to-predicted ratio of the per-gate error model",
+          "value": "0.97",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "two-qubit gates removed relative to the benchmark",
+          "value": "48-98%",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "success-rate gain over Qiskit level 3 on Rigetti Cepheus-1-108Q",
+          "value": "36.8 percentage points",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "same-job benchmarking",
+      "QoreIQ",
+      "Qiskit optimization level 3",
+      "per-gate error model",
+      "two-qubit gate count",
+      "IBM Heron"
+    ],
+    "builds_on": "Extends gate-count comparisons of circuit optimizers, such as the reinforcement-learning optimizer of Li et al. and the benchmark set of Nam et al., by measuring success rates on hardware against Qiskit presets in the same jobs."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11227-025-07047-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2014.2341953"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1666-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.18637/jss.v067.i01"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.future.2024.06.058"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-018-0124-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.042605"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2020.3032630"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.011022"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3682071"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.030317"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.761271"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/237814.237866"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3434318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.022406"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5089550"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3649831"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.10772"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3297858.3304075"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-018-0072-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.010327"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01409-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.2573505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.17293975"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-07-20-1062"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-09-03-321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.24793244"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab8e92"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3297858.3304007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.270502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.54.147"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.104.035309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ismvl.2008.43"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.11578/dc.20210603.2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2018.2846658"
+      ]
+    }
+  ]
+}

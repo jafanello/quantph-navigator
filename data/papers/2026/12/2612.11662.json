@@ -1,0 +1,798 @@
+{
+  "schema_version": 1,
+  "id": "2612.11662",
+  "version": 1,
+  "title": "Absence and Presence of Noise-Robust Quantum Learning Advantage",
+  "authors": [
+    "Weikang Li",
+    "Qi Ye",
+    "Dong-Ling Deng"
+  ],
+  "abstract": "Quantum memory allows a learner to store copies of an unknown state and measure them jointly, offering exponential sample advantages over single-copy strategies, yet shallow depth and decoherence threaten this separation. Whether constant-depth local sources under fixed-rate independent depolarization sustain a superpolynomial sample advantage at polynomial quantum copy cost, and whether it admits polynomial-time postprocessing, have remained open. Here, we resolve both questions and rigorously prove a sharp dimensional dichotomy linked to site percolation. In one dimension at any fixed nonzero noise rate, every $n$-qubit output state is trace-norm learnable from polynomially many single-qubit Pauli measurements, ruling out superpolynomial advantages for polynomial-copy quantum learners. By contrast, in two and three dimensions below a constant noise threshold, we construct fully separable states hiding linear-code correlations in unknown local Pauli bases. Distinguishing them from a reference state takes $\\exp[Ω(\\sqrt{n}/\\log n)]$ and $\\exp[Ω(n^{2/3}/\\log^2 n)]$ adaptive single-copy measurements, respectively, whereas pairwise inter-sample Bell tests on $64$ copies succeed by reading all three Pauli parities at once. An explicit two-dimensional code-based construction achieves this separation with constant-copy Bell tests and deterministic polynomial-time postprocessing.",
+  "categories": [
+    "quant-ph",
+    "cs.AI",
+    "cs.IT"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-08",
+  "submitted": "2026-12-07T18:46:08Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 403005,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "complexity"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors study whether a learner with quantum memory keeps an exponential sample advantage over single-copy learners when the state source is constant-depth and subject to local depolarizing noise. In one dimension the advantage disappears, because the noise breaks the state into short independent clusters that single-qubit measurements can learn. In two and three dimensions, explicit constant-depth sources keep a constant-copy Bell-test advantage.",
+    "key_facts": {
+      "main_claim": "Under fixed-rate local depolarization, constant-depth one-dimensional sources are learnable from polynomially many single-qubit Pauli measurements, while in two and three dimensions constant-copy inter-sample Bell tests keep a superpolynomial advantage over single-copy learners.",
+      "method": "Cluster decomposition of the depolarized state for the one-dimensional case, and explicit code-based constant-depth source constructions with an analysis of single-copy and Bell-test sample costs in two and three dimensions.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "copies in the Bell test distinguishing the states",
+          "value": "64 copies",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "adaptive single-copy measurements needed in two dimensions",
+          "value": "exp[Ω(√n/log n)]",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "adaptive single-copy measurements needed in three dimensions",
+          "value": "exp[Ω(n^{2/3}/log^2 n)]",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "quantum copy cost of the Bell test in the promise test",
+          "value": "N_Q ≤ 64",
+          "section": "2D and 3D learning advantage"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum memory advantage",
+      "depolarizing noise",
+      "constant-depth local sources",
+      "Bell tests",
+      "percolation",
+      "separable states",
+      "learnability"
+    ],
+    "builds_on": "Single-copy learnability results for noiseless constant-depth states and the inter-sample Bell-test advantage of Refs. [1, 16, 2]; here noise is handled by percolation in 1D and by a classical-code construction in 2D and 3D."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3188745.3188802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-020-0186-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01232-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abn7293"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abk3333"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-022-00311-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-022-00535-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-022-00552-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-023-00662-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.132.180805"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adv2560"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-026-00962-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-75553-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.126.190505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-27922-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs52979.2021.00063"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-73693-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.02057"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3618260.3649722"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-11-10-2270"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3717823.3718311"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.01197"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/rbg2-f61m"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2010.14682"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/51mt-ghpn"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-024-01783-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aar3106"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0948-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-76560-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.40050"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.39448"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10955-007-9459-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs61266.2024.00072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1962.1057683"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0195-6698(80)80030-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511791338"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00928-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.010357"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1905.05118"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.05870"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/jnth.1996.0147"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.945244"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-540-76878-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0924-6509(08)x7030-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.46298/theoretics.24.7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.2003.1238204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2018.2825602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01456961"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2021.3081415"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature03350"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/9/6/204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/256292.256294"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1707.04012"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.02031"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.08070"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9781611978322.30"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2006.01.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01212322"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2026.3672442"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-015-2480-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-662-03981-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/s0963548300000547"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.37236/1499"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.793"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.55.900"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.556667"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.126.190505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs52979.2021.00063"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abn7293"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-73693-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.08070"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.01197"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2010.14682"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/51mt-ghpn"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/rbg2-f61m"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3618260.3649722"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3717823.3718311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9781611978322.30"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.39448"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01212322"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-015-2480-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-662-03981-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10955-007-9459-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1707.04012"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.02031"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2021.3081415"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2018.2825602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs61266.2024.00072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0195-6698(80)80030-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511791338"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1962.1057683"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01456961"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0924-6509(08)x7030-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.556667"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/s0963548300000547"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.37236/1499"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/jnth.1996.0147"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-540-76878-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.945244"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature03350"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2006.01.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.010357"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00928-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0948-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.05870"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2026.3672442"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1905.05118"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/9/6/204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/256292.256294"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.46298/theoretics.24.7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.793"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.55.900"
+      ]
+    }
+  ]
+}

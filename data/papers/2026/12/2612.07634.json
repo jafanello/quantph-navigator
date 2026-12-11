@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "id": "2612.07634",
+  "version": 1,
+  "title": "Spectral Recovery Learning for Measurement-Free Quantum Error Correction",
+  "authors": [
+    "Chia-Tso Lai",
+    "Andreas Sturm",
+    "Jan Schnabel"
+  ],
+  "abstract": "We introduce Spectral Recovery Learning (SRL), a framework for measurement-free quantum error correction (QEC) using quantum autoencoders (QAEs). Instead of viewing QEC as a state-recovery problem, SRL reframes it in the Pauli transfer matrix (PTM) representation, where noise attenuates and redistributes information across Pauli modes; recovery then becomes spectral reconstruction -- filtering and mixing noisy modes to restore the noise-free spectrum. This perspective motivates a parameterized-quantum-circuit (PQC)-based QAE architecture for efficient Pauli-mode mixing, together with a spectral loss function that directly targets code-space restoration and logical-information preservation rather than global fidelity. The resulting loss is predominantly local, dominated by stabilizer observables, and requires only three fixed measurement settings for CSS codes, yielding a markedly more favorable optimization landscape than global fidelity objectives. Across repetition, perfect, Steane, and LNCY codes, SRL matches or exceeds conventional QEC under diverse noise models, including correlated dephasing, amplitude damping, and combined noise processes, and generalizes across error rates without retraining. We further derive a closed-form break-even error rate quantifying SRL's advantage under realistic gate noise, and validate the approach on an IBM Heron r3 device, where the offline-trained recovery outperforms a syndrome-based QEC implementation for the longer storage times sampled.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-07",
+  "submitted": "2026-12-04T15:18:51Z",
+  "license": null,
+  "comment": "20 pages main text, 11 figures, 27 pages appendix",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 195451,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:51+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "error-correction",
+        "quantum-machine-learning",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "low"
+    },
+    "summary": "The authors propose Spectral Recovery Learning, a measurement-free error recovery scheme in which a parameterised quantum autoencoder is trained with a loss built from stabiliser and logical observables rather than global fidelity. Simulations across several small codes and noise models show performance matching standard syndrome-based correction. A proof-of-principle run on an IBM Heron r3 device shows the trained recovery beating a syndrome-based implementation for longer storage times.",
+    "key_facts": {
+      "main_claim": "A trained quantum autoencoder can recover logical information without mid-circuit measurement or feed-forward, matching standard QEC in simulation and outperforming a syndrome-based QEC implementation on hardware for longer storage times.",
+      "method": "Spectral recovery learning: a gate-level parameterised quantum circuit autoencoder trained offline with a spectral loss, using Pauli transfer matrix analysis to motivate the architecture.",
+      "platform_or_code": "IBM Heron r3 device; repetition, perfect, Steane and LNCY codes",
+      "headline_numbers": [
+        {
+          "quantity": "fixed measurement settings needed for the loss on CSS codes",
+          "value": "three",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "logical input states used for training",
+          "value": "100",
+          "section": "V Incoherent Pauli noise"
+        },
+        {
+          "quantity": "logical input states used for evaluation",
+          "value": "1,000",
+          "section": "V Incoherent Pauli noise"
+        }
+      ]
+    },
+    "keywords": [
+      "spectral recovery learning",
+      "measurement-free QEC",
+      "quantum autoencoder",
+      "Pauli transfer matrix",
+      "spectral loss",
+      "correlated dephasing"
+    ],
+    "builds_on": "Builds on the quantum-autoencoder recovery of Locher et al. (DQNN framework) and the autoencoder of Romero et al., replacing the general unitary parameterisation and fidelity objective with a gate-level circuit and a spectral loss."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.3457"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1459754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-020-14454-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.24654"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab4eb5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.041061"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/z1hc-nqw5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.043034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-018-0106-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.54.1098"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3670418"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-21728-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/r2dc-qcrx"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.230501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-03290-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.7907/rzr7-dt72"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0904.2557"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.041051"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aa9a06"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2411.00526"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-71773-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1912.12355"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-60923-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.72.134519"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.116.150501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2816795.2818131"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.105.040502"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1412.6980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5089550"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-022-00553-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.198"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.56.2567"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-03-09-942"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.032309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.041052"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-05-04-993"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.86.361"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1996.0029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01212345"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.2573505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-017-01895-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aad3e4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aa8072"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.08592"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.032331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-026-02681-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.r2493"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-020-00036-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/9.119632"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.793"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.87.307"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.020302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-03-30-677"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic15.7-8-3"
+      ]
+    }
+  ]
+}

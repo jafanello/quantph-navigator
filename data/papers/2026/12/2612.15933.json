@@ -1,0 +1,510 @@
+{
+  "schema_version": 1,
+  "id": "2612.15933",
+  "version": 1,
+  "title": "QuantumBenchPhase: A quantum simulation and benchmarking library for generating phase diagrams",
+  "authors": [
+    "Adam Godel",
+    "Adrian Acosta",
+    "Maggie Bao",
+    "Connor Howe",
+    "Sarah Chehade",
+    "Vardaan Sahgal",
+    "Joan Étude Arrow",
+    "Brian J. McDermott"
+  ],
+  "abstract": "Application-oriented quantum benchmarking increasingly centers on Hamiltonians rather than hardware metrics, but a Hamiltonian alone is not a benchmark: it must be mapped, swept across a parameter family, executed, and reduced to an observable. We argue that phase diagrams organize this workflow, asking whether a method reproduces the shape of an entire parameterized family, including any boundary where behavior changes, rather than a single circuit. We present QuantumBenchPhase (QBP), a modular open-source Python library that configures this workflow in one command. QBP provides built-in lattice models, the variational quantum eigensolver (VQE), iterative quantum phase estimation (IQPE), the density matrix renormalization group (DMRG), open and periodic boundaries, and parallel execution, and ingests any HamLib Hamiltonian. Its error mitigation (dynamical decoupling, zero-noise extrapolation, and M3 readout correction) shares a common interface, so new techniques plug in modularly. Because model, geometry, observable, method, backend, and mitigation are independent parameters of one specification, a single change isolates one variable, and quantum results are checked against classical or exact references. VQE reproduces the analytic Haldane energy landscape to a mean absolute error of 0.90 against DMRG's 0.011, and a noisy single-qubit band-structure run holds VQE's mean error to 0.013 against IQPE's 0.036. Hubbard spin structure factors recover paramagnetic, ferromagnetic, and antiferromagnetic phases, site densities separate hard-wall from soft-confinement boundaries, and on IQM Garnet our error mitigation cuts mean energy error from 2.08 to 0.79. HamLib's molecular hydrogen, transverse-field Ising, and 3-SAT Hamiltonians run through the same interface, resolving on hardware where a fixed 3-SAT instance family becomes unsatisfiable, to within 0.10 clauses.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T00:31:11Z",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 134627,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-simulation",
+        "error-mitigation",
+        "classical-simulation"
+      ],
+      "application_area": [
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "QuantumBenchPhase is an open-source Python library that runs the whole workflow for phase diagrams of lattice Hamiltonians, from model definition through VQE, IQPE and DMRG runs to error mitigation and HamLib input. On Haldane and Hubbard models, VQE tracks the analytic landscape with a mean error of 0.90 against 0.011 for DMRG, and error mitigation on IQM Garnet lowers mean energy error from 2.08 to 0.79. The aim is to test whether a method reproduces the shape of a whole parameter family rather than single circuits.",
+    "key_facts": {
+      "main_claim": "Phase diagrams organize Hamiltonian benchmarks, and one modular library can configure the full benchmarking workflow for quantum and classical methods.",
+      "method": "A modular Python workflow combines lattice models, VQE, IQPE, DMRG, fermion-to-qubit mappings and error mitigation (dynamical decoupling, zero-noise extrapolation, M3), with checks against exact diagonalization.",
+      "platform_or_code": "QuantumBenchPhase Python library (Qiskit, Qiskit Nature, ITensor DMRG); IQM Garnet hardware; HamLib Hamiltonians",
+      "headline_numbers": [
+        {
+          "quantity": "mean absolute error of VQE on the Haldane energy landscape",
+          "value": "0.90",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean absolute error of DMRG on the Haldane energy landscape",
+          "value": "0.011",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean error of VQE in a noisy single-qubit band-structure run",
+          "value": "0.013",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean error of IQPE in a noisy single-qubit band-structure run",
+          "value": "0.036",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean energy error on IQM Garnet, before and after error mitigation",
+          "value": "2.08 to 0.79",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "agreement of 3-SAT scan on hardware with the exact instance family",
+          "value": "0.10 clauses",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "phase diagram benchmarking",
+      "Haldane model",
+      "Hubbard model",
+      "IQPE",
+      "DMRG",
+      "HamLib",
+      "dynamical decoupling"
+    ],
+    "builds_on": "Builds on the HamPerf framework and the HamLib Hamiltonian dataset, which benchmark individual Hamiltonians; this library instead organizes benchmarks as parameter scans over phase diagrams."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-024-00796-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.030202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3637543.3653431"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-12-11-1559"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2025.3558090"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.61.2015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1963.0204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.109.035126"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2022.08.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.76.030306"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.16018"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.48.10345"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-540-74686-7_18"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.20.064027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.012426"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.31.4403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.63.212404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.99.127004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.5.031039"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01331938"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-05-20-1748"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/7.705889"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9511026"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.05031"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aae724"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2014.06.013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/14789940801912366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-020-2649-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/aphy.2002.6254"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4768229"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/11/9/095003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/mcse.2007.55"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23879"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2110.02864"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2408.12433"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.62.1201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.273.5278.1073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.118.010501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.71.3697"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.82.045409"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.100.036804"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.101.087204"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2003.01862"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3938/jkps.76.670"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-67768-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.84.012305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2022.3203153"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.03514"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.020357"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.100.032328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-019-13068-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-11-15-362"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-022-00636-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.22204356"
+      ]
+    }
+  ]
+}

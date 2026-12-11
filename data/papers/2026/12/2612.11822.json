@@ -1,0 +1,719 @@
+{
+  "schema_version": 1,
+  "id": "2612.11822",
+  "version": 1,
+  "title": "Universal Fault-Tolerant Computation on Three-Dimensional Layer Codes at Optimal Distance",
+  "authors": [
+    "Aryaman Katoch"
+  ],
+  "abstract": "Layer codes built from good CSS low-density parity-check codes of length $N$ saturate the three-dimensional Bravyi-Poulin-Terhal bound $kd=O(n)$, with $n=Θ(N^3)$, $k=Θ(N)$ and $d=Θ(N^2)$. We prove a threshold theorem for universal fault-tolerant computation on layer codes using only nearest-neighbor operations, for local-stochastic circuit noise below a constant threshold. Logical measurements preserve the static distance $d$ of the encoded data, which retain circuit-level fault distance $Ω(d)$; errors that resource states acquire in transit are suppressed by distillation. Gauging-based measurements derive their distance from ancilla-graph expansion, which large nearest-neighbor graphs in three dimensions lack. We instead exploit geometry: in an explicit layer-code realization, pure-$X$ and pure-$Z$ logical classes have representatives on single flat layers at every position, so a nearest-neighbor grid of $O(n)$ ancillas filling the block has relative expansion at least one with respect to them and measures them at full distance. For blocks side by side this volume is necessary: a thin interface lowers the joint-measurement distance to $O(N)$, and every nearest-neighbor gauging grid keeping distance $Ω(d)$ needs $Ω(N^3)$ ancillas. A depth-$T$ circuit on $W$ logical sites in a bounded-aspect box uses $O(Wf+f^{3/2})$ qubits at fault distance $f=O(\\log(WT/\\varepsilon))$ for target error $\\varepsilon$, which is $Θ(f)$ qubits per logical qubit for $W=Ω(\\sqrt{f})$, compared with $Θ(f^2)$ for surface codes. At physical error rate $10^{-3}$, however, distillation makes the space-time cost 4.8 to 6.3 orders of magnitude larger than for surface-code layouts. Simulations of layer-code blocks and small repetition-code experiments on superconducting processors corroborate the measurement mechanisms.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-09",
+  "submitted": "2026-12-04T01:27:18Z",
+  "license": null,
+  "comment": "22 pages, 8 figures, plus 111 pages of Supplemental Material. The abstract here is shortened from the one in the paper because of the arXiv length limit",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 720006,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "compilation-architecture",
+        "resource-estimation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The paper builds universal fault-tolerant computation on three-dimensional layer codes, using only nearest-neighbour operations on a lattice. Logical operators are placed on flat one-layer slabs, and a thick local grid of ancillas measures them while keeping the full code distance, which a thin connection cannot do. A threshold theorem, a resource count and small circuit-level simulations and superconducting-processor runs support the construction, and the concrete space-time cost at physical error rate 10^-3 is far above surface-code layouts because of distillation.",
+    "key_facts": {
+      "main_claim": "Layer codes built from good CSS LDPC codes support universal fault-tolerant computation with nearest-neighbour operations in three dimensions, with logical measurements that keep the static code distance.",
+      "method": "An explicit layer-code lattice realization with slab representatives of logical operators, local three-dimensional gauging grids for measurements, distillation of resource states, and a threshold proof with resource counting.",
+      "platform_or_code": "Layer codes built from good CSS LDPC codes, with small repetition-code blocks run on IQM and IBM superconducting processors",
+      "headline_numbers": [
+        {
+          "quantity": "Space-time cost excess over benchmarked surface-code layouts, in a concrete estimate",
+          "value": "4.8 to 6.3 orders of magnitude",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Physical error rate of the concrete estimate",
+          "value": "10^{-3}",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Qubits per logical qubit for W = Omega(sqrt(f)), compared with surface-code patches",
+          "value": "Theta(f) qubits per logical qubit, compared with Theta(f^2)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Grid size for two blocks of the [[4,2,2]] code at the same circuit fault distance",
+          "value": "107 qubits (compressed grid) replaces 369 qubits",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "Reduction of joint-measurement error when widening the connection from one edge to two, on IQM",
+          "value": "35-fold",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "Reduction of joint-measurement error when widening the connection from one edge to two, on IBM",
+          "value": "9.7-fold",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "layer codes",
+      "gauging measurement",
+      "relative expansion",
+      "slab representatives",
+      "threshold theorem",
+      "magic-state distillation",
+      "Bravyi-Poulin-Terhal bound"
+    ],
+    "builds_on": "Extends the layer codes of Williamson and Baspin, adding logical measurements that keep full distance through thick local three-dimensional gauging grids, where gauging and lattice-surgery methods need expansion unavailable in three dimensions or cost Theta(d^2) qubits."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "0909.5200"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1610.06169"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0810.1983"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1011.3529"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2309.16503"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2303.06755"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2309.16104"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2408.01769"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2411.02928"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.39522"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.09218"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.04883"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1111.4022"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1808.02892"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2110.10794"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.02213"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2407.18393"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.02753"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.05003"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.14895"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.11723"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.05082"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.08523"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.21746"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.03628"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.10390"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/3fj5-gn1h"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.07150"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.18061"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2303.04798"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2402.13863"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.10194"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1801.04255"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1310.2984"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1208.2317"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1808.03821"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.06981"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.05126"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0403025"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-005-7654-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1905.06903"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2202.13641"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2111.04808"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2111.03654"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1112.3252"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2408.07764"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1710.07256"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1206.1609"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.06598"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.01473"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.22103261"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.06659"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2309.16503"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1011.3529"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1710.07256"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1206.1609"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.03628"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.14895"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.02213"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0810.1983"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.02753"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-005-7654-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0403025"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1905.06903"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2202.13641"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2111.04808"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1310.2984"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0511065"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1112.3252"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.06659"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.09218"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1904.02703"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2005.07016"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2303.15933"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1610.06169"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.22103261"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.39522"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0909.5200"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1612.00017"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.14589"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.05003"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.05082"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.10390"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.11723"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/3fj5-gn1h"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.07150"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.04883"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.16995"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1208.2317"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1808.03821"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.06981"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.05126"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1111.4022"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1808.02892"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1801.04255"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2303.04798"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2402.13863"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.10194"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.18061"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1512.01098"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1805.08802"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1410.8562"
+      ],
+      "dois": []
+    }
+  ]
+}

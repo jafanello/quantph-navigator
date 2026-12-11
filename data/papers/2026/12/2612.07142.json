@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "id": "2612.07142",
+  "version": 1,
+  "title": "PSQR: Geometry-Aligned Few-Qubit Learning for Local Positive-Semidefinite Descriptors",
+  "authors": [
+    "Xiao-Ke Wang",
+    "Bo-Yan Zhang",
+    "Ruoting Dou",
+    "Han Jia"
+  ],
+  "abstract": "Visual trackers rely on repeatable landmarks that remain identifiable across camera motion. While a true corner produces strong image gradients along two distinct directions, sensor noise on a flat surface can exhibit the same directional balance at much lower amplitude. We introduce a hybrid classifier that scores corners and junctions on two qubits from a classically computed $2\\times2$ structure tensor, without loading pixels into a quantum register. Its positive-semidefinite-to-Schmidt quantum representation (PSQR) maps relative principal gradient energies to Schmidt probabilities: directional balance equals squared concurrence. Each layer re-uploads total gradient energy and directional balance to distinguish strong junctions from weak noise. Spectral PSQR suffices for rotation-invariant tasks such as corner scoring and point-cloud dimensionality; when orientation or channel identity carries the label, full PSQR preserves the eigenbasis through canonical purification. On 15,000 held-out patches from 600 images, Schmidt-QPP had the highest mean F1 among five 25-parameter two-qubit architectures. Under Gaussian noise, it outperformed FAST and logistic regression in full-image spatial F1. The frozen classifier compiled to two CZ gates at depth six. Each of two superconducting processors matched the noiseless simulation on all 20 patch classifications, with a mean absolute probability error of about 0.011.",
+  "categories": [
+    "quant-ph",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-07",
+  "submitted": "2026-12-04T09:29:20Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 31811,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:51+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-machine-learning",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "navigation-sensing"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors encode the 2x2 structure tensor of an image patch into the Schmidt probabilities of a two-qubit state, so that corner-like patches are scored by a small variational classifier without loading pixels onto the quantum device. Among five 25-parameter two-qubit models on synthetic corner patches, the proposed classifier gives the highest mean F1, and a frozen version runs on two superconducting processors with probabilities close to noiseless simulation. Classical logistic regression and an MLP reach similar F1 with higher average precision, so no quantum advantage is established.",
+    "key_facts": {
+      "main_claim": "A two-qubit classifier whose input is the Schmidt-encoded normalised gradient spectrum of an image patch gives the highest mean F1 among five parameter-matched two-qubit models and runs on superconducting hardware.",
+      "method": "Classical computation of the structure tensor, encoding of its normalised eigenvalues as Schmidt amplitudes, data re-uploading of total energy and directional balance, training by statevector simulation, then inference on two Quafu processors.",
+      "platform_or_code": "Quafu superconducting processors (Baihua and Shenglian); two-qubit Schmidt-state classifier",
+      "headline_numbers": [
+        {
+          "quantity": "held-out patches in the main evaluation",
+          "value": "15,000 patches",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "CZ gates in the compiled inference circuit",
+          "value": "two CZ gates at depth six",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean absolute probability error on hardware",
+          "value": "about 0.011",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean F1 of Schmidt-QPP on held-out patches",
+          "value": "0.9134",
+          "section": "4.1 Corner learning and quantum-model comparisons"
+        },
+        {
+          "quantity": "mean absolute difference from ideal corner probability on Baihua",
+          "value": "0.01185",
+          "section": "5 Two-Qubit Inference on Hardware"
+        },
+        {
+          "quantity": "mean absolute difference from ideal corner probability on Shenglian",
+          "value": "0.01089",
+          "section": "5 Two-Qubit Inference on Hardware"
+        }
+      ]
+    },
+    "keywords": [
+      "structure tensor",
+      "Schmidt encoding",
+      "concurrence",
+      "data re-uploading",
+      "Harris corner response",
+      "Quafu",
+      "corner detection"
+    ],
+    "builds_on": "Extends classical Harris and FAST corner detectors and data re-uploading quantum classifiers; differs by placing only the classically computed 2x2 structure tensor, not pixels, into a two-qubit register."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1811.04968"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2007.11898"
+      ],
+      "dois": [
+        "10.1109/tro.2021.3075644"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cvprw.2018.00060"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep03(2021)178"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-022-00071-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5244/c.2.23"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/iccv48922.2021.00550"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020328"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1907.02085"
+      ],
+      "dois": [
+        "10.22331/q-2020-02-06-226"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cvpr52733.2024.00259"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01645492"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/11744023_34"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/iccv.2011.6126544"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cvpr.1994.323794"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1905.10876"
+      ],
+      "dois": [
+        "10.1002/qute.201900070"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-026-05311-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.108.062413"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.80.2245"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-023-04047-5"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "id": "2612.14600",
+  "version": 1,
+  "title": "Tensor-network noise learning of untwirled CZ layers on an IBM heavy-hex processor",
+  "authors": [
+    "Unai Pérez Uribe",
+    "Aitor Moreno Fdz de Leceta"
+  ],
+  "abstract": "Noise models for quantum error mitigation are usually Pauli channels, which describe a device only after Pauli twirling has converted its coherent errors into stochastic noise. Which kinds of noise actually matter for circuits executed without twirling can only be answered by learning the full channel, which requires a model that scales with the number of qubits and a way to validate it on real data. Here we learn the noise of three layers of CZ gates on 16 qubits of an IBM Heron processor from untwirled tomographic data, with a locally purified density operator (LPDO) whose network follows the heavy-hex connectivity of the device. We select its bond and Kraus dimensions through paired tests on held-out data, calibrate the resolution of the extracted quantities on synthetic data, and compare it on the same data with eight models restricted to specific kinds of noise. Single-qubit coherent errors account for most of the predictable structure, although they make up a minority of the infidelity of most gates. Without being told how the layer factorizes, the LPDO finds the correlations confined to the qubits connected by each gate, and its cost, which grows linearly with the number of qubits, already makes it more economical than general channels for groups of three qubits. Most of these correlations are local errors that the gates propagate: a model with local errors before the gates and at initialization recovers more than 90% of the improvement of the LPDO over the ideal circuit. Readout errors must be calibrated in the same session, and even then the calibration attributes to the measurement an error at initialization, which the CZ gates make distinguishable.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-10",
+  "submitted": "2026-12-09T08:57:49Z",
+  "license": null,
+  "comment": "31 pages",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 158030,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:54+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "control-characterisation",
+        "hardware-superconducting",
+        "classical-simulation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors learn the full noise channel of three layers of CZ gates on a 16-qubit subgraph of an IBM Heron processor from untwirled tomographic data. The model is a locally purified density operator whose tensor network follows the device's heavy-hex connectivity, with its dimensions chosen on held-out data and compared against eight restricted noise models. Single-qubit coherent errors account for most of the predictable structure, and most correlations are local errors that the gates propagate.",
+    "key_facts": {
+      "main_claim": "Single-qubit coherent errors dominate the predictable structure of untwirled circuits, the correlations that matter are confined to the qubits joined by each gate, and part of what readout calibration attributes to measurement acts before the gates.",
+      "method": "Maximum-likelihood training of a locally purified density operator on the hardware graph, using untwirled tomographic shots with a product readout model and held-out model selection.",
+      "platform_or_code": "IBM Heron r2 processor (heavy-hex connectivity), 16-qubit subgraph",
+      "headline_numbers": [
+        {
+          "quantity": "qubits in the characterised subgraph",
+          "value": "16",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "CZ layers characterised",
+          "value": "three",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "share of the improvement over the ideal circuit recovered by the local-error model",
+          "value": "more than 90%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "tomographic settings per layer",
+          "value": "1000",
+          "section": "Sec. III.2"
+        },
+        {
+          "quantity": "shots per layer",
+          "value": "10^6",
+          "section": "Sec. III.2"
+        }
+      ]
+    },
+    "keywords": [
+      "locally purified density operator",
+      "untwirled tomography",
+      "heavy-hex lattice",
+      "coherent errors",
+      "readout calibration",
+      "noise learning"
+    ],
+    "builds_on": "The LPDO noise learning of Mangini et al. and Torlai et al., which used chains, here extended to the heavy-hex graph of the hardware and applied to untwirled data and compared with restricted noise models, unlike the twirled square-lattice work of Fernandez et al."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "1801.00862"
+      ],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1612.02058"
+      ],
+      "dois": [
+        "10.1103/physrevlett.119.180509"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2307.11740"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2201.09866"
+      ],
+      "dois": [
+        "10.1038/s41567-023-02042-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1512.01098"
+      ],
+      "dois": [
+        "10.1103/physreva.94.052325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1501.04932"
+      ],
+      "dois": [
+        "10.1088/1367-2630/18/1/012002"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2010.00215"
+      ],
+      "dois": [
+        "10.1103/physrevx.11.041039"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/14/9/095022"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1907.12976"
+      ],
+      "dois": [
+        "10.1145/3408039"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0992-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2206.06362"
+      ],
+      "dois": [
+        "10.1038/s41467-022-35759-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2105.02338"
+      ],
+      "dois": [
+        "10.1103/physrevapplied.18.064056"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2307.08741"
+      ],
+      "dois": [
+        "10.1103/physrevapplied.23.034014"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.09945"
+      ],
+      "dois": [
+        "10.22331/q-2024-06-13-1367"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.08165"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2412.16092"
+      ],
+      "dois": [
+        "10.1103/lx8x-z29x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.116.237201"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2006.02424"
+      ],
+      "dois": [
+        "10.1038/s41467-023-38332-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2402.08556"
+      ],
+      "dois": [
+        "10.1103/physrevresearch.6.033217"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2112.06364"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.20804"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.18000"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1907.09528"
+      ],
+      "dois": [
+        "10.1103/physrevx.10.011022"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1509.02921"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21105/joss.00753"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1412.6980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2009.07301"
+      ],
+      "dois": [
+        "10.22331/q-2021-10-05-557"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2311.05933"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1503.07865"
+      ],
+      "dois": [
+        "10.1088/1367-2630/17/11/113020"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2103.01928"
+      ],
+      "dois": [
+        "10.1103/prxquantum.3.020335"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "id": "2612.13528",
+  "version": 1,
+  "title": "Connectome-guided qubit layout for a quantum generative model of brain activity",
+  "authors": [
+    "Milan Nemy"
+  ],
+  "abstract": "Near-term quantum processors couple each qubit to at most four neighbours, and a generative model that runs without routing can therefore represent only a small, fixed set of pairwise interactions. Which variables are placed on neighbouring qubits then becomes the central modelling decision. We show that independent prior knowledge about the data can guide this decision, using the human brain as a test case: white-matter connectivity measured by diffusion MRI determines which brain regions are assigned to coupled qubits in a quantum generative model of their resting-state functional MRI co-activation. Instantaneous quantum polynomial circuits were trained classically on 120 subjects of the Human Connectome Project and sampled on two IBM processors (156-qubit Heron, 120-qubit Nighthawk) with one two-qubit gate per coupler, up to 100 qubits and 300 CZ gates, without error mitigation. In three configurations (34 brain areas on Heron; 34 areas and 100 regions on Nighthawk) the connectome-guided layout reproduced 14.8%, 24.3% and 12.6% of the pairwise co-activation variance of 60 held-out subjects, against a mean of 5.3%, 5.2% and 1.2% for random layouts on the same qubits. A comparison of layout rules at 100 qubits showed that the gain is not merely geometric: layouts guided by streamline counts outperformed layouts guided by streamline length (12.5% against 9.6%), and adding homotopic connections raised the explained share to 15.8%. Hardware results followed classical predictions (correlation of 0.98 to 0.99), and the ordering of layout rules replicated in a second parcellation with 200 regions. We derive three structural properties of these circuits that explain why layout governs their performance. The circuits are classically simulable and no quantum advantage is claimed. The results establish data-informed layout as a design principle for quantum generative models of scientific data.",
+  "categories": [
+    "quant-ph",
+    "q-bio.NC"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-09",
+  "submitted": "2026-12-08T17:10:43Z",
+  "license": null,
+  "comment": "27 pages, 5 figures. Code and data: https://doi.org/10.5281/zenodo.24788801",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 75137,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-machine-learning",
+        "compilation-architecture",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The author places the variables of a trained quantum generative model onto the qubits of IBM superconducting processors, using structural brain connectivity from diffusion MRI to decide which brain regions sit on coupled qubits. Hardware samples from these layouts reproduce more of the pairwise activity correlations of held-out subjects than random layouts on the same qubits. The circuits are classically simulable, and no quantum advantage is claimed.",
+    "key_facts": {
+      "main_claim": "Connectome-guided assignment of brain regions to coupled qubits gives a higher explained share of pairwise co-activation than random layouts on the same hardware.",
+      "method": "IQP circuits trained classically on rs-fMRI binary patterns, with regions assigned to qubits by simulated annealing on a connectome-based weight, then sampled on IBM processors and compared with ten random layouts.",
+      "platform_or_code": "IBM Heron (156-qubit) and Nighthawk (120-qubit) superconducting processors; IQP circuits",
+      "headline_numbers": [
+        {
+          "quantity": "qubits in the largest circuit",
+          "value": "100 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "two-qubit gates in the largest circuit",
+          "value": "300 CZ gates",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "hardware explained share, connectome-guided layout, 34 areas on ibm_aachen",
+          "value": "14.8%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "hardware explained share, connectome-guided layout, 34 areas on ibm_berlin",
+          "value": "24.3%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "hardware explained share, connectome-guided layout, 100 regions on ibm_berlin",
+          "value": "12.6%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "explained share with homotopic connections added at 100 qubits",
+          "value": "15.8%",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "IQP circuits",
+      "Born machine",
+      "connectome-guided layout",
+      "coupler share",
+      "diffusion MRI connectome",
+      "rs-fMRI co-activation"
+    ],
+    "builds_on": "Extends the trained IQP Born machines sampled on superconducting processors in refs [5] and [6] by choosing which region goes on which qubit from the connectome, instead of the natural order of the data."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-00288-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic11.9-10-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.108.042406"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.02934"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/jcdk-q3xc"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.27735"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.35163"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae73b0"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.11983"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.0811168106"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1315529111"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1371/journal.pcbi.1003530"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.tics.2020.01.008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neuroimage.2012.06.081"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-017-01285-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms2388"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rsta.2016.0287"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphys.2012.00015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1216856110"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neuroimage.2013.05.041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.25493/f9dp-wcq"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.25493/nvs8-xs5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1162/netn_a_00202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neuroimage.2013.04.127"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neuroimage.2013.11.046"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/cercor/bhx179"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1152/jn.00338.2011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.73.951"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0167-2789(00"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2511.01845"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.97.022304"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2504.05997"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.27883"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1162/neco.2008.02-08-713"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neuroimage.2015.09.009"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41593-023-01299-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06098-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1523/jneurosci.4544-08.2008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neuroimage.2010.08.042"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neuroimage.2017.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41551-023-01117-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1523/jneurosci.1453-11.2011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1707050114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41593-019-0379-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.080501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2017-04-25-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9781611978322.30"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-29775-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neuroimage.2022.119476"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neuroimage.2022.118904"
+      ]
+    }
+  ]
+}

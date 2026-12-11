@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "id": "2612.11354",
+  "version": 2,
+  "title": "Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption",
+  "authors": [
+    "Konstantinos Karagiannis"
+  ],
+  "abstract": "Harvest-Now, Decrypt-Later has an integrity counterpart, Harvest-Now, Forge-Later (HNFL): once a cryptographically relevant quantum computer (CRQC) exists, an adversary forges signatures under classical trust anchors that verifiers still accept. We argue that post-quantum signature migration should be measured by removal of classical anchors, not adoption of new ones, and that the classical anchors most exposed to a first CRQC are boot-level firmware roots, not TLS roots. We test both claims with a pilot census of 30 public trust anchors and signing keys in five classes and published data on past transitions. Adoption is fast: new roots reached every major trust store in about three years, and 91% of signaling DNS resolvers trusted a new root key within two months. Removal is not: a Let's Encrypt cross-sign expired 9.3 years after its successor root was created, 0.5-3.5% of signaling resolvers still report a root key revoked 7.5 years ago, and an out-of-support Surface Laptop we examined trusts its 2023 and expired 2011 boot CAs but lacks the new key-exchange key. Ranked by weight times years of exposure, six Microsoft Secure Boot keys, all RSA-2048 and serving overlapping PC populations, share the highest score. TLS roots draw level only among clients that cannot update and stay in service 13 years or more. A CRQC before late 2029 would find at least 27 of the 30 anchors exposed. Assuming baseline device lives, retained keys and still-shipping devices that never verify post-quantum signatures, all 14 firmware anchors remain exposed at six years (November 2032), and 13 at eight years under a three-year shipment window (7 with none), while all 13 root-store, code-signing and timestamping anchors are uncertain, reflecting the gap between adoption and removal. A signature Mosca gap fails every code-signing and timestamping anchor at six years, even where verifiers retire it in time.",
+  "categories": [
+    "cs.CR",
+    "quant-ph"
+  ],
+  "primary_category": "cs.CR",
+  "is_cross_list": true,
+  "announced": "2026-12-08",
+  "submitted": "2026-12-07T15:56:41Z",
+  "license": null,
+  "comment": "41 pages, 4 figures, 19 tables. Coding sheet, coding protocol, analysis code and both second-coder passes are in the ancillary files. v2: fixes text rendering in figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 106663,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "cryptography"
+      ],
+      "application_area": [],
+      "impact_field": [
+        "cybersecurity"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The work argues that migration to post-quantum signatures should be measured by how far classical trust anchors are removed, not by how many new anchors are adopted. It tests this with a pilot census of 30 public trust anchors and with timing data from past classical transitions. The main finding is that firmware roots are the most exposed to an early quantum computer, while new roots spread far faster than old ones are retired.",
+    "key_facts": {
+      "main_claim": "Post-quantum signature migration should be measured by removal of classical trust anchors, and boot-level firmware roots are the most exposed classical anchors.",
+      "method": "An exposure model applied to a pilot census of 30 public trust anchors, with migration times taken from completed classical transitions.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "public trust anchors in the pilot census",
+          "value": "30",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "signaling DNS resolvers that trusted a new root key within two months",
+          "value": "91%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "expiry of a Let's Encrypt cross-sign after its successor root was created",
+          "value": "9.3 years",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "resolvers still reporting a root key revoked 7.5 years ago",
+          "value": "0.5-3.5%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "anchors exposed to a CRQC before late 2029",
+          "value": "at least 27 of 30",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "firmware anchors still exposed at six years",
+          "value": "all 14",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "harvest-now, forge-later",
+      "trust anchor removal",
+      "signature mosca gap",
+      "secure boot",
+      "post-quantum migration",
+      "exposure window"
+    ],
+    "builds_on": "Extends the Mosca inequality to authentication, as in Alam, and the Trust-Now, Forge-Later framing of Ivezic and Ounsworth; it adds measured removal lags for trust-anchor classes beyond TLS."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.26225"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.28846"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fcomp.2026.1914634"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3052973.3053043"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.11095"
+      ],
+      "dois": [
+        "10.1109/iscc65549.2025.11326490"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-662-48800-3_24"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.15917"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.14722/ndss.2020.24203"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-642-03356-8_4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "id": "2612.16941",
+  "version": 1,
+  "title": "Hamiltonian Updates for Quantum Finance: Symmetric Option Bounds and Portfolio Selection",
+  "authors": [
+    "Reinaldo O. Vianna",
+    "Diego L. B. Ferreira"
+  ],
+  "abstract": "We formulate moment-based bounds for European best-of options within the Hamiltonian Updates (HU) framework, offering a quadratic speed-up over classical semidefinite programs (SDPs). Congruence and trace normalization connect the Boyle-Lin SDP to density-matrix feasibility, alongside support reduction for singular moments. We derive both a conservative recovery and a permutation-symmetric recovery that require four observables and a two-dimensional correction for any number of assets. Ideal-oracle simulations across five strikes agree with MOSEK to within one cent under symmetric recovery. Because the method uses highly sparse matrices and requires a number of qubits that scales logarithmically with the number of assets, our results suggest it is a strong candidate for quantum implementation. We also present a discrete portfolio example to illustrate the QUBO version of HU in quantum finance.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T15:37:19Z",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "comment": "37 pages, 2 figures, 4 tables, 1 algorithm",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 90651,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "finance",
+        "optimisation"
+      ],
+      "impact_field": [
+        "finance"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors recast a classical semidefinite bound on the price of a multi-asset best-of option as a density-matrix feasibility problem solved by the Hamiltonian Updates method. They simulate the ideal algorithm classically, add a symmetry-based recovery of a feasible financial matrix, and compare the result with a numerical SDP solver on a three-asset benchmark.",
+    "key_facts": {
+      "main_claim": "A moment-based upper bound on a European best-of option can be obtained with the Hamiltonian Updates framework, and its symmetric recovery agrees with a classical SDP solver to within one cent for the three-asset benchmark.",
+      "method": "Congruence and trace normalization map the Boyle-Lin SDP to density-matrix feasibility, which is solved by ideal Gibbs-state updates in dense linear algebra, followed by financial recovery exploiting permutation symmetry.",
+      "platform_or_code": "MATLAB ideal-oracle simulation (no quantum hardware)",
+      "headline_numbers": [
+        {
+          "quantity": "agreement with the MOSEK reference for the symmetric recovery",
+          "value": "within one cent",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "density matrix size for the three-asset instance",
+          "value": "17×17",
+          "section": "3.3 Positive semidefinite blocks and trace normalization"
+        },
+        {
+          "quantity": "number of inequalities for the three-asset instance",
+          "value": "61",
+          "section": "3.3 Positive semidefinite blocks and trace normalization"
+        },
+        {
+          "quantity": "state qubits for the three-asset instance",
+          "value": "five",
+          "section": "3.3 Positive semidefinite blocks and trace normalization"
+        }
+      ]
+    },
+    "keywords": [
+      "Hamiltonian Updates",
+      "Boyle-Lin bound",
+      "best-of option",
+      "density-matrix feasibility",
+      "permutation symmetry",
+      "QUBO portfolio"
+    ],
+    "builds_on": "Recasts the Boyle-Lin semidefinite upper bound for multi-asset options (Boyle and Lin 1997) as a quantum SDP solved by the Hamiltonian Updates method of Brandão, Kueng and Stilck França, and adds a symmetry-based financial recovery step that the original formulation does not include."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ac5003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-09-11-1110"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/opre.50.2.358.424"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0304-405x%2897%2900035-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.icalp.2019.27"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-01-20-625"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-06-01-463"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-11-29-1191"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.040325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.tqc.2022.2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tc.2020.3038063"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-06-17-479"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/21m1397878"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/14697688.2026.2614573"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/ijoc.2022.1220"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.15426"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-023-00603-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3318041.3355465"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3905/jpm.2004.110"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-026-00363-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1111/j.1540-6261.1952.tb01525.x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-04-04-1306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjqt/s40507-022-00124-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.060301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.022321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s13218-024-00870-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-024-68838-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jstsp.2016.2574703"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-07-06-291"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-07-20-770"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/access.2024.3432312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-019-00001-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0130-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0223-2"
+      ]
+    }
+  ]
+}

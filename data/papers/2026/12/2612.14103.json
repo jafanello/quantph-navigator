@@ -1,0 +1,498 @@
+{
+  "schema_version": 1,
+  "id": "2612.14103",
+  "version": 1,
+  "title": "Logical Compiler for Pauli-based Computation with QLDPC Codes",
+  "authors": [
+    "Pratyush Anand",
+    "Dhruv Devulapalli",
+    "Brendan Pankovich",
+    "Dirk R. Englund",
+    "Johannes Borregaard"
+  ],
+  "abstract": "A fault-tolerant quantum compiler translates a high-level quantum algorithm into a logical instruction set architecture (ISA) suited to the underlying error-correcting code and system architecture. For quantum low-density parity-check (QLDPC) codes, Pauli-based computation (PBC) is a natural logical ISA because multi-qubit Pauli product measurements (PPMs) can be executed natively via generalized code surgery. PBC decomposes a circuit into Clifford and non-Clifford operations, with the non-Clifford operations requiring external magic states supplied by dedicated, throughput-limited factories. In this work, we design a logical compiler for QLDPC codes that maximizes the parallel execution of commuting non-Clifford operations in PBC, reducing circuit depth while scheduling execution under magic-state factory supply constraints. Our compiler uses graph-based scheduling to group commuting operations into minimum-depth batches, then exploits the idle time between magic-state deliveries to lower their Pauli weights - shuffling measurement generators and selectively reintroducing Clifford gates to reduce QLDPC code-surgery space overhead with minimal change in total runtime. Our approach hence co-optimizes both the schedule and representation degrees of freedom of the circuit. Benchmarked across 63 QASMBench circuits and 11 FTCircuitBench Hamiltonian-simulation circuits, our compiler achieves average logical-depth reductions of 30-70% over a greedy parallelizer and further reduces space overhead by 18.6-25.0% through canonicalization for a representative factory and code configuration. Finally, to establish rigorous correctness guarantees for the core compiler stages, we formally verify key transformations of our pipeline in Lean 4.",
+  "categories": [
+    "quant-ph",
+    "cs.AR",
+    "cs.ET"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-10",
+  "submitted": "2026-12-08T23:49:01Z",
+  "license": null,
+  "comment": "31 pages, 20 figures, 6 tables. Code: https://github.com/panand2257/ionq-qldpc-compiler",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 90356,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:54+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture",
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors present a logical compiler that takes Clifford+T circuits to Pauli-based computation on QLDPC codes. It groups commuting non-Clifford measurements into batches that fit the supply of magic states, then rewrites each batch in a different Pauli basis to cut the surgery space cost. Benchmarks on QASMBench and Hamiltonian-simulation circuits show shorter logical depth and lower space overhead than a greedy baseline.",
+    "key_facts": {
+      "main_claim": "A graph-based scheduler with Clifford canonicalization for QLDPC Pauli-based computation reduces logical depth and surgery space relative to a greedy parallelizer and a pre-canonicalization baseline.",
+      "method": "Dependency DAG of T-like Pauli product rotations, a modified Kahn topological sort under a periodic magic-state factory supply model, and greedy row and column canonicalization of each measured clique, benchmarked on QASMBench and FTCircuitBench circuits.",
+      "platform_or_code": "QLDPC codes with generalized code surgery, using Pauli-based computation as the logical instruction set",
+      "headline_numbers": [
+        {
+          "quantity": "QASMBench circuits benchmarked",
+          "value": "63",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "FTCircuitBench Hamiltonian-simulation circuits benchmarked",
+          "value": "11",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "average logical-depth reduction over a greedy parallelizer",
+          "value": "30-70%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "surgery space overhead reduction through canonicalization",
+          "value": "18.6-25.0%",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "Pauli-based computation",
+      "QLDPC codes",
+      "generalized code surgery",
+      "magic-state factory",
+      "topological sort scheduling",
+      "Clifford canonicalization",
+      "Lean 4 verification"
+    ],
+    "builds_on": "Extends the Pauli-based compilation of Litinski and the QLDPC surgery cost model of Cowtan et al. by co-optimizing the schedule and the Pauli representation under magic-state supply constraints."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.2.031007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.017001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511976667"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2494568"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23459"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09543-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.118.060501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-03-05-128"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.06484"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.050505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08148-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0505030"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1206.5236"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1212.6253"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic16.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.71.022316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.6.021043"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-10-03-1126"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce65121.2025.00078"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.23738"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.17688"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2504.21854"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.03315"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/d3x5-cgky"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature00784"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.89.022317"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.19481"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.041052"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02479-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020363"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.111.022433"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09848-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-023-00708-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2507.16152"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2103.08612"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-73061-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3519935.3520017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.020321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.abn1717"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-05-14-1344"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.15.021088"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/1g44-jp62"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/gj8x-n5gg"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.04521"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/14/12/123011"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1407.5103"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.62.052316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.052329"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2017-10-03-31"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-12-02-205"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.032338"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/thxx-njr6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/368996.369025"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3550488"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.03185"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.2573505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/qw5z-3bwz"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce49297.2020.00049"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aacf0b"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11227-023-05848-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/v9ln-c4v2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.1996.548464"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.3260"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.102.110502"
+      ]
+    }
+  ]
+}

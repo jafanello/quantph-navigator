@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "id": "2612.07285",
+  "version": 1,
+  "title": "Embedding LLM Agents in Computational Chemistry Algorithms--The Case of Agent-ADAPT-VQE",
+  "authors": [
+    "Jianpeng Chen",
+    "Zirui Sheng",
+    "Jinjun Zeng",
+    "Cunxi Gong",
+    "Weitang Li"
+  ],
+  "abstract": "Large language model (LLM) agents can develop computational chemistry algorithms by revising candidate programs in light of their performance. Here we investigate an agent-in-the-loop design in which the algorithm calls an LLM agent during execution and uses its response to determine the next numerical operation. We apply this design to the adaptive variational quantum eigensolver ADAPT-VQE, where selecting excitations and optimizing their amplitudes require repeated measurements as the circuit grows. In Agent-ADAPT-VQE, the agent uses the current circuit, accumulated measurements, recent operations, and their cost to decide whether to screen excitations, grow the circuit, relax amplitudes, or test convergence. In noiseless simulations at 27 geometries of methane, phosphine, and hypochlorous acid, Agent-ADAPTVQE required 88.5-99.5% fewer equivalent energy evaluations than full-pool single-operator ADAPT-VQE at a common gradient threshold. At each geometry, parameter counts agreed within 6%, and energy errors relative to full configuration interaction differed by at most 0.166 mHa. These findings suggest that embedding LLM agents as a computational resource during execution offers a broader way to improve computational chemistry algorithms.",
+  "categories": [
+    "quant-ph",
+    "physics.chem-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-07",
+  "submitted": "2026-12-04T11:02:22Z",
+  "license": null,
+  "comment": "15 pages, 3 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 30220,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:51+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-algorithms",
+        "quantum-machine-learning"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors let a large language model agent choose each step of an adaptive variational quantum eigensolver during the calculation, deciding whether to screen candidate excitations, grow the circuit, relax amplitudes or check convergence. Noiseless simulations of methane, phosphine and hypochlorous acid bond scans show that this needs far fewer energy and gradient measurements than the standard full-pool ADAPT-VQE to reach the same gradient threshold. Final parameter counts and energy errors stay close to the standard method.",
+    "key_facts": {
+      "main_claim": "Embedding an LLM agent that selects each ADAPT-VQE operation reduces equivalent energy evaluations by 88.5 to 99.5 percent relative to full-pool single-operator ADAPT-VQE at a common gradient threshold, across 27 geometries.",
+      "method": "Noiseless emulation of ADAPT-VQE in the STO-3G basis with Jordan-Wigner mapping, where an LLM agent chooses screen, grow, optimise or check operations, and costs are counted in equivalent energy evaluations.",
+      "platform_or_code": "ADAPT-VQE with PySCF orbitals and Jordan-Wigner qubit mapping, emulated classically",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in equivalent energy evaluations relative to full-pool single-operator ADAPT-VQE",
+          "value": "88.5–99.5% fewer",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "number of geometries studied",
+          "value": "27",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "agreement of parameter counts at each geometry",
+          "value": "within 6%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "maximum difference in energy error relative to full configuration interaction",
+          "value": "0.166 mHa",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "ADAPT-VQE",
+      "LLM agent",
+      "agent-in-the-loop",
+      "equivalent energy evaluations",
+      "Hessian recycling",
+      "molecular ground state"
+    ],
+    "builds_on": "Extends the ADAPT-VQE adaptive ansatz construction, including its full-pool gradient test, by letting an LLM agent decide the order of screening, growth and amplitude optimisation, rather than following a fixed schedule."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1113479"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00268976.2011.552441"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.92.015003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.9b00829"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/18/2/023023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2022.08.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-019-10988-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fchem.2020.606863"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.033154"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/abdca4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0054822"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.109.042413"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6c00568"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-022-00982-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.013254"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ad904e"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01039-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.08794"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0219663"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2511.04967"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.29491"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.26359"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.22367"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.19387"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.13380"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.33509"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.52202/079017-1601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06924-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.13131"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2408.08435"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41524-026-02301-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.06577"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.10378"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.11537"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.17246"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2210.03629"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42256-024-00832-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06792-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.patter.2025.101372"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.38145"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.29902"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.28862"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/d5dd00520e"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.36553"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/3-540-44629-x%5f11",
+        "10.1007/3-540-44629-x_11"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3233/faia200122"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/systems14101200"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qua.21198"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aad3e4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.8b01004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5133059"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.9b01083"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.020310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-021-00730-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.062612"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-06-20-742"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ac2cb3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6b00407"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0006074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.3c00319"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/aphy.2002.6254"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4768229"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/d0sc06627c"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.104.062443"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-03-30-677"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-00341-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2306.03227"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/t1hr-y7c8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-025-99962-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.22468"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2303.11366"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-023-00681-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-06-12-1040"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.2c00709"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-27045-6"
+      ]
+    }
+  ]
+}

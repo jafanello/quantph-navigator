@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "id": "2612.13462",
+  "version": 1,
+  "title": "Beyond Exact Equivalence: Verifying Approximate Quantum Compilation with Pauli Propagation",
+  "authors": [
+    "Matthew Tremba",
+    "Paul Hovland",
+    "Jan Hückelheim",
+    "Ji Liu"
+  ],
+  "abstract": "Trustworthy quantum computing requires verifying that compilation preserves circuit functionality within an acceptable error budget, particularly in the era of AI-proposed and implemented optimizations. Transformations such as Clifford+T synthesis introduce controlled approximations, making exact equivalence an overly restrictive verification criterion. We present a framework for verifying approximate quantum compilation using Pauli propagation. The framework computes lower and upper bounds on process infidelity from propagated Pauli-generator mismatches, accounts for truncation error, and determines whether the compiled circuit satisfies a specified tolerance. Clifford deferral, parallel propagation, and early rejection improve verification efficiency. Our evaluation shows that the framework can accept approximate transformations within tolerance and reject injected errors exceeding that tolerance. It verifies structured Hamiltonian simulation circuits with up to 128 logical qubits on a laptop, a 16$\\times$ increase over the largest instance verified by the evaluated baselines. We also provide two case studies demonstrating the framework's utility for verification-guided FTQC synthesis optimization and for verifying AI-optimized quantum circuits.",
+  "categories": [
+    "quant-ph",
+    "cs.ET"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-09",
+  "submitted": "2026-12-08T16:23:34Z",
+  "license": null,
+  "comment": "15 pages, 7 figures, 3 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 61593,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture",
+        "classical-simulation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors present PauliVerify, a checker that tests whether two quantum circuits agree up to an allowed approximation error, which is the situation created by Clifford+T synthesis. It propagates Pauli generators through both circuits and turns the resulting coefficient mismatches, plus the error from discarded small terms, into lower and upper bounds on process infidelity. On Hamiltonian simulation circuits the bounds accept approximate rewrites within tolerance, reject injected errors, and scale to 128 logical qubits on a laptop.",
+    "key_facts": {
+      "main_claim": "Pauli-propagation bounds on process infidelity can certify approximate equivalence of quantum circuits and scale far beyond exact or matrix-based checkers.",
+      "method": "Propagate the 2n Pauli generators through both circuits with a truncating Pauli propagation backend, track discarded coefficient norms, and combine generator mismatches into bounds; add Clifford deferral, parallel generator runs and early rejection.",
+      "platform_or_code": "PauliPropagation.jl backend (Julia) for Pauli propagation; Clifford+T circuits",
+      "headline_numbers": [
+        {
+          "quantity": "Logical qubits in verified structured Hamiltonian simulation circuits",
+          "value": "128 logical qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Increase over the largest instance verified by the evaluated baselines",
+          "value": "16×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Process-infidelity acceptance threshold used in the benchmarks",
+          "value": "10^-8",
+          "section": "VI-B RQ1: Equivalence Threshold for Distinguishing Approximately Equal and Truly Unequal Circuits"
+        },
+        {
+          "quantity": "T-count reduction for the 64-qubit circuit versus the partitioned matrix method",
+          "value": "10.1%",
+          "section": "VI-E Case Study: Verification-guided FTQC Synthesis Optimization"
+        }
+      ]
+    },
+    "keywords": [
+      "approximate circuit equivalence",
+      "Pauli propagation",
+      "process infidelity bounds",
+      "Clifford deferral",
+      "early rejection",
+      "Clifford+T synthesis",
+      "PauliPropagation.jl"
+    ],
+    "builds_on": "Extends the Pauli-generator exact equivalence criterion of the Clifford checker cited as [47] to approximate equivalence by adding process-infidelity bounds and truncation-error accounting."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce57702.2023.00119"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce52317.2021.00037"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3394885.3431590"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce49297.2020.00051"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/asp-dac47756.2020.9045153"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/dac18072.2020.9218563"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2020.3032630"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.simpa.2020.100051"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1912.08854"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2404.03280"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2502.01897"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2507.10771"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0904.2557"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/electronics15051125"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3434318"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2103.11595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.23832"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3624483"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3297858.3304023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3649813"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3503222.3507739"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jetcas.2022.3202204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3566097.3567932"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-07-20-1062"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/isssr69973.2026.00019"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1908.08963"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.09822"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/iscas58744.2024.10558021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3519939.3523431"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.27324"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2012.13966"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce65121.2025.00062"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3491246"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.15080"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2407.00736"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.11578/dc.20210603.2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3763153"
+      ]
+    }
+  ]
+}

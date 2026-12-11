@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "id": "2612.11694",
+  "version": 1,
+  "title": "Batched Grover Search for Problems in Computational Geometry",
+  "authors": [
+    "Khaled Elbassioni",
+    "Saurabh Ray"
+  ],
+  "abstract": "Many output-sensitive geometric algorithms maintain disjoint coordinate intervals and, in every round, need a random or an extreme input point from each interval. For $n$ input points in arbitrary order, the points of different intervals interleave, and separate Grover searches for $k$ intervals cost $Θ(k\\sqrt n)$ quantum queries. We introduce \\emph{batched Grover search}, a quantum algorithm which returns for each of $k$ intervals a uniformly random point, or a point maximizing an objective, among the points that satisfy a predicate associated with that interval. It uses $O(\\sqrt{nk}\\log(n/δ))$ input queries for failure probability $δ$ and no quantum random-access memory beyond the input oracle. Our second contribution is a transfer lemma, which turns every randomized classical algorithm that accesses its input through such batches into a quantum algorithm; for algorithms expressible through batched queries, designing a quantum algorithm reduces to designing and analyzing a classical one. As applications, we compute the maxima and the convex hull of $n$ planar points in arbitrary order with $O(\\sqrt{nh}\\log^2(n/δ))$ and $O(\\sqrt{nh}\\log^4(n/δ))$ input queries, respectively, where $h$ is the output size. This improves on the work of Fukuzawa, Goodrich, and Irani (SoCG 2025), whose $\\widetilde O(\\sqrt{nh})$ bounds require lexicographically sorted input, and is optimal up to polylogarithmic factors. With the same query bound and for input in arbitrary order, the approach also yields upper envelopes of lines, half-plane intersections, farthest-point Voronoi diagrams, and, with the query bound for maxima, upper envelopes of horizontal unit-length segments.",
+  "categories": [
+    "quant-ph",
+    "cs.CG",
+    "cs.DS"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-08",
+  "submitted": "2026-12-07T18:55:08Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 99707,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "complexity"
+      ],
+      "application_area": [
+        "other"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors introduce a quantum search that returns, for many disjoint key intervals at once, a random or extreme point from each interval, using a shared set of Grover trials. They also give a transfer lemma that turns randomized classical algorithms with batched input access into quantum algorithms. Applied to planar maxima and convex hulls for input in arbitrary order, the approach gives output-sensitive query bounds that match known lower bounds up to polylogarithmic factors.",
+    "key_facts": {
+      "main_claim": "Batched Grover search answers k interval queries with O(sqrt(nk) log(n/delta)) input queries, which yields planar maxima and convex hulls for arbitrary-order input with query bounds that are optimal up to polylogarithmic factors.",
+      "method": "Epochs of k parallel Grover trials over the union of marked records, with interval descriptions assigned to each lane by a reversible sorting network and a single scan, combined with a transfer lemma for randomized classical algorithms.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "input queries for batched Grover search",
+          "value": "O(sqrt(nk) log(n/delta))",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "input queries for planar maxima",
+          "value": "O(sqrt(nh) log^2(n/delta))",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "input queries for planar convex hull",
+          "value": "O(sqrt(nh) log^4(n/delta))",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "batched Grover search",
+      "transfer lemma",
+      "output-sensitive algorithms",
+      "planar convex hull",
+      "planar maxima",
+      "computational geometry"
+    ],
+    "builds_on": "The Grover-based output-sensitive maxima and hull algorithms of Fukuzawa, Goodrich and Irani (SoCG 2025), which need lexicographically sorted input; here the same bounds hold for arbitrary input order using batched queries."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/800061.808726"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.3457"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1468075.1468121"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2012.0686"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1147/rd.176.0525"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9605034"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/050644719"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/323233.323246"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2504.06376"
+      ],
+      "dois": [
+        "10.4230/lipics.socg.2025.51"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0215021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02712873"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4036/iis.2002.129"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3046673"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-032-17801-5_17"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/s0960129510000411"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1572-9494/ac1da0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-03-14-1284"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jcss.2026.103756"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/301250.301349"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02187749"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9607014"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0102078"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.stacs.2012.636"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0304052"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9802049"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02523195"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.19784"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.tqc.2020.9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.itcs.2022.31"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.ccc.2020.16"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.100.160501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2305.10310"
+      ],
+      "dois": []
+    }
+  ]
+}

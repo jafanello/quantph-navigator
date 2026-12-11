@@ -1,0 +1,738 @@
+{
+  "schema_version": 1,
+  "id": "2612.06657",
+  "version": 1,
+  "title": "SNAP: a global synthesis protocol for quantum circuits",
+  "authors": [
+    "Sohan Ghosh",
+    "David Raveh",
+    "Lukasz Cincio",
+    "Isaac Kim"
+  ],
+  "abstract": "In fault-tolerant quantum computation, one often needs to synthesize arbitrary single-qubit rotations into a discrete gate set such as Clifford+T. It is commonly stated in the literature that these rotations are costly, especially when they need to be approximated to high precision. We introduce a synthesis method that can substantially reduce the cost of rotations for many applications of interest, such as state preparation and Trotterized time evolution. Instead of using the common approach where each rotation in the circuit is independently synthesized with a local error objective, we instead consider a global error objective. We build a library of \"cheap\" rotation angles which decompose into few T gates, and consider \"snapping\" a rotation angle to one of these cheap angles. The key idea is that with a global objective, we can efficiently estimate if the increased error from a SNAP can be recovered by modifying other angles in the quantum circuit. We find that the SNAP synthesis protocol gives substantial improvements for both state preparation and time evolution. Finally, we illustrate these improvements with an end-to-end resource analysis for a dynamic structure factor (DSF) calculation for a 1D XXZ chain on 80 qubits. For the largest circuit in the DSF calculations, we show that while local synthesis approaches would require 458k or 118k T gates (depending on the synthesis method), the SNAP protocol achieves the same error with 54k T gates.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-07",
+  "submitted": "2026-12-04T00:19:36Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 51781,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:51+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "compilation-architecture",
+        "resource-estimation"
+      ],
+      "application_area": [
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The paper proposes SNAP, a way to synthesise arbitrary single-qubit z-rotations into Clifford+T gates under a single global error budget instead of a per-rotation error. A rotation is replaced by a nearby angle from a library of cheap ones whenever the remaining angles of the circuit can absorb the error, with a Hessian estimate that is checked by re-optimisation. Applied to state preparation and time evolution of an XXZ chain, it lowers the expected T count by several times compared with standard local synthesis, including in an end-to-end estimate for a dynamic structure factor on 80 qubits.",
+    "key_facts": {
+      "main_claim": "A global-error synthesis protocol that snaps rotation angles to cheap Clifford+T angles and compensates with the other angles reduces the T-gate cost relative to local synthesis for state preparation, time evolution and a dynamic structure factor calculation.",
+      "method": "A Hessian of the global error predicts which snapped angles can be recovered by re-optimising the remaining angles, and each predicted snap is accepted only after re-optimisation confirms the error budget.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "qubits in the end-to-end dynamic structure factor calculation",
+          "value": "80 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "T gates required by local synthesis for the largest DSF circuit",
+          "value": "458k or 118k T gates",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "T gates required by SNAP for the same error",
+          "value": "54k T gates",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "median reduction in expected T-count relative to KN, state preparation",
+          "value": "factor of 2.05",
+          "section": "III.3 Results"
+        },
+        {
+          "quantity": "median reduction in expected T-count relative to RS, state preparation",
+          "value": "factor of 5.76",
+          "section": "III.3 Results"
+        },
+        {
+          "quantity": "median T-gate reduction relative to RS, time evolution at Jt=4",
+          "value": "5.0×",
+          "section": "IV.3 Results"
+        }
+      ]
+    },
+    "keywords": [
+      "SNAP protocol",
+      "Clifford+T synthesis",
+      "global error objective",
+      "Hessian-based angle selection",
+      "XXZ chain",
+      "dynamic structure factor"
+    ],
+    "builds_on": "The local rotation synthesis of the Ross–Selinger (RS) algorithm [13] and the Kliuchnikov et al. fallback protocol [14], which synthesise each rotation to its own precision; here the error is treated globally and angles are snapped to cheap library values."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.273.5278.1073"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1910.11333"
+      ],
+      "dois": [
+        "10.1038/s41586-019-1666-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2101.08870"
+      ],
+      "dois": [
+        "10.1126/science.abg5029"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2107.13571"
+      ],
+      "dois": [
+        "10.1038/s41586-021-04257-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06096-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.17385"
+      ],
+      "dois": [
+        "10.1038/s41586-024-08460-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.10191"
+      ],
+      "dois": [
+        "10.1038/s41586-025-09526-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.20870"
+      ],
+      "dois": [
+        "10.1038/s41586-026-10445-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.r2493"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1070/rm1997v052n06abeh002155"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0505030"
+      ],
+      "dois": [
+        "10.26421/qic6.1-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1403.2975"
+      ],
+      "dois": [
+        "10.26421/qic16.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2203.10064"
+      ],
+      "dois": [
+        "10.22331/q-2023-12-18-1208"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1605.03590"
+      ],
+      "dois": [
+        "10.1073/pnas.1619152114"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1711.10980"
+      ],
+      "dois": [
+        "10.1073/pnas.1801723115"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1902.10673"
+      ],
+      "dois": [
+        "10.22331/q-2020-07-16-296"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2508.06236"
+      ],
+      "dois": [
+        "10.1088/2058-9565/ae636b"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0002-9939-1959-0108732-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.529425"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9703054"
+      ],
+      "dois": [
+        "10.1103/physrevlett.79.2586"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1912.08854"
+      ],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2012.09238"
+      ],
+      "dois": [
+        "10.1088/2058-9565/ac3110"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2210.14109"
+      ],
+      "dois": [
+        "10.1038/s41534-024-00839-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0403025"
+      ],
+      "dois": [
+        "10.1103/physreva.71.022316"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0410199"
+      ],
+      "dois": [
+        "10.1038/nature03350"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1208.0928"
+      ],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1209.2426"
+      ],
+      "dois": [
+        "10.1103/physreva.86.052329"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1612.07330"
+      ],
+      "dois": [
+        "10.1038/nature23460"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1905.06903"
+      ],
+      "dois": [
+        "10.22331/q-2019-12-02-205"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1812.01238"
+      ],
+      "dois": [
+        "10.22331/q-2019-04-30-135"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.13908"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.07327"
+      ],
+      "dois": [
+        "10.1103/physrevresearch.7.023080"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.14169"
+      ],
+      "dois": [
+        "10.1103/dck4-x9c2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.14688"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1709.06648"
+      ],
+      "dois": [
+        "10.22331/q-2018-06-18-74"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1303.3066"
+      ],
+      "dois": [
+        "10.26421/qic14.7-8-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1803.04933"
+      ],
+      "dois": [
+        "10.1038/s41534-020-0257-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1612.02689"
+      ],
+      "dois": [
+        "10.1103/physreva.95.042306"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1612.01011"
+      ],
+      "dois": [
+        "10.26421/qic17.5-6-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2305.19881"
+      ],
+      "dois": [
+        "10.1103/physrevlett.132.130602"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1403.5280"
+      ],
+      "dois": [
+        "10.1103/physreva.91.042315"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1302.3240"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1603.04230"
+      ],
+      "dois": [
+        "10.1088/2058-9565/1/1/015007"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.13181"
+      ],
+      "dois": [
+        "10.1103/prxquantum.5.010337"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.14848"
+      ],
+      "dois": [
+        "10.1103/physrevx.15.021057"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1303.2042"
+      ],
+      "dois": [
+        "10.1109/tcad.2014.2341953"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1710.07345"
+      ],
+      "dois": [
+        "10.1038/s41534-018-0072-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1712.01557"
+      ],
+      "dois": [
+        "10.1088/2058-9565/aad604"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1903.10477"
+      ],
+      "dois": [
+        "10.1103/physreva.102.022406"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.31544"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.05816"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2008.10322"
+      ],
+      "dois": [
+        "10.1103/prxquantum.2.010342"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2205.11427"
+      ],
+      "dois": [
+        "10.1103/physrevresearch.5.023146"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2212.07556"
+      ],
+      "dois": [
+        "10.1088/1751-8121/ad2d6e"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.14245"
+      ],
+      "dois": [
+        "10.1103/physrevresearch.6.033062"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.16361"
+      ],
+      "dois": [
+        "10.22331/q-2025-07-09-1789"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2501.08872"
+      ],
+      "dois": [
+        "10.22331/q-2025-08-27-1833"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.02105"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.16346"
+      ],
+      "dois": [
+        "10.1103/wswv-nq6d"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.69.2863"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1008.3477"
+      ],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0707.1454"
+      ],
+      "dois": [
+        "10.1103/physrevb.79.144108"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1311.1074"
+      ],
+      "dois": [
+        "10.26421/qic14.15-16-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1404.5320"
+      ],
+      "dois": [
+        "10.1103/physrevlett.114.080502"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1409.3552"
+      ],
+      "dois": [
+        "10.1103/physreva.91.052317"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1206.5236"
+      ],
+      "dois": [
+        "10.26421/qic13.7-8-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1312.6584"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1908.07958"
+      ],
+      "dois": [
+        "10.1103/physreva.101.032310"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2107.01307"
+      ],
+      "dois": [
+        "10.1103/physrevx.12.011047"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2209.00595"
+      ],
+      "dois": [
+        "10.1088/2058-9565/ad04e6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.037201"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.09304"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.15076"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic12.3-4-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.9.031041"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "cond-mat/0605597"
+      ],
+      "dois": [
+        "10.1103/physrevlett.98.070201"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2204.10268"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.013241"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.15608"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.03671"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.01568"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/j2fw-ccmy"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2305.07720"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.15147"
+      ],
+      "dois": [
+        "10.22331/q-2026-08-13-2191"
+      ]
+    }
+  ]
+}

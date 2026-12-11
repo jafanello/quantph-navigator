@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "id": "2612.06857",
+  "version": 1,
+  "title": "Agent Is All You Need: An Adaptive Learner for Code Distance Certification at Scale",
+  "authors": [
+    "Hong-Ye Hu",
+    "Shi-Xin Zhang"
+  ],
+  "abstract": "Code distance quantifies the protection provided by a quantum error-correcting code, yet computing it exactly is NP-hard in general. For large quantum low-density parity-check codes, exact distances often remain unresolved. We introduce a language-model agent that analyzes code structures to design and implement tailored algorithms on the fly, reformulating both search strategies and pruning rules for each code. Across 30 codes with up to 32,768 qubits, including 25 with previously unresolved distances, the agent determines exact distances for 26 codes and improves the best published upper bounds for eight. On five benchmark code distance searches, it requires 4-22 min, whereas an exhaustive solver takes 18 and 30 min on two and reaches a four-hour limit on the remaining three. The pruning rules used in the lower-bound searches are formally verified in Lean 4, providing machine-checked guarantees of their validity. These results suggest a new route to certifiable optimization through adaptive algorithm design guided by problem structure.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-07",
+  "submitted": "2026-12-04T04:38:39Z",
+  "license": null,
+  "comment": "4.5 pages, 3 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 22499,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:51+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors use a language-model agent to design a tailored search for the distance of large quantum LDPC codes, and to write machine-checked pruning rules for the lower-bound proofs. Across 30 codes, the agent gives exact distances for 26 and improves eight published upper bounds, and on five benchmark codes it finishes in minutes where an existing exact solver often times out. The contribution is a workflow for certifying code distances, with the lower-bound rules checked in Lean 4.",
+    "key_facts": {
+      "main_claim": "A language-model agent that designs code-specific search algorithms and pruning rules certifies exact distances for 26 of 30 large codes, improves eight published upper bounds, and is faster than an exhaustive solver on the benchmark codes.",
+      "method": "The agent analyses each code's structure, builds low-weight logical operators and a tailored exhaustive search, reuses memory across codes, and the pruning rules are formally verified in Lean 4.",
+      "platform_or_code": "Quantum LDPC codes (bivariate bicycle, lifted product, Okada-Kasai lifts, quantum Tanner and hypergraph-product codes)",
+      "headline_numbers": [
+        {
+          "quantity": "largest code size studied",
+          "value": "32,768 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "codes with exact distance determined by the agent",
+          "value": "26 of 30 codes",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "codes with improved best published upper bound",
+          "value": "eight",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "runtime of the agent on the benchmark codes",
+          "value": "4-22 min",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "speed-up of the agent's program over exhaustive search at weight 26",
+          "value": "about 275 times faster",
+          "section": "Benchmark against an existing solver"
+        },
+        {
+          "quantity": "time to exclude all weights up to 30 on code1",
+          "value": "13.5 min",
+          "section": "Benchmark against an existing solver"
+        }
+      ]
+    },
+    "keywords": [
+      "code distance certification",
+      "qLDPC codes",
+      "language-model agent",
+      "pruning rules",
+      "Lean 4 verification",
+      "Okada-Kasai lift",
+      "QEDist"
+    ],
+    "builds_on": "The exact distance solver QEDist and other general-purpose certifiers, which use predefined search frameworks; here the search is reformulated for each code by an agent rather than fixed in advance."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s003730200002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.54.1098"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-79876-5%5f37"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2017.2690381"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-540-37634-7%5f13"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/rqkg-dw31"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3795877"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09833-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2023.3286870"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-09-09-2205"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0003-4916%2802%2900018-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs54457.2022.00117"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-22-585"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3519935.3520017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21105/joss.04120"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06924-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.r2493"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.793"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.23.034048"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3372885.3373824"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2013.2292061"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.641542"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09543-5"
+      ]
+    }
+  ]
+}

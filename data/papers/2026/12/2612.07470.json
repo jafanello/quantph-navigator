@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "id": "2612.07470",
+  "version": 1,
+  "title": "Classical checkpoints in quantum reasoning: tight bounds on restart cost and reliability",
+  "authors": [
+    "Andrea Gasparini",
+    "Diego Iacopetta"
+  ],
+  "abstract": "Reasoning in several steps depends on the ability to reuse an intermediate conclusion. A lemma, once proved, serves as a premise in later deductions without its proof being repeated. Reasoning systems designed to run on quantum hardware need the same ability. Such systems are of interest because interference among computational paths allows a quantum device to establish some conclusions with exponentially fewer queries than any classical algorithm needs. A key challenge is to reuse conclusions on a quantum device, where each step can fail, without repeating earlier steps after a failure. Here we propose to use the classical outcome of a measurement as a checkpoint whenever it suffices to prepare the next step. The qubits can then be measured and reset after every step, and a failed step can be repeated on its own. Such a classical checkpoint can be imperfect even if every reported conclusion passes verification: a device that detects one valid conclusion less often than another passes the corresponding premise to later steps less often. We prove tight bounds on the expected number of attempts and on the resulting change in the distribution of complete inference histories, in terms of the error in the observable outcome of a single attempt. From these bounds we derive how to allocate precision across steps for a prescribed final reliability. Finally, we construct a chain of welded-tree searches that retains an exponential quantum-classical query separation although every search ends with a checkpoint. There, exact verification preserves every accepted premise despite errors in the quantum walk, and the chain inherits the oracle-relative classical query hardness of a single tree. Our results identify the resources that such reasoning requires on a quantum device: the qubits and the coherence time of the most demanding step, and an accuracy that can be measured on single attempts.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-07",
+  "submitted": "2026-12-04T13:36:24Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 75221,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:51+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "complexity"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The paper asks how a multi-step quantum computation can reuse intermediate conclusions when each step may fail, by keeping the classical measurement outcome of each step as a checkpoint and repeating only the failed step. It proves tight bounds on the expected number of attempts and on how far the distribution of conclusions can drift, in terms of the error of a single attempt. A chain of welded-tree searches shows that an exponential quantum-classical query separation survives these checkpoints.",
+    "key_facts": {
+      "main_claim": "Classical checkpoints after each round keep the expected number of attempts and the distribution error of the conclusions bounded in terms of the single-attempt error, and a chain of welded-tree searches keeps an exponential query separation.",
+      "method": "Analytical proofs of tight bounds on attempts and total error, a conditioning-on-success lemma, and a reduction of the welded-tree chain to the single-tree oracle hardness, checked by numerical simulation.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "expected queries of the welded-tree chain for trees of height n",
+          "value": "O(T n^10)",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "bound on expected attempts for twenty rounds with q = 0.5 and attempt error 0.005",
+          "value": "40.4",
+          "section": "III.2 Conditioning on success and the attempt error"
+        }
+      ]
+    },
+    "keywords": [
+      "classical checkpoint",
+      "restart cost",
+      "selection bias",
+      "attempt error",
+      "conditioning on success",
+      "welded tree",
+      "total variation distance"
+    ],
+    "builds_on": "Extends the welded-tree quantum walk of Childs et al. and the pathfinding chain of Li by using independent oracles and an exact link verification, and adds bounds on restart cost and conclusion distribution under imperfect attempts."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "quant-ph/0209131"
+      ],
+      "dois": [
+        "10.1145/780542.780552"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.01768"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.15267"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.29496"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2412830122"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1311.1074"
+      ],
+      "dois": [
+        "10.26421/qic14.15-16-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2210.08039"
+      ],
+      "dois": [
+        "10.1103/physrevx.13.041057"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/361147.361115"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.future.2004.11.016"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.08219"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2008.05059"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2308.11736"
+      ],
+      "dois": [
+        "10.1007/s00220-024-05074-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.33567"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2011.08487"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2110.02290"
+      ],
+      "dois": [
+        "10.1103/physreva.108.032609"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0403025"
+      ],
+      "dois": [
+        "10.1103/physreva.71.022316"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1311.3066"
+      ],
+      "dois": [
+        "10.1016/j.spl.2014.01.009"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1807.02336"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.02683"
+      ],
+      "dois": [
+        "10.1109/qce65121.2025.00079"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1115/1.3428175"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1115/1.3438222"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2307.12492"
+      ],
+      "dois": [
+        "10.1007/s11128-025-04689-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0005055"
+      ],
+      "dois": [
+        "10.1090/conm/305/05215"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2208.13492"
+      ],
+      "dois": [
+        "10.46298/theoretics.25.7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2304.08395"
+      ],
+      "dois": [
+        "10.1137/1.9781611977912.87"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0312230"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0218053"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1010.4458"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1909.10503"
+      ],
+      "dois": [
+        "10.1145/3357713.3384269"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2211.12447"
+      ],
+      "dois": [
+        "10.4230/lipics.itcs.2023.37"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.05912"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9701001"
+      ],
+      "dois": [
+        "10.1137/s0097539796300933"
+      ]
+    }
+  ]
+}

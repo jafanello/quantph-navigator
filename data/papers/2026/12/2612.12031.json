@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "id": "2612.12031",
+  "version": 1,
+  "title": "As low as possible, but no lower: reliable ground-state energies from noisy quantum Krylov subspace diagonalization",
+  "authors": [
+    "Tushar Kumar Jain",
+    "Nicholas J. Mayhall"
+  ],
+  "abstract": "Quantum Krylov subspace diagonalization (QKSD) is a promising approach to ground-state energy estimation on early fault-tolerant quantum computers: it avoids the variational optimization loop and uses shallower circuits than quantum phase estimation. However, its main challenge is numerical ill-conditioning on the classical side, which amplifies measurement noise and can produce energies far below the ground state. Thresholding removes these false energies by projecting out noise-sensitive near-linear dependencies. While this works in principle, in practice the energy depends strongly on the chosen cutoff. Existing methods set the cutoff from the overlap matrix or from changes in the energy, but none tests the energy against its noise. We present Statistically Tested Adaptive Increase in Rank (STAIR), which tests the energy of each overlap eigenvector, and each drop in the energy as the rank grows, against their own noise, estimated from the same measurements. Compared with the best existing method on over 4,800 molecules, STAIR improves the rate of chemical accuracy from 73% to 88% and reduces the rate of catastrophic errors (above 160 mHa) 165-fold. It reduces the occurrence of false low energies to only 1% of calculations, compared with 25% to 64% for the existing methods. On published data from a 57-qubit IBM quantum processor, the existing methods give errors larger than the spectral width 2.9 to 550 times as often as STAIR, and false low energies in 24% to 79% of cases, against 9% for STAIR. Across molecules, spin and lattice models, and hardware data, STAIR is the only method that keeps large errors rare, with the same settings throughout. STAIR thus largely removes a central obstacle to QKSD, bringing it a step closer to quantum advantage in ground-state energy estimation.",
+  "categories": [
+    "quant-ph",
+    "physics.chem-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-09",
+  "submitted": "2026-12-07T20:20:22Z",
+  "license": null,
+  "comment": "26 pages, 17 figures, 7 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 102300,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "both",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "quantum-simulation"
+      ],
+      "application_area": [
+        "chemistry",
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors propose STAIR, a rule for choosing how many overlap eigenvectors to keep in noisy quantum Krylov subspace diagonalization. It tests the energy contributed by each direction against a jackknife noise estimate obtained from measurement batches, so no extra measurements or noise model are needed. On over 4,800 simulated molecules it reaches chemical accuracy more often and gives far fewer large errors than the existing thresholding rules, and it also holds up on published 57-qubit IBM processor data.",
+    "key_facts": {
+      "main_claim": "STAIR gives a higher rate of chemical accuracy and far fewer catastrophic and false low energies than the best existing thresholding method for QKSD ground-state energies.",
+      "method": "Measured overlap and Hamiltonian matrices are split into batches, jackknife errors are computed, and the retained rank is chosen by statistical tests on each direction's energy contrast and on each energy drop.",
+      "platform_or_code": "Classical simulation with PySCF and OpenFermion; reanalysis of published data from a 57-qubit IBM quantum processor.",
+      "headline_numbers": [
+        {
+          "quantity": "rate of chemical accuracy with STAIR, against 73% for the best existing method",
+          "value": "88%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction of the rate of catastrophic errors (above 160 mHa) compared with the best existing method",
+          "value": "165-fold",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "number of benchmark molecules",
+          "value": "over 4,800 molecules",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "share of calculations with false low energies using STAIR",
+          "value": "1% of calculations",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "number of noisy QKSD calculations in the benchmark",
+          "value": "57,402",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "qubits of the IBM processor whose published data are reanalysed",
+          "value": "57-qubit",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "QKSD",
+      "STAIR",
+      "jackknife error bars",
+      "thresholding",
+      "GEVP",
+      "false low energies"
+    ],
+    "builds_on": "Extends the overlap-bound cutoff and AutoThresholding of Epperly, Lin and Nakatsukasa by testing each direction's energy against its own measured noise, which those rules do not do."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.8b00803"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.92.015003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.9b00829"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9511026"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.83.5162"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1113479"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1619152114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.010318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.040339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-37587-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qua.27021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/18/2/023023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23879"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-019-10988-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2022.08.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.033154"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-025-00813-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1909.08925"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.9b01125"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.020323"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.022417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2516-1075/ad3592"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-59716-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-07-25-1066"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.14214"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/21m145954x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-09-19-1477"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-08-29-1457"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.0c00447"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0065-3276(08)60339-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/d4dd00321g"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.23604"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.11532"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01384-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0217294"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1998.0164"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00453-008-9168-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5141458"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-00341-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040352"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040320"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-08-13-1438"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.5c00055"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.010333"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9781139020411"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.11985"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/aos/1176345462"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/biomet/43.3-4.353"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/wcms.1340"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0006074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab8ebc"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01331938"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0378-4266(02)00283-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/aos/1176344552"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-023-02042-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.11788"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.09476"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.042308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c02010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/b801115j"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1672392"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1677527"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.434318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.033127"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06096-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.032620"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.180509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/7.7181"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0709009"
+      ]
+    }
+  ]
+}

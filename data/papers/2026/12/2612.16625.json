@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "id": "2612.16625",
+  "version": 1,
+  "title": "Leveraging Quantum Game Readouts in Reservoir Computing for Robust Photovoltaic Output Forecasting",
+  "authors": [
+    "Georgios D. Varsamis",
+    "Ioannis Liliopoulos",
+    "Konstantinos Rallis",
+    "Evangelos Tsipas",
+    "Ioannis G. Karafyllidis",
+    "Georgios Ch. Sirakoulis",
+    "Panagiotis Dimitrakis"
+  ],
+  "abstract": "Accurate renewable energy forecasting is complicated by the unpredictable and complex dynamics of weather systems. While classical Reservoir Computing mitigates the computational costs associated with training standard recurrent neural networks, its predictive performance remains fundamentally bounded by the linear separability of the reservoir's temporal states. To address this limitation, this paper proposes a hybrid quantum-classical architecture that pairs dual, parallel classical reservoirs for temporal state extraction with a novel Quantum Kernel Ridge Regression readout. The quantum readout is driven by a Quantum Game-based feature map, where the classical temporal features are cast as independent players that apply data-driven strategy gates to a shared, entangled quantum state. By projecting the temporal dynamics into a high-dimensional quantum Hilbert space, the model naturally captures complex, non-linear interference patterns that both classical linear and standard non-linear kernel readouts struggle to map effectively. Empirical evaluations conducted on a real-world solar energy production dataset across multiple temporal distribution splits confirm that the proposed quantum-enhanced model delivers higher predictive accuracy compared to both standard linear and classical Radial Basis Function (RBF) baselines. Furthermore, the quantum framework successfully smooths out the chaotic initialization instability that typically hinders classical reservoir computing.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T12:12:27Z",
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "comment": "5 pages, 4 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 19696,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-machine-learning"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "batteries-energy"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors feed the outputs of two small echo state reservoirs into a 10-qubit circuit built from a quantum-game entangling pattern, and read out the forecast with kernel ridge regression based on state fidelity. On 15-minute output data from a solar plant, across five time splits, the quantum readout gives higher R-squared and lower error than linear and RBF classical readouts, and varies less across reservoir initialisations. The result rests on one dataset and on one-step open-loop predictions.",
+    "key_facts": {
+      "main_claim": "A quantum-game feature map with a fidelity kernel ridge readout gives more accurate and more stable photovoltaic output forecasts than linear and RBF classical ridge readouts.",
+      "method": "Two parallel echo state reservoirs feed a 10-qubit quantum-game circuit with a fidelity statevector kernel, evaluated against classical ridge baselines over five chronological splits with 15 runs each.",
+      "platform_or_code": "10-qubit quantum-game feature map with fidelity statevector kernel (software; no device named)",
+      "headline_numbers": [
+        {
+          "quantity": "qubits in the quantum feature map",
+          "value": "10 qubits",
+          "section": "III-B Quantum games based feature map"
+        },
+        {
+          "quantity": "independent trials per split",
+          "value": "15",
+          "section": "II Data and experimental setup"
+        },
+        {
+          "quantity": "training set size per split",
+          "value": "3,000",
+          "section": "II Data and experimental setup"
+        },
+        {
+          "quantity": "median R^2 of the quantum readout",
+          "value": "approximately 0.95",
+          "section": "IV-B Aggregated performance and initialization stability"
+        },
+        {
+          "quantity": "median R^2 of classical RBF and linear readouts",
+          "value": "approximately 0.94 (RBF) and 0.90 (linear)",
+          "section": "IV-B Aggregated performance and initialization stability"
+        },
+        {
+          "quantity": "rated capacity of the PV plant",
+          "value": "~2.6 MW",
+          "section": "II Data and experimental setup"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum reservoir computing",
+      "quantum kernel ridge regression",
+      "quantum games",
+      "echo state network",
+      "fidelity kernel",
+      "photovoltaic forecasting"
+    ],
+    "builds_on": "Extends the hybrid reservoir architecture of Liliopoulos et al. (ref. 11) by replacing its readout with a quantum-game kernel, using the pairwise entangling operator of Varsamis et al. (ref. 14)."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.04991"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.06205"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    }
+  ]
+}

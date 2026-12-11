@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "id": "2612.14749",
+  "version": 1,
+  "title": "Quantum Image Denoising: Operator Correspondence,Cost Accounting, and the Limits of Implementability",
+  "authors": [
+    "Tongfu Lü",
+    "Junde Wu"
+  ],
+  "abstract": "Image denoising is a canonical ill-posed inverse problem whose computational cost grows with the number of pixels $N$, and it has become the bottleneck in hyperspectral imaging, video processing and medical imaging. Quantum computing carries an $N$-dimensional datum in $\\log N$ qubits, opening a new complexity path for neighbourhood statistics, transform-domain filtering and linear-system inversion. FRQI, NEQR and their variants are compared in qubit count, preparation cost and lossless recoverability, and \\emph{state preparation}, not the algorithm, is identified as the real cost centre. The three classical mathematical routes of denoising---neighbourhood order statistics, sparse transforms and regularised linear systems---are mapped onto quantum median filtering, quantum wavelet thresholding, HHL-type solvers and quantum subspace methods, with learning-based schemes such as quantum autoencoders treated alongside them.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-10",
+  "submitted": "2026-12-09T10:37:20Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 76655,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:54+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "review",
+      "research_area": [
+        "quantum-algorithms",
+        "resource-estimation"
+      ],
+      "application_area": [],
+      "impact_field": [
+        "navigation-sensing"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "This critical review maps the three classical routes to image denoising (neighbourhood statistics, sparse transforms and linear systems) onto quantum algorithms, and compares the qubit and preparation costs of the main quantum image encodings. It argues that state preparation and readout, not the core algorithm, set the end-to-end cost, so no near-term advantage is expected for moderate image sizes. Python scripts check small-instance circuits in simulation and give classical baselines on one test image.",
+    "key_facts": {
+      "main_claim": "For moderate image sizes quantum denoising offers no end-to-end advantage in the NISQ era, because state preparation and readout dominate the cost.",
+      "method": "Comparison of quantum image representations and algorithm families with a uniform cost accounting, supported by state-vector simulations of small instances and classical baselines on the cameraman image.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "PSNR of non-local means at sigma 0.10",
+          "value": "28.02±0.03 dB",
+          "section": "6.5 Classical baselines"
+        },
+        {
+          "quantity": "PSNR of noisy input at sigma 0.10",
+          "value": "20.52±0.03 dB",
+          "section": "6.5 Classical baselines"
+        },
+        {
+          "quantity": "PSNR of median 5x5 filter at sigma 0.10",
+          "value": "24.75±0.05 dB",
+          "section": "6.5 Classical baselines"
+        },
+        {
+          "quantity": "gates of NEQR encoding for a 4x4 image with q=8",
+          "value": "41 gates, depth 38",
+          "section": "3.2 NEQR: digital encoding"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum image denoising",
+      "NEQR",
+      "HHL",
+      "state preparation cost",
+      "cost accounting",
+      "median filtering"
+    ],
+    "builds_on": "The quantum image review of Lü and Wu, which organises the field by representation, operation and security; this work instead maps the classical denoising routes onto quantum operators and adds cost accounting and runnable scripts."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/34.56205"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cvpr.2005.38"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/biomet/81.3.425"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tip.2007.901238"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0167-2789(92)90242-f"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tip.2017.2662206"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-013-0567-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0510031"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.100.160501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.itcs.2017.49"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.150502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/16m1087072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys3272"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys3029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aa9463"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0648-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s0219749917300017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4316/aece.2013.03010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.94.015004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511976667"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.11834/jig.250566"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-024-84211-8"
+      ]
+    }
+  ]
+}

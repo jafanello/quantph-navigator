@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "id": "2612.15253",
+  "version": 2,
+  "title": "Simulating Quantum Dynamics with GPU-Accelerated Pauli Propagation Beyond Trotter",
+  "authors": [
+    "Matthew Hagan"
+  ],
+  "abstract": "We develop a Pauli propagation method that replaces Trotter-based algorithms with a Jacobi-Anger approximation to the solution of Liouville's equation $O(t) = e^{i \\mathcal{L} t} \\circ O$, where $\\mathcal{L} \\circ O = [H, O]$. We compare our implementation on one H100 GPU against the leading CPU and GPU Trotter implementations, Monoprop on a 64-core node and cuPauliProp on the same H100, and find three main benefits. First, the Liouvillian is more efficient on Hamiltonians that do not exhibit clear commutator structure. At $χ= 10^{-6}$ it is up to 16 times faster over Lithium Hydride (cc-pVDZ) and Methane (STO-6G) at comparable or lower error, and on the Sachdev-Ye-Kitaev (SYK) model with $n = 20$ modes it reaches errors 33 to 70 times lower in at most 2.7 times the runtime. Second, whereas Trotter must balance step size against truncation, provable $\\log(1/\\varepsilon)$ error scaling leaves the truncation cutoff $χ$ as the Liouvillian's only parameter to tune. On the one-dimensional Heisenberg model at $t = 6$, where Trotter is expected to perform well, the untuned Liouvillian at the smallest cutoff completed has 2.2 to 6.3 times lower error than second order Trotter at three of the five step sizes we ran; at the other two, Trotter has at most 2.6 times lower error. Third, we demonstrate GPU acceleration of commutator kernels. The runtimes of our method are 12.8 to 18.5 times faster on an H100 compared to 64 CPU threads and in terms of the number of Pauli strings processed per second per Trotter step or commutator we observe a 1.5 to 6.2 times improvement of the Liouvillian compared to state-of-the-art Trotter based propagations.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-10",
+  "submitted": "2026-12-09T16:30:47Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 179186,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:54+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The paper presents a classical method for simulating the time evolution of quantum systems in the Pauli basis, using a truncated Jacobi-Anger expansion of the Liouvillian instead of Trotter steps. It is benchmarked on one GPU against CPU and GPU Trotter implementations across spin lattices, molecular Hamiltonians and the SYK model. The method needs only the truncation cutoff tuned and gives faster runs at fixed error on several of the systems studied.",
+    "key_facts": {
+      "main_claim": "A Liouvillian-based Pauli propagation method with a single truncation cutoff as its parameter is more efficient than Trotter-based propagation on several systems, while GPU speed-ups for Trotter-based propagation are mostly not seen.",
+      "method": "A Chebyshev expansion of the propagator built from commutators with the Hamiltonian is applied to Pauli-string operators and compared with Trotter implementations at fixed error and runtime.",
+      "platform_or_code": "NVIDIA H100 GPU; Pauli propagation codes Monoprop and cuPauliProp",
+      "headline_numbers": [
+        {
+          "quantity": "speed-up over Trotter-based propagation on LiH and methane at truncation cutoff 10^-6",
+          "value": "up to 16 times faster",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "error reduction on the SYK model with n = 20 modes",
+          "value": "33 to 70 times lower",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "runtime on one H100 compared to 64 CPU threads",
+          "value": "12.8 to 18.5 times faster",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "sites in the 1D Heisenberg chain",
+          "value": "n=24 sites",
+          "section": "II.1 1D Heisenberg"
+        },
+        {
+          "quantity": "sites in the 2D Heisenberg lattice",
+          "value": "n=64 sites",
+          "section": "II.2 2D Heisenberg"
+        }
+      ]
+    },
+    "keywords": [
+      "Pauli propagation",
+      "Jacobi-Anger expansion",
+      "Liouvillian superoperator",
+      "Trotter-Suzuki formulas",
+      "cuPauliProp",
+      "SYK model"
+    ],
+    "builds_on": "Trotter-based Pauli propagation codes (Monoprop and cuPauliProp); this work replaces the Trotter step with a truncated Jacobi-Anger expansion of the Liouvillian, whose error does not couple to the step size."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "quant-ph/9807006"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0406196"
+      ],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1601.07601"
+      ],
+      "dois": [
+        "10.1103/physrevlett.116.250501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1609.07488"
+      ],
+      "dois": [
+        "10.1103/physrevlett.118.090501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1804.05404"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1901.09070"
+      ],
+      "dois": [
+        "10.1103/physreva.99.062337"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2306.04797"
+      ],
+      "dois": [
+        "10.1063/5.0269149"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2304.03787"
+      ],
+      "dois": [
+        "10.1103/physreva.108.032406"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2306.05400"
+      ],
+      "dois": [
+        "10.1038/s41534-024-00955-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.18939"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.21000"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.07730"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2308.01999"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.18225"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2502.01897"
+      ],
+      "dois": [
+        "10.1038/s41534-026-01196-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.67.279"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2014.06.013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ad7168"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/kq3v-whcq"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.05947"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.26845"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.26300"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.91.147902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.16047"
+      ],
+      "dois": [
+        "10.1103/p7xt-s9nz"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2502.18420"
+      ],
+      "dois": [
+        "10.22331/q-2026-02-09-1999"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.09882"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.273.5278.1073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0002-9939-1959-0108732-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01609348"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.529425"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.91.022311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic15.5-6-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1605.03590"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1801723115"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.30738"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.01706"
+      ],
+      "dois": [
+        "10.1103/lh6x-7rc3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.70.3339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-05-495"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.04025"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.126.030602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.94.106002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep06(2018)122"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/spe.2325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.19852"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.28845"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1811.08017"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.32571"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.14400"
+      ],
+      "dois": [
+        "10.1088/1367-2630/ae9c65"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.04878"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2407.12768"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/fb28-wlv2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.12094"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/18m1231511"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "2612.10800",
+  "version": 1,
+  "title": "Sampling the Excess: Faster Quantum Algorithms for Pigeonhole Equal Subset Sum",
+  "authors": [
+    "Markus Baumann",
+    "Claudia Linnhoff-Popien"
+  ],
+  "abstract": "Given positive integers $a_1,\\dots,a_n$ with $a_1+\\dots+a_n<2^n-1$, two distinct subsets must share a sum. The Pigeonhole Equal Subset Sum problem (PESS) asks to find them. The best known classical algorithm takes time $O^*(2^{n/3})$. We introduce excess sampling for sums of independent parts with more inputs than possible values. Subtracting one from each count removes the values attained exactly once and changes only the constant coefficient of the Fourier transform. Every other coefficient is a product with one factor per part. A quantum sampler uses this factorisation to draw a multiply attained value with constant probability, and classical tables recover two inputs with that value. We solve PESS in time $O^*(2^{0.281n})$ using ordinary classical memory and polynomially many qubits, and in time $O^*(2^{0.22n})$ with quantum random-access classical memory. The method also improves the bounds for modular PESS and gives algorithms using polynomial space or short quantum runs.",
+  "categories": [
+    "quant-ph",
+    "cs.CC",
+    "cs.DS"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-08",
+  "submitted": "2026-12-07T10:36:15Z",
+  "license": null,
+  "comment": "24 pages, 2 figures, 4 tables. The PDF includes the mathematical proofs, Lean 4 proof sources and verification records",
+  "journal_ref": null,
+  "doi": null,
+  "source": "abstract",
+  "fulltext_chars": null,
+  "truncated": null,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "complexity"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors give quantum algorithms for the pigeonhole equal subset sum problem, where two distinct subsets of a list of positive integers must share a sum. Their excess sampling method uses a factorised Fourier transform to draw a repeatedly attained sum with constant probability, and classical tables then recover the two subsets. The stated time bounds beat the best known classical bound with either ordinary classical memory or quantum random-access classical memory.",
+    "key_facts": {
+      "main_claim": "Pigeonhole equal subset sum is solved in time O*(2^{0.281n}) with ordinary classical memory and in O*(2^{0.22n}) with quantum random-access classical memory.",
+      "method": "Excess sampling: subtracting one from each count removes the singly attained values, so the Fourier coefficients factorise over the parts; a quantum sampler draws a multiply attained value and classical tables recover two inputs with that value.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "time bound for PESS with ordinary classical memory",
+          "value": "O*(2^{0.281n})",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "time bound for PESS with quantum random-access classical memory",
+          "value": "O*(2^{0.22n})",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "best known classical time bound for PESS",
+          "value": "O*(2^{n/3})",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "pigeonhole equal subset sum",
+      "excess sampling",
+      "Fourier coefficients of count distributions",
+      "quantum random-access classical memory",
+      "modular PESS",
+      "subset sum"
+    ],
+    "builds_on": "Improves the best known classical O*(2^{n/3}) algorithm for PESS by excess sampling, a quantum sampler over sums of independent parts."
+  },
+  "references": []
+}

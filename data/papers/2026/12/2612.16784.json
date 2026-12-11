@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "id": "2612.16784",
+  "version": 1,
+  "title": "Efficient classical training of bosonic Born machines beyond binary outputs",
+  "authors": [
+    "Juan Pablo Rubio Pérez",
+    "Zoltán Kolarovszki",
+    "Bence Bakó",
+    "Zoltán Zimborás",
+    "Michał Oszmaniec"
+  ],
+  "abstract": "Born machines are quantum generative models that learn to produce samples resembling a given dataset. Their appeal stems from near-term protocols, such as Boson Sampling and its variants, which generate samples believed to be hard to produce classically. Training Born machines on realistic quantum hardware, however, requires costly measurements to estimate the loss function and its gradients. For certain models and loss functions, training can instead be performed entirely on a classical computer, reserving quantum hardware for sampling from the trained model. Existing approaches have largely focused on binary outcomes or collision-free output regimes. In this work, we overcome these restrictions by exploiting the spectral representation of the maximum mean discrepancy, which expresses the loss in terms of the characteristic functions of the target and model distributions. This formulation accommodates integer-valued data and allows both the kernel and the underlying group structure to be chosen according to the properties of the data. For bosonic models with photon-number-resolving measurements, these characteristic functions correspond to expectation values of phase-shifter operators, which admit efficient classical estimation for Boson Sampling and displaced Gaussian Boson Sampling, even with output collisions. We demonstrate our framework on synthetic and real-world datasets using models with up to 1,024 modes and 6,297,600 parameters. Our results suggest that retaining non-binary outcomes can reduce the required number of modes without compromising training performance.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T13:52:33Z",
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "comment": "21 pages, 6 figures, 3 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 96634,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "hardware-photonics"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors extend the training of bosonic Born machines from binary patterns to integer-valued photon counts by writing the maximum mean discrepancy loss in terms of characteristic functions. For Boson Sampling and displaced Gaussian Boson Sampling these functions can be estimated on a classical computer, so the quantum device is needed only to draw samples from the trained model. Tests on synthetic and real datasets with models of up to 1,024 modes suggest that keeping non-binary outcomes can reduce the number of modes needed for good training performance.",
+    "key_facts": {
+      "main_claim": "Classical training of bosonic Born machines now works for integer-valued photon-count outcomes, and retaining non-binary outcomes can reduce the number of modes required without compromising training performance.",
+      "method": "The maximum mean discrepancy is expressed in spectral form over a chosen outcome group and kernel, and the resulting characteristic functions are estimated classically as phase-shifter expectation values.",
+      "platform_or_code": "Photonic bosonic models: Boson Sampling and displaced Gaussian Boson Sampling with photon-number-resolving detection",
+      "headline_numbers": [
+        {
+          "quantity": "number of modes in the trained model",
+          "value": "up to 1,024 modes",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "number of model parameters",
+          "value": "6,297,600 parameters",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "bosonic Born machine",
+      "maximum mean discrepancy",
+      "characteristic function",
+      "Gaussian Boson Sampling",
+      "photon-number-resolving detection",
+      "phase-shifter expectation value"
+    ],
+    "builds_on": "Extends the binary-outcome, parity-based MMD training of Ref. [15] and the binary bosonic models of Refs. [23-25] to integer-valued photon counts."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0157-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-00288-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/e20080583"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.062324"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1011.3245"
+      ],
+      "dois": [
+        "10.1145/1993636.1993682"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/xc7b-sjm5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.170501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-11-28-863"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2010.0301"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1504.07999"
+      ],
+      "dois": [
+        "10.1103/physrevlett.117.080501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00902-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-35364-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.02934"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-022-00618-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1909.07425"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.14576"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.13844"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.08793"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.11014"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.11195"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae73b0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/oe.16.003032"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abe8770"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.150601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10523-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01251-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1561/2200000060"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1515/9781400881994"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.28236"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.06675"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.28483"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.05354"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s1230161214400010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1201/9781315118727"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.84.621"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.100.032326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01062-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0304-3975(79)90044-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.20329"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.22856033"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.15258"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.14323"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.24008"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1610.03483"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0002-9947-1950-0051437-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.73.58"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/optica.3.001460"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/jqvf-pm1r"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-04-15-1708"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1371/journal.pgen.1008304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.24432/c5m888"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys2681"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.00529"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.02404"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.01736"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.177.1857"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

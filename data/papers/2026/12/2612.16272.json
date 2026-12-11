@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "2612.16272",
+  "version": 1,
+  "title": "Quantum Algorithms for Matrix Multiplication Verification under Sparsity Assumptions",
+  "authors": [
+    "Lihao Xu"
+  ],
+  "abstract": "We study quantum algorithms for matrix multiplication verification in two input models. In the first model, $A,B,C$ are $n\\times n$ integer matrices with binary-string entries, and each query reads one bit of an entry. We verify $AB=C$ when every row of $A$ or every column of $B$ has at most a constant number of nonzero entries. The nonzero positions are not supplied. Let $d$ be the maximum magnitude bit length in $A,B$, with $\\log n=O(d)$. For $AB\\ne C$, our quantum walk algorithm has expected running time and bit query complexity $\\widetilde O(n\\sqrt d+nd/\\sqrt{h(W)})$, where $|W|$ counts incorrect entries of $C$ and $h(W)=\\min\\{|W|,n\\}$. Worst-case bounds are $\\widetilde O(nd)$. The algorithm has one-sided error. Every reported mismatch identifies an erroneous bit and the correct product entry. For $1\\le t_C\\le n^2d$ erroneous output bits, a sparse family requires $\\Omega(n\\sqrt{d/\\lceil t_C/(nd)\\rceil})$ bit queries. For every $d\\le w\\le n$, the worst expected cost at $|W|=w$ is $\\widetilde\\Theta(n\\sqrt d)$. In the second model, we verify the unitary matrix product $U_1(t)U_2(t)=U(t)$ for all $t\\ge0$ using forward time evolution queries. The unknown traceless Hamiltonians $H_1,H_2,H$ each have at most $M$ nonzero coefficients in the Pauli basis, all bounded in absolute value by a known $\\Lambda$. When $H_1$ and $H_2$ commute, verification reduces to checking $H_1+H_2=H$. We assume either this equality holds or the maximum coefficient magnitude of $H_1+H_2-H$ is at least $\\Delta>0$. Learning the coefficients takes expected total evolution time $\\widetilde O(M/\\Delta)$. After storage preparation, Grover search verifies the coefficient relation in $\\widetilde O(\\sqrt M)$ time.",
+  "categories": [
+    "quant-ph",
+    "cs.CC"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T07:37:00Z",
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 5589,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "complexity"
+      ],
+      "application_area": [
+        "linear-algebra"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The paper asks whether a supplied product of two integer matrices is correct, when only individual bits of the entries can be read. A quantum walk algorithm finds a mismatch with a cost that depends on how many output entries are wrong, and a matching lower bound is shown for a sparse family. A second part verifies a product of time evolutions for sparse Pauli Hamiltonians by learning the coefficients and then using Grover search.",
+    "key_facts": {
+      "main_claim": "For AB different from C, the quantum walk algorithm has one-sided error and expected bit query complexity O~(n sqrt(d) + nd/sqrt(h(W))), and for sparse families a lower bound of Omega(n sqrt(d/ceil(t_C/(nd)))) bit queries holds.",
+      "method": "A quantum walk search over the matrix entries with the cost analysed in terms of the number of incorrect entries; the lower bound is proved for a sparse family of inputs; the Hamiltonian part learns Pauli coefficients by time evolution and then runs Grover search.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "expected bit query complexity of matrix product verification",
+          "value": "O~(n sqrt(d) + nd/sqrt(h(W)))",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "worst-case bit query bound",
+          "value": "O~(nd)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "expected evolution time for learning Pauli coefficients",
+          "value": "O~(M/Delta)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Grover search time for coefficient relation",
+          "value": "O~(sqrt(M))",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "matrix multiplication verification",
+      "quantum walk",
+      "bit query model",
+      "sparse matrices",
+      "Pauli Hamiltonian verification",
+      "Grover search"
+    ],
+    "builds_on": "Extends the quantum matrix-product verification algorithm of Buhrman et al. (integral domain, O(n^(5/3)) worst case) to sparse inputs with unknown nonzero positions and bit-level queries."
+  },
+  "references": []
+}

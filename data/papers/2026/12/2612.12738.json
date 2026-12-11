@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "id": "2612.12738",
+  "version": 1,
+  "title": "Physics-Informed Learning for Degenerate Inverse Design of Surface Acoustic Wave Resonators",
+  "authors": [
+    "Zeji Li",
+    "Yu-Yuan Chen",
+    "Tie-Fu Li",
+    "Yu-xi Liu"
+  ],
+  "abstract": "Inverse design of surface acoustic wave resonators seeks layouts that reproduce a target admittance while satisfying geometric constraints. Geometrically distinct layouts can meet the same specification, so fitting a single generating layout can penalize valid alternatives. We use the physical origin of this inverse-design degeneracy to guide a multihead neural network. A half-wavelength shift of the gap between the interdigital transducer (IDT) and a reflector nearly restores the round-trip phase, and the reflection saturates once a reflector spans several amplitude decay lengths. Periodic gap supervision retains phase information without selecting a branch. Reflector labels constrain only short gratings, and the network predicts complete layouts in selected half-wavelength gap intervals. A coupling-of-modes (COM) model calibrated by finite-element calculations supplies the training responses and verifies, after fabrication projection, the twenty candidate layouts returned in one network evaluation. On 2000 independent COM targets, mean target success is 96.7%, compared with 69.0% for a mixture-density network and 36.7% for gradient-boosted phase regression with half-wavelength enumeration. The multihead network finds valid designs on at least two gap branches for 93.8% of the targets. The success advantage is largest for short IDTs, and absolute gap labels lose about a quarter of the solved targets. The predicted alternatives include shorter saturated reflectors and allow a given resonator to be redesigned for fewer electrodes or smaller active area at the same spectral tolerance.",
+  "categories": [
+    "physics.app-ph",
+    "cs.LG",
+    "quant-ph"
+  ],
+  "primary_category": "physics.app-ph",
+  "is_cross_list": true,
+  "announced": "2026-12-09",
+  "submitted": "2026-12-08T08:37:08Z",
+  "license": null,
+  "comment": "14 pages, 6 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 64058,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "hardware",
+      "nature": "theory",
+      "research_area": [
+        "hardware-other"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "A multihead neural network is trained to design surface acoustic wave resonator layouts that reproduce a target admittance spectrum. Many distinct layouts give the same response, so the network is supervised on the periodic gap phase rather than on the exact gap, and it returns several valid alternatives per target. On 2000 simulated targets it finds valid designs for 96.7 percent of them, ahead of the mixture-density and gradient-boosted baselines.",
+    "key_facts": {
+      "main_claim": "A physics-informed multihead network finds valid inverse designs for SAW resonators on 96.7% of 2000 coupling-of-modes test targets, above the comparison models.",
+      "method": "A neural network is trained with a winner-take-all response loss and a periodic gap-phase loss, and its candidate layouts are checked with a calibrated coupling-of-modes model after fabrication projection.",
+      "platform_or_code": "Surface acoustic wave resonator on 128-degree YX LiNbO3",
+      "headline_numbers": [
+        {
+          "quantity": "Mean target success of the multihead network",
+          "value": "96.7%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Target success of the mixture-density network",
+          "value": "69.0%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Target success of phase-aware gradient-boosted regression",
+          "value": "36.7%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Targets with valid designs on at least two gap branches",
+          "value": "93.8%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Number of independent COM test targets",
+          "value": "2000",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "surface acoustic wave resonator",
+      "inverse design",
+      "physics-informed learning",
+      "multihead neural network",
+      "coupling-of-modes model",
+      "gap-phase recurrence"
+    ],
+    "builds_on": "Conventional inverse models that regress every geometry coordinate onto its generating label, including the mixture-density network used as a comparison; here only the round-trip gap phase is supervised periodically and complete layouts are predicted."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.013142"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-319-24947-6%5f13"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2939672.2939785"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/mi12010005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1209288109"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.23.014032"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/c7ay00690j"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1257219"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jsen.2024.3421939"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-48167-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00314-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0251374"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/mi14122205"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.sna.2024.115158"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acsphotonics.7b01377"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tmtt.2025.3649908"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.34133/2020/8757403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jmems.2025.3601368"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-017-01063-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1497702"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s0129156400000684"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/mi14050967"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tuffc.2017.2690905"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/iccv.2017.388"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1515/nanoph-2019-0474"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/cryst12050706"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tuffc.2017.2738119"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.83.036701"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acsphotonics.0c00630"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/58.949734"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3514228"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.optlastec.2024.110997"
+      ]
+    }
+  ]
+}

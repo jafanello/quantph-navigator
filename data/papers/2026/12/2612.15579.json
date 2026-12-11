@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "id": "2612.15579",
+  "version": 1,
+  "title": "ATOMTRICK: Equivariant Force Fields via O(2)-Linear Projections",
+  "authors": [
+    "Runwei Lu",
+    "Shenji Wan"
+  ],
+  "abstract": "Equivariant machine learning force fields represent each atom by spherical tensor features, and their central design question is how one atom's features should influence another's. The standard Clebsch-Gordan (CG) tensor product couples tensors that share an origin, whereas an interatomic message combines features expanded about different atoms, so the product guarantees equivariance but gives the message no physical meaning. We instead read a hidden state, as in SOAP and ACE, as the expansion of a function describing the atom's environment. An interatomic interaction then has two parts: a change of origin that re-expresses the sender's function about the receiver, and a map that extracts the sender's influence from it. The change of origin is an O(2)-equivariant linear map about the bond axis, and the second part must share this symmetry, which is stricter than the edge-aligned SO(2) layers of existing models. Building on this symmetry, we design ATOMTRICK, a CG-free equivariant transformer whose keys and values are learned, radially gated O(2)-linear projections in the bond frame, with provable O(3) equivariance. ATOMTRICK matches or improves on strong equivariant baselines on rMD17, MD22 and SPICE, is faster than the equivariant transformers it is compared with in nearly every setting, and runs stable nanosecond molecular dynamics.",
+  "categories": [
+    "physics.chem-ph",
+    "cs.LG",
+    "quant-ph"
+  ],
+  "primary_category": "physics.chem-ph",
+  "is_cross_list": true,
+  "announced": "2026-12-11",
+  "submitted": "2026-11-23T02:56:52Z",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 109818,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors propose AtomTrick, a machine-learning interatomic potential that builds messages between atoms without Clebsch-Gordan products. Each atom's hidden state is read as the expansion of its local environment, and messages use learned, reflection-symmetric linear maps in a bond-aligned frame. It matches or improves on strong equivariant baselines on rMD17, MD22 and SPICE while running faster, and it stays stable in nanosecond molecular dynamics.",
+    "key_facts": {
+      "main_claim": "AtomTrick, a Clebsch-Gordan-free equivariant transformer built on learned O(2)-linear projections in the bond frame, matches or improves on strong equivariant baselines on rMD17, MD22 and SPICE.",
+      "method": "Interatomic messages are re-expressed about the receiver and mapped by radially gated O(2)-equivariant linear maps in a bond-aligned frame, trained on energies and forces with conservative force prediction and compared with published baselines.",
+      "platform_or_code": "AtomTrick equivariant transformer; rMD17, MD22 and SPICE datasets; OpenMM for molecular dynamics",
+      "headline_numbers": [
+        {
+          "quantity": "Parameters of the AtomTrick model",
+          "value": "3.73M",
+          "section": "5.1 Experimental setup"
+        },
+        {
+          "quantity": "Increase in force MAE when O(2) is relaxed to SO(2)",
+          "value": "41.8%",
+          "section": "5.5 Ablations"
+        },
+        {
+          "quantity": "Speed-up against Equiformer",
+          "value": "1.4–4.4 ×",
+          "section": "5.6 Efficiency"
+        },
+        {
+          "quantity": "Speed-up against EquiformerV2",
+          "value": "7.5–13.4 ×",
+          "section": "5.6 Efficiency"
+        },
+        {
+          "quantity": "Length of molecular dynamics runs",
+          "value": "1 ns",
+          "section": "5.7 Molecular dynamics stability"
+        },
+        {
+          "quantity": "Mean rMD17 force MAE of the full model",
+          "value": "2.23 meV/Å",
+          "section": "5.5 Ablations"
+        }
+      ]
+    },
+    "keywords": [
+      "equivariant force field",
+      "O(2)-linear projection",
+      "Clebsch-Gordan-free",
+      "equivariant transformer",
+      "rMD17",
+      "SPICE"
+    ],
+    "builds_on": "The edge-aligned SO(2) linear layers of eSCN and EquiformerV2 and the Clebsch-Gordan product models NequIP and MACE; here the edge operator must commute with the full O(2) stabiliser of the bond axis, not only SO(2)."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3620665.3640366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1607.06450"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.87.184115"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42256-024-00956-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-29939-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-06169-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adf0873"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/abba6f"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.99.014104"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41597-022-01882-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jpcb.3c06662"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2011.14115"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0155322"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.15211"
+      ],
+      "dois": [
+        "10.1021/jacs.4c07099"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.17863/cam.107498"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-36329-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0065-3276%2808%2960558-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1802.08219"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.0c01111"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.9b00181"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-43720-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.09398"
+      ],
+      "dois": []
+    }
+  ]
+}

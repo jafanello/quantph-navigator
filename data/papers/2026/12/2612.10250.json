@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "id": "2612.10250",
+  "version": 1,
+  "title": "Differentiable Quantum Architecture Search with Quantum Transfer Learning for Brain Foundation Model",
+  "authors": [
+    "Junghoon Justin Park",
+    "Taeyang Lee",
+    "Kyumin Lee",
+    "Anna Jung",
+    "Yeonghyeon Park",
+    "Jiook Cha"
+  ],
+  "abstract": "Brain foundation models are bottlenecked in clinical deployment by data scarcity and the parameter overhead of classical classification heads. Quantum transfer learning is a candidate solution, but the manual, heuristic design of task-specific Variational Quantum Circuits (VQCs) remains a barrier, associated with barren plateaus and unclear hardware compatibility. We address this by extending the Q-DIVER framework, combining quantum transfer learning with Differentiable Quantum Architecture Search (DiffQAS) to jointly search circuit topology and training hyperparameters during end-to-end fine-tuning of large-scale EEG foundation models in noiseless simulation. Across three EEG classification benchmarks, the resulting fixed-topology quantum classifiers reach test performance competitive with a classical multi-layer-perceptron head on the same DIVER-1 backbone---strongest on ADFTD, trailing on the other two---using roughly 50x fewer classification-head parameters (2.10M) and roughly 3x fewer total trainable parameters. The extended Q-DIVER approach is thus a parameter-efficient alternative to classical heads for EEG classification with large pretrained backbones, though validation under realistic hardware noise remains future work.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-08",
+  "submitted": "2026-12-07T03:13:09Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": "2026 IEEE International Conference on Quantum Artificial Intelligence (QAI)",
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 37673,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-machine-learning",
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "drug-design"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors extend the Q-DIVER approach, which replaces the classical classification head of an EEG foundation model with a variational quantum circuit. They use differentiable quantum architecture search nested inside a hyperparameter optimisation loop, and evaluate the resulting fixed-topology quantum head in noiseless simulation on three EEG benchmarks. The quantum head is competitive with a classical MLP head on the same backbone, using far fewer head parameters, but trails it on two of the three tasks.",
+    "key_facts": {
+      "main_claim": "A fixed-topology quantum classification head is a parameter-efficient alternative to a classical MLP head for EEG classification on a large pretrained backbone, though it is not shown to be advantageous in general.",
+      "method": "Differentiable quantum architecture search is nested in an Optuna search over circuit and training hyperparameters, and the best circuit is retrained with repeated runs in noiseless simulation.",
+      "platform_or_code": "PennyLane (v0.42.3) simulation with a DIVER-1 EEG backbone and a QTSTransformer quantum head",
+      "headline_numbers": [
+        {
+          "quantity": "classification-head parameters compared with the classical head",
+          "value": "roughly 50x fewer (2.10M)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "total trainable parameters compared with the classical head",
+          "value": "roughly 3x fewer",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "parameters of the classical MLP head",
+          "value": "105.02M",
+          "section": "V Conclusion"
+        },
+        {
+          "quantity": "parameters of the DIVER-1 backbone",
+          "value": "51.36M",
+          "section": "III-A DIVER-1 Foundation Model"
+        },
+        {
+          "quantity": "hyperparameter search trials per dataset",
+          "value": "50 trials per dataset",
+          "section": "III-C 2 Optuna hyperparameter optimization"
+        }
+      ]
+    },
+    "keywords": [
+      "EEG classification",
+      "brain foundation model",
+      "DIVER-1",
+      "QTSTransformer",
+      "DiffQAS",
+      "Optuna",
+      "variational quantum circuit"
+    ],
+    "builds_on": "Extends the Q-DIVER framework, which used one motor-imagery dataset and a single hyperparameter configuration, by adding a nested hyperparameter search, repeated runs and three EEG benchmarks."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2503.00580"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.17883"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.11558"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.28122"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-10-09-340"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-021-00084-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-22539-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-32550-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.032430"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-68097-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.201900070"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-022-00570-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac87cd"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qai63978.2025.00010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-022-00062-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.202400268"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce60285.2024.00198"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce57702.2023.10177"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-025-00260-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce60285.2024.00178"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.19097"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2002.05202"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce65121.2025.00256"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic12.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2502.01678"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tbme.2004.827072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1161/01.cir.101.23.e215"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/data8060095"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/data4010014"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1811.04968"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

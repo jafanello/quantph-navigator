@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "id": "2612.07034",
+  "version": 1,
+  "title": "SynQBench: Hardware-Grounded Synthetic Benchmarks for Neural Quantum Error Correction Decoders",
+  "authors": [
+    "Adrian Liu",
+    "Yifei Cui",
+    "Boyu Jin",
+    "Wan-Hsuan Lin",
+    "Hanyu Wang",
+    "Jason Cong"
+  ],
+  "abstract": "Neural decoders for quantum error correction (QEC) rely heavily on synthetic data for both training and evaluation. However, the field currently lacks standardized, hardware-grounded benchmarks. Consequently, existing studies commonly depend on custom datasets with simplified noise assumptions, compromising the data quality and limiting the hardware relevance of resulting conclusions. In this work, we introduce SynQBench, a hardware-grounded synthetic benchmark for neural QEC decoders. SynQBench integrates device-dependent physical profiles and empirical calibrations into a circuit-aware noise model, enabling the scalable generation of faithful, labeled syndrome data. We validate the statistical fidelity of SynQBench against Google's Willow processor measurements, achieving an $8.2\\times$ reduction in the mean absolute error of detector-event rates relative to the widely used SI1000 model, alongside closer agreement with hardware spatial and temporal correlations that persists even after enhancing baselines with calibration. Furthermore, we demonstrate dual downstream value of SynQBench across the decoder development lifecycle: training on SynQBench reduces hardware logical error rates by $30.6$ to $52.5\\%$ relative to conventional baselines, and by $12.6$ to $18.7\\%$ relative to their calibrated versions, across four decoder architectures, while evaluating on SynQBench narrows the sim-to-real gap in logical error rate by more than $16\\times$ across 24 trained decoders and ranks them nearly as the hardware does. Together, these results position SynQBench as a standardized, hardware-grounded foundation for reproducible neural QEC decoder development and assessment.",
+  "categories": [
+    "quant-ph",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-07",
+  "submitted": "2026-12-04T08:03:57Z",
+  "license": null,
+  "comment": "27 pages, 11 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 86389,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:51+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "error-correction",
+        "quantum-machine-learning",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors present SynQBench, a benchmark of synthetic syndrome data for training and testing neural decoders of surface-code error correction. The noise model is built from the hardware profile of Google's Willow processor and calibrated to its detector statistics, and it is compared with standard homogeneous noise models. Decoders trained on this data perform better on the Willow shots and rank decoders more like the hardware does.",
+    "key_facts": {
+      "main_claim": "A circuit-level noise model calibrated to Willow syndrome statistics gives more hardware-faithful training and evaluation data for neural QEC decoders than standard noise models.",
+      "method": "Location-specific Pauli noise channels from a hardware profile, calibrated by statistics-guided Gauss-Newton updates on detector statistics, sampled with Stim and used to train four decoder architectures.",
+      "platform_or_code": "Google Willow superconducting processor; distance-5 surface-code memory",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in mean absolute error of detector-event rates relative to SI1000",
+          "value": "8.2×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in hardware logical error rate from training on SynQBench, relative to conventional baselines",
+          "value": "30.6 to 52.5%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in hardware logical error rate from training on SynQBench, relative to calibrated baselines",
+          "value": "12.6 to 18.7%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "narrowing of the sim-to-real gap in logical error rate",
+          "value": "more than 16×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Spearman correlation of the decoder ranking with the hardware ranking",
+          "value": "0.97",
+          "section": "5.2 Training Utility and Evaluation Fidelity"
+        },
+        {
+          "quantity": "mean absolute error of detector-event rates for SynQBench after calibration",
+          "value": "0.50 pp",
+          "section": "4.2 Multi-Level Statistical Agreement"
+        }
+      ]
+    },
+    "keywords": [
+      "neural decoders",
+      "synthetic syndrome benchmark",
+      "circuit-level noise model",
+      "SI1000 noise model",
+      "statistics-guided calibration",
+      "surface code memory",
+      "Willow processor"
+    ],
+    "builds_on": "Extends the SI1000 circuit-level noise model of Gidney et al. and the PAEMS hardware-profile framework of He et al. by adapting it to surface-code circuits and calibrating it to syndrome statistics."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08148-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.4062499"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.090601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.88.012314"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-12-20-605"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.13273331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05434-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9705052"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.57.127"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.08358"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.29439"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2502.19971"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.04557"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/iiswc66894.2025.00032"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.128.080505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/66s8-jj18"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2411.11822"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms7983"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.87.307"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tc.2019.2948612"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aa955a"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.12046"
+      ],
+      "dois": []
+    }
+  ]
+}

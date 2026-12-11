@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "id": "2612.09114",
+  "version": 1,
+  "title": "Concolic End-to-end Error Budgeting for Fault-Tolerant Quantum Hamiltonian Simulation",
+  "authors": [
+    "Zirui Li",
+    "Chenxuan Li",
+    "Eddy Z. Zhang",
+    "Costin Iancu"
+  ],
+  "abstract": "Hamiltonian time evolution simulation is a leading application of fault-tolerant quantum computers, but the executed program is several approximations away from the domain physics. Existing compiler workflows typically assign a static unitary approximation error budget per compilation layer. This paper proposes a novel, dynamic end-to-end error budgeting approach spanning sampling, Trotterization, Clifford+$T$ synthesis and the fault-tolerant configuration (code distance and magic-state factories). We introduce three techniques: 1) bounding unitary together with observable error; 2) concolic error budgeting; 3) compiler techniques to satisfy concolic budgets. Domain science is concerned with the precision of the program observable rather than the unitary approximation error: tracking them together, with the Trotter error budgeted directly at the observable for the task's own initial state, allows for coarser approximation budgets. {\\it Concolic} budgeting introduces a mix of {\\it conc}rete and symb{\\it olic} error tracking: adding a step of concrete process error evaluation can tighten overall compiler error estimation, so that the same accuracy target is met by a cheaper program. Compared with the existing per-stage static error allocation, we observe more than $70\\times$ lower total execution cost (space-time volume times number of shots) on each of nine types of Hamiltonians.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-08",
+  "submitted": "2026-12-05T18:42:14Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 87002,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "compilation-architecture",
+        "quantum-simulation",
+        "resource-estimation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "low"
+    },
+    "summary": "The authors propose a compiler method that allocates the error budget of a fault-tolerant Hamiltonian simulation across all compilation stages at once, based on the error of the observable the user needs. Trotter and synthesis errors are measured concretely on blocks of the circuit, and extrapolated from small systems where that is justified. On nine Hamiltonian families at 12 qubits, the total execution cost is reported to be more than 70 times lower than that of a static per-stage baseline.",
+    "key_facts": {
+      "main_claim": "End-to-end, observable-aware error budgeting lowers the total execution cost of fault-tolerant Hamiltonian simulation compared with static per-stage error allocation.",
+      "method": "Concolic error estimation combining concrete circuit simulation with symbolic bounds, followed by a search over the split of the error budget, implemented in the BQSKit compiler.",
+      "platform_or_code": "BQSKit compiler framework; surface code with lattice surgery and magic-state factories",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in total execution cost vs static per-stage baseline",
+          "value": "more than 70x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "geometric-mean cost reduction at 12 qubits, searched concolic global workflow",
+          "value": "142x",
+          "section": "1. Introduction"
+        },
+        {
+          "quantity": "cost reduction from the concolic unitary workflow alone at 12 qubits",
+          "value": "1.24x",
+          "section": "1. Introduction"
+        },
+        {
+          "quantity": "number of Hamiltonian types evaluated",
+          "value": "nine",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "concolic error budgeting",
+      "Trotter error",
+      "observable error",
+      "gridsynth",
+      "T count",
+      "magic-state factory",
+      "BQSKit synthesis"
+    ],
+    "builds_on": "Static per-stage error allocation in fault-tolerant compilers (Alonso-Linaje et al. 2025; Beverland et al. 2022; Javadi-Abhari et al. 2024), replaced here by dynamic end-to-end budgeting that uses observable error."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2510.26300"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.05183"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1706.00023"
+      ],
+      "dois": [
+        "10.1103/physrevx.8.011044"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.12225"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1707.04344"
+      ],
+      "dois": [
+        "10.1038/nature24622"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01341708"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2211.07629"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2311.14818"
+      ],
+      "dois": [
+        "10.4230/lipics.tqc.2024.2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2111.05324"
+      ],
+      "dois": [
+        "10.1007/s00220-023-04912-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.111.022612"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/nn2w-jxpf"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1711.10980"
+      ],
+      "dois": [
+        "10.1073/pnas.1801723115"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1912.08854"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2504.07214"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac88f5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.02683"
+      ],
+      "dois": [
+        "10.1109/qce65121.2025.00079"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1808.06709"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-04-30-135"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1064978.1065036"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1801.03922"
+      ],
+      "dois": [
+        "10.1137/18m1231511"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.04643"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.aau8342"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1963.0204"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.18000"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1212.6964"
+      ],
+      "dois": [
+        "10.1109/tc.2015.2409842"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3503222.3507715"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.13573"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01645779"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1808.02892"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1905.06903"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.05816"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1810.02428"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-006-1556-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3649813"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1904.00102"
+      ],
+      "dois": [
+        "10.1103/physrevlett.125.150504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0003-4916%2870%2990270-8",
+        "10.1016/0003-4916(70)90270-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.19299"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.15603"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.19249"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1403.2975"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2006.02660"
+      ],
+      "dois": [
+        "10.1038/s41534-021-00451-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1808.05225"
+      ],
+      "dois": [
+        "10.1103/physrevx.9.031006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/e21121218"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2212.04924"
+      ],
+      "dois": [
+        "10.1038/s41467-024-50750-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/9781316848142"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4204/eptcs.426.8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1001.3855"
+      ],
+      "dois": [
+        "10.1080/00268976.2011.552441"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2012.09835"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.11578/dc.20210603.2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2111.04773"
+      ],
+      "dois": [
+        "10.1103/physrevlett.129.270502"
+      ]
+    }
+  ]
+}

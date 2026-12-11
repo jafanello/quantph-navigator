@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "id": "2612.06503",
+  "version": 1,
+  "title": "Quantum machine learning for breast imaging: comparative benchmarks and resource estimates for amplitude encoding",
+  "authors": [
+    "Rana Saad",
+    "Achraf Toufah",
+    "Moulay Youssef El Hafidi"
+  ],
+  "abstract": "Objective: Quantum machine learning is a promising route to better generalisation from the limited labelled data typical of breast imaging. We compare variational quantum models with matched classical models on clinical breast-imaging tasks and quantify the circuit resources that amplitude encoding of mammograms requires. Approach: Variational quantum and matched classical heads were compared on three tasks, with every quantum model evaluated by exact classical statevector simulation: BI-RADS assessment on CBIS-DDSM (two seeds, exploratory), multimodal malignancy classification on RSNA-2023 (20 paired seeds) and a matched-budget replication on BreastMNIST. Amplitude-encoding circuits were transpiled to a superconducting backend model at five image sizes up to 32x32 pixels, and the fitted depth law was extrapolated to clinical resolutions. Main results: A hybrid quantum head matched a ResNet50 head on quadratic weighted kappa (+0.015) and trailed on macro-AUROC (-0.016); a variational fusion head showed no significant difference from a parameter-matched classical head ($Δ$AUROC -0.0063 [-0.0132, +0.0006]); and in a matched-budget replication of a published 57-parameter quantum convolutional network, a 50-parameter classical control was ahead at every training size. Ordinal decoders roughly halved the generalisation gap of both heads. Transpiled depth grew by about 8.3 per pixel, which places mammographic resolutions 136 to 5,655 times beyond an executable depth of $10^4$. Significance: Input encoding is the key design challenge for quantum models in mammography. Encodings of low-dimensional representations, evaluated against matched classical baselines, are a promising direction for clinical quantum machine learning.",
+  "categories": [
+    "eess.IV",
+    "cs.CV",
+    "quant-ph"
+  ],
+  "primary_category": "eess.IV",
+  "is_cross_list": true,
+  "announced": "2026-12-07",
+  "submitted": "2026-12-03T20:24:14Z",
+  "license": null,
+  "comment": "20 pages, 3 figures, 7 tables. Code and result files: https://doi.org/10.5281/zenodo.24755007",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 42667,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:51+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-machine-learning",
+        "resource-estimation"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "navigation-sensing"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors compare small variational quantum classification heads with matched classical models on three breast-imaging tasks, with every quantum model run as an exact classical simulation. They also count the transpiled circuit depth needed to amplitude-encode mammograms at several image sizes and extrapolate it to clinical resolutions. The quantum heads are roughly level with classical ones, while the encoding depth at clinical resolutions lies far beyond near-term executable depth.",
+    "key_facts": {
+      "main_claim": "A hybrid quantum head matches a ResNet50 head on quadratic weighted kappa but trails it on macro-AUROC, and amplitude encoding of mammograms needs depth far beyond a near-term ceiling.",
+      "method": "Paired comparisons of variational quantum and parameter-matched classical heads, evaluated by exact statevector simulation, plus a least-squares depth law fitted to transpilations of amplitude-encoding circuits at five image sizes.",
+      "platform_or_code": "Qiskit (transpilation to the IBM FakeKyiv backend model) and PennyLane default.qubit (statevector simulation)",
+      "headline_numbers": [
+        {
+          "quantity": "Quadratic weighted kappa difference, hybrid quantum head minus ResNet50 head",
+          "value": "+0.015",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Macro-AUROC difference, hybrid quantum head minus ResNet50 head",
+          "value": "-0.016",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Paired AUROC difference, variational fusion head minus classical head",
+          "value": "-0.0063 [-0.0132, +0.0006]",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Transpiled depth growth per pixel",
+          "value": "about 8.3",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Required depth at clinical resolutions relative to an executable depth of 10^4",
+          "value": "136 to 5,655 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Seeds in the multimodal fusion comparison",
+          "value": "20 paired seeds",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "amplitude encoding",
+      "variational quantum head",
+      "mammography",
+      "BI-RADS",
+      "matched classical baseline",
+      "transpiled depth",
+      "BreastMNIST"
+    ],
+    "builds_on": "The quantum convolutional network of Anthony et al. (ref. [12]), re-implemented at 57 parameters and compared with classical controls at a matched budget, including a 50-parameter pooled linear model that the original did not use."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.29422"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.08433"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.18155"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.11373"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.20658"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.24666"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1811.04968"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1148/dataset.smbc.2024"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

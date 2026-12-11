@@ -1,0 +1,444 @@
+{
+  "schema_version": 1,
+  "id": "2612.10090",
+  "version": 1,
+  "title": "Real-Time Controller-Decoder Demonstration for Early Logical Non-Clifford Circuits",
+  "authors": [
+    "Yaniv Kurman",
+    "Tom Dvir",
+    "Avishai Ziv",
+    "Ethan Baratz",
+    "Dean Poulos",
+    "Lorenzo Leandro",
+    "Yoav Romach",
+    "Yonatan Cohen"
+  ],
+  "abstract": "Executing non-Clifford logical circuits under quantum error correction requires real-time control logic and controller-decoder coordination. In particular, magic-state preparation relies on heralded protocols with real-time decision making, and non-Clifford logic requires decoding-dependent pulse modification. Here, we show how an integrated controller-decoder system orchestrates these operations within a unified execution framework. As a representative workload, we implement logical iterative quantum phase estimation on a distance-3 surface code, where each shot performs heralded abort-and-retry state preparation and decoding-dependent feed-forward, with gate parameters updated from decoded logical outcomes within the same execution flow. Although no physical qubits are used, the system executes the full control and decoding workload as it would with quantum hardware. Using a CPU-based MWPM decoder, we measure latencies below 3.2 us and 2.84 us for 90% and 75% of shots, respectively, at a physical error rate of 0.3%, including decoding, bidirectional communication, and feed-forward processing. To further reduce this latency, we implement a real-time decoder-selection between an embedded decoder in the controller's Pulse Processing Unit (PPU) and the CPU decoder. The embedded decoder is used when all ancillary qubits are measured in |0>, achieving a deterministic decoding latency of 236 ns and reducing the average decoding latency to 349 ns (558 ns) at physical error rates of 0.1% (0.3%). These results demonstrate a controller-decoder orchestration framework for non-Clifford logical circuits that is independent of the error-correcting code, decoder implementation, and qubit modality. Moreover, this qubitless setup enables systematic exploration of the scaling, performance, and architecture of the classical hardware required for fault-tolerant quantum computing.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-08",
+  "submitted": "2026-12-06T23:08:27Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 62521,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "error-correction",
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors build a controller and decoder system that runs logical non-Clifford circuits under error correction, with decoding done either on a CPU server or inside the controller. They run iterative phase estimation on a distance-3 surface code, using pre-generated measurement data in place of live qubits, with heralded state preparation and feed-forward of decoded outcomes. Closed-loop latencies are a few microseconds with the server decoder and a few hundred nanoseconds with the embedded decoder.",
+    "key_facts": {
+      "main_claim": "An integrated controller-decoder system executes a logical non-Clifford circuit in real time, with closed-loop feed-forward latency of a few microseconds using the server decoder and 236 ns using the embedded decoder.",
+      "method": "Logical iterative phase estimation is run on a controller with a pulse processing unit and a CPU MWPM decoding server, streaming pre-simulated measurement samples in place of a live processor.",
+      "platform_or_code": "Quantum Machines OPX1000 controller with NVIDIA GH200 decoding server; distance-3 rotated surface code",
+      "headline_numbers": [
+        {
+          "quantity": "closed-loop latency for 90% of shots",
+          "value": "below 3.2 μs",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "closed-loop latency for 75% of shots",
+          "value": "2.84 μs",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "deterministic decoding latency of the embedded decoder",
+          "value": "236 ns",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "average decoding latency with decoder selection at physical error rate 0.1%",
+          "value": "349 ns",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "average decoding latency with decoder selection at physical error rate 0.3%",
+          "value": "558 ns",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "code distance of the surface code",
+          "value": "3",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "controller-decoder orchestration",
+      "real-time decoding",
+      "decoding-dependent feed-forward",
+      "magic-state injection",
+      "iterative quantum phase estimation",
+      "MWPM decoder",
+      "lookup-table decoder",
+      "OPX1000"
+    ],
+    "builds_on": "Extends the controller-embedded decoder of Ref. [33] (550 ns feed-forward) by choosing in real time between an embedded decoder and a server decoder, applied to heralded non-Clifford logic."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2404.02280"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.24077"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2411.11822"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.01473"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9807006"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2302.12292"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2310.12106"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2303.03816"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.25213"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.04892"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.12841"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2001.11427"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.03073"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.14688"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.14169"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1803.03226"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10759-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2403.03272"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2406.17653"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.16929"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.27058"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-025-03090-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.32347"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.23165"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

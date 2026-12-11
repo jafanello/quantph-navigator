@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "id": "2612.06602",
+  "version": 1,
+  "title": "Exploiting Pauli Commutation Don't-Cares for Global Clifford+T Optimization",
+  "authors": [
+    "Hanyu Wang",
+    "Jason Cong"
+  ],
+  "abstract": "T-count optimization is a central problem in quantum compilation, both for reducing fault-tolerant execution costs and for understanding non-Clifford resource requirements of quantum computing. Many existing methods exploit phase-polynomial identities but restrict optimization to commuting blocks. Recent work on multiproduct commutation relations (MCR) exposes optimization opportunities across Clifford frames by allowing certain blocks to be reordered. To quantitatively study the optimality gap of existing tools for global T optimization (GTO), we construct TEKO, a set of T-optimization examples with known optima. To our surprise, all examined methods leave significant optimality gaps when optimization requires seeing opportunities across multiple blocks. Indeed, even MCR does not characterize general block commutation. To resolve this, we derive an exact criterion by identifying Pauli commutation don't-cares (PCDCs). With PCDCs, our GTO flow not only completely closes the optimality gap on the evaluated TEKO instances but also reduces T-count, rotation count, and space-time volume in practical applications like arithmetic and Hamiltonian simulation.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-07",
+  "submitted": "2026-12-03T22:41:17Z",
+  "license": null,
+  "comment": "7 pages, 10 figures, 1 table",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 35539,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:51+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture",
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors build TEKO, a benchmark of Clifford+T circuits whose T-count optimum is known by construction, and show that current optimizers leave large gaps on it. They then add a exact commutation test for whole blocks of Clifford-framed phase polynomials, based on Pauli commutation don't-cares, and use it in a global T-optimization flow. The flow closes the gaps on the benchmark and lowers T-count and lattice-surgery volume on arithmetic and Hamiltonian-simulation circuits.",
+    "key_facts": {
+      "main_claim": "Existing T-count optimizers leave substantial optimality gaps, and an exact block-commutation criterion based on Pauli commutation don't-cares enables a global optimization that reaches the certified optima on the TEKO benchmark.",
+      "method": "Known-optimum benchmark built by seed, hide and recover identity insertion; a swap test derived from Walsh-Hadamard coefficients of the blocks, combined with a hypergraph-guided block reordering and phase-polynomial resynthesis.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "Number of TEKO benchmark inputs closed to optimality",
+          "value": "72",
+          "section": "Comparison on TEKO"
+        },
+        {
+          "quantity": "Reduction in total T-count relative to the inputs",
+          "value": "52%",
+          "section": "Introduction"
+        },
+        {
+          "quantity": "Reduction in total lattice-surgery volume relative to the inputs",
+          "value": "39%",
+          "section": "Introduction"
+        },
+        {
+          "quantity": "Removal of remaining rotations after same-axis merging on multi-step Trotter circuits",
+          "value": "10%–35%",
+          "section": "Introduction"
+        },
+        {
+          "quantity": "Geometric mean optimality gap of FastTODD on TEKO",
+          "value": "30.1",
+          "section": "Limitations of existing optimizers"
+        },
+        {
+          "quantity": "Geometric mean optimality gap of MCRC on TEKO",
+          "value": "35.4",
+          "section": "Limitations of existing optimizers"
+        }
+      ]
+    },
+    "keywords": [
+      "T-count optimization",
+      "Clifford-framed phase polynomials",
+      "Pauli commutation don't-cares",
+      "block commutation",
+      "TEKO benchmark",
+      "lattice surgery volume"
+    ],
+    "builds_on": "Extends the multiproduct commutation relations and the MCR compiler of Mori et al., which swap only four-rotation patterns, with a complete swap criterion for arbitrary Clifford-framed blocks."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2310.05958"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1903.12456"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9807006"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2311.03805"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.13929"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.30747"
+      ],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "id": "2612.12997",
+  "version": 1,
+  "title": "Self-Consistent Sample-Based Quantum Diagonalization for Orbital-Optimized Electronic Structure",
+  "authors": [
+    "Fatemeh Ghasemi"
+  ],
+  "abstract": "Sample-based quantum diagonalization (SQD) provides a quantum-classical framework for reconstructing correlated electronic states through quantum sampling and classical subspace diagonalization. Leveraging the capabilities of SQD, we develop a self-consistent sample-based quantum diagonalization (SC-SQD) framework that integrates quantum sampling, electronic-state reconstruction, and molecular orbital optimization within an iterative procedure. At each macro-cycle, one- and two-particle reduced density matrices obtained from the reconstructed electronic states are employed to determine orbital rotations and update the active-space Hamiltonian. The electronic state is subsequently reconstructed within the updated molecular orbital basis. The method is investigated for N$_2$ at different internuclear distances using AS(10e,8o) on quantum hardware. Benchmarking against CASCI and DMRG reveals sub-millihartree energy deviations within the corresponding orbital bases. Energy reductions are achieved without systematic expansion of the reconstructed determinant subspace. Increasing the number of samples per batch further improves the agreement with classical reference energies. Analysis of natural orbital occupation numbers and molecular orbital overlaps reveals geometry-dependent changes in the electronic structure associated with self-consistent orbital optimization. These results reflect the potential of SQD as a foundation for developing advanced quantum-classical algorithms for obtaining orbital-optimized correlated electronic states on current quantum hardware.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-09",
+  "submitted": "2026-12-08T11:44:27Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 37765,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-algorithms",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors embed sample-based quantum diagonalization in an iterative loop in which reduced density matrices from the reconstructed state drive molecular orbital rotations, and the sampling circuit is rebuilt at every cycle. They run the method on an IBM Heron processor for N2 at four bond lengths in a ten-electron, eight-orbital active space. Self-consistent optimisation lowers the energy by 35 to 69 mHa relative to fixed-orbital SQD and keeps the mean deviation from CASCI and DMRG below 1 mHa.",
+    "key_facts": {
+      "main_claim": "Coupling SQD with orbital optimisation driven by the SQD reduced density matrices lowers the N2 ground-state energy by tens of mHa relative to fixed-orbital SQD, while the energies stay close to CASCI and DMRG references.",
+      "method": "Each macro-cycle samples a CCSD-initialised LUCJ circuit on hardware, reconstructs the state by SQD, forms one- and two-particle reduced density matrices, and applies a diagonal-Hessian-preconditioned orbital rotation, with CCSD amplitudes recomputed in the new orbital basis.",
+      "platform_or_code": "IBM Heron r3 processor ibm_aachen, with Qiskit, the Qiskit SQD add-on, ffsim and PySCF",
+      "headline_numbers": [
+        {
+          "quantity": "Energy reductions relative to fixed-orbital SQD at four bond lengths",
+          "value": "approximately 65, 69, 44, and 35 mHa",
+          "section": "3.1 Influence of the orbital-optimization step size on SC-SQD convergence"
+        },
+        {
+          "quantity": "Maximum deviation from CASCI at 1.10 Å with 500 samples per batch",
+          "value": "approximately 2.2×10^-3 mHa",
+          "section": "3.3 Benchmarking SC-SQD against classical reference methods"
+        },
+        {
+          "quantity": "Qubits used for the active-space Hamiltonian",
+          "value": "16 logical qubits",
+          "section": "2.2 Computational Details"
+        },
+        {
+          "quantity": "Quantum measurement shots per macro-cycle",
+          "value": "50,000",
+          "section": "2.2 Computational Details"
+        },
+        {
+          "quantity": "Maximum number of SC-SQD macro-cycles",
+          "value": "25",
+          "section": "2.2 Computational Details"
+        }
+      ]
+    },
+    "keywords": [
+      "sample-based quantum diagonalization",
+      "orbital optimization",
+      "LUCJ ansatz",
+      "reduced density matrices",
+      "natural orbital occupations",
+      "N2 AS(10e,8o)"
+    ],
+    "builds_on": "Conventional SQD and QSCI, which keep a fixed orbital basis; this work adds self-consistent orbital rotations and refreshes the CCSD-initialised sampling circuit at each macro-cycle."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.10002"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.05975"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.38701"
+      ],
+      "dois": []
+    }
+  ]
+}

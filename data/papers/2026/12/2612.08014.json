@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "id": "2612.08014",
+  "version": 1,
+  "title": "Fast Quantum-Circuit Superoptimization",
+  "authors": [
+    "Aws Albarghouthi"
+  ],
+  "abstract": "Optimizing quantum circuits is critical: circuits must fit within the resource limits of a quantum computer, and every unnecessary operation increases their cost and probability of failure. We present a simple optimization algorithm for quantum circuits that (1) is very fast, (2) scales to millions of operations, and (3) matches or outperforms the optimization quality of the best existing optimizers and superoptimizers. Our key insight is that we can compactly represent circuit equivalence classes as a map which associates a projective unitary with a smallest representative circuit implementing it. We give a sound algorithm for synthesizing such maps, which we call minimal unitary representative maps (MURMs). Armed with a MURM, our optimizer inspects every bounded subcircuit in a linear pass and replaces it with a minimal variant. Incremental computation and symbolic arithmetic make every replacement fast and sound. Our evaluation shows that our approach achieves significantly greater circuit reductions than leading optimizers, runs orders of magnitude faster, and scales to circuits with millions of operations. Source code: https://github.com/qqq-wisc/tzap",
+  "categories": [
+    "cs.PL",
+    "quant-ph"
+  ],
+  "primary_category": "cs.PL",
+  "is_cross_list": true,
+  "announced": "2026-12-08",
+  "submitted": "2026-09-15T14:40:18Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 139439,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The paper presents a quantum-circuit optimizer for Clifford+T circuits that precomputes a map from exact unitaries to minimal representative circuits and then makes a single linear pass over the input, replacing each bounded subcircuit with a smaller equivalent. On benchmark suites, including a 143,000-gate Hamiltonian simulation circuit, it removes more gates than the compared optimizers and runs orders of magnitude faster.",
+    "key_facts": {
+      "main_claim": "A linear-pass optimizer based on minimal unitary representative maps reduces gate counts more than leading traditional optimizers and superoptimizers while running orders of magnitude faster and scaling to circuits with millions of operations.",
+      "method": "A minimal unitary representative map is synthesized by enumerating Clifford+T circuits in order of size with exact symbolic arithmetic, then used to replace each bounded subcircuit in one incremental pass over the input circuit.",
+      "platform_or_code": "Clifford+T circuits; tzap optimizer",
+      "headline_numbers": [
+        {
+          "quantity": "circuit size of the Hamiltonian simulation benchmark",
+          "value": "143,000 gates",
+          "section": "1. Introduction"
+        },
+        {
+          "quantity": "gate reduction of the proposed optimizer on that circuit",
+          "value": "89%",
+          "section": "1. Introduction"
+        },
+        {
+          "quantity": "runtime of the proposed optimizer on that circuit",
+          "value": "0.34 s",
+          "section": "1. Introduction"
+        },
+        {
+          "quantity": "best gate reduction of a competing optimizer on that circuit",
+          "value": "43%",
+          "section": "1. Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "circuit superoptimization",
+      "minimal unitary representative map",
+      "Clifford+T",
+      "linear-scan optimization",
+      "gate count reduction",
+      "Lean formalization"
+    ],
+    "builds_on": "Extends search-based superoptimizers (Xu et al. 2022, 2023, 2025; Yang et al. 2026) by replacing their expensive rule-ordering search with a precomputed semantic map from unitaries to minimal circuits and a single linear pass."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2605.13929"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab9359"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3704873"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2013.2244643"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2014.2341953"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce65121.2025.00069"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/6r9l-lynr"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1168857.1168906"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3168821"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-662-46663-6%5f9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.simpa.2020.100051"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.34727/2024/isbn.978-3-85448-065-5%5f7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-79876-5%5f37"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-06-04-279"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.87.032332"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/143095.143146"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3434318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.93.032318"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4204/eptcs.318.14"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.022406"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic13.7-8-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3649831"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3694906.3743325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.273.5278.1073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/36177.36194"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-018-0072-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3729301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1216396.1216399"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic16.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1711.04422"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2005.855930"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2003.811448"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.1994.365700"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab8e92"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.69.032315"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3591254"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3669940.3707240"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3519939.3523433"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3808254"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce53715.2022.00068"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3808255"
+      ]
+    }
+  ]
+}

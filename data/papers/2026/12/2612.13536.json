@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "id": "2612.13536",
+  "version": 1,
+  "title": "A Streaming Architecture for Quantum Error Syndrome Compression at 4 Kelvin",
+  "authors": [
+    "Panagiotis Papanikolaou",
+    "Ryan Hou",
+    "Jennifer Volk",
+    "George Tzimpragos"
+  ],
+  "abstract": "Scaling quantum computers with more qubits increases the data volume transferred through cables between the millikelvin (mK) and room-temperature (300 K) domains. Advances in cryogenic qubit control aim to nearly eliminate 300 K-to-mK (downstream) communication, leaving mK-to-300 K (upstream) communication as a bandwidth bottleneck (periodic qubit measurement and data transfer for decoding are still needed). One potential solution, assuming digital qubit readout, is an intermediate processing stage at 4 K using digital superconducting electronics, to bring all or part of the error decoding closer to the measurement target. However, resource and thermal constraints at 4 K limit the amount of processing possible, which degrades decoding accuracy. We propose IcePack, a streaming superconducting architecture for lossless quantum error syndrome compression. IcePack reduces the number of syndrome indices transmitted through spatial and temporal clustering, encodes the remaining indices more efficiently than traditional binary schemes, and microarchitecturally exploits superconducting delay elements and deep pipelines to satisfy stringent integration and thermal constraints. Our results demonstrate a 300x reduction in upstream data volume over digital readout without compression and 2.4-4x over emerging compression techniques. This contributes to a Pareto improvement, cutting per-qubit upstream thermal load by 11x and latency by 10x, all while being compatible with existing decoders and available superconductor electronics processes. Prototypes of the key system components were fabricated and experimentally validated.",
+  "categories": [
+    "cs.ET",
+    "quant-ph"
+  ],
+  "primary_category": "cs.ET",
+  "is_cross_list": true,
+  "announced": "2026-12-09",
+  "submitted": "2026-12-08T17:15:34Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": "10.1109/ISCA66397.2026.00071",
+  "source": "fulltext",
+  "fulltext_chars": 73455,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "error-correction",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors propose IcePack, a superconducting architecture that runs at 4 K and compresses surface-code error syndromes before they are sent to the room-temperature decoder. It combines spatial and temporal clustering of syndromes with Rice-Golomb encoding, so the transmitted data shrinks while the original syndromes can be recovered exactly. Key circuit components were fabricated and tested, and the compression is compared with prior sparse-representation schemes.",
+    "key_facts": {
+      "main_claim": "IcePack reduces upstream syndrome data 300x relative to uncompressed digital readout, losslessly, and cuts per-qubit upstream thermal load 11x.",
+      "method": "Spatial clustering of syndromes into pattern opcodes, temporal prediction of measurement errors and Rice-Golomb coding, implemented in streaming single-flux-quantum logic with passive-transmission-line memory.",
+      "platform_or_code": "Surface codes with superconducting single-flux-quantum digital electronics at 4 K",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in upstream data volume over digital readout without compression",
+          "value": "300x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in upstream data volume relative to emerging compression techniques",
+          "value": "2.4-4x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in per-qubit upstream thermal load",
+          "value": "11x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in latency",
+          "value": "10x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "delay-line storage tested operating speed",
+          "value": "33 GHz",
+          "section": "VI-B Hardware Resource & Thermal Load"
+        },
+        {
+          "quantity": "Josephson junctions per ancilla qubit",
+          "value": "3-14",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "syndrome compression",
+      "delay-line memory",
+      "Rice-Golomb encoding",
+      "single flux quantum",
+      "measurement error prediction",
+      "4 K cryogenic decoding"
+    ],
+    "builds_on": "Extends the sparse-representation syndrome compression of AFS (reference [11]), which removes only zero syndromes, by also compressing nonzero syndromes through spatial and temporal clustering and by giving a superconducting implementation."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1666-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.04944"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3470496.3527417"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2410.05202"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3519939.3523438"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2001.11427"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.15917"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/isca45697.2020.00053"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06096-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "comp-gas/9509001"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3723153"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3575693.3575733"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.07737"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.19.034050"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/dac18074.2021.9586326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2411.03052"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-023-43205-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.03094"
+      ],
+      "dois": []
+    }
+  ]
+}

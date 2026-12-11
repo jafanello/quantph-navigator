@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "id": "2612.07437",
+  "version": 1,
+  "title": "End-to-End Machine Learning Method of Optimizing Quantum Circuit using ZX-Calculus",
+  "authors": [
+    "Xue Chen",
+    "Tao Zhang",
+    "Yadong Wu",
+    "Xiaodi Li",
+    "Linghui Chen"
+  ],
+  "abstract": "Quantum circuit optimization is essential for practical implementation of quantum algorithms on physical platforms and ZX-calculus offers a flexible language for circuit simplification through rewriting the diagram sequentially. However, circuit extraction from an arbitrary diagram remains a major obstacle to applying ZX-calculus to circuit optimization. To address this bottleneck, we trained an agent called extractor to extract quantum circuits from ZX-diagrams. By integrating it into the training process of another agent (optimizer), we realize an end-to-end machine learning workflow in the sense that the whole rewriting process is controlled by models without heuristic strategies designed by human. Moreover, we introduce a tunable normalized objective that further enables policies with different priorities among T, two-qubit, and total-gate reduction. Numerical experiments show that the learned optimizer outperforms classical algorithms in PyZX library in mean two-qubit and total-gate reduction on Clifford circuits, while on Clifford+T circuits it maintains competitive T reduction while substantially improving two-qubit and total-gate reduction behavior.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-07",
+  "submitted": "2026-12-04T13:13:29Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 35735,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:51+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "compilation-architecture",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors train two reinforcement-learning agents that rewrite ZX-diagrams: one learns to extract a circuit from a diagram, and the other learns which rewrites to apply, with the extractor's output used as the training reward. Training combines supervised pretraining on PyZX reduction traces with PPO fine-tuning. On random Clifford and Clifford+T circuits, the learned optimizer reduces two-qubit and total gate counts more than PyZX on average, at the cost of fewer T-gate reductions.",
+    "key_facts": {
+      "main_claim": "A learned optimizer trained jointly with a learned circuit extractor reduces two-qubit and total gate counts more than the PyZX reference on average, while giving up some T-gate reduction on Clifford+T circuits.",
+      "method": "Two reinforcement-learning agents act on ZX-diagrams, trained with PPO after supervised pretraining on PyZX trajectories, and combined with a multi-objective reward.",
+      "platform_or_code": "PyZX ZX-calculus framework (random circuit banks, no specific hardware)",
+      "headline_numbers": [
+        {
+          "quantity": "mean two-qubit gate reduction, Clifford circuits (ours / PyZX)",
+          "value": "6.90 / 5.31",
+          "section": "III.2.1"
+        },
+        {
+          "quantity": "mean total gate reduction, Clifford circuits (ours / PyZX)",
+          "value": "8.76 / 6.81",
+          "section": "III.2.1"
+        },
+        {
+          "quantity": "extraction completion rate of the trained extractor",
+          "value": "above 95%",
+          "section": "III.1"
+        },
+        {
+          "quantity": "two-qubit reduction improvement over PyZX under Obj. 3",
+          "value": "59.99",
+          "section": "III.2.2"
+        },
+        {
+          "quantity": "total-gate reduction improvement over PyZX under Obj. 3",
+          "value": "30.57",
+          "section": "III.2.2"
+        },
+        {
+          "quantity": "T reductions sacrificed relative to PyZX under Obj. 3",
+          "value": "4.68",
+          "section": "III.2.2"
+        }
+      ]
+    },
+    "keywords": [
+      "ZX-calculus",
+      "circuit extraction",
+      "reinforcement learning",
+      "PPO",
+      "graph neural network",
+      "T-count",
+      "PyZX"
+    ],
+    "builds_on": "The PyZX full_reduce optimizer and extract_circuit routine, and earlier ZX-calculus learning approaches that either post-process diagrams or restrict rewrite rules to keep them extractable; here the extractor is learned and trained jointly with the optimizer."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2013.2244643"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-03-25-421"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.3457"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.052329"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-022-00583-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-16-580"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2507.14434"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.icalp.2022.119"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-06-04-279"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-642-14162-1%5f24"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06481-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.20663"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2103.07585"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-04-30-135"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1705.11151"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4204/eptcs.318.14"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.022406"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1070/rm1997v052n06abeh002155"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.14.041050"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2307.10120"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/h4wk-v31j"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2007.911334"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2504.03429"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2103.16089"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/dac56929.2023.10248002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-05-28-1758"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42256-025-01001-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4204/eptcs.394.3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-1-4419-6094-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2012.13966"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1812.09114"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3519939.3523433"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2407.00736"
+      ],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "id": "2612.11867",
+  "version": 1,
+  "title": "Benchmarking Quantum Models for Climate Modeling and Earth Observation: Capacity, Generalization, and Potential Quantum Advantage",
+  "authors": [
+    "Soronzonbold Otgonbaatar"
+  ],
+  "abstract": "Quantum machine learning (QML) and quantum algorithms are studied for the classification of Earth observation images and for weather and climate models. However, most studies test a QML model on data from the same source as its training data, often without a classical counterpart on the same inputs. Hence, it is unclear whether the reported accuracy carries over to unseen data and whether it stems from the quantum model or its inputs. We implement quantum, quantum-inspired, and conventional models from the peer-reviewed literature. We train 14 models on EuroSAT and test them on a Sentinel-2 scene of Berlin outside the training set, and 13 classifiers on parts of three hyperspectral scenes (Indian Pines, Pavia University, Salinas), tested on held-out blocks. We also train a quantum circuit and conventional models to supply the effect of unresolved variables in the two-scale Lorenz-96 system at one forcing, and run the system at five forcings. Frontier large language models, Claude Fable 5.2 and OpenAI Codex, generated and refined the benchmark code and ran the experiments from the articles we provided. We found that (1) the accuracy on held-out blocks of Pavia University is on average 17 points below that beside the training pixels; (2) the best quantum models are as accurate as the classical model on the same inputs, whereas the entangling kernel is behind; (3) the input features contribute more than the model family; (4) a model with a higher effective dimension is not more accurate; and (5) in the climate model, the quantum circuit is as accurate as a neural network of the same size in its training climate, whereas outside it the circuit loses more accuracy unless its rotation angles are bounded. Hence, the quantum methods work well on these tasks, at the level of their classical counterparts and surprisingly better in some instances. Code: https://github.com/sozoluffy/QC4SI",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-09",
+  "submitted": "2026-11-29T15:35:49Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 204741,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-machine-learning",
+        "classical-simulation"
+      ],
+      "application_area": [
+        "machine-learning",
+        "differential-equations"
+      ],
+      "impact_field": [
+        "climate-environment"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors implement 14 quantum, quantum-inspired and classical classifiers for Earth observation images and 6 closures for a two-scale Lorenz-96 climate model, all simulated on a classical computer. They test each model on unseen ground, such as a held-out block of a hyperspectral scene or a Berlin satellite scene, next to a classical counterpart given the same inputs. The quantum models match their classical counterparts, while the choice of input features matters more than the model family.",
+    "key_facts": {
+      "main_claim": "On the same inputs, the best quantum models are as accurate as their classical counterparts, and accuracy on unseen ground is about 17 points lower than beside the training pixels.",
+      "method": "Quantum, quantum-inspired and classical models were trained on EuroSAT and three hyperspectral scenes and tested on held-out blocks and an unseen Sentinel-2 scene, with simulated circuits and simulated annealing in place of a quantum annealer.",
+      "platform_or_code": "none; gate-based circuits simulated on a conventional computer",
+      "headline_numbers": [
+        {
+          "quantity": "accuracy drop on held-out blocks of Pavia University relative to pixels beside the training data",
+          "value": "17 points",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "accuracy gap of the entangling quantum kernel behind the RBF kernel",
+          "value": "2.3 to 5.0 points",
+          "section": "Main conclusion and findings"
+        },
+        {
+          "quantity": "accuracy of a quantum kernel with one qubit per input on the standard sets of Indian Pines",
+          "value": "96.5%",
+          "section": "Main conclusion and findings"
+        },
+        {
+          "quantity": "held-out block accuracy of the quantum kernel without entanglement on Pavia University",
+          "value": "68.5%",
+          "section": "Main conclusion and findings"
+        },
+        {
+          "quantity": "accuracy loss of the projected quantum kernel with 10,000 shots per expectation value",
+          "value": "approximately 7 points",
+          "section": "Main conclusion and findings"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum kernel",
+      "projected quantum kernel",
+      "held-out blocks",
+      "Lorenz-96 closure",
+      "effective dimension",
+      "EuroSAT"
+    ],
+    "builds_on": "Extends the QML benchmarks of the article [20] and the kernel benchmarks of the article [23] by testing models on unseen ground beside classical counterparts, and the cloud-cover circuit of the article [17] by running the circuit inside the climate model rather than only scoring it outside."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0980-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/igarss47720.2021.9554802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/igarss39084.2020.9323065"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/lgrs.2021.3108014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jstars.2021.3134785"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-10-09-340"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jstars.2023.3316306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/igarss39084.2020.9323544"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jstars.2021.3095377"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/igarss52108.2023.10282577"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/igarss47720.2021.9553133"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2023.3338970"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/mgrs.2026.3676829"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/mgrs.2025.3596291"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1175/bams-d-22-0031.1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/eds.2025.10010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/3049-4753/ae4981"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tgrs.2016.2616489"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/lgrs.2017.2747222"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2403.07059"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-22539-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.107.062417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-025-00273-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.24425/bpasts.2025.154279"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jstars.2026.3727251"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/22m1514246"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jstars.2019.2918242"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-021-00084-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511617652.004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rsta.2011.0479"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/lgrs.2019.2918719"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tgrs.2021.3130716"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5194/gmd-13-2185-2020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1029/2019ms001896"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jstars.2023.3304122"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-02-06-226"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.8.024030"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.13005"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2019.107006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/electronics10202482"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0811.0416"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1371/journal.pone.0172505"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1605.05775"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1509.06569"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1802.06002"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-020-00012-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2101.11020"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-49287-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.91.147902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/jcss.1997.1504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.032430"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-23103-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/iccv.1998.710815"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2403.15356"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1609/aaai.v30i1.10306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.150502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2026805118"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5194/npg-31-237-2024"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-021-00181-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.033176"
+      ]
+    }
+  ]
+}

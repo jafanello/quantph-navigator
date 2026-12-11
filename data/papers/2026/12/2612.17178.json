@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "id": "2612.17178",
+  "version": 1,
+  "title": "Joint Optimization of Shallow Clifford Measurements for Molecular Energy Estimation",
+  "authors": [
+    "Luyu Lu",
+    "Wen-Yuan Liu",
+    "Huangjun Zhu"
+  ],
+  "abstract": "Estimating molecular energies on quantum computers requires coordinating circuit selection with shot allocation. From a state-independent confidence bound, we derive marginal gains that guide both tasks and concentrate shots on a compact circuit library. Optimal continuous shot fractions are independent of the total budget and can be rounded once to construct a repeatable batch. At depth two and beyond, sequential gate fixing can obscure interlayer dependencies induced by overlapping light cones and favor identity gates in the deepest two-qubit layer. We instead optimize a smooth product ensemble of Clifford circuits jointly across layers using exact tensor-network gradients. Conditional projection then yields a deterministic circuit without decreasing the expected score. Across seven molecules with $8$--$20$ qubits, our method reduces the estimated shot count for chemical accuracy relative to product-basis ShadowGrouping by a median of $55\\%$ at depth two and $64\\%$ at depth three (up to a factor of $8.1$), while cutting the number of distinct circuits on HCl by over two orders of magnitude.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T17:41:36Z",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 157347,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "control-characterisation",
+        "quantum-simulation"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors choose which shallow Clifford measurement circuits to run on a quantum computer and how many shots to assign to each, for estimating molecular energies. They optimise a smooth ensemble of circuits jointly across all layers using exact tensor-network gradients, then fix it into one deterministic circuit. In simulations on seven molecules with 8 to 20 qubits, the resulting batch needs substantially fewer shots than product-basis ShadowGrouping at matched depth.",
+    "key_facts": {
+      "main_claim": "Joint optimisation of shallow Clifford circuits and shot allocation, guided by a state-independent confidence bound, reduces the shot count for chemical accuracy relative to product-basis ShadowGrouping and compresses the number of distinct circuits.",
+      "method": "Marginal gains from a state-independent confidence bound guide circuit selection and shot reallocation, and a product ensemble of Clifford circuits is optimised with exact tensor-network gradients before conditional projection to a deterministic circuit.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "number of molecules and qubit range of the benchmarks",
+          "value": "seven molecules with 8–20 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "median reduction in estimated shot count for chemical accuracy at depth two",
+          "value": "55%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "median reduction in estimated shot count for chemical accuracy at depth three",
+          "value": "64%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "maximum shot reduction factor relative to ShadowGrouping",
+          "value": "up to a factor of 8.1",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in distinct circuits on HCl",
+          "value": "over two orders of magnitude",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "shot allocation",
+      "shallow Clifford circuits",
+      "brickwall layout",
+      "conditional projection",
+      "majorization-minimization",
+      "ShadowGrouping",
+      "molecular energy estimation"
+    ],
+    "builds_on": "The ShadowGrouping method of Ref. [19] and the derandomized shallow shadows of Ref. [21]; here circuit choice and shot allocation are optimised jointly and the entangling gates of all layers are optimised together, not fixed one gate at a time."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23879"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.042303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-00341-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5141458"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-022-04343-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-01-13-896"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.0c00008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-01-20-385"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-023-00683-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.023027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.230403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-57349-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-06-01-1026"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.020602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-04-07-1694"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00901-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-54859-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.030503"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2412.18973"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.11980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2305.02439"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.14986"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.11396"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-03-21-1293"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.042308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030348"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/adc14f"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.090801"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/14789940801912366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.110504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-023-04844-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.010336"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abn7293"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.041036"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1198/0003130042836"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/01621459.1963.10500830"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/opre.1050.0234"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0406168"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2020.3035814"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.042443"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.030801"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.46298/dmtcs.387"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2105.12207"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-01-26-906"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.20029"
+      ],
+      "dois": []
+    }
+  ]
+}

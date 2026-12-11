@@ -1,0 +1,441 @@
+{
+  "schema_version": 1,
+  "id": "2612.15807",
+  "version": 1,
+  "title": "Performant Generative AI with Quantum Priors",
+  "authors": [
+    "Ian Lu",
+    "J. Quetzalcóatl Toledo-Marín",
+    "Vladimir Vargas-Calderón",
+    "Anahita Mansouri Bigvand",
+    "Jack Raymond",
+    "Mahdieh Malekian",
+    "Pau Farré",
+    "Steve Sidhu",
+    "Geoffrey Fox",
+    "Karsten Kreis",
+    "Rishit Sheth",
+    "Firas Hamze",
+    "Kevin Chern",
+    "Mohammad Amin"
+  ],
+  "abstract": "Quantum systems can represent complex, multimodal probability distributions, making them promising candidates for use as priors in generative models. Among current quantum computing platforms, quantum annealing processors are particularly attractive for their large scale and demonstrated access to spin-glass distributions that are hard to reproduce classically. Here we use these distributions as a generative resource within an image autoencoder and demonstrate competitive performance. The priors are prepared over a wide range of annealing times on a 4096-qubit subgraph of an Advantage2 quantum annealer. Incorporating such a large-scale, non-Boltzmann prior into an advanced generative framework required several technical innovations, including Hamiltonian-informed bridges, distribution matching across mixed continuous and discrete spaces, and a projected discriminator. Our model achieves considerably lower Fr\\'echet Inception Distance (FID) than a Bernoulli-prior baseline and is competitive with the state-of-the-art across multiple image datasets. For the studied priors, performance is best at annealing times where coherent evolution dominates the generation of critical correlations, so the quantum prior behaves more like a Born machine than a Boltzmann machine. To explain this, we introduce the correlation capacity, a spectral measure of the structure and effective dimensionality of the correlations available for encoding information, and show that it captures the observed behavior of FID vs annealing time.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.dis-nn",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-09T21:26:43Z",
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "comment": "25 pages, 12 figures, including supplementary material",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 91300,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-machine-learning",
+        "hardware-superconducting",
+        "many-body-physics"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "computing-ai"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors use samples from a quantum annealer, programmed with a spin-glass problem on a 4096-qubit subgraph, as the latent prior of an image autoencoder. Because annealed quantum samples have no closed-form probability, the prior is matched by maximum mean discrepancy in two representations, with a learned Hamiltonian-informed map and an image-space discriminator. The generated images reach lower FID than a Bernoulli prior and are competitive with other one-step generative models.",
+    "key_facts": {
+      "main_claim": "Samples from fast-annealed quantum spin-glass distributions can serve as a generative prior, giving lower FID than a Bernoulli-prior baseline and competitive results against state-of-the-art models on several image datasets.",
+      "method": "Annealing samples from a 4096-qubit subgraph are used as the prior of a binary autoencoder, trained with MMD prior matching, Hamiltonian-informed bridges and a projected discriminator.",
+      "platform_or_code": "Advantage2 superconducting quantum annealer, 4096-qubit subgraph",
+      "headline_numbers": [
+        {
+          "quantity": "qubits in the programmed subgraph",
+          "value": "4096",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "couplers in the programmed subgraph",
+          "value": "35,501",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "anneal times used for the priors",
+          "value": "5 ns to 200 µs",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "best FID, Bedrooms 64x64, one-step model",
+          "value": "3.25",
+          "section": "IV Results"
+        },
+        {
+          "quantity": "best FID, CelebA 64x64, one-step model",
+          "value": "2.49",
+          "section": "IV Results"
+        },
+        {
+          "quantity": "best FID, FFHQ 256x256, one-step model",
+          "value": "6.77",
+          "section": "IV Results"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum annealing prior",
+      "Hamiltonian-informed bridge",
+      "maximum mean discrepancy",
+      "projected discriminator",
+      "correlation capacity",
+      "Kibble-Zurek dynamics",
+      "Fréchet Inception Distance"
+    ],
+    "builds_on": "Earlier quantum priors for generative models, which were small or treated annealers as Boltzmann samplers; this work uses fast-annealed, non-Boltzmann distributions at 4096 qubits and extends the binary autoencoder of reference [58]."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/14/12/123016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/m9jd-z9my"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.052323"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1666-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-025-00297-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2212.00362"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.52202/085713-1121"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms3067"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2406.02668"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.15534"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511755347"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.24033/asens.1013",
+        "10.24033/asens.1013/"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-023-32703-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/9bc4-ddkc"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s12293-025-00463-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.19394"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jcim.3c00562"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1812.04948"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.00919"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.ado6285"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-05867-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-20901-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-022-01741-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1312.6114"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-73013-9%5f19"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-05239-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1802.05957"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07998-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.03796"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/electronics14234626"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00902-0"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2111.01007"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2106.06819"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41587-024-02526-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/aba220"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2304.04820"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2303.07909"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.image.2022.116891"
+      ]
+    }
+  ]
+}

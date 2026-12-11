@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "id": "2612.13573",
+  "version": 1,
+  "title": "Benchmarking of QUBO Solvers Across Heterogeneous Computing Substrates: Event-based, Classical, and Quantum",
+  "authors": [
+    "Krishna Kant Singh",
+    "Jannik Luboeinski",
+    "Ashwin Kumar Karnad",
+    "Carlos D. Gonzalez Calaza",
+    "Kristel Michielsen",
+    "Guido Trensch",
+    "Sandra Diaz-Pier"
+  ],
+  "abstract": "Quadratic Unconstrained Binary Optimization (QUBO) can be used to describe a wide range of optimization problems. Quantum annealers are suitable for solving QUBO-formulated problems, however, recent studies have demonstrated that neuromorphic hardware and SNNs have a strong potential for solving QUBO problems as well. Nevertheless, direct and systematic comparison of QUBO solvers across conventional high-performance computing (HPC), neuromorphic computing, and quantum computing paradigms remains an open challenge. In this work, we present a framework that enables to investigate the performance of QUBO solvers across such computing substrates. As an example, we consider the quality of solution for the maximum cut problem across an SNN-based solver running on a conventional HPC cluster using the NEST simulator, a similar solver running on the event-based SpiNNaker2 platform, and quantum annealing on D-Wave Advantage and Advantage2 systems. Our framework consists of six selected datasets that enable to consistently compare the different computing substrates across different graph types of varied size and density. Furthermore, it comprises a multi-site execution workflow that connects to the hardware-specific platform interfaces, using an Apptainer-based software environment for consistent experiment execution. In first results on the selected solvers and hardware platforms, we observe that for large dense graphs, SNN-based solvers may be better suited, while quantum annealers can yield better solutions on smaller sparse graphs. However, for very large dense graphs, the need to use the restricted SRAM resources of the SpiNNaker2 hardware still imposes a limit. In summary, this study provides a common benchmarking methodology for evaluating QUBO solvers across different computing systems. Thereby, it enables to identify and investigate trade-offs between different performance parameters.",
+  "categories": [
+    "quant-ph",
+    "cs.NE",
+    "cs.PF"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-09",
+  "submitted": "2026-12-08T17:39:31Z",
+  "license": null,
+  "comment": "9 pages, 3 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 40807,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-algorithms",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors build a benchmarking framework that compares solvers for QUBO (MaxCut) problems across an spiking neural network solver on HPC, the same solver on SpiNNaker2 neuromorphic hardware, and D-Wave quantum annealers. The framework combines a suite of about 2,200 graphs of varied size and density with a multi-site execution workflow in a shared container environment. Results show that quantum annealers do best on small sparse graphs, while the neuromorphic solver is better on large dense graphs, and that the SpiNNaker2 port has memory limits for very dense graphs.",
+    "key_facts": {
+      "main_claim": "No single QUBO solver platform performs best across all graph types: D-Wave annealers lead on sparse graphs while the spiking solvers lead on dense graphs.",
+      "method": "Solution quality of a stochastic LIF neural-sampling MaxCut solver on NEST/HPC and SpiNNaker2 is compared with D-Wave Advantage and Advantage2 annealing, using a new suite of 2,202 weighted graph instances and paired statistical tests.",
+      "platform_or_code": "SpiNNaker2 neuromorphic hardware, NEST simulator, D-Wave Advantage and Advantage2 quantum annealers, Apptainer containers",
+      "headline_numbers": [
+        {
+          "quantity": "number of weighted graph instances in the benchmark suite",
+          "value": "2,202",
+          "section": "II-G Benchmark suite"
+        },
+        {
+          "quantity": "active qubits on Advantage2 system",
+          "value": "4,500-4,506",
+          "section": "II-E Implementation on D-Wave Advantage quantum annealer"
+        },
+        {
+          "quantity": "mean solution quality of QPU on ER degree graphs",
+          "value": "95.9 %",
+          "section": "III Results, RQ1"
+        },
+        {
+          "quantity": "mean solution quality of SNL solvers on ER degree and complete WMC graphs",
+          "value": "above 99.4 %",
+          "section": "III Results, RQ1"
+        },
+        {
+          "quantity": "largest G-set graph size solved on SpiNNaker2",
+          "value": "10,000 vertices",
+          "section": "III Results, RQ4"
+        }
+      ]
+    },
+    "keywords": [
+      "QUBO",
+      "MaxCut",
+      "spiking neural network",
+      "neural sampling",
+      "SpiNNaker2",
+      "D-Wave annealer",
+      "benchmark suite",
+      "Apptainer"
+    ],
+    "builds_on": "Extends the stochastic LIF spiking QUBO solvers of Theilman et al. [8] by porting the same neural-sampling model from NEST to SpiNNaker2 and comparing it with quantum annealers in one common benchmark, rather than on a single substrate."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-58231-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2210.02588"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-56739-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2502.06471"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s1052623497328987"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.18268837"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fnins.2013.00272"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

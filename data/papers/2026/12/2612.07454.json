@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "id": "2612.07454",
+  "version": 1,
+  "title": "Hardware-Aware Scheduling and Resource Estimates with qLDPC Codes on Neutral-Atom Arrays",
+  "authors": [
+    "Diane Zink",
+    "Louis Vignoli"
+  ],
+  "abstract": "Resource estimation provides key guidance for the design of efficient fault-tolerant quantum computers. In particular, quantum attack on ECC-256 is a cryptographically-relevant widespread benchmark. Quantum low-density parity-check (qLDPC) codes allow for spatially efficient computing architectures capable of such an application. We investigate how to implement a qLDPC-based architecture through physical operations on a reconfigurable neutral-atom array. To this end, we build a pipeline that compiles logical circuits into Pauli-product measurements and derives the atom configurations needed for syndrome extraction. For a low-qubit ECC-256 algorithm ($1200$ logical qubits, $9\\times10^7$ Toffoli gates) in a $[[510,16,24]]$ GB code architecture, after some space-time tradeoffs made possible by an explicit breakdown, we report an implementation cost of $180$ days and $101{,}900$ physical qubits that we compare against existing literature. Atom movement dominates the runtime, with a syndrome-extraction round of $11.7$~ms. Promising perspectives of neutral atom technology combined with recent progress in quantum error correction and quantum algorithms make these figures conservative estimates of future fault-tolerant quantum processors capabilities.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-07",
+  "submitted": "2026-12-04T13:23:50Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 80230,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:51+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "resource-estimation",
+        "compilation-architecture",
+        "error-correction"
+      ],
+      "application_area": [
+        "cryptanalysis"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors build a compilation pipeline that turns logical circuits into Pauli-product measurements, then into successive atom configurations on a reconfigurable neutral-atom array for qLDPC codes. They apply it to a low-qubit elliptic-curve attack on 256-bit keys in a generalized-bicycle code, with atom transport timing computed from the configurations. Atom movement dominates the runtime, and the authors present their figures as conservative estimates, while the body reports a longer runtime than the abstract.",
+    "key_facts": {
+      "main_claim": "On the [[510,16,24]] generalized-bicycle code, the ECC-256 computation is estimated at 180 days and 101,900 physical qubits, with atom movement dominating the runtime.",
+      "method": "A pipeline compiles logical circuits into Pauli-product measurements, builds their Tanner graphs, edge-colours them into CNOT moments and derives the atom transport times between configurations, then scales compiled circuit units to the full computation.",
+      "platform_or_code": "Reconfigurable neutral-atom arrays; [[510,16,24]] generalized-bicycle qLDPC code",
+      "headline_numbers": [
+        {
+          "quantity": "logical qubits in the ECC-256 algorithm",
+          "value": "1200",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Toffoli gates in the ECC-256 algorithm",
+          "value": "9×10^7",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "implementation cost",
+          "value": "180 days",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "physical qubits",
+          "value": "101,900",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "syndrome-extraction round duration",
+          "value": "11.7 ms",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "total runtime for the full ECC-256 algorithm",
+          "value": "51.84 years",
+          "section": "III.4"
+        }
+      ]
+    },
+    "keywords": [
+      "qLDPC codes",
+      "generalized-bicycle code",
+      "neutral-atom arrays",
+      "Pauli-product measurements",
+      "atom transport",
+      "unary iteration lookup"
+    ],
+    "builds_on": "Extends the Pinnacle architecture of Ref. [27] and the neutral-atom ECC-256 estimate of Cain et al. [10] by computing the syndrome-extraction round duration from atom configurations instead of assuming it."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/j3xf-bw18"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-29977-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.11723"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.28795"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04592-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.6.021043"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.tcs.2008.12.046"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.28627"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2407.18393"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/fms.2016.23"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-04-15-433"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-06-18-74"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.15917"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.05625"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-03-05-128"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.12.021028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09641-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.06749"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2021.3119384"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.02235"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3779066"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2511.15989"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.11457"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3695053.3731039"
+      ]
+    }
+  ]
+}

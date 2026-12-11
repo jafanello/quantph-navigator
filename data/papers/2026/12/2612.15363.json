@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "id": "2612.15363",
+  "version": 1,
+  "title": "Quantum Simulation of Wave Propagation in Heterogeneous Media: Logarithmic Gate Counts per Time-step on General Hardware Topology",
+  "authors": [
+    "Ahmed Shokry",
+    "Hsuan-Cheng Wu",
+    "Abhishek Shringi",
+    "Xiantao Li",
+    "Mahmut Taylan Kandemir"
+  ],
+  "abstract": "Solving partial differential equations is a leading scientific application envisioned for quantum computing. For problems modeled by wave equations, waves often propagate in heterogeneous media, where variations in wave speed prevents the quantum Fourier transform from diagonalizing the wave operator. A finite-difference discretization gives a sparse Hamiltonian in the position basis, but its expansion in Pauli strings is usually not sparse. We construct circuits for the variable-speed wave equation on uniform grids by exploiting the finite-difference stencil directly. A controlled shift brings the two amplitudes coupled across each grid edge to the same spatial address, so a single position-dependent rotation implements the entire weighted-shift factor. This identity is exact for arbitrary edge weights. For a varying speed in $C^2$, we compile the rotation using a piecewise-linear approximation on $K$ intervals. At fixed $K$, one Strang time step on a one-dimensional grid of $N$ points uses $O(\\log N)$ two-qubit gates and has $O(\\log N)$ depth, including routing with only nearest-neighbor interactions on a line. The same $O(\\log N)$ gate count and depth hold, up to a constant factor, on any hardware topology that contains a path of $2\\log (N)$ qubits, a minimal topology requirement. We prove that the displacement error due to the coefficient interpolation grows at most linearly in time and is $O(K^{-2})$, independently of the grid resolution. Results from simulation and from transpilation to the native gates and topologies of the IBM Miami, IBM Torino, and IBM Brisbane confirm that the proposed algorithm has $O(\\log N)$ depth per time-step on every machine tested. Finally, we extend the construction to higher-dimensional grids.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-10",
+  "submitted": "2026-12-09T17:44:27Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 108068,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:54+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-simulation",
+        "quantum-algorithms",
+        "compilation-architecture"
+      ],
+      "application_area": [
+        "differential-equations"
+      ],
+      "impact_field": [
+        "navigation-sensing"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The paper gives explicit quantum circuits for a Strang time step of the wave equation in a heterogeneous medium. A controlled shift aligns the coupled amplitudes, so one piecewise-linear coefficient rotation can encode the varying wave speed. The circuits use O(log N) two-qubit gates per time step for fixed K segments, and the authors confirm the gate counts by transpiling to IBM processor topologies.",
+    "key_facts": {
+      "main_claim": "For a fixed number of wave-speed segments, one Strang time step of the variable-speed wave equation on a 1D grid of N points uses O(log N) two-qubit gates and depth, including nearest-neighbour routing.",
+      "method": "A finite-difference Hamiltonian is split by Strang splitting, and the shift is conjugated by a controlled increment so that a single line-segment coefficient rotation implements the weighted-shift factor.",
+      "platform_or_code": "Qiskit circuits, transpiled to IBM Miami, IBM Torino and IBM Brisbane topologies",
+      "headline_numbers": [
+        {
+          "quantity": "CNOT gates per time step, n=12, K=4 (shift-conjugated versus carry-based)",
+          "value": "732 versus 4,932",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "CNOT gates per time step for K=1 (second algorithm)",
+          "value": "20n-12",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "Reproduction error of the target Strang step",
+          "value": "2.7×10^-14",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "Relative state error when K increases from 4 to 32",
+          "value": "6% to below 0.31%",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "Two-dimensional energy reproduction error on 16×16 grid",
+          "value": "within 0.005",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "wave equation",
+      "heterogeneous media",
+      "shift-conjugated circuit",
+      "coefficient rotation",
+      "Strang splitting",
+      "linear-segment approximation",
+      "heavy-hex topology"
+    ],
+    "builds_on": "Extends the explicit finite-difference circuits of Sato et al. and the grouped-Pauli construction of Arseniev and Zacharov, reducing the per-step gate count from O(N log N) or O(n^2) to O(Kn) by conjugating a single coefficient rotation with a controlled shift."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2402.18398"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2412.19232"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/quantum7040047"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.043169"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.28499"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.09639"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/gji/ggae160"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0008033"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-13-502"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.02069"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature08688"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.060503"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1807.00521"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.23.014063"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0006004"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "id": "2612.07891",
+  "version": 1,
+  "title": "Distributionally Robust Quantum Kernel Learning under Finite-Shot Measurements",
+  "authors": [
+    "Duong The Do",
+    "Duong Tung Nguyen"
+  ],
+  "abstract": "Robust visual recognition under distribution shift remains challenging, particularly when learning relies on quantum kernels whose acquisition is computationally expensive and subject to finite-shot measurement uncertainty. We introduce Distributionally Robust Quantum Kernel Learning (DRQKL), a framework integrating quantum fidelity kernels, positive-semidefinite (PSD)-stabilized Nyström approximation, and Pearson $χ^2$-distributionally robust support vector machines (SVMs). The resulting classifier admits an exact convex conic formulation, while the low-rank construction reduces the number of distinct training fidelity queries from $Θ(n^2)$ to $O(nm)$ for $m\\ll n$ landmarks. We establish an ambiguity-radius-dependent stability bound in the centered kernel spectral norm and characterize landmark approximation through the Hilbert--Schmidt geometry of quantum states. Building on these results, we derive high-probability finite-shot and end-to-end guarantees that explicitly separate landmark approximation, ridge regularization bias, quantum measurement uncertainty, and numerical optimization error. We investigate the robustness--measurement trade-off across four binary visual recognition benchmarks, including breast-ultrasound and chest-radiograph classification, under controlled subpopulation mixture shifts. Our analysis provides a principled connection between distributional robustness, quantum-kernel geometry, and measurement efficiency, with guarantees on the robust training objective rather than arbitrary out-of-distribution generalization.",
+  "categories": [
+    "cs.LG",
+    "cs.CV",
+    "quant-ph"
+  ],
+  "primary_category": "cs.LG",
+  "is_cross_list": true,
+  "announced": "2026-12-07",
+  "submitted": "2026-12-04T17:58:54Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 39797,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:51+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "navigation-sensing"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors combine a low-rank Nystrom approximation of quantum fidelity kernels, estimated from finite measurement shots and projected onto the positive semidefinite cone, with a distributionally robust support vector machine that reweights training samples. They derive stability and finite-shot error bounds for the robust training objective and test the approach by simulation on four binary image benchmarks under subpopulation shifts. The robust variant gives modest gains over matched quantum empirical risk minimisation while cutting the number of distinct fidelity queries.",
+    "key_facts": {
+      "main_claim": "A Pearson chi-squared distributionally robust SVM on finite-shot Nystrom quantum kernels has an exact convex conic formulation and end-to-end guarantees on the robust training value, with modest gains under represented mixture shifts.",
+      "method": "A fixed 6-qubit data-reuploading feature map gives fidelity kernels estimated with ideal finite-shot sampling; a PSD-stabilised Nystrom approximation feeds a convex robust SVM, and concentration and perturbation bounds are derived.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "reduction in distinct training fidelity queries versus full-kernel construction (n=2000, m=64)",
+          "value": "93.7%",
+          "section": "1 Introduction"
+        },
+        {
+          "quantity": "number of qubits in the fixed feature map",
+          "value": "6 qubits",
+          "section": "3.1 Quantum Feature Maps"
+        },
+        {
+          "quantity": "shots per fidelity query in the main experiments",
+          "value": "256 shots",
+          "section": "5.1 Evaluation Setting"
+        },
+        {
+          "quantity": "average improvement in shifted AUROC over matched Q-ERM",
+          "value": "0.0195",
+          "section": "1 Introduction"
+        },
+        {
+          "quantity": "average improvement in worst-group accuracy over matched Q-ERM",
+          "value": "3.3 percentage points",
+          "section": "1 Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "distributionally robust learning",
+      "Pearson chi-squared ambiguity set",
+      "Nystrom approximation",
+      "finite-shot fidelity kernel",
+      "PSD stabilisation",
+      "robust SVM",
+      "BreastMNIST"
+    ],
+    "builds_on": "Extends matched quantum Nystrom empirical risk minimisation (Q-ERM) and the finite-shot quantum kernel methods AQKA and ICAQKL by adding Pearson chi-squared distributionally robust training of the SVM and a sensitivity bound for its training value."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5220/0013391500003890"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.03777"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-01-11-1225"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.04190"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s12532-026-00320-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.70459"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0980-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-22539-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cvpr52734.2025.00467"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/5.726791"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cor.2024.106755"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.040504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-49287-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1708.07747"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.14672"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41597-022-01721-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1371/journal.pmed.1002683"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

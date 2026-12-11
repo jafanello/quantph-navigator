@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "id": "2612.14542",
+  "version": 1,
+  "title": "The Cost of Nonlinearity in Fault-Tolerant Quantum Neural Networks",
+  "authors": [
+    "Mejbah Ahammad",
+    "Tashin Islam",
+    "Md. Saef Ullah Miah",
+    "M. Mostafizur Rahman"
+  ],
+  "abstract": "Running a neural network coherently, for example as the oracle of Grover search or amplitude estimation, requires every activation to be a reversible Clifford+T circuit. We give a precision-adaptive compiler that returns the cheapest such circuit for a target error, built around two dyadic piecewise-linear families (adder-free DPWL-0 and slope-multiplexed DPWL-SM), and a symbolic simulator that proves every circuit correct for all inputs and all mid-circuit measurement outcomes. At 16-bit input, a sigmoid costs 19-27 Toffolis at loose tolerances and 47-113 at moderate ones, 4.5-14x fewer than a measurement-cleaned SELECT-SWAP table, and it matches the T-depth of earlier table circuits with about 880x fewer qubits. On 20 benchmark datasets with cross-validation, every smooth-activation circuit is equivalent to floating point within +/-0.25 percentage points. Compiled activations take a median 1.5% of all Toffolis in multilayer perceptrons and about 1% in convolutional networks, where tables would take 16-75% and compilation saves up to 4x on the whole network; in a sigmoid-attention transformer they take 0.25%, and products of quantum registers set the cost. Softmax attention, built from the same compiler, takes 3% of all Toffolis and matches an exact softmax to within 0.06 points. In a CNN trained on CIFAR-10 (53,760 activations, 78.6% accuracy), DPWL-0 activations take 0.31% of all Toffolis against 42% for unary tables, at 77.5% exact fixed-point accuracy, and quantisation-aware fine-tuning gains nothing over equally long training in floating point.",
+  "categories": [
+    "cs.ET",
+    "cs.LG",
+    "quant-ph"
+  ],
+  "primary_category": "cs.ET",
+  "is_cross_list": true,
+  "announced": "2026-12-10",
+  "submitted": "2026-12-09T08:16:00Z",
+  "license": null,
+  "comment": "43 pages, 26 figures, 16 tables. Code available from the corresponding author on reasonable request",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 109311,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:54+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-machine-learning",
+        "compilation-architecture",
+        "resource-estimation"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "low"
+    },
+    "summary": "The authors build a compiler that selects the cheapest verified Clifford+T circuit for a neural-network activation, such as a sigmoid or tanh, at a given target error, and check each circuit exhaustively and symbolically. At 16-bit input the best sigmoid designs need tens to about a hundred Toffoli gates, and compiled activations form only a small share of the Toffoli count in the networks tested. Accuracy on benchmark datasets and CIFAR-10 stays close to floating point.",
+    "key_facts": {
+      "main_claim": "Compiled activation circuits for coherent neural networks cost far fewer Toffolis than table baselines and keep network accuracy within a fraction of a percentage point of floating point.",
+      "method": "Two dyadic piecewise-linear circuit families are fitted per target error, the cheapest design meeting the error bound is chosen by evaluating all inputs, and the result is verified by a symbolic simulator over all inputs and measurement outcomes.",
+      "platform_or_code": "ftqact, a fault-tolerant Clifford+T circuit generator, cross-checked with Qiskit and Qualtran",
+      "headline_numbers": [
+        {
+          "quantity": "Toffolis per sigmoid at loose tolerance (16-bit input)",
+          "value": "19-27 Toffolis",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Toffolis per sigmoid at moderate tolerance (16-bit input)",
+          "value": "47-113 Toffolis",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Qubit reduction versus a table circuit with matched T-depth",
+          "value": "about 880x fewer qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Median share of all Toffolis taken by compiled activations in MLPs",
+          "value": "1.5%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Share of all Toffolis taken by DPWL-0 activations in a CNN trained on CIFAR-10",
+          "value": "0.31%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "CNN accuracy on CIFAR-10 with 53,760 activations",
+          "value": "78.6%",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "coherent neural network",
+      "Clifford+T circuits",
+      "DPWL-0",
+      "slope multiplexing",
+      "Toffoli count",
+      "measurement-based uncomputation"
+    ],
+    "builds_on": "Extends the table-based smooth activations and ReLU circuits of Zi et al. and the power-of-two piecewise-linear approximation PLAN; the lookup tables of Zi et al. grow exponentially with input precision, whereas the adder-free DPWL circuits here do not."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physleta.2014.11.061"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23474"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1711.11240"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-02-06-226"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-023-00779-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1209/0295-5075/125/30004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-022-03466-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.118.010501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01202-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-03-05-128"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2402.18940"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.07195"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.043048"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/237814.237866"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/conm/305/05215"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2015.0301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1049/ip-cds:19971587"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-12-02-208"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1805.12445"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.052421"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2208.06198"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1812.00954"
+      ],
+      "dois": [
+        "10.22331/q-2024-06-17-1375"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1905.07682"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/iccv.2019.00140"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-06-18-74"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-04-30-135"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1147/rd.176.0525"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.04643"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1186/s13040-017-0154-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/bioinformatics/btab727"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/5.726791"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01068419"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.04431"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.24948805"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3115/v1/d14-1179"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1504.00941"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "id": "2612.16559",
+  "version": 1,
+  "title": "Small Language Models for Verified OpenQASM State Preparation",
+  "authors": [
+    "Juhani Merilehto"
+  ],
+  "abstract": "We study direct generation of complete OpenQASM 2.0 programs for three families of states on two to five qubits. Three 124-million-parameter language models, trained from random initialization, each specialize in a single family. A deterministic router admits explicitly specified requests, and a simulator checks the first generated circuit against the requested state up to global phase. The released models generated 383 correct first circuits for 384 exact-format requests across two sealed panels. The verifier withheld the sole incorrect circuit. On a public panel, the specialist and deterministic pipelines each solved all 24 cases with identical instruction counts and held six off-contract requests. In a separate paired pilot using a frozen Qwen3.5-9B normalizer and simulated review for free-form inputs, the system delivered 18/18 exact-format requests and 10/18 Gemini-assisted paraphrases under the applicable delivery policies. All ten assisted prompts that reached a specialist yielded correct first circuits. We release the checkpoints, final-continuation data, public questions, raw outputs, and runnable harness.",
+  "categories": [
+    "quant-ph",
+    "cs.AI"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T11:20:01Z",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "comment": "8 pages, 3 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 22075,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The paper trains small language models to write complete OpenQASM 2.0 programs that prepare three families of states on two to five qubits. A deterministic router admits requests and a simulator checks each first circuit against the target state. The specialists match a direct construction on a public panel and produce nearly all correct circuits on sealed panels.",
+    "key_facts": {
+      "main_claim": "Small specialist language models generate correct OpenQASM state-preparation circuits for admitted exact-format requests, and verification withholds the single incorrect circuit.",
+      "method": "Three randomly initialised 124-million-parameter decoders are trained per state family, with a router and a state-vector verifier, and evaluated on sealed and public panels against a deterministic baseline.",
+      "platform_or_code": "OpenQASM 2.0 with qelib1.inc; Qiskit",
+      "headline_numbers": [
+        {
+          "quantity": "correct first circuits on sealed exact-format requests",
+          "value": "383/384",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "correct first circuits on the public panel",
+          "value": "24/24",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "exact-format requests delivered in the paired pilot",
+          "value": "18/18",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Gemini-assisted paraphrase requests delivered in the paired pilot",
+          "value": "10/18",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "parameters per specialist model",
+          "value": "124,428,416",
+          "section": "2 Task and system"
+        },
+        {
+          "quantity": "off-contract input mutations held",
+          "value": "1,536",
+          "section": "3 Evaluation"
+        }
+      ]
+    },
+    "keywords": [
+      "OpenQASM 2.0",
+      "state preparation",
+      "small language models",
+      "state-vector verification",
+      "exact-format requests",
+      "deterministic baseline"
+    ],
+    "builds_on": "Compares against a direct two-sparse state-preparation construction (sparse preparation of Gleinig and Hoefler) on the public panel, using simple controlled-X fan-out for the two-branch baseline."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2107.03374"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1707.03429"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/dac18074.2021.9586240"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.230504"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.09388"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0407010"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2005.855930"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42256-024-00831-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-63778-0_17"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2401.09253"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/lad62341.2024.10691762"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce60285.2024.00137"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3505636"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.30358"
+      ],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,653 @@
+{
+  "schema_version": 1,
+  "id": "2612.17305",
+  "version": 1,
+  "title": "Universal local decoders for confined quantum LDPC codes",
+  "authors": [
+    "Siddhant Midha",
+    "Sarang Gopalakrishnan",
+    "Dmitry A. Abanin"
+  ],
+  "abstract": "The landscape of qLDPC decoding suffers from a gap between the empirical success of code-generic algorithms and the largely code-specific nature of existing theoretical guarantees. To address this, we develop a universal \\emph{local inference} decoder, inspired by the statistical mechanics of cooling, whose computational efficiency follows directly from the energy landscape of the code. The universality is as follows: given any CSS qLDPC code family with linear confinement, local inference provides a non-zero threshold against local stochastic errors with average decoding time $\\mathbb{E}[t_{\\mathrm{dec}}] = O(n)$. In addition, the algorithm is ``single-shot,'' and is robust to measurement errors. By introducing the concept of \\emph{bounded local descent}, we establish a hierarchy on energy landscapes of qLDPC codes governing decoding complexity, obtaining worst-case $O(n)$ decoding with both adversarial and threshold guarantees. The local inference framework unifies the decoding of several families of good qLDPC codes. Beyond asymptotic guarantees, we demonstrate the flexibility of local inference via an efficient numerical implementation, achieving improved thresholds over small-set-flip on quantum expander codes. See github.com/siddhant-midha/universal-local-inference for finite-size numerical experiments on various code families, including Bivariate Bicycle and Mitten codes.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T18:54:26Z",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "comment": "13 pages main text, 1 figure; 81 pages overall",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 211269,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors introduce a local inference decoder for quantum LDPC codes that does not rely on the algebraic structure of any particular code. Its guarantees follow from the energy landscape of the code, namely linear confinement, and it tolerates measurement errors in a single round. The paper proves a non-zero threshold and expected linear decoding time for such codes, and numerical tests show better thresholds than small-set-flip on quantum expander codes.",
+    "key_facts": {
+      "main_claim": "For any CSS qLDPC code family with linear confinement, a local inference decoder has a non-zero threshold and expected decoding time O(n).",
+      "method": "Windows around active syndrome checks are grown until they are certified, then belief-propagation-approximated local marginals guide energy-decreasing corrections.",
+      "platform_or_code": "CSS quantum LDPC codes with linear confinement, including quantum expander codes, with numerics on Bivariate Bicycle and Mitten codes",
+      "headline_numbers": []
+    },
+    "keywords": [
+      "local inference",
+      "energy landscape",
+      "linear confinement",
+      "bounded local descent",
+      "single-shot decoding",
+      "small-set-flip"
+    ],
+    "builds_on": "Extends the small-set-flip decoder of Refs. [57, 30] and the confinement and single-shot ideas of Refs. [7, 74]; unlike code-specific decoders, it needs only the energetic property of the code, and it reports improved thresholds over small-set-flip on quantum expander codes."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "1301.3407",
+        "1310.5664"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1804.00866"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3564246.3585114"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "math/0606318"
+      ],
+      "dois": [
+        "10.1142/s0218216507005294"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.28795"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/14/7/073048"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.5.031043"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9811052"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1112.3252"
+      ],
+      "dois": [
+        "10.1103/physrevlett.111.200501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.90.032326"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1609.00510"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2021.3097347"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2021.3122352"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms12302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aafc8f"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2305.18534"
+      ],
+      "dois": [
+        "10.22331/q-2023-11-14-1183"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.28028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1809.10704"
+      ],
+      "dois": [
+        "10.4171/aihpd/105"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2022.3143452"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-12-02-595"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.89.012317"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0110143"
+      ],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2111.04808"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2206.07750"
+      ],
+      "dois": [
+        "10.1145/3564246.3585101"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2402.07476"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.104.050504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs46700.2020.00029"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1808.03821"
+      ],
+      "dois": [
+        "10.1109/focs.2018.00076"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1711.08351"
+      ],
+      "dois": [
+        "10.1145/3188745.3188886"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.108.180501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1962.1057683"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.20780"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs61266.2024.00029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5555/2685179.2685184"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1810.03681"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2206.06557"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-024-04951-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.7907/ahmq-eg82"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2009.03921"
+      ],
+      "dois": [
+        "10.1145/3406325.3451005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.020332"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-55570-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2504.15087"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2206.09973"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1409.1397"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0003-4916%2802%2900018-0",
+        "10.1016/s0003-4916(02)00018-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.87.020304"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1311.7688"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.910572"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.020501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-33923-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/17/8/083026"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.03266"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-02-24-661"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1504.00822"
+      ],
+      "dois": [
+        "10.1109/focs.2015.55"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2206.07571",
+        "2208.05537"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2202.13641"
+      ],
+      "dois": [
+        "10.1109/focs54457.2022.00117"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2206.07571"
+      ],
+      "dois": [
+        "10.1137/1.9781611977554.ch45"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2203.03581"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.14631"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1049/el%3a19961141"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.38139"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0709.1667"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.01779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2411.03632"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-06-07-1037"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1904.02703"
+      ],
+      "dois": [
+        "10.22331/q-2021-11-22-585"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2111.03654"
+      ],
+      "dois": [
+        "10.1145/3519935.3520017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2021.3119384"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2412.13248"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5555/2016985.2016993"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.020340"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2310.16032"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2402.16831"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2012.15297"
+      ],
+      "dois": [
+        "10.22331/q-2021-10-14-562"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.910577"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2005.07016"
+      ],
+      "dois": [
+        "10.1103/physrevresearch.2.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.22770"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.556667"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.556668"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.05402"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1981.1056404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.87.307"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2013.2292061"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2004.07247"
+      ],
+      "dois": [
+        "10.1038/s41598-021-81138-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0003-4916%2802%2900019-2",
+        "10.1016/s0003-4916(02)00019-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2406.14527"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2312.10950"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/361k-nj4b"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.39965"
+      ],
+      "dois": []
+    }
+  ]
+}

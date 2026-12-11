@@ -1,0 +1,514 @@
+{
+  "schema_version": 1,
+  "id": "2612.15209",
+  "version": 1,
+  "title": "Compact-Address SELECT Circuits on Lattices via Coordinate Factorization",
+  "authors": [
+    "Yumin Zhu",
+    "Wei Zi",
+    "Shuai Yang"
+  ],
+  "abstract": "Qubitized simulation of lattice Hamiltonians uses block encodings built from local Pauli terms. A SELECT oracle coherently applies the Pauli term specified by a quantum address. On nearest-neighbor hardware, the selected term may act far from the address register, and distributing the full address to every cell duplicates both storage and comparison work. Our circuit decodes each lattice coordinate separately and uses measurement-assisted fanout to share the resulting flags. Each cell combines its coordinate flags with a term-type flag to control the local Pauli operation. For bounded-range, spatially indexed Pauli families with a fixed number of term types on balanced lattices of fixed dimension $d\\geq 2$, the exact nearest-neighbor dynamic Clifford+$T$ construction has circuit depth $O(\\log\\log N)$ and reserves $O(N)$ ancillary sites for $N$ coordinate-type slots. With arbitrary exact single-qubit gates, the circuit depth is $O(1)$. These bounds show how coordinate sharing can limit the depth overhead of repeated SELECT oracle calls in qubitized walks while keeping the ancillary-site budget linear.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-10",
+  "submitted": "2026-12-09T16:00:04Z",
+  "license": null,
+  "comment": "40 pages, including 30 pages of supplemental material",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 138072,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:54+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The paper gives a SELECT oracle for the Pauli terms of a lattice Hamiltonian in which each lattice coordinate is decoded separately and the resulting flags are shared across the grid, so the full address is not copied to every cell. On nearest-neighbour hardware with dynamic Clifford+T gates the circuit depth is O(log log N) with O(N) ancillary sites, and it becomes constant depth when arbitrary single-qubit gates are allowed. The bounds concern repeated oracle calls in qubitized walks on balanced lattices with bounded-range Pauli families.",
+    "key_facts": {
+      "main_claim": "Coordinate-factorized SELECT circuits on a nearest-neighbour lattice reach depth O(log log N) in exact Clifford+T and O(1) with arbitrary exact single-qubit gates, with O(N) reserved ancillary sites.",
+      "method": "Each coordinate is decoded by its own binary-to-one-hot decoder, the flags are distributed with measurement-assisted fanout, and each cell combines its coordinate and type flags to apply the local Pauli term.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "circuit depth, exact Clifford+T construction",
+          "value": "O(log log N)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "circuit depth, arbitrary exact single-qubit gates",
+          "value": "O(1)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reserved ancillary sites for N coordinate-type slots",
+          "value": "O(N)",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "SELECT oracle",
+      "qubitization",
+      "coordinate factorization",
+      "measurement-assisted fanout",
+      "nearest-neighbour dynamic circuits",
+      "lattice Hamiltonians"
+    ],
+    "builds_on": "Extends the clean-ancilla indicator SELECT circuit of Low et al. and the threaded and unary-iteration SELECT constructions to nearest-neighbour lattices, by decoding each coordinate separately rather than the full address per cell."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic12.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00839-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.023120"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.230504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00835-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2507.20887"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-06-17-1375"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.04627"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.25861"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/d896-mktn"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-73275-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3613424.3614270"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.26494"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.100501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.030339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-12-09-1552"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.23.054066"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.17774"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.tqc.2013.294"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4086/toc.2005.v001a005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00037-016-0140-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-11-20-1530"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-023-00760-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.68.022312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.87.042302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.052329"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.040347"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.00696"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-01-12-380"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-04-13-2061"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.21192"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic16.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1998.0164"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic12.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00839-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.023120"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.230504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00835-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2507.20887"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-06-17-1375"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.04627"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.25861"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/d896-mktn"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-73275-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3613424.3614270"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.26494"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.100501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.030339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-12-09-1552"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.23.054066"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.17774"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.tqc.2013.294"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4086/toc.2005.v001a005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00037-016-0140-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-11-20-1530"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-023-00760-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.68.022312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.87.042302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.052329"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.040347"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.00696"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-01-12-380"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-04-13-2061"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.21192"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic16.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1998.0164"
+      ]
+    }
+  ]
+}

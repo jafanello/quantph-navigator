@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "id": "2612.15860",
+  "version": 1,
+  "title": "POQitA: A Scalable Parallel Branch-and-Bound for SWAP-Optimal Qubit Mapping",
+  "authors": [
+    "Jean-Philippe Valois",
+    "Nouredine Melab"
+  ],
+  "abstract": "Limited connectivity in Noisy Intermediate-Scale Quantum (NISQ) processors requires inserting SWAP gates to make two-qubit interactions executable. These additional gates increase exposure to errors, making SWAP minimization important for circuit reliability. Yet exact Qubit Mapping (QM) remains computationally demanding, with Satisfiability (SAT)-based solvers outperforming earlier Branch-and-Bound (B&B) approaches. This paper introduces POQitA, a parallel B&B solver for minimum-SWAP QM that combines problem-specific branching, bounding, and fathoming with asynchronous parallel search. Its novel head-tail bound pairs assignment-dependent distance estimates with lower bounds on downstream subcircuits, precomputed and progressively strengthened by a tail-oracle ladder. The parallel architecture exploits receiver-initiated work stealing, private transposition tables, and parallel tail-oracle construction across up to 256 cores. Experiments on 48 instances covering twelve circuit families and two NISQ devices show that POQitA certifies 67% of instances on one core, compared with 52% for a state-of-the-art SAT-based exact solver under the same per-instance wall-clock budget. The certification rate rises to 81% with 16 processes and 85% with 256 processes, including 19 optimality certificates not obtained by either competing exact solver within that budget. On two challenging instances, strong-scaling experiments yield superlinear search-phase speedups of 616x and 862x at 256 processes, driven by reduced search work. Coordination overhead remains below 1% of total process-time. These results show that specialized B&B can outperform SAT-based solvers for exact QM even sequentially, while high-performance parallelization further extends the reach of optimality certification.",
+  "categories": [
+    "cs.DC",
+    "quant-ph"
+  ],
+  "primary_category": "cs.DC",
+  "is_cross_list": true,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-09T22:27:32Z",
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 62861,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "POQitA is a parallel branch-and-bound solver that finds the minimum number of SWAP gates needed to map a circuit onto a device with limited qubit connectivity. It uses a new lower bound built from precomputed tail estimates and spreads the search over up to 256 cores with work stealing. On 48 benchmark instances it certifies more optimal mappings than a leading SAT-based solver, already on a single core.",
+    "key_facts": {
+      "main_claim": "A problem-specific parallel branch-and-bound solver certifies more minimum-SWAP qubit mappings than the state-of-the-art SAT-based exact solver, even sequentially.",
+      "method": "Branch-and-bound with a head-tail lower bound, a tail-oracle ladder and an embedding-chain bound, parallelised with asynchronous receiver-initiated work stealing over MPI and checked by an external equivalence verifier.",
+      "platform_or_code": "IBM Falcon 27-qubit heavy-hex and Google Sycamore 54-qubit coupling graphs",
+      "headline_numbers": [
+        {
+          "quantity": "instances certified on one core",
+          "value": "67%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "instances certified with 256 processes",
+          "value": "85%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "search-phase speedup at 256 processes (first instance)",
+          "value": "616x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "search-phase speedup at 256 processes (second instance)",
+          "value": "862x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "optimality certificates not obtained by either competing exact solver",
+          "value": "19",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "benchmark instances",
+          "value": "48",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "qubit mapping",
+      "SWAP minimisation",
+      "branch-and-bound",
+      "work stealing",
+      "transposition table",
+      "tail-oracle ladder",
+      "optimality certification"
+    ],
+    "builds_on": "The sequential branch-and-bound of Luteberget et al. and the SAT-based exact solver Q-Synth; POQitA adds a head-tail bound, a tail-oracle ladder and an asynchronous parallel search over the full qubit-mapping problem."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tc.2020.3009140"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.3457"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3297858.3304023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/dac56929.2023.10247760"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.sat.2024.26"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3168822"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3297858.3304007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.engappai.2025.112081"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.future.2026.108485"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.08368"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2018.2846658"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-020-02901-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.future.2025.108342"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-032-35248-4%5f37",
+        "10.1007/978-3-032-35248-4_37"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.04058"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/micro56248.2022.00077"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3544563"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3445814.3446706"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2508.21718"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2502.08839"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/9780470053928.ch1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ejor.2020.01.039"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3233/sat190070"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-319-40970-2%5f15",
+        "10.1007/978-3-319-40970-2_15"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2020.3032630"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3233/icg-1990-13203"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01389000"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/324133.324234"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/358080.358103"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-07-20-1062"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ismvl.2008.43"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.011022"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1666-5"
+      ]
+    }
+  ]
+}

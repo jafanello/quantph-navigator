@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "id": "2612.11699",
+  "version": 2,
+  "title": "Coherent covariance-scaled quantum random walks on an adaptive mesh",
+  "authors": [
+    "Amelia Fargason",
+    "Rasmit Devkota"
+  ],
+  "abstract": "Markov chain Monte Carlo (MCMC) methods are widely used to estimate quantities which are difficult or even impossible to measure directly. These methods all rely on random walks to explore a solution space. However, finding a close estimate to the solution presents convergence and stability difficulties. Recent work on classical MCMC methods has shown that scaling the steps of the random walks by the covariance of past samples can achieve better convergence rates in certain scenarios. While quantum MCMC methods have also been demonstrated with the goal of accelerating runtime, these covariance-scaled step generation methods have not been adapted to run efficiently on quantum processors. We propose two coherent methods for generating random walk steps based on the pair difference identity, whose normalized sums converge to a Gaussian with the desired covariance without computing and storing the full covariance matrix. We supplement these with a coherent adaptive mesh refinement (AMR) scheme which selects branch-dependent refinements from the known step basis vectors and register bounds. Through a variety of tests, we find the coherent step generation methods with AMR have lower next-step covariance error than the selected classical-resource-based baselines with AMR. We also show that AMR improves performance on data geometries that are poorly resolved by a fixed local mesh. These methods are a step towards efficient fully-quantum MCMC algorithms which may benefit a variety of applications.",
+  "categories": [
+    "quant-ph",
+    "astro-ph.IM"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-08",
+  "submitted": "2026-12-07T18:57:17Z",
+  "license": null,
+  "comment": "21 pages, 30 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 64834,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "resource-estimation"
+      ],
+      "application_area": [
+        "search-sampling"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors design two coherent circuits that build random-walk steps from signed differences of past samples, so that the steps follow the covariance of the history without ever forming the covariance matrix. They add an adaptive mesh refinement scheme whose grid spacing is set from known step basis vectors, and test the methods by simulation on seven two-dimensional data geometries. The methods give lower next-step covariance error than the selected quantum baselines that use readout, when those are also given refinement.",
+    "key_facts": {
+      "main_claim": "Coherent covariance-scaled random-walk steps, combined with adaptive mesh refinement, give lower next-step covariance error than the selected readout-based quantum baselines in the tested setting.",
+      "method": "Pair-difference identity turned into lazy-coin controlled signed additions on a history register, with a per-group mesh spacing chosen from the step basis vectors, evaluated by simulation.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "error reduction factor with AMR for pair sum",
+          "value": "approximately 3.5",
+          "section": "Section VI"
+        },
+        {
+          "quantity": "error reduction factor with AMR for single random pair",
+          "value": "approximately 5.4",
+          "section": "Section VI"
+        },
+        {
+          "quantity": "qubits per parameter on the fixed mesh",
+          "value": "8 qubits (256 cells)",
+          "section": "Section VI"
+        },
+        {
+          "quantity": "qubits per parameter with AMR",
+          "value": "9 qubits",
+          "section": "Section VI"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum MCMC",
+      "covariance-scaled steps",
+      "pair-difference identity",
+      "adaptive mesh refinement",
+      "quantum random walk",
+      "Gaussian proposal"
+    ],
+    "builds_on": "Covariance-scaled proposals of Tian et al. for trans-dimensional curve fitting, which need the covariance matrix; here the steps are generated coherently from history pair differences and the covariance is never computed."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3847/1538-4357/aa63ef"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0021-9991%2884%2990073-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/conm/305/05215"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.87.167902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic12.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0264-9381/32/13/135012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.030334"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/3318737"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/biomet/57.1.97"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1198/tast.2011.09067"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-06-29-287"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1307.0411"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1699114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/aoap/1034625254"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1239/jap/1183667414"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11222-008-9104-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11222-006-8769-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6420/ad2cf7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.62.361"
+      ]
+    }
+  ]
+}

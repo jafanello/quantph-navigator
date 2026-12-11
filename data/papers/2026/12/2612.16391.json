@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "id": "2612.16391",
+  "version": 1,
+  "title": "Risk-Adaptive Higher-Order Correction for Finite-Shot Zero-Noise Extrapolation",
+  "authors": [
+    "Huilong Li"
+  ],
+  "abstract": "Under finite-shot conditions, zero-noise extrapolation (ZNE) may introduce model bias from omitted higher-order terms or amplify statistical variance at higher extrapolation orders. To balance model bias against statistical variance, we propose a region-adaptive higher-order correction method that adjusts a common weight for newly introduced terms using measurement data to improve intercept estimation. The bounded correction (Bounded) restricts the curvature correction weight to the unit interval, whereas Free correction allows any nonnegative weight. We use curvature correction from linear to quadratic extrapolation as the principal example and extend the risk formulation to higher-order fits. Under a Gaussian model with an exactly quadratic response and known covariance, the intercept mean squared error decomposes into a baseline variance and a scaled standardized curvature risk. We minimize maximum regret relative to class-specific oracle risks over a design interval of the squared curvature signal-to-noise ratio $\\Gamma$. For prespecified intervals, we derive sufficient conditions for strict risk dominance of Free over Bounded. Without independent range information, we construct the design interval by inverting an equal-tailed noncentral chi-squared test using current measurements. Gaussian risk calculations and finite-shot Pauli simulations show that the mean standardized risk of region-adaptive correction is comparable to or lower than that of optimal fixed ridge regression (Ridge) over the weak-curvature fixed design intervals examined. In the Gaussian model, Free reduces this mean risk relative to Ridge by 72.38% and 89.44% over two stronger-curvature design intervals. Using 75% confidence intervals for region selection, the excess standardized risk of Free over quadratic extrapolation decreases from about 8.7% to 0.5% as $\\Gamma$ increases from 10 to 20.",
+  "categories": [
+    "stat.ME",
+    "quant-ph"
+  ],
+  "primary_category": "stat.ME",
+  "is_cross_list": true,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T09:13:38Z",
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "comment": "38 pages, 3 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 116228,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "error-mitigation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The paper addresses zero-noise extrapolation under finite shot counts, where a higher-order correction can reduce model bias but also increase statistical variance. The author proposes a correction weight that adapts to the measured region of curvature signal-to-noise, chosen by minimax regret over a design interval built from the same measurement batch. Gaussian and finite-shot Pauli simulations show lower mean risk than fixed ridge regression over the stronger-curvature intervals examined.",
+    "key_facts": {
+      "main_claim": "The region-adaptive curvature correction is comparable to or lower in mean risk than fixed ridge regression over weak-curvature intervals, and lower by 72.38% and 89.44% over two stronger-curvature intervals in the Gaussian model.",
+      "method": "The standardized intercept risk of linear-to-quadratic extrapolation is derived under Gaussian and finite-shot Pauli models, and the correction is chosen to minimise maximum regret over a design interval obtained by inverting a noncentral chi-squared test on the observed statistic.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "Reduction in mean risk of Free relative to Ridge, first stronger-curvature interval",
+          "value": "72.38%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Reduction in mean risk of Free relative to Ridge, second stronger-curvature interval",
+          "value": "89.44%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Excess standardized risk of Free over quadratic extrapolation at Γ = 10",
+          "value": "8.7%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Excess standardized risk of Free over quadratic extrapolation at Γ = 20",
+          "value": "0.5%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Repeated batches in the same-batch numerical check",
+          "value": "100,000",
+          "section": "Appendix B"
+        }
+      ]
+    },
+    "keywords": [
+      "zero-noise extrapolation",
+      "finite-shot sampling",
+      "adaptive higher-order correction",
+      "minimax regret",
+      "ridge regression",
+      "noncentral chi-squared test"
+    ],
+    "builds_on": "The fixed-proportion ridge and Hoerl–Kennard–Baldwin shrinkage used for curvature correction in ZNE; here the correction weight is chosen adaptively from the same batch and optimised over a design region."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.045005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.180509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.021050"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce49297.2020.00045"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce57702.2023.00102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06096-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1040-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.012426"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.062436"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-11-14-1909"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-022-00618-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2026.3680641"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/03610927508827232"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.042406"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-08-11-774"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.031027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.042625"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.052406"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10208-018-9384-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0378-3758%2894%2900104-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11336-022-09899-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00401706.1970.10488634"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.08251"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1198/jasa.2011.tm11181"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-1-4757-4286-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/b98854"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tsp.2004.831144"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0908028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-023-02042-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/aos/1176345527"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2504.12457"
+      ],
+      "dois": [
+        "10.1038/s41534-026-01207-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-020-19074-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/01621459.1963.10500830"
+      ]
+    }
+  ]
+}

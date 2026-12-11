@@ -1,0 +1,739 @@
+{
+  "schema_version": 1,
+  "id": "2612.16200",
+  "version": 1,
+  "title": "Optimizing Quantum Error Correction Codes for Biased Noise with Spatial Non-Uniformity and Correlations",
+  "authors": [
+    "Remmy Zen",
+    "Giacomo Pantaleoni",
+    "Omprakash Chandra",
+    "John F. Kam",
+    "Fazeleh S. Kazemian",
+    "Thomas M. Stace",
+    "Gavin K. Brennen",
+    "Kavan Modi",
+    "Angus Southwell"
+  ],
+  "abstract": "Quantum error correction (QEC) codes are often designed and evaluated using independent and identically distributed noise. In physical devices, however, the noise is often biased toward one Pauli error, varies across the device, and can be correlated between qubits. We introduce a framework that tailors QEC codes to such noise in both the code-capacity and circuit-level settings. It combines three approaches of increasing cost: patch Clifford deformation, which optimizes a small repeating unit of qubits; global Clifford deformation; and direct code search. We test our framework on the surface, color, and bivariate bicycle codes. First, we find that the optimization needs an accurate model of the target noise. Deformations optimized in the code-capacity setting transfer poorly to the circuit-level setting, the code size matters, and the bias strength need not be known exactly but should not be underestimated. Second, the more costly approaches can give larger gains, but the cheapest one still gives a large gain. Direct code search often finds the best small codes, while patch deformation comes close to global deformation with a search space that does not grow with the code size. The patch improves the logical performance of the largest codes we study by 30-90$\\times$ under strong bias. These results suggest that tailoring codes to a characterized device, at least with a patch, is a low-cost way to improve QEC experiments.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T06:18:28Z",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "comment": "36 pages, 25 figures, 6 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 180141,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors build a framework that adapts quantum error correction codes to biased, spatially non-uniform and correlated Pauli noise, using three search approaches: a repeating patch deformation, a global Clifford deformation and direct code search. The cost function is the decoded logical error rate, evaluated for code-capacity and circuit-level noise on surface, colour and bivariate bicycle codes. The cheapest approach still gives large gains, and the patch improves the largest codes studied by 30-90x under strong bias.",
+    "key_facts": {
+      "main_claim": "Tailoring QEC codes to the characterised noise of a device, at least with a small repeating patch, is a low-cost way to improve logical performance.",
+      "method": "Clifford deformation (patch and global) and direct code search, with each candidate scored by decoded logical error rate using exhaustive search or a genetic algorithm.",
+      "platform_or_code": "Rotated surface code, 6.6.6 colour code and weight-5 bivariate bicycle codes, with a noise model derived from Willow calibration data",
+      "headline_numbers": [
+        {
+          "quantity": "logical performance improvement of the patch deformation for the largest codes under strong bias",
+          "value": "30-90×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "improvement of global deformation for the smallest codes under strong bias",
+          "value": "about 3-4.5×",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "improvement of the patch for the largest surface code under mildly biased Willow noise",
+          "value": "about 1.75×",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "Clifford deformation",
+      "patch deformation",
+      "biased Pauli noise",
+      "direct code search",
+      "logical error rate",
+      "bivariate bicycle code"
+    ],
+    "builds_on": "Extends the global Clifford deformation of the Chameleon framework (Ref. [14]) and the EBBI framework (Ref. [22]) by optimising a small repeating patch, and compares it with direct code search across three code families at both code-capacity and circuit level."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.1994.365700"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.273.5278.1073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.r2493"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.87.307"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.17368"
+      ],
+      "dois": [
+        "10.1145/3723153"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09848-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.24077"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.062428"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/11/1/013061"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-04273-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02614-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07160-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.17870"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01432-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/hjqn-lyh2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.050505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-22274-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2307.00054"
+      ],
+      "dois": [
+        "10.1103/physrevlett.133.110601"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2412.03808"
+      ],
+      "dois": [
+        "10.22331/q-2026-04-16-2073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-05-15-1005"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.13589"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2025.3538934"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.18562"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9705052"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.54.1098"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1996.0136"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-76090-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.107.052417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-08642-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07294-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0824-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010347"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2208.02191"
+      ],
+      "dois": [
+        "10.22331/q-2023-09-26-1123"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2203.16534"
+      ],
+      "dois": [
+        "10.22331/q-2023-03-09-940"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0992-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1809.10704"
+      ],
+      "dois": [
+        "10.4171/aihpd/105"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01276-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.17718"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.17709"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.20143"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.10876"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.15348"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/b14p-xpg1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.19574"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.02418"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2502.14372"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ad23a6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.15754"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.08996"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.24808"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.25865"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2305.06378"
+      ],
+      "dois": [
+        "10.1103/physrevapplied.23.034048"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00920-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.8.064004"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.12509"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.17580"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.12020"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2212.11632"
+      ],
+      "dois": [
+        "10.1103/physreva.108.022401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.031007"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.18231"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.9.041031"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1907.02554"
+      ],
+      "dois": [
+        "10.1103/physrevlett.124.130501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2411.04974"
+      ],
+      "dois": [
+        "10.1038/s41534-025-01074-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.030338"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.06059"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/isit63088.2025.11195424"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.23460"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2204.03560"
+      ],
+      "dois": [
+        "10.22331/q-2022-10-06-828"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2410.02608"
+      ],
+      "dois": [
+        "10.1038/s42005-026-02681-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1812.08451"
+      ],
+      "dois": [
+        "10.22331/q-2019-12-16-215"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.05481"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.21499"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3770743.3803913"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.7551/mitpress/3927.001.0001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0003-4916(02)00018-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/rqkg-dw31"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.97.180501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09061-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02727-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.22071"
+      ],
+      "dois": [
+        "10.22331/q-2025-11-27-1920"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.06455"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.sysarc.2023.102871"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.032326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2103.02202"
+      ],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.10988"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2312.08813"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-27-1609"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.062318"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.05474"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.25910/x8xw-9077"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2308.07915"
+      ],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1905.00450"
+      ],
+      "dois": [
+        "10.1126/sciadv.aay5901"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2104.09539"
+      ],
+      "dois": [
+        "10.1103/prxquantum.2.030345"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-12-20-605"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.01779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.20513"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.040507"
+      ]
+    }
+  ]
+}

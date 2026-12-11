@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "id": "2612.14171",
+  "version": 1,
+  "title": "A Runtime Multiprogramming Approach for Neutral Atom Quantum Computers",
+  "authors": [
+    "Hongzheng Zhu",
+    "Mihir Mahesh",
+    "Runzhou Tao"
+  ],
+  "abstract": "Neutral Atom Quantum Processing Units (QPUs) offer a promising path to reliable quantum advantage by dynamically transporting qubits to share information. Because computation relies on this physical movement, qubit placement and routing schedules heavily dictate a program's latency. Existing offline toolchains attempt to optimize these configurations at compile time. However, these static approaches require incoming cloud programs to wait until the current batch finishes and force programs to be static. To bridge this gap, we introduce an operating system that performs placement and routing at run time. As programs arrive, it dynamically parallelizes their computations and optimizes placement with a fast dynamic programming powered heuristic. When measurement results become available, it resolves conditional branches to execute the correct logic. On a continuous stream of workloads, our system reduces makespan by 1.5-2.1 times, and turnaround by 1.6-1.9 times relative to previous work. It also reduces total classical processing time by 3.6-9.2 times compared to existing offline compilation frameworks.",
+  "categories": [
+    "quant-ph",
+    "cs.OS"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-10",
+  "submitted": "2026-12-09T01:57:21Z",
+  "license": null,
+  "comment": "Hongzheng Zhu and Mihir Mahesh contributed equally",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 37942,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:54+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture",
+        "hardware-neutral-atoms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The paper presents a runtime operating system for neutral-atom quantum processors. Instead of compiling a fixed atom-movement schedule offline, it admits programs as capacity frees up and places and routes atoms during execution, using a dynamic-programming placement heuristic and deferring moves for conditional gates until measurement outcomes arrive. In simulation on a 23-circuit online workload, it shortens makespan and turnaround relative to the ZAC and MultiQ baselines and runs dynamic circuits that those baselines cannot.",
+    "key_facts": {
+      "main_claim": "A runtime operating system for neutral-atom QPUs shortens makespan and turnaround for continuous streams of programs and executes dynamic circuits that offline baselines cannot run correctly.",
+      "method": "Programs are compiled into layered circuits, then admitted, composed into stages, and placed and routed at run time, evaluated in a discrete-event simulation against ZAC and MultiQ.",
+      "platform_or_code": "Zoned neutral-atom QPU (simulated, ZAC-format architecture)",
+      "headline_numbers": [
+        {
+          "quantity": "makespan reduction relative to previous work",
+          "value": "1.5–2.1 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "turnaround reduction relative to previous work",
+          "value": "1.6–1.9 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "classical processing time reduction relative to offline frameworks",
+          "value": "3.6–9.2 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "static benchmark workload",
+          "value": "23 circuits with 11–98 qubits",
+          "section": "V-A Methodology"
+        },
+        {
+          "quantity": "dynamic-circuit jobs executed correctly",
+          "value": "79 jobs from 13 families",
+          "section": "V-D Dynamic Circuits"
+        },
+        {
+          "quantity": "mean fidelity under load",
+          "value": "0.47",
+          "section": "V-B Online, Continuous Operation"
+        }
+      ]
+    },
+    "keywords": [
+      "runtime operating system",
+      "multiprogramming",
+      "neutral atom",
+      "dynamic circuits",
+      "atom movement routing",
+      "dynamic programming placement"
+    ],
+    "builds_on": "Extends offline zoned compilers such as ZAC and the batched multiprogramming compiler MultiQ by moving placement and routing to run time, so that programs can join while others execute and conditional branches are planned after measurement."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2411.12401"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.01316"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.24869"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.20573"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.08504"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2411.12263"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.10079"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.03360"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.13790"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2507.04874"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2306.11727"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.17189"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

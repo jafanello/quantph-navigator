@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "id": "2612.14451",
+  "version": 1,
+  "title": "QuMUSE: Generative Pretraining from Local Measurements for Characterizing Quantum Many-Body Ground States",
+  "authors": [
+    "Manwen Liao",
+    "Weitian Zhang",
+    "Yuxiang Yang"
+  ],
+  "abstract": "Characterizing quantum many-body ground states is fundamental to understanding quantum matter and advancing quantum technologies. However, most existing learning methods remain specialized to a particular Hamiltonian family, system size, or tasks, limiting knowledge reuse across physical systems. We introduce QuMUSE, a local measurement-native generative foundation model that learns unified, reusable representations of many-body ground states from local observables, targeting Hamiltonian families of variable scales and lattice geometries. QuMUSE consists of a variational autoencoder that compresses variable-dimensional measurement data into a fixed-size, physical system-aware latent state representation that decodes local observables, and a conditional latent flow model that generates state representations from physical specifications alone. Therefore, one unified representation supports both characterization from measurements and prediction without target-state measurements. Jointly pretrained on five 1D and 2D Hamiltonian families with up to 100 qubits, QuMUSE achieves the best overall observable-reconstruction and conditional-generation performance among baselines. Despite training only on local observables, the representations support predicting nonlinear and global properties, data-efficient adaptation to unseen Hamiltonian families, and unsupervised phase boundary witnessing. These results demonstrate the potential of measurement-native generative pretraining to reuse physical information across quantum systems and learning tasks.",
+  "categories": [
+    "quant-ph",
+    "cs.AI"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-10",
+  "submitted": "2026-12-09T06:51:30Z",
+  "license": null,
+  "comment": "23 pages, 3 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 72295,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:54+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "many-body-physics",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "low",
+      "nature": "high"
+    },
+    "summary": "The authors train a generative model on local measurement data from ground states of several spin-chain and spin-lattice Hamiltonian families, using a variational autoencoder that maps variable-size measurement sets to a fixed-size latent state and a conditional flow model that generates that latent from the Hamiltonian and lattice description alone. The pretrained representation reconstructs and generates local observables with lower error than the compared baselines, and it transfers to unseen Hamiltonian families with few samples. Linear probes on the latent also recover nonlinear and nonlocal properties and locate phase boundaries without phase labels.",
+    "key_facts": {
+      "main_claim": "One jointly pretrained latent representation of many-body ground states, built from local measurements, gives lower observable-reconstruction and conditional-generation error than the compared baselines.",
+      "method": "A query-conditioned variational autoencoder trained on local measurement data, plus a conditional latent flow-matching model with a decoder-aware loss.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "maximum system size in joint pretraining",
+          "value": "up to 100 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in overall RMSE of conditional generation versus QuaDiM",
+          "value": "81.3%",
+          "section": "4.1 Observable Reconstruction and Conditional Generation"
+        },
+        {
+          "quantity": "overall observable reconstruction RMSE of the proposed model",
+          "value": "10.800 ± 12.259 (units of 10^-3)",
+          "section": "4.1 Observable Reconstruction and Conditional Generation"
+        },
+        {
+          "quantity": "training and test states in the joint split",
+          "value": "1,200 training states and 300 test states",
+          "section": "B.3 Optimization and Data Splits"
+        },
+        {
+          "quantity": "target states used for few-shot transfer",
+          "value": "6 randomly sampled states",
+          "section": "4.2 Few-Shot Transfer Learning to Unseen Hamiltonian Families"
+        }
+      ]
+    },
+    "keywords": [
+      "measurement-native representation",
+      "variational autoencoder",
+      "conditional latent flow",
+      "flow matching",
+      "local Pauli observables",
+      "phase boundary witness"
+    ],
+    "builds_on": "Extends the per-setting baselines GQNQ (Zhu et al., 2022), LLM4QPE (Tang et al., 2024a) and QuaDiM (Tang et al., 2025) by learning one shared latent representation across Hamiltonian families, lattice geometries and system sizes."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.140502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-06-01-1026"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2209.15571"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2105.04906"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aag2302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42256-019-0028-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/ac362b"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02566-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0648-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-022-00570-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.3828935"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-01-20-627"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.111.207202"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2006.11239"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abk3333"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2507.09891"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-5468/2008/06/p06004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23879"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1312.6114"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2005.10.005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-45014-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2301.12597"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2210.02747"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2209.03003"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.220603"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1711.05101"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2401.08740"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.08594"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adn0137"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.033429"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.25066"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.109.l161103"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-62098-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2112.10752"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-022-00621-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.100503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.020503"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2104.09864"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-018-0048-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2211.16943"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.26109"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.033446"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.023250"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.11962"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-28014-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.107.075147"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-33928-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2404.06336"
+      ],
+      "dois": []
+    }
+  ]
+}

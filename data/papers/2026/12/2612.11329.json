@@ -1,0 +1,708 @@
+{
+  "schema_version": 1,
+  "id": "2612.11329",
+  "version": 1,
+  "title": "Learning from the classical part of quantum echoes",
+  "authors": [
+    "Namit Anand",
+    "Ahmed A. Akhtar",
+    "Gaurav Gyawali",
+    "Masoud Mohseni"
+  ],
+  "abstract": "Quantum experiments with access to time-reversal can efficiently measure properties such as out-of-time-ordered correlators (OTOCs) and operator space entanglement, even when ordinary correlators have decayed to zero. This has motivated recent quantum advantage proposals to employ instance-wise higher-order OTOCs as a viable path for practical tasks such as Hamiltonian learning. However, it remains unclear whether one cannot already learn useful Hamiltonian properties from quantum echoes that are efficiently simulable classically. Here, we show that averaged four-point OTOCs in locally-scrambled quantum circuits, which are known to be efficiently simulable, suffice for the specific gate-learning task demonstrated in recent state-of-the-art quantum echo experiments. We generalize this approach to approximate higher-order quantum echoes leading to full learning of two-qubit gate invariants, that are otherwise inaccessible to averaged four-point echoes. Specifically, we simulate the dynamics of locally-scrambled higher-order OTOCs in a subspace where the operators diffuse classically. Our algorithm is exact for averaged four-point echoes in any dimension and geometry. It is also exact on the lightcone edge for eight-point echoes of any circuit composed of two-qubit locally-scrambled gates and to all orders for dual-unitary circuits. As our framework goes beyond Haar-random circuits, it could enable novel verification and validation protocols within quantum-HPC testbeds by simulating useful aspects of information scrambling at scale.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.stat-mech",
+    "hep-th",
+    "math-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-08",
+  "submitted": "2026-12-07T15:44:52Z",
+  "license": null,
+  "comment": "20 + 23 pages, 5 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 201004,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "many-body-physics"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors give a classical algorithm that computes averaged four-point out-of-time-ordered correlators in locally-scrambled circuits, by mapping the dynamics onto a classical process on a reduced local space. They use it to show that quantum echo data from such circuits can already be used to learn two-qubit gate parameters without quantum hardware. The method is exact for several cases, including dual-unitary circuits, and is offered as a forward model for verifying near-term quantum experiments.",
+    "key_facts": {
+      "main_claim": "Averaged four-point OTOCs in locally-scrambled circuits, which are efficiently simulable classically, suffice for the gate-learning task demonstrated in recent quantum echo experiments.",
+      "method": "A classical sampling algorithm that simulates the dynamics of locally-scrambled higher-order OTOCs in a subspace where operators diffuse classically.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "cost of simulating the averaged two-point OTOC to precision epsilon",
+          "value": "O(M/epsilon^2), with M the number of gates",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "size of the qubit grid simulated for average OTOCs",
+          "value": "24x24 qubits",
+          "section": "III.2 Exact simulation algorithm for 2-OTOCs"
+        },
+        {
+          "quantity": "number of samples used in the grid simulations",
+          "value": "10000 samples",
+          "section": "III.2 Exact simulation algorithm for 2-OTOCs"
+        },
+        {
+          "quantity": "system size and depth of the one-dimensional fit",
+          "value": "n=t=48",
+          "section": "III.1 Classical diffusion of Pauli Weight and the OTOC"
+        }
+      ]
+    },
+    "keywords": [
+      "out-of-time-ordered correlator",
+      "locally-scrambled circuits",
+      "quantum echoes",
+      "Hamiltonian learning",
+      "classical simulation",
+      "one-local scrambling",
+      "dual-unitary circuits"
+    ],
+    "builds_on": "Extends the quantum echo experiment of Ref. [13] and the transfer-matrix methods of Refs. [51, 52]; the classical sampler here is exact for averaged four-point echoes and handles general two-qubit gates, where the prior approach used a sign-problem-prone replica method."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep08(2016)106"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep04(2013)022"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.115.131603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep04(2016)001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep05(2017)065"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep04(2017)121"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1126-6708/2007/09/120"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep03(2014)067"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-018-0295-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2202.07060"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.10191"
+      ],
+      "dois": [
+        "10.1038/s41586-025-09526-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.043284"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.108.062608"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.04996"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2507.23787"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.19550"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.19751"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.07393"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1511.04021"
+      ],
+      "dois": [
+        "10.1007/jhep02(2016)004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.126.030601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.062214"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-06-27-746"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.023214"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.160603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.97.042105"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.040402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.99.052143"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.9.011006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.010306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.108.134305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.107.042217"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abg5029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01430-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.070501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.031011"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1903.12237"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.250601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys4119"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.240505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.100.013623"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0004152"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0952-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2411.05208"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2102.08406"
+      ],
+      "dois": [
+        "10.22331/q-2021-05-04-453"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2308.06200"
+      ],
+      "dois": [
+        "10.1103/physrevx.15.011031"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.111.014311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/wt7l-6385"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.031019"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.013228"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1705.08910"
+      ],
+      "dois": [
+        "10.1103/physrevx.8.021013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.98.014309"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1910.11351"
+      ],
+      "dois": [
+        "10.1103/physrevb.101.224202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/yx73-dk86"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.12773"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.24640"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2006.08797"
+      ],
+      "dois": [
+        "10.1103/physrevb.102.134203"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-023-00801-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/lh6x-7rc3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0375-9601(99)00365-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.82.2417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1464-4266/7/10/021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.75.022314"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.77.012307"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3188745.3188802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1666-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.8.4.068"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.041039"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.121.220502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.99.174205"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.031066"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11005-023-01744-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.042308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-07-29-1816"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-06-01-1026"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.109.094209"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3717823.3718105"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.010312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.93.045003"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2112.00778"
+      ],
+      "dois": [
+        "10.1126/science.abn7293"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.130503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys3029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-22539-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.32595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.15427"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.37890"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.090601"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.20805"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3717823.3718118"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1905.12053"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.101.104301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.101.104302"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.01736"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2411.10406"
+      ],
+      "dois": []
+    }
+  ]
+}

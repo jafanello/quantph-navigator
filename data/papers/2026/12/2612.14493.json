@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "id": "2612.14493",
+  "version": 1,
+  "title": "Logical IQP circuits with in-place entangling gates on a neutral atom quantum processor",
+  "authors": [
+    "Daniel C. Cole",
+    "Ely Novakoski",
+    "Rich Rines",
+    "Bharath Thotakura",
+    "Anuj Apte",
+    "Kevin Kuper",
+    "Kevin Loeffler",
+    "David Mason",
+    "Peter Mitchell",
+    "Teague Tomesh",
+    "Ilya Vinogradov",
+    "Cameron Barker",
+    "Caitlin Carnahan",
+    "Junxin Chen",
+    "David Curie",
+    "Ryan Jones",
+    "Ben Hall",
+    "Stephanie Lee",
+    "Nate Mackintosh",
+    "Sivaprasad Omanakuttan",
+    "Michael A. Perlin",
+    "Alexander G. Radnaev",
+    "Mark Saffman",
+    "Abraham Scott",
+    "Matthew Steinberg",
+    "Joseph Sullivan",
+    "Behnam Tonekaboni",
+    "Atithi Acharya",
+    "Yue Sun",
+    "Rudy Raymond",
+    "Supakorn Mudchanatongsuk",
+    "Shaodong Jiang",
+    "Ravi Shankar Vemuri",
+    "Ruslan Shaydulin",
+    "Pranav Gokhale"
+  ],
+  "abstract": "Reconfigurable neutral atom arrays offer a path to universal quantum computation with modest physical-qubit overhead. Useful implementations must control the cost of entangling gates, qubit transport, and, where error detection and postselection are included, rejected measurements. We report on instantaneous quantum polynomial-time (IQP) circuit sampling experiments on Infleqtion's Sqale neutral atom processor that use 30 logical qubits encoded in 80 physical qubits. In the first demonstration we execute a circuit that targets a 30 logical-qubit entangled hypergraph state with hyperedges involving up to three qubits (i.e. logical CCZ). This experiment leverages the processor's in-place entangling gates, to develop a hardware-efficient realization of the circuit containing only one array reconfiguration moment. By postselecting away detected errors, the proportion of accepted shots that lie in the circuit's uniform ideal support is increased 2,262x, at the cost of a commensurate increase in shot overhead. We characterize the full processor results with an estimate of 20.5% normalized linear cross-entropy benchmark fidelity. In the second demonstration, we train an IQP circuit ansatz to optimize a a QUBO objective applicable to pooling residential mortgages into low-risk securities, which we then sample on the quantum processor. Again leveraging in-place entangling gates, we sample a solution achieving 89.7% of the maximum payoff on a synthetic nine-mortgage problem. Both experiments extract a signal that overcomes postselection costs of atom loss and stabilizer verification compounded over ten code blocks. We further explore the value of combining atom loss detection with stabilizer information to correct loss events. Our results illustrate the value of deep co-design between quantum applications, logical circuit constructions, and optimized compilation to underlying physical hardware.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-10",
+  "submitted": "2026-12-09T07:30:30Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 376459,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:54+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "hardware-neutral-atoms",
+        "error-correction",
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "finance",
+        "optimisation"
+      ],
+      "impact_field": [
+        "finance"
+      ]
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors sample instantaneous quantum polynomial-time circuits encoded in 30 logical qubits, using 80 neutral atoms and an error-detecting code with in-place entangling gates. Postselection on detected errors and atom loss yields a sampling fidelity of 20.5% under strict postselection. A second experiment samples a classically trained IQP circuit for a mortgage-pooling optimisation problem on a nine-mortgage synthetic instance.",
+    "key_facts": {
+      "main_claim": "Logical IQP circuits on 30 logical qubits encoded in 80 neutral atoms can be sampled on a neutral atom processor, reaching 20.5% normalized linear cross-entropy benchmark fidelity under strict postselection.",
+      "method": "Logical IQP circuits built from [[8,3,2]] code blocks, executed with in-place CZ gates and one array reconfiguration, with postselection on atom loss and stabilizer checks; the mortgage QUBO circuit is trained classically and then sampled on the processor.",
+      "platform_or_code": "Infleqtion Sqale neutral atom processor; [[8,3,2]] error-detecting code",
+      "headline_numbers": [
+        {
+          "quantity": "logical qubits in the hypergraph-state experiment",
+          "value": "30 logical qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "physical qubits used for the logical register",
+          "value": "80 physical qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "increase in the proportion of accepted shots in the ideal support from postselection",
+          "value": "2,262×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "normalized linear cross-entropy benchmark fidelity, maximum-likelihood estimate",
+          "value": "20.5%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "fraction of maximum payoff reached on the synthetic nine-mortgage problem",
+          "value": "89.7%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "CZ fidelity conditioned on retention of both atoms",
+          "value": "98.8 %",
+          "section": "II.5 Physical implementation"
+        }
+      ]
+    },
+    "keywords": [
+      "IQP circuits",
+      "neutral atom array",
+      "in-place entangling gates",
+      "[[8,3,2]] code",
+      "postselection",
+      "atom loss correction",
+      "QUBO",
+      "mortgage pooling"
+    ],
+    "builds_on": "Extends the logical IQP demonstration of Ref. [3] on a zoned reconfigurable neutral atom array, using in-place CZ gates with minimal atom transport instead of moving atoms to entangling zones."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1666-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2010.0301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.080501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.28627"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.01376"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.040343"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01095-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21799/frbp.wp.2025.10"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2139/ssrn.2702542"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2139/ssrn.3640783"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.08476"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2014.00005"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2402.03211"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/66s8-jj18"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.02934"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2501.04776"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2411.11822"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.13247"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/aoms/1177696786"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2139/ssrn.2324222"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.15610"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02479-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3695053.3731039"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1074 @@
+{
+  "schema_version": 1,
+  "id": "2612.12603",
+  "version": 1,
+  "title": "Quantum-inspired media data processing",
+  "authors": [
+    "Daniel J. Spencer",
+    "Zhi-Yuan Wei",
+    "Xie-Hang Yu",
+    "Zidu Liu",
+    "Alexey V. Gorshkov"
+  ],
+  "abstract": "Audio data and video data comprise a vast amount of data and are the input for many tasks including identification, denoising, and various applications in machine learning. Audio and video data are high-dimensional but also highly structured, and are thus prime candidates for compact representations such as tensor networks. In this paper, we investigate the use of matrix product states (MPS), also called tensor trains, and matrix product operators (MPO) as a unified quantum-inspired framework for representing and processing audio and video data, or, collectively, multimedia data. For audio data, we show that the short-time Fourier transform (STFT) admits a more efficient MPS representation compared to a direct amplitude encoding of the audio signal. We then demonstrate the utility of this MPS encoding of short-time Fourier transformed audio data through several useful audio processing tasks, including denoising, audio retrieval, and temporal shift identification using a cross-correlation function. While task-specific classical dimensionality reduction approaches outperform our MPS-based techniques for some tasks like audio retrieval, our approach retains the data in such a way that it can remain encoded and compressed to be used later on for a diverse set of operations. We then consider video data, where we demonstrate low-entanglement MPS encodings, and then we assess the utility of these representations by considering a spatiotemporal shift identification to identify shifts in both space and time between two video samples. Our results establish that tensor network techniques such as MPS are a promising compressed representation of audio and video data for efficient quantum-inspired multimedia processing.",
+  "categories": [
+    "cs.SD",
+    "cs.MM",
+    "quant-ph"
+  ],
+  "primary_category": "cs.SD",
+  "is_cross_list": true,
+  "announced": "2026-12-09",
+  "submitted": "2026-12-04T19:21:14Z",
+  "license": null,
+  "comment": "51 pages, 17 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 123614,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "application",
+      "research_area": [
+        "classical-simulation",
+        "resource-estimation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "low",
+      "nature": "low"
+    },
+    "summary": "The authors encode audio and video data as matrix product states, a tensor-network format borrowed from quantum many-body physics, and run everything on classical computers. They show that encoding the short-time Fourier transform of audio gives lower entanglement than direct waveform encoding, and then test denoising, audio retrieval, audio and video shift identification on public datasets. The methods are compared with classical baselines, which often do better, and the paper also estimates gate counts for loading such compressed states onto a quantum device.",
+    "key_facts": {
+      "main_claim": "Matrix product state encodings of the short-time Fourier transform of audio, and of video, have low entanglement and support several processing tasks with compressed representations.",
+      "method": "Entanglement entropy of MPS encodings measured across dataset sizes and encodings, followed by MPS and MPO implementations of spectral gate denoising, retrieval and shift identification on classical audio and video datasets.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "bond dimension giving at least 95% task accuracy for audio shift identification",
+          "value": "chi=8 up to N=2^20",
+          "section": "5 Implications for data-loading"
+        },
+        {
+          "quantity": "CNOT count for MPS preparation of the audio shift-identification state",
+          "value": "at most 2,000 CNOTs",
+          "section": "5 Implications for data-loading"
+        },
+        {
+          "quantity": "CNOT count for generic exact amplitude preparation (audio comparison)",
+          "value": "approximately 10^6",
+          "section": "5 Implications for data-loading"
+        },
+        {
+          "quantity": "CNOT count for MPS preparation of the 64^3 video representation",
+          "value": "at most 7,992 CNOTs",
+          "section": "5 Implications for data-loading"
+        }
+      ]
+    },
+    "keywords": [
+      "matrix product states",
+      "tensor trains",
+      "short-time Fourier transform",
+      "spectral gate denoising",
+      "spatiotemporal shift identification",
+      "entanglement entropy",
+      "data loading"
+    ],
+    "builds_on": "Extends the tensor-network encodings of classical images and the quantum audio encodings QRDA and FRQA to STFT-based audio and to video, and tests them on downstream tasks rather than only on loading cost."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys3272"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.23860"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0022-0000%2803%2900025-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ada6f8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.procs.2024.10.307"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.23089"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/proc.1977.10770"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-022-11024-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.06035"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2203.01831"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-021-85474-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11760-017-1116-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.9b00829"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-08-04-773"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tip.2017.2672439"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icassp.1979.1170788"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23474"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-90439-5%5f47"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sec54971.2022.00065"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2412.05202"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tassp.1979.1163209"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2011.06492"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce53715.2022.00029"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2203.10236"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.8b00803"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-022-00311-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icassp39728.2021.9414337"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.acha.2025.101817"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.040318"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2311.16155"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1561/2200000059"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2022.3231194"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2012.03755"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/97.1001645"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/2003354"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1803.01958"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.78.012356"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.023161"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.22.l041001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/cpa.3160410705"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.043007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00041-012-9227-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.382009"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6633/aab406"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tassp.1984.1164453"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2410.04154"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.100.160501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/dac18074.2021.9586240"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/1mn6-j57y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tassp.1984.1164317"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1076/jnmr.32.2.211.16746"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2004.00026"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/acb0b4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-023-00603-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce49297.2020.00030"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00805-0"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2310.05897"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-13909-3%5f10"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-12-03-1544"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2309.13108"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00365-011-9131-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae0123"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tassp.1976.1162830"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2022.3157440"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nchem.483"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.032420"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-010-0177-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/adaede"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/access.2019.2942986"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-016-1413-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.032323"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.16266"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.202300248"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1307.0411"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2011.06571"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1613/jair.1.14329"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/34.192463"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.132.040404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-05-28-1755"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.033114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040203"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.92.015003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4204/eptcs.340.11"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-023-00097-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1121/1.429434"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/acd9e7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.033182"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce60285.2024.10284"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/61h8-8qr5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/wcms.1580"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.revip.2019.100028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2014.06.013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/090752286"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.09760"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fcomp.2025.1464122"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1911.04975"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icassp.2015.7178964"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aab859"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5555/2011832.2011833"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2733373.2806390"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.83.032302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.170501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.76.032316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.032609"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ijcnn48605.2020.9207714"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.032310"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2205.00519"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/a2041410"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/abffe8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.132.056501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ad04e6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-025-13108-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-015-1135-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.24681"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.95.110503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.100.030504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.040504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00107514.2014.964942"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.043008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce57702.2023.10256"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1212.0402"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/34.799911"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/nme.70267"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.04590"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-01-11-1226"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.12042"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.25625"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ac6232"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1960.1057571"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1911.11879"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1117/12.485960"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.73.094423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.91.147902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.12821"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10773-015-2800-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icassp.2013.6637654"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6633/ad7f69"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.l022037"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-04-21-2079"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s13218-024-00861-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1902.05162"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icassp49357.2023.10096496"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.tcs.2017.12.025"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2022.863291"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.031041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.022301"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2310.10315"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1608.01406"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.02165"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.230504"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.08058"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.043200"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2411.02782"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-013-0567-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.07639"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0223-2"
+      ]
+    }
+  ]
+}

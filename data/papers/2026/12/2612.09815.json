@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "id": "2612.09815",
+  "version": 1,
+  "title": "Algorithmic error mitigation for Quantum Vector Symbolic Architectures through iterative retraining",
+  "authors": [
+    "Fabio Cumbo",
+    "Varun Puram",
+    "Bryan Raubenolt",
+    "Jayadev Joshi",
+    "Abu Kaisar Mohammad Masum",
+    "Sercan Aygun",
+    "Daniel Blankenberg"
+  ],
+  "abstract": "Quantum Vector Symbolic Architectures (QHDC) enable exponential state-space compression for neuromorphic computing, but executing Multiply-Add-Permute operations on Noisy Intermediate-Scale Quantum (NISQ) hardware remains challenging. Conventional designs rely on Linear Combination of Unitaries (LCU) for bundling, Quantum Fourier Transforms (QFT) for permutation, and multi-controlled Hadamard tests for similarity, incurring prohibitive circuit depths and ancilla overhead. We redesign QHDC around Symbolic Phase Accumulation (SPA), which shifts bundling from quantum adders to classical unitary synthesis. Compiling M vectors into one diagonal operator makes bundling cost independent of M. Paired with a digital modulo-2N permutation and a control-free compute-uncompute similarity test, SPA uses only 12-14 two-qubit gates and zero ancillas on a 4-qubit register for bundles up to M=128, versus over 36,000 two-qubit gates for an LCU multiplexer at M=16. Sweeping hypervector dimensionality (D) and input resolution maps the NISQ operating envelope: noise-free accuracy peaks at D=32, while noisy performance degrades monotonically with two-qubit gate count. At D=512, 1,020 two-qubit gates collapse accuracy to chance, isolating D=8 to 32 as the NISQ-viable regime. This depth compression enables iterative retraining directly on quantum hardware. Closing the training loop through the noisy channel acts as intrinsic error mitigation, adapting decision boundaries to the device decoherence signature. Unlike ideal retraining, hardware-in-the-loop retraining on an IBM Heron processor recovers roughly half the accuracy lost to noise (+0.112 held-out ROC-AUC; +0.098 overall accuracy), showing quantum neuromorphing models can intrinsically compensate for hardware errors.",
+  "categories": [
+    "quant-ph",
+    "cs.ET"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-08",
+  "submitted": "2026-12-06T15:26:21Z",
+  "license": null,
+  "comment": "34 pages, 5 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "abstract",
+  "fulltext_chars": null,
+  "truncated": null,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-machine-learning",
+        "error-mitigation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors redesign quantum hyperdimensional computing so that bundling is compiled into a single diagonal operator, which keeps the two-qubit gate count to about a dozen on a 4-qubit register with no ancillas. They map the hypervector dimensions and gate counts that remain usable on noisy hardware. Retraining the classifier in the loop on an IBM Heron processor recovers roughly half of the accuracy lost to noise.",
+    "key_facts": {
+      "main_claim": "Symbolic phase accumulation reduces the two-qubit gate count of quantum hyperdimensional computing operations by orders of magnitude, and hardware-in-the-loop retraining on an IBM Heron processor recovers roughly half the accuracy lost to noise.",
+      "method": "Compiling bundled hypervectors into one diagonal operator, pairing it with a modulo permutation and a compute-uncompute similarity test, then sweeping dimensionality and input resolution on noisy hardware and retraining through the device.",
+      "platform_or_code": "IBM Heron processor",
+      "headline_numbers": [
+        {
+          "quantity": "two-qubit gates used by the proposed design",
+          "value": "12-14",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "two-qubit gates of the LCU multiplexer at M=16",
+          "value": "over 36,000",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "two-qubit gates at D=512 that collapse accuracy to chance",
+          "value": "1,020",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "held-out ROC-AUC gain from hardware-in-the-loop retraining",
+          "value": "+0.112",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "overall accuracy gain from hardware-in-the-loop retraining",
+          "value": "+0.098",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum hyperdimensional computing",
+      "symbolic phase accumulation",
+      "diagonal operator bundling",
+      "iterative retraining",
+      "NISQ operating envelope"
+    ],
+    "builds_on": "Redesigns earlier quantum hyperdimensional computing that bundles with linear combinations of unitaries, permutes with the quantum Fourier transform and similarity-tests with multi-controlled Hadamard tests, replacing these with classical unitary synthesis and a digital permutation."
+  },
+  "references": []
+}

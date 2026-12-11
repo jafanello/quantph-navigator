@@ -1,0 +1,710 @@
+{
+  "schema_version": 1,
+  "id": "2612.13173",
+  "version": 1,
+  "title": "Containing error propagation across quantum algorithm papers: from rebuilding proofs to formalization",
+  "authors": [
+    "Ming-Yang Tan",
+    "Guo-Ping Guo",
+    "Zhao-Yun Chen"
+  ],
+  "abstract": "Advances in AI for mathematics and formal proof assistants such as Lean 4 are rapidly transforming how theoretical results are developed and verified. Quantum algorithm research, where core guarantees rest on mathematical proofs, progresses by chaining together earlier theorems and subroutines under the assumption that published results can be reused directly. To test this assumption and trace how mathematical flaws propagate across papers, we formalize and check core quantum algorithm results in Lean 4 and analyze how citing works respond to flawed statements. We find that isolated single-step slips rarely compromise a paper's core algorithmic idea or main claim. By contrast, composition errors from combining components with mismatched assumptions account for three quarters of weakened or refuted main claims and can propagate across later works. Widespread error propagation has been contained not by public corrections, which remain rare, but by later authors rebuilding the required proofs within their own frameworks in nearly 90% of substantive citing uses. However, rebuilding proofs case by case in natural language leaves published flaws unamended and makes direct reuse unreliable for both human researchers and AI agents. Moving from manual proof rebuilding to formalization turns this necessary reconstruction into a rigorous, machine-checked process that exposes hidden assumptions and contains error propagation. Anchoring formalized results in unified mathematical representations, as in our Lean 4 library Qatlib, further allows verified quantum components to be reused directly across papers.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-09",
+  "submitted": "2026-12-08T13:31:07Z",
+  "license": null,
+  "comment": "24 pages, 6 figures, 6 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 70269,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-algorithms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors check core quantum algorithm theorems by formalising them in Lean 4 and trace how mathematical flaws in published papers spread to citing works. Most flaws leave the main claim intact, and composition errors account for most weakened or refuted claims. Later authors usually avoid inheriting an error by rebuilding the proof, and the authors argue that machine-checked formalisation in a shared library can contain such propagation.",
+    "key_facts": {
+      "main_claim": "Composition errors, not single-step slips, account for most weakened or refuted main claims, and later authors mostly contain propagation by rebuilding proofs rather than by public correction.",
+      "method": "Lean 4 formalisation of core quantum algorithm results together with a citation-network analysis of how citing papers use affected statements.",
+      "platform_or_code": "Lean 4 with Mathlib; Qatlib library",
+      "headline_numbers": [
+        {
+          "quantity": "distinct discrepancies classified",
+          "value": "116",
+          "section": "2.3 Where composition errors arise and how they affect main claims"
+        },
+        {
+          "quantity": "share of substantive uses where later authors rebuild the proof",
+          "value": "88.5%",
+          "section": "2.1 How citing papers contain error propagation"
+        },
+        {
+          "quantity": "classified citations to affected works",
+          "value": "3,014",
+          "section": "2.1 How citing papers contain error propagation"
+        },
+        {
+          "quantity": "substantive uses of the affected result",
+          "value": "495",
+          "section": "2.1 How citing papers contain error propagation"
+        },
+        {
+          "quantity": "formalized papers in the shared library",
+          "value": "over 800",
+          "section": "3 Discussion"
+        },
+        {
+          "quantity": "Lean 4 modules in the shared library",
+          "value": "over 13,000",
+          "section": "3 Discussion"
+        }
+      ]
+    },
+    "keywords": [
+      "Lean 4",
+      "error propagation",
+      "composition errors",
+      "Qatlib",
+      "citation tracking",
+      "quantum algorithm proofs"
+    ],
+    "builds_on": "Prior error-propagation and erratum studies of quantum algorithm results, such as the QSVT leakage bound of Gilyen et al. and the HHL filter bound of Harrow et al.; here the errors are checked by Lean 4 formalisation and tracked across a citation network."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-79876-5%5f37"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3372885.3373824"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06924-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10644-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2621541123"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.04330"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.18828"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-025-01956-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.34960"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.31810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.02353"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1177/03063127231200274"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/noti988"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5206/mt.v1i1.14069"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.itcs.2023.15"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/237814.237866"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9511026"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-006-0150-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.150502"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1806.01838"
+      ],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1011.3489"
+      ],
+      "dois": [
+        "10.1088/1751-8113/44/44/445308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.062412"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-026-00406-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/140956622"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.ccc.2018.20"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs.2018.00075"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1904.05870"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2001.04383"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2009.12982"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2403.13084"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/9781316848142"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.01188"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.26900"
+      ],
+      "dois": [
+        "10.4230/lipics.icalp.2026.59"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2011.08487"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-319-29360-8%5f3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-45724-2%5f10"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2311.06999"
+      ],
+      "dois": [
+        "10.1145/3618260.3649665"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0208112"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2101.02240"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.103.063302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3934/math.2026672"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0811.3171"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1802.08227"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1802.07194"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/e19070353"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1601.01744"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0207131"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1811.00414"
+      ],
+      "dois": [
+        "10.1103/physrevlett.127.060503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae7b7e"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/fms.2017.2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2511.10267"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.41431"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-10-20-1887"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.itp.2021.21"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3434318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2218775120"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3571222"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-25543-5%5f12"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3290346"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.ecoop.2024.24"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.16523"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.09632"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.05492"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.30216"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.07857"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.28277"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.35596"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.26272"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.09822"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/math11194222"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511976667"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9605034"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/%28sici%291521-3978%28199806%2946%3a4/5%3c493%3a%3aaid-prop493%3e3.0.co%3b2-p"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1901.00961"
+      ],
+      "dois": [
+        "10.1007/s00220-020-03699-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys3029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-025-05302-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0808.0369"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/780542.780552"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "cond-mat/0407066"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/14789940801912366"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.11475"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.13016/grlu-bhca"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0810.0312"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-01-18-1231"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.150603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-01-19-1974"
+      ]
+    }
+  ]
+}

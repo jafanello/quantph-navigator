@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "id": "2612.07554",
+  "version": 1,
+  "title": "Learned Feature Insertion for Quantum Circuits",
+  "authors": [
+    "Cecilia Silva da Costa Botelho"
+  ],
+  "abstract": "A classical multilayer perceptron (MLP) was trained across synthetic classification tasks to propose quantum data encoding circuits. At each step, the MLP used feature descriptors and a summary of the partial circuit to sample an unused feature, an encoding block, a placement, and discrete rotation weights. Class probabilities were obtained from a calibrated quantum readout. On 16 tasks with signal, the learned policy reduced evaluation binary cross-entropy (BCE) by 0.0246 relative to random construction. Both methods used four qubits, a budget of 16 logical operations, and 16 complete proposals per task. With a single proposal, BCE was reduced by 0.0193 (95% confidence interval [0.0050, 0.0368]). The trained policy also achieved lower loss than the untrained policy and the control with permuted feature descriptors. Training on a larger, more varied set of tasks reduced BCE relative to the earlier policy by 0.0052 on 36 tasks within the training conditions and by 0.0065 on 60 tasks with prescribed shifts within the same generating library. On the sixty shifted tasks, the learned policy achieved a BCE 0.0309 lower than random construction with one proposal (95% confidence interval [0.0204, 0.0423]). All evaluations were performed in ideal statevector simulation.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-07",
+  "submitted": "2026-12-04T14:31:07Z",
+  "license": null,
+  "comment": "7 pages",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 26707,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:51+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "A classical multilayer perceptron is trained on many synthetic classification tasks to build small quantum data-encoding circuits one step at a time, choosing a feature, an encoding block, a placement and rotation weights. The learned policy is scored against random construction and several controls, all in ideal statevector simulation on four qubits. It lowers the evaluation binary cross-entropy, including with a single proposal, and the gain holds on a larger set of shifted tasks.",
+    "key_facts": {
+      "main_claim": "A policy trained across classification tasks proposes quantum encoding circuits with lower evaluation binary cross-entropy than random construction, the untrained policy and a permuted-descriptor control.",
+      "method": "A multilayer perceptron samples each insertion from descriptors of unused features and a summary of the partial circuit, and proposals are ranked by validation loss and scored on held-out samples.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "BCE reduction relative to random construction, 16 tasks with signal, 16 proposals",
+          "value": "0.0246",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "BCE reduction relative to random construction, single proposal",
+          "value": "0.0193",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "BCE reduction relative to random construction on shifted tasks, single proposal",
+          "value": "0.0309",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "qubits used by both methods",
+          "value": "four",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "logical operation budget per circuit",
+          "value": "16",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "trainable parameters of the policy model",
+          "value": "21,483",
+          "section": "3.3 Factored Decisions"
+        }
+      ]
+    },
+    "keywords": [
+      "learned circuit construction",
+      "data encoding circuits",
+      "Q-FLAIR",
+      "binary cross-entropy",
+      "statevector simulation",
+      "feature insertion policy"
+    ],
+    "builds_on": "Extends Q-FLAIR, which selects insertions by analytic reconstruction separately for each dataset, by training one construction policy across classification tasks and reusing it on new tasks."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ejor.2020.07.063"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.27587"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/v29j-rh32"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2104.07715"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2401.09253"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-01-28-391"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-02-06-226"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.032430"
+      ]
+    }
+  ]
+}

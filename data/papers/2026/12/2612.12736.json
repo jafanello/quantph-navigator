@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "id": "2612.12736",
+  "version": 1,
+  "title": "Nested Local Optimization of Tensor-Network Contraction Trees for Quantum Simulation",
+  "authors": [
+    "Chao Wang",
+    "Shao-Jun Dong",
+    "Yu-Chun Wu",
+    "Guo-Ping"
+  ],
+  "abstract": "Exact contraction of finite tensor networks is a central task in the classical simulation of quantum many-body systems and quantum circuits, but its arithmetic cost depends on the contraction tree. Local optimization improves a tree one window at a time, but the exponential cost of exact search limits the window size. Simulated annealing (SA) can escape local minima, yet on some networks few runs approach the best cost it finds. We introduce nested local optimization (NLO), a structure-agnostic optimizer that reorganizes windows with hundreds of leaves in a single update. Within each window, NLO generates a candidate tree with a randomized builder and refines it with an inner solver that optionally runs high-temperature SA before local optimization on smaller windows. We benchmark NLO on 20 networks spanning square and cubic projected entangled-pair state lattices and Sycamore-53 and Zuchongzhi-83 circuits, using random, Cotengra/KaHyPar, and greedy initial trees. NLO generally finds low-cost trees more consistently than local optimization or SA alone. On some difficult networks, following SA with NLO substantially increases the fraction of runs reaching a low-cost target in the same total search time. As we enlarge the outer window, we observe independent runs approaching a common low cost on several networks, suggesting that the resulting trees may be close to optimal. Building on NLO, we developed NestOpt, a single-core solver that builds its own tree, selects the window size, and allocates search time. On four networks, NestOpt reaches the target more often than the tested Cotengra and Google baselines at most matched budgets. Finally, NLO is compatible with slicing and can reduce the work per subtask by reoptimizing the tree after each cut. These results make NLO a practical route to finding high-quality contraction trees reliably and efficiently for large tensor networks.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-09",
+  "submitted": "2026-12-08T08:33:49Z",
+  "license": null,
+  "comment": "57 pages, 25 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 145358,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "low"
+    },
+    "summary": "The authors present nested local optimisation, a search method that finds low-cost orders for contracting tensor networks by rebuilding windows of up to hundreds of nodes at once instead of solving small windows exactly. They benchmark it against local optimisation and simulated annealing on 20 PEPS and random-circuit networks, and package it as a single-core solver, NestOpt. The method reaches lower and more consistent costs than the alternatives in many cases, and the authors argue that some results may be close to optimal.",
+    "key_facts": {
+      "main_claim": "Nested local optimisation of contraction trees, with a randomized builder and an inner local-optimisation solver, finds lower-cost and more consistent contraction trees than local optimisation or simulated annealing alone on most of the 20 benchmark networks.",
+      "method": "Each outer update selects a window of up to N frontier nodes, rebuilds a candidate subtree with a random builder, refines it with inner local optimisation, and accepts it under a randomized rule, benchmarked over 96 runs per configuration.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "networks in the benchmark",
+          "value": "20",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "independent runs per configuration",
+          "value": "96",
+          "section": "5 Numerical Experiments"
+        },
+        {
+          "quantity": "square PEPS size in the reference sweep",
+          "value": "24×24",
+          "section": "3.2.1 Local optimization"
+        },
+        {
+          "quantity": "PEPS bond dimension in the window study",
+          "value": "χ=4",
+          "section": "4.3 Effect of window sizes on full-tree optimization"
+        }
+      ]
+    },
+    "keywords": [
+      "contraction tree",
+      "nested local optimization",
+      "NestOpt",
+      "simulated annealing",
+      "PEPS",
+      "Sycamore-53",
+      "Zuchongzhi-83"
+    ],
+    "builds_on": "Extends the local optimisation of Refs. [21, 22] and the simulated-annealing rotation scheme of Google's TNCO [31]; here the window is rebuilt by a randomized builder and an inner solver instead of being solved exactly, so windows of hundreds of leaves can be changed in one update."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2014.06.013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.79.085119"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.118.137202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.98.241109"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/r4q9-4yvj"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-025-00853-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/050644756"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/hpec55821.2022.9926353"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2302.06616"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1666-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.180501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.scib.2021.10.017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07998-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.090601"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2103.03074"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.090502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10955-015-1276-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.7.5.060"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.90.033315"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-03-15-410"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2005.06787"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-021-00119-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5555/1036843.1036855"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1712.05384"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.062614"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.180601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "cond-mat/0407066"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/ab94c5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.220.4598.671"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09526-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fams.2022.806549"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.99.120601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.060503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.80.094403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0196-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qcs54837.2021.00007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-02-02-912"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.tqc.2019.10"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21105/joss.00753"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9781611974317.5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/266021.266273"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2108.05665"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/23m161286x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.02725"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-03-15-410"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.90.033315"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2005.06787"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.55.3898"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09526-6"
+      ]
+    }
+  ]
+}

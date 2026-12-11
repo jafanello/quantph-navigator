@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "id": "2612.10262",
+  "version": 1,
+  "title": "Engineering Determinism in Quantum Zeno Photonic Gates",
+  "authors": [
+    "Chitra Madhavi Vadlamani",
+    "Daniel Lopez",
+    "Yuping Huang"
+  ],
+  "abstract": "Scalable photonic quantum computing requires deterministic logic operations between single photons, because only such operations can be scaled into reliable quantum algorithms without heralding or post-selection. A controlled-phase gate based on quantum Zeno blockade in a $χ^{(2)}$ microresonator has been proposed as a promising route, but its operation is highly sensitive to the input photons: depending on their temporal shapes, widths, and relative delay, the same device either switches the signal cleanly or leaves the two photons entangled in their temporal modes, and clean switching occupies only a small region of the parameter space. We call the gate deterministic when it needs no heralding or post-selection and leaves no such temporal entanglement. Here we turn this sensitivity into a design problem. We introduce a design algorithm that takes the parameters of a resonator as input and returns the input pulse profiles that make the gate deterministic. The algorithm trains a machine-learning surrogate on exact two-photon simulations and refines it by active learning, adding simulations where the model predicts high scores or is uncertain. The surrogate then screens the full parameter space in seconds, and every candidate it proposes is verified, ranked, and checked for convergence with the exact simulator. The search needs 23 times fewer exact simulations and 30 times less computation than exhaustive simulation. Applied to a lithium niobate microring, the algorithm finds that, within a library of eleven pulse shapes, an exponentially rising pump matched to the time-reversed cavity decay is the best choice, and that the remaining pulse parameters follow simple rules set by the cavity lifetimes. Because the algorithm needs only the device parameters as input, it can be applied to other resonators and other blockade-based gates by retraining the surrogate.",
+  "categories": [
+    "quant-ph",
+    "physics.optics"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-08",
+  "submitted": "2026-12-07T03:26:34Z",
+  "license": null,
+  "comment": "17 pages, 8 figures. Code and data: https://github.com/chitravadlamani/EngineeringDeterminismInQuantumZenoGates",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 85028,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "hardware",
+      "nature": "theory",
+      "research_area": [
+        "hardware-photonics",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "A photonic controlled-phase gate based on quantum Zeno blockade in a lithium niobate microring can leave the two photons entangled in time unless the input pulses are chosen carefully. The authors combine exact two-photon simulations with a machine-learning surrogate, refined by active learning, to search pulse shapes, widths and delays. The best design uses an exponentially rising pump and gives a high single-gate score with the photons left nearly unentangled.",
+    "key_facts": {
+      "main_claim": "A design algorithm finds input pulse profiles that make the quantum Zeno blockade photonic C-phase gate deterministic in a lithium niobate microring, and an exponentially rising pump is the best choice within the pulse library.",
+      "method": "A tree-ensemble surrogate trained on exact two-photon simulations and refined by active learning proposes candidates, which are then verified and converged with the exact simulator.",
+      "platform_or_code": "Lithium niobate chi(2) microring resonator",
+      "headline_numbers": [
+        {
+          "quantity": "exact simulations used compared with exhaustive search",
+          "value": "23 times fewer",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "computation compared with exhaustive simulation",
+          "value": "30 times less",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "single-gate score G1 of the best gate",
+          "value": "0.895 ± 0.003",
+          "section": "V Results"
+        },
+        {
+          "quantity": "Schmidt weight |a1|^2 of the best gate",
+          "value": "0.958",
+          "section": "V Results"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum Zeno blockade",
+      "C-phase gate",
+      "chi(2) microring",
+      "temporal-mode entanglement",
+      "active learning surrogate",
+      "exponentially rising pump"
+    ],
+    "builds_on": "Sun et al. proposed the quantum Zeno blockade C-phase gate in a chi(2) microresonator using Gaussian pulses, which give entangled output; this work searches pulse shapes, widths and delays for deterministic operating points."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/35051009"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.86.5188"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature03804"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphoton.2012.181"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.95.010501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.3489"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.84.1419"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.73.062305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.81.043823"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.523304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.41.2295"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.77.062332"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.82.063826"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.108.030502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jstqe.2011.2116111"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf00736012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.74.4763"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/ol.35.002376"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.110.240403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.89.063820"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-017-13327-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.203902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.21.064049"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/ol.550028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.110.223901"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/aop.411024"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/prj.395305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/optica.6.001244"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/optica.6.001455"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.16.064004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.263602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3788/col202220.011902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.84.5304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.78.3221"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.29.1626"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.79.023838"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/50.704609"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1023/a:1010933404324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/aos/1013203451"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jlt.2019.2928640"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.160501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.080502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-020-20417-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.230.4722.138"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphoton.2009.240"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/oe.22.027942"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/ol.42.000951"
+      ]
+    }
+  ]
+}

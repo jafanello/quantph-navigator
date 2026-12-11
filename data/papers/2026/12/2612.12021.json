@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "id": "2612.12021",
+  "version": 1,
+  "title": "Interpretable AI for Physics-Constrained Reduced Density Matrix Functional Discovery",
+  "authors": [
+    "Alexandre de Camargo",
+    "Isaac L. Huidobro-Meezs",
+    "Eloy Ramos-Cordoba",
+    "Mauricio Rodríguez-Mayorga",
+    "Rodrigo A. Vargas-Hernández"
+  ],
+  "abstract": "Quantum simulations of molecules and materials are becoming increasingly important in chemistry, physics, and materials science. Cost-effective methods that accurately capture electronic correlation effects are essential for describing systems with industrial and technological applications, such as catalysts and functional materials. Recently, reduced density matrix functional theory (RDMFT) has emerged as a promising approach for treating correlated systems, especially within the natural orbital functional (NOF) approximation. However, despite recent developments, accurately capturing all the electronic correlation effects remains an open challenge. To address this, we leverage parametrizations of the two-body reduced density matrix (2-RDM) based on NO occupation numbers, and develop two interpretable AI approaches, namely, large language model guided program search with CORDEL and ii) a symbolic regression protocol, named SyNOF. Both approaches aim to learn expressions for selected channels of the spin-summed two-particle cumulant and allow physical constraints during the search. By applying this framework to simple benchmarks, we find expressions for the 2-RDM coinciding with previously developed NOF. We discuss the current state of both approaches and their limitations, as well as future developments in both areas.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.str-el"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-09",
+  "submitted": "2026-12-07T20:11:35Z",
+  "license": null,
+  "comment": "20 pages, 12 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 74559,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "classical-simulation",
+        "molecular-chemical-physics"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": [
+        "materials-industry"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors use two AI search methods, an LLM-guided program search (CORDEL) and symbolic regression (SyNOF), to learn expressions for the two-body density matrix as functions of natural-orbital occupations for small molecules. Both searches recover the known PNOF5 functional for the main test systems. An unconstrained search finds a new expression that satisfies the trace condition and nearly satisfies positivity, but it is less accurate than PNOF5.",
+    "key_facts": {
+      "main_claim": "Two independent AI search protocols recover the PNOF5 cumulant expressions for the tested molecules, and an unconstrained search finds a different expression that is less accurate.",
+      "method": "The three JKL cumulant channels are fitted as functions of natural-orbital occupations against FCI or DOCI reference data, with trace and positivity penalties added to the loss.",
+      "platform_or_code": "CORDEL and SyNOF (PySR backend) with FCI and DOCI reference data.",
+      "headline_numbers": [
+        {
+          "quantity": "grid points of the bond-length scan for each molecule",
+          "value": "100 points",
+          "section": "III.1 Reference data"
+        },
+        {
+          "quantity": "LiH energy error at 0.5 Å with the restricted ansatz",
+          "value": "17.7 mHa",
+          "section": "V Conclusions"
+        },
+        {
+          "quantity": "cost of the independent-pair restriction",
+          "value": "0.37 mHa",
+          "section": "V Conclusions"
+        },
+        {
+          "quantity": "maximum N2 energy contribution of the Gamma_abcd non-JKL term",
+          "value": "171 mEh",
+          "section": "VII.4 Exact non-JKL energy contributions"
+        },
+        {
+          "quantity": "largest deviation of subspace occupation sums from one electron pair",
+          "value": "6×10^-3",
+          "section": "III.1 Reference data"
+        }
+      ]
+    },
+    "keywords": [
+      "reduced density matrix functional theory",
+      "natural orbital functionals",
+      "PNOF5",
+      "CORDEL",
+      "SyNOF",
+      "symbolic regression"
+    ],
+    "builds_on": "Extends the PNOF5 natural orbital functional of Piris and the JK-type reconstructions of the 2-RDM by learning the occupation-dependent channels with AI search instead of fixing them by hand."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.13131"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2401.02051"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.24077"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.02864"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.05460"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.19419"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.20729"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2312.00396"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "id": "2612.16002",
+  "version": 1,
+  "title": "Physiological Parameter Recovery from Few-Qubit Quantum Encodings of Biosignals",
+  "authors": [
+    "Deepak Bolleddu",
+    "Yan Li",
+    "Prabal Datta Barua",
+    "Edward J. Ciaccio",
+    "U Rajendra Acharya"
+  ],
+  "abstract": "Quantum machine learning models for biosignals encode signal descriptors into a few qubits, but it is unclear how accurately physiological parameters can be recovered after this step. We compared five quantum encoders across voice, electrocardiography (ECG), photoplethysmography (PPG) and electroencephalography (EEG). Synthetic signals with 33 known generating parameters enabled recovery assessment. Separate analyses evaluated prediction changes on four clinical datasets. At 12 qubits, half-range product encoding kept 85\\% of raw-descriptor recovery for voice and at least 95\\% for ECG, PPG and EEG. Classical principal component analysis (PCA) matched to the product-state dimension bound lost at most 6\\%. Angle encoding after PCA kept 33--80\\%. Halving the rotation range raised mean recovery in all four signals. Moving qubits towards the vocal-tract register increased F1 and F3 recovery by 8\\% and 19\\% but reduced speed-quotient and return-phase recovery by 18\\% and 28\\% relative to equal allocation. These directions recurred on a separately generated 1,500-item test set. In angle-PCA with fixed inputs, adding controlled-Z (CZ) gates lowered mean recovery by 5--43\\% relative to no CZ under the standard readout. Adjusting the observables restored no-CZ scores. Half-range product encoding changed clinical breathiness and PPG age $R^2$ by $-0.049$ (95\\% paired interval $[-0.080,-0.018]$) and $-0.064$ ($[-0.127,-0.007]$), approximately 11\\% below raw scores. Angle-PCA lowered these scores by 79\\% and 85\\%. Encoder studies should report rotation range, qubit allocation and measured observables.",
+  "categories": [
+    "cs.LG",
+    "quant-ph"
+  ],
+  "primary_category": "cs.LG",
+  "is_cross_list": true,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T02:14:31Z",
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "comment": "47 pages, including appendices. Code: https://github.com/DeepakBolleddu/quantum_encoding. Supporting data and analysis results: https://doi.org/10.5281/zenodo.24452217",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 90764,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-machine-learning"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors ask how accurately physiological parameters, such as glottal timing, heart-rate intervals and neural-mass constants, can be read back after biosignal descriptors are encoded into a few qubits. Using synthetic voice, ECG, PPG and EEG signals whose generating parameters are known, they simulate five quantum encoders and compare them with classical controls of matched dimension. Half-range product encoding keeps most of the raw recovery, while angle encoding after PCA loses much more, and clinical prediction changes follow the same ordering.",
+    "key_facts": {
+      "main_claim": "The rotation range, the qubit allocation and the measured observables all change how much physiological information survives a few-qubit encoding, and half-range product encoding keeps most of the raw recovery.",
+      "method": "Synthetic biosignals with 33 known generating parameters were encoded by simulated circuits with noise models, read out with ridge and kernel-ridge probes, and compared with classical controls on held-out items and on four clinical datasets.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "raw-descriptor recovery kept by half-range product encoding, voice",
+          "value": "85%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "raw-descriptor recovery kept by half-range product encoding, ECG, PPG and EEG",
+          "value": "at least 95%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "loss of recovery for PCA matched to the product-state dimension bound",
+          "value": "at most 6%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "raw-descriptor recovery kept by angle encoding after PCA",
+          "value": "33-80%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "known generating parameters in the synthetic benchmark",
+          "value": "33",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "qubit budget of the main benchmark",
+          "value": "12 qubits",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum machine learning",
+      "data encoding",
+      "angle encoding",
+      "product encoding",
+      "biosignals",
+      "kernel ridge read-back",
+      "controlled-Z ablation"
+    ],
+    "builds_on": "End-to-end quantum biosignal classifiers that report task performance (Table 5, including the speech models of Rajapakshe et al. and HQTN-SER); this work instead measures how well named physiological parameters are recovered from the encoded circuit."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/taslp.2013.2294585"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0167-6393%2892%2990005-r"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2403.07059"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21437/interspeech.2005-446"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/taffc.2014.2336244"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.6084/m9.figshare.22256143.v5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-025-05027-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.mex.2026.104192"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1049/qtc2.70012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjqt/s40507-026-00500-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.04732"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ijcnn55064.2022.9892496"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-22539-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf00199471"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-025-31219-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5555/3294996.3295074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/10.867928"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1186/1475-925x-6-23"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1371/journal.pone.0196391"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tbme.2003.808805"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.14523"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511976667"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/e27121201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/diagnostics13061099"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5555/1953048.2078195"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-02-06-226"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tiv.2024.3370398"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-025-27871-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1186/s13040-026-00519-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s44464-026-00045-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.3814723"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.032430"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2101.11020"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1121/1.412061"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-49287-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41597-020-0495-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jvoice.2020.10.001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1186/s12911-026-03823-4"
+      ]
+    }
+  ]
+}

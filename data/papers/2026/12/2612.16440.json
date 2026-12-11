@@ -1,0 +1,719 @@
+{
+  "schema_version": 1,
+  "id": "2612.16440",
+  "version": 1,
+  "title": "In situ cultivation in high-rate processor codes via quotients",
+  "authors": [
+    "Gideon Lee"
+  ],
+  "abstract": "Processors built on high-rate quantum low-density parity-check codes typically require magic states transferred from a separate magic state factory. In this work, we instead cultivate a magic state in a small code and grow it in place into any odd-degree lift of that code. Growth into a larger code can lower the fault distance in general. We give an explicit protocol and prove that growing along a lift does not. A processor code can therefore prepare its own magic states whenever one of its quotients supports cultivation. This gives a general recipe for checking when a processor code is cultivatable, and searching for cultivatable codes otherwise. As an instance of delivery into a processor code, we directly cultivate a magic state into the Gross code, which we validate via the full non-Clifford simulation. We give further examples in mitten codes and two-block codes.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T09:40:52Z",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "comment": "8 pages, 2 figures, 1 table; 31 pages of Supplemental Material with 3 figures and 1 table",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 184419,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The paper shows that a magic state can be prepared in a small quantum LDPC code and then grown in place into a larger odd-degree lift of that code without lowering the fault distance. This lets a high-rate processor code create its own magic states, provided one of its quotients supports cultivation. The approach is demonstrated on the Gross code via a quotient of size [[48,8,4]], with simulated logical error rates and spacetime volumes.",
+    "key_facts": {
+      "main_claim": "Growing a cultivated magic state along an odd-degree lift does not reduce fault distance, so a processor code whose quotient supports cultivation can prepare its own magic states.",
+      "method": "A fault-distance theorem for growth along a lift is proved, and cultivation in the Gross code via its quotient is checked by Clifford-proxy and full non-Clifford circuit simulation.",
+      "platform_or_code": "Gross code and its [[48,8,4]] quotient",
+      "headline_numbers": [
+        {
+          "quantity": "Quotient code parameters used for cultivation",
+          "value": "[[48,8,4]]",
+          "section": "Cultivation in the Gross code"
+        },
+        {
+          "quantity": "Logical error per delivered magic state, Gross-code cultivation (full non-Clifford circuit, Table 1)",
+          "value": "1.1 (+1.3/-0.7) × 10^-6",
+          "section": "Lifts"
+        },
+        {
+          "quantity": "Logical error per delivered magic state, Gross-code cultivation (Clifford-proxy row, Table 1)",
+          "value": "7.6 (+5.0/-2.2) × 10^-7",
+          "section": "Lifts"
+        },
+        {
+          "quantity": "Expected spacetime volume per delivered state, Gross-code cultivation (Table 1)",
+          "value": "2.6 × 10^4",
+          "section": "Lifts"
+        }
+      ]
+    },
+    "keywords": [
+      "magic state cultivation",
+      "quantum LDPC codes",
+      "lifts and quotients",
+      "fault distance",
+      "Gross code",
+      "high-rate processor codes"
+    ],
+    "builds_on": "Extends the surface-code cultivation protocols of Refs. [11, 12] to growth in place into high-rate processor codes, avoiding the separate magic-state factory and transfer step assumed in the architecture of Ref. [19]."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "quant-ph/0403025"
+      ],
+      "dois": [
+        "10.1103/physreva.71.022316"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1208.0928"
+      ],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1905.09749"
+      ],
+      "dois": [
+        "10.22331/q-2021-04-15-433"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2011.03494"
+      ],
+      "dois": [
+        "10.1103/prxquantum.2.030305"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2211.07629"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.15917"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.15907"
+      ],
+      "dois": [
+        "10.1145/3695053.3731039"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.14273"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.28627"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.11457"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.05212"
+      ],
+      "dois": [
+        "10.1103/gpvl-lg4c"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.01743"
+      ],
+      "dois": [
+        "10.1103/p8tw-6kq9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.05232"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.18657"
+      ],
+      "dois": [
+        "10.1103/9kys-3whh"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.24615"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.22035"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.13908"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.03094"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2411.03202"
+      ],
+      "dois": [
+        "10.1145/3676641.3716001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1981.1056404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.28621"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0012-365x(77)90131-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2404.16736"
+      ],
+      "dois": [
+        "10.1109/tit.2025.3552211"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.05429"
+      ],
+      "dois": [
+        "10.1103/f7fz-6zsy"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2111.03654"
+      ],
+      "dois": [
+        "10.1145/3519935.3520017"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2012.09271"
+      ],
+      "dois": [
+        "10.1109/tit.2021.3097347"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2511.13560"
+      ],
+      "dois": [
+        "10.1103/vxpb-vjwl"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.14091"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.08824"
+      ],
+      "dois": [
+        "10.22331/q-2026-09-09-2205"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2306.16400"
+      ],
+      "dois": [
+        "10.1103/physreva.109.022407"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.07431"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2502.20297"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.25831"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.01874"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2109.14609"
+      ],
+      "dois": [
+        "10.1103/physrevlett.129.050504"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.24852"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2302.02192"
+      ],
+      "dois": [
+        "10.22331/q-2023-11-07-1172"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.05549"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.09538"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.17268"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.12782"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-1-4613-0163-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1301.1493"
+      ],
+      "dois": [
+        "10.1016/j.jsc.2013.09.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2202.06647"
+      ],
+      "dois": [
+        "10.22331/q-2024-06-13-1372"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2410.16250"
+      ],
+      "dois": [
+        "10.1007/s00220-026-05570-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.30087"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.05984"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.17706"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.15177"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.20346"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2212.00813"
+      ],
+      "dois": [
+        "10.1103/prxquantum.5.010302"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.04522"
+      ],
+      "dois": [
+        "10.1038/s41467-025-59714-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.05795"
+      ],
+      "dois": [
+        "10.1038/s41534-026-01242-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.20591"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.01779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.09313"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.13880"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.28795"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.27644"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.05126"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.20546"
+      ],
+      "dois": [
+        "10.1109/isca66397.2026.00148"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.03920"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.10714"
+      ],
+      "dois": [
+        "10.1103/ghhp-cytl"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.10731"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.06159"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2211.03625"
+      ],
+      "dois": [
+        "10.1103/prxquantum.4.030301"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.06828"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.09603"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.05664"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2304.05943"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.12963"
+      ],
+      "dois": [
+        "10.1103/cjb4-l57n"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.39758"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.40357"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.08829"
+      ],
+      "dois": [
+        "10.22331/q-2024-06-18-1379"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.3334"
+      ],
+      "dois": [
+        "10.1109/tit.2017.2663199"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2309.08676"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2401.12017"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2407.08566"
+      ],
+      "dois": [
+        "10.1103/prxquantum.6.010360"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2308.07844"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2204.14038"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.17240"
+      ],
+      "dois": [
+        "10.22331/q-2026-09-03-2202"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.17181"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.08247"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1710.01378"
+      ],
+      "dois": [
+        "10.1088/1367-2630/aab341"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/(sici)1097-0258(19970415)16:7%3c791::aid-sim500%3e3.0.co"
+      ]
+    }
+  ]
+}

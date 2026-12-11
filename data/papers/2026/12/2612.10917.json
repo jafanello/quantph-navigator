@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "id": "2612.10917",
+  "version": 1,
+  "title": "Quantum Spectral Adapter: Parameter-Efficient Fine-Tuning of Large Language Models via Spectral-Block Parameterized Quantum Circuits",
+  "authors": [
+    "Zhaoqun Sun",
+    "Ningyi Xie",
+    "Jinshan Zhang",
+    "Jiaqi Liu",
+    "Wending Zhao"
+  ],
+  "abstract": "Spectral parameter-efficient fine-tuning exploits the spectral structure of pretrained weights to guide task-specific updates, enabling more effective use of a limited trainable parameter budget. However, broader spectral coverage increases the parameter cost of joint dense transformations. We introduce a multi-block spectral adaptation framework that partitions the leading singular directions into contiguous blocks. Its classical implementation, the Multi-Block Spectral Adapter (MBSA), employs Cayley-parameterized orthogonal transformations to adapt these blocks independently. Building on MBSA, we propose the Quantum Spectral Adapter (QSA), which uses paired parameterized quantum circuits to construct compact real-valued spectral blocks through two-sided transformations of frozen singular-value matrices. A shared initialization-compensation mechanism preserves the pretrained mapping at initialization. Experiments using classical simulation show that both methods outperform three classical and four quantum-assisted PEFT baselines on CPsyCoun dialogue-generation text-overlap metrics and on CH-R1-Math strict answer matching. MBSA achieves the lowest perplexity on all three datasets. QSA uses the fewest trainable parameters among all evaluated methods, with a 92.19\\% reduction relative to MBSA at matched spectral coverage, while maintaining perplexity close to the second-best method.",
+  "categories": [
+    "quant-ph",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-08",
+  "submitted": "2026-12-07T12:08:53Z",
+  "license": null,
+  "comment": "14 pages, 3 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 55701,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "low"
+    },
+    "summary": "The authors extend a spectral method for parameter-efficient fine-tuning of large language models by splitting the leading singular directions of each frozen weight into independent blocks. Their quantum variant replaces each block's dense orthogonal transform with a pair of small parameterized quantum circuits, and all results come from classical simulation. The adapters compare favourably with classical and quantum-assisted baselines on several metrics, while the quantum version uses the fewest trainable parameters of all methods tested.",
+    "key_facts": {
+      "main_claim": "A quantum-circuit spectral adapter reaches competitive fine-tuning quality with the fewest trainable parameters among the evaluated methods.",
+      "method": "Singular-value blocks of frozen pretrained weights are transformed by two paired 4-qubit parameterized circuits, simulated classically and trained by automatic differentiation.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "reduction in trainable parameters, QSA relative to MBSA",
+          "value": "92.19%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in trainable parameters, QSA relative to LoRA",
+          "value": "92.54%",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "trainable parameters of QSA",
+          "value": "94,080",
+          "section": "IV.2 Results"
+        },
+        {
+          "quantity": "BLEU-4 gain of QSA over the best baseline on CPsyCoun",
+          "value": "1.59 points",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "spectral blocks per adapted projection",
+          "value": "12 blocks of width 16",
+          "section": "IV.1 Settings"
+        },
+        {
+          "quantity": "qubits per PQC in each QSA block",
+          "value": "4 qubits",
+          "section": "IV.1 Settings"
+        }
+      ]
+    },
+    "keywords": [
+      "parameter-efficient fine-tuning",
+      "spectral adaptation",
+      "Cayley parameterization",
+      "parameterized quantum circuits",
+      "Hadamard test",
+      "singular-value blocks"
+    ],
+    "builds_on": "Spectral AdapterR [65], which adapts the leading singular subspace with one dense orthogonal transform; MBSA splits that subspace into independent blocks and QSA replaces the dense block parameters with quantum-circuit angles."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2403.14608"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2402.12354"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2110.04366"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2106.09685"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.12790"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.16676"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2402.09353"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2407.21783"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1711.05101"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.52202/079017-3846"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.14880"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2502.06916"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2002.05202"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2407.10671"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.13952"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2303.10512"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

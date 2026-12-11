@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "id": "2612.08627",
+  "version": 1,
+  "title": "TensorMC: a Python library for tensor network calculations with Monte Carlo methods",
+  "authors": [
+    "Yantao Wu"
+  ],
+  "abstract": "TensorMC is a JAX-based Python library for the numerical simulation of ground states and time evolution of strongly correlated lattice models. It uses tensor network states, particularly projected entangled-pair states, as the wavefunction ansatz to perform variational Monte Carlo (VMC) calculations. The sampling is done using multiple Markov chains in parallel with batched tensors, designed to be run on GPUs. Bosonic, fermionic, and gauge-invariant ansätze share a common VMC driver. The library ships with a suite of paper-reproduction projects, each cross-checked against an independent exact benchmark, which provide the learning material and context for AI agents.",
+  "categories": [
+    "cond-mat.str-el",
+    "physics.comp-ph",
+    "quant-ph"
+  ],
+  "primary_category": "cond-mat.str-el",
+  "is_cross_list": true,
+  "announced": "2026-12-08",
+  "submitted": "2026-12-05T06:46:16Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 43014,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "classical-simulation",
+        "many-body-physics"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "TensorMC is a JAX-based Python library for variational Monte Carlo with tensor network states, covering bosonic, fermionic and gauge-invariant PEPS and MPS on GPUs. It ships seven paper-reproduction projects, each checked against an exact or free-fermion benchmark. A worked example computes the open spin-1/2 Heisenberg chain ground state with an agent-written script and matches the Bethe-ansatz energy.",
+    "key_facts": {
+      "main_claim": "A single GPU-native VMC driver can run bosonic, fermionic and gauge-invariant tensor network ansätze, with each example validated against an independent benchmark.",
+      "method": "Amplitudes are obtained by boundary-MPS contraction, sampling uses parallel Markov chains, and natural-gradient steps use stochastic reconfiguration (full-SR or minSR) and time-dependent VMC.",
+      "platform_or_code": "TensorMC, a JAX-based Python library designed for GPUs",
+      "headline_numbers": [
+        {
+          "quantity": "Ground-state energy of the open spin-1/2 Heisenberg chain (Bethe-ansatz reference)",
+          "value": "-8.6824733344",
+          "section": "6.1 Spin-1/2 Heisenberg chain"
+        },
+        {
+          "quantity": "Heisenberg chain system size",
+          "value": "L=20 sites",
+          "section": "6.1 Spin-1/2 Heisenberg chain"
+        },
+        {
+          "quantity": "Monte Carlo samples per batch",
+          "value": "N_b=1024",
+          "section": "6.1 Spin-1/2 Heisenberg chain"
+        },
+        {
+          "quantity": "PEPS bond dimensions compared in the example",
+          "value": "D=10 and D=20",
+          "section": "6.1 Spin-1/2 Heisenberg chain"
+        },
+        {
+          "quantity": "Validated paper-reproduction projects shipped",
+          "value": "seven",
+          "section": "5 Validated projects and benchmarks"
+        }
+      ]
+    },
+    "keywords": [
+      "projected entangled-pair states",
+      "variational Monte Carlo",
+      "stochastic reconfiguration",
+      "minSR",
+      "time-dependent VMC",
+      "gauge-invariant PEPS",
+      "JAX"
+    ],
+    "builds_on": "Extends tensor-network sampling methods, including sequential sampling of Ref. [20] and the column update of Ref. [10], by using one JAX VMC driver across several PEPS and MPS backends."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.10498929"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-conmatphys-040721-022705"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.13938737"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/srep00243"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aag2302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02566-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/9z82-vlky"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.026502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-74028-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.94.165116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.41"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.106.245102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.103.235155"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2022.108437"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyslectnotes.86"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2014.06.013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02193559"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.52"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.61.2599"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.40"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.53"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.107.245118"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/8ypw-c8t4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1674-1056/ae2673"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/3m3j-ds18"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/tggc-8fjx"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.037201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0180424"
+      ]
+    }
+  ]
+}

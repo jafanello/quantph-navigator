@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "id": "2612.12435",
+  "version": 1,
+  "title": "Reinforcement Learning for Online Entanglement Scheduling in Distributed Quantum Computing",
+  "authors": [
+    "Luke Andreesen",
+    "Freya Shah",
+    "Shobhit Gupta",
+    "Yutong Wang",
+    "Dyuman Bhattacharya",
+    "Taylor L. Patti",
+    "Manish Kumar Singh"
+  ],
+  "abstract": "Distributed quantum computing offers a path to scaling up quantum computers by connecting multiple processors. Remote gates between processors consume Bell pairs generated stochastically over photonic links, and these pairs decohere during storage. Compilation fixes which remote gates a program requires, but not when their Bell pairs are generated. When several gates compete for a link, the scheduler must decide at runtime which request to serve next, a choice that shapes both execution time and fidelity. Here we introduce an actor-critic reinforcement-learning scheduler that refines a pretrained cost model with a transformer that accounts for interactions among competing requests. The policy is fine-tuned with proximal policy optimization and uses only information available at decision time. In discrete-event simulations of eight 100-qubit circuits distributed across two processors, it achieves the lowest mean execution time on seven, outperforming rule-based and planning methods. The learned scheduler reduces mean completion time relative to first-come, first-served dispatch on all eight circuits, with the largest reduction of 15.6% on an Ising-model circuit. At a higher entanglement-generation rate, its advantage over a critical-path priority heuristic persists on five of the eight circuits. In a separate simulation of Ising circuits, a modeled 15% reduction in execution time raises fitted 28-qubit output-state fidelity by 47%, although absolute fidelity remains low. On an 18-qubit Ising circuit, the scheduler roughly halves mean Bell-pair storage time. An illustrative distributed error-correction model projects a lower logical failure probability as a result. These results show that learned scheduling, which requires no changes to hardware or compiled programs, can make better use of entanglement across diverse distributed programs.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-09",
+  "submitted": "2026-12-08T03:55:40Z",
+  "license": null,
+  "comment": "23 pages, 8 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 53410,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "compilation-architecture",
+        "communication-networks",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "low",
+      "nature": "medium"
+    },
+    "summary": "The paper trains a reinforcement-learning scheduler that decides which pending remote-gate entanglement request to serve when a photonic link between two trapped-ion processors becomes free. In discrete-event simulations of 100-qubit circuits, it shortens mean execution time relative to first-come, first-served and rule-based dispatch on every circuit tested. Smaller studies cover the storage age of Bell pairs and an illustrative fidelity projection.",
+    "key_facts": {
+      "main_claim": "A learned scheduler that chooses which Bell-pair demand to serve on each free link reduces mean simulated makespan relative to first-come, first-served dispatch on all eight 100-qubit benchmark circuits, with the compiled program and hardware unchanged.",
+      "method": "An actor-critic policy trained with proximal policy optimization, whose actor adds a transformer-based correction to a pretrained candidate-cost model, evaluated in discrete-event simulation against rule-based, planning and fitted CP-SAT protocols.",
+      "platform_or_code": "Two trapped-ion QPUs connected by heralded photonic Bell-pair links (simulated)",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in mean makespan relative to FCFS on the Ising-model circuit",
+          "value": "15.6%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reference entanglement-generation rate per link",
+          "value": "50 Hz",
+          "section": "5.2 Performance across workloads"
+        },
+        {
+          "quantity": "mean storage age of consumed Bell pairs for the 18-qubit Ising circuit, FCFS to RL",
+          "value": "4.1 ms to 2.0 ms",
+          "section": "5.4 Output-state and Bell-pair fidelity"
+        },
+        {
+          "quantity": "relative gain in fitted 28-qubit output-state fidelity for a modelled 15% reduction in execution time",
+          "value": "47%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Bell-pair storage cutoff at the reference setting",
+          "value": "50 ms",
+          "section": "2 Hardware model and assumptions"
+        }
+      ]
+    },
+    "keywords": [
+      "Bell-pair scheduling",
+      "entanglement prefetching",
+      "distributed quantum computing",
+      "proximal policy optimization",
+      "actor-critic",
+      "makespan"
+    ],
+    "builds_on": "Extends the runtime-adaptive scheduling of Promponas et al., Pouryousef et al. and Liu et al. by isolating the choice of which pending entanglement demand to serve on a free link, and replacing rule-based or planning policies with a learned one."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539795293172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.273.5278.1073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1113479"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature08812"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.59.4249"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.89.022317"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08404-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.13065"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.71.060310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2021.3053921"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/micro56248.2022.00074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3579367"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2023.3303935"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce60285.2024.00224"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icdcs63083.2025.00087"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ton.2026.3685555"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tps-isa62245.2024.00068"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.21795"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.06892"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-023-00713-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce65121.2025.00145"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icc52391.2025.11161115"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2504.20176"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/dac63849.2025.11132538"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.15728"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/conm/381/07096"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.62.052317"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.70.1895"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s001860000095"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1707.06347"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1506.02438"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.110501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00855-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.11578/dc.20260826.3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-08704-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-57557-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.090802"
+      ]
+    }
+  ]
+}

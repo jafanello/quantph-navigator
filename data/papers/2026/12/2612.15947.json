@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "id": "2612.15947",
+  "version": 1,
+  "title": "Calibration-Based Noisy Simulators versus Real Quantum Hardware Across Sessions",
+  "authors": [
+    "Asif Mohammed Saad"
+  ],
+  "abstract": "Calibration-based noisy simulators are a common way to predict how a circuit will run on quantum hardware. We test that prediction on two IBM Heron processors and IQM Garnet, running twelve circuits from four families (GHZ, Bernstein-Vazirani, Grover, QFT round trip) in seven sessions over five weeks and simulating every job with the calibration captured at submission. The simulator over-predicts fidelity on all three devices, by 0.085 to 0.114 on average (95% confidence intervals exclude zero), and the gap grows with two-qubit gate count, reaching 0.30 on QFT circuits. The device ranking was the same in every session, while session-to-session variation was significant on both IBM devices and only weakly related to calibration values. The estimated success probability, computed from calibration alone, predicts held-out fidelity nearly as well as the simulator (mean absolute error 0.085 vs. 0.079), and rescaling two error rates per device, fitted on the first three sessions, roughly halves the simulator's error on the four later ones. Raw data and code are openly available.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T00:51:37Z",
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 19800,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "control-characterisation",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The author runs twelve small benchmark circuits on two IBM Heron processors and one IQM device over seven sessions, and simulates each job with a noise model built from the calibration data captured at submission. The calibration-based simulator consistently over-predicts the measured fidelity, most strongly for deep circuits, while the device ranking stays the same across sessions. A calibration-only success-probability score predicts fidelity nearly as well, and a two-parameter error-rate rescaling fitted on early sessions roughly halves the simulator error on later ones.",
+    "key_facts": {
+      "main_claim": "A calibration-based noisy simulator ranks circuits and devices correctly but over-predicts fidelity, by up to 0.30 on deep circuits, and a two-parameter correction fitted on early sessions still halves its error weeks later.",
+      "method": "Repeated runs of the same transpiled circuits on three devices across seven sessions, each compared with a density-matrix simulation using the calibration snapshot stored for that job.",
+      "platform_or_code": "IBM Heron r2 processors (ibm_marrakesh, ibm_kingston) and IQM Garnet",
+      "headline_numbers": [
+        {
+          "quantity": "mean over-prediction gap of the fidelity simulator across devices",
+          "value": "0.085 to 0.114",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "largest over-prediction gap, on QFT circuits",
+          "value": "0.30",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Spearman correlation between observed fidelity and the simulator",
+          "value": "0.91",
+          "section": "IV-C C1: Predictive score"
+        },
+        {
+          "quantity": "shots per circuit on the IBM devices",
+          "value": "8192",
+          "section": "III-C Protocol"
+        }
+      ]
+    },
+    "keywords": [
+      "noisy simulator",
+      "calibration data",
+      "Hellinger fidelity",
+      "estimated success probability",
+      "calibration drift",
+      "Qiskit Aer",
+      "cross-session variability"
+    ],
+    "builds_on": "Extends single-device noise-model comparisons (Georgopoulos et al.) and drift studies (Proctor et al.; Dasgupta and Humble) by testing calibration-based simulators against two vendors over several sessions at the level of application circuits."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    }
+  ]
+}

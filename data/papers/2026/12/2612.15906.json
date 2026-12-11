@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "id": "2612.15906",
+  "version": 1,
+  "title": "Phantom-Vertex QAOA",
+  "authors": [
+    "Jose Falla",
+    "Elijah Pelofske",
+    "Reuben Tate",
+    "Ilya Safro"
+  ],
+  "abstract": "We introduce Phantom-Vertex QAOA (PV-QAOA), a QAOA variant that augments the phase separator with one auxiliary vertex and weighted couplings to an original problem instance while evaluating solutions using only the original objective. This separation preserves the optimization problem while expanding the state-preparation ansatz. At QAOA depth 1 for MaxCut, we derive a closed-form edge expectation and establish a constant approximation ratio separation on star graphs. After finding no empirical evidence of an improvement for general families of graphs from real, uniform phantom-edge weights, we optimize layer-independent, nonuniform phantom-edge weights in noiseless statevector simulations of 20 connected 12-node Erd\\H{o}s--R\\'enyi graphs. At depth 1, learned-weight PV-QAOA numerically attains an approximation ratio of 1 on all tested instances. Rather than a quantum advantage, we attribute these results to the effective encoding of optimal solutions in the learned couplings between the phantom vertex and the original graph vertices.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-09T23:39:08Z",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "comment": "13 pages, 4 figures, 1 table",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 41402,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors add one auxiliary vertex to the QAOA phase separator, coupled to every original vertex, while the objective is still the original MaxCut value. They derive a closed-form depth-1 expectation and show that on star graphs with an even number of leaves one layer reaches the optimal cut, against a ratio of 3/4 for standard QAOA. Simulations of 12-node random graphs with learned couplings reach ratio 1 at depth 1, which the authors attribute to the couplings encoding the solution rather than to quantum advantage.",
+    "key_facts": {
+      "main_claim": "Phantom-vertex QAOA gives an exact depth-1 separation from standard QAOA on star graphs with an even number of leaves, with learned phantom weights reaching approximation ratio 1 on the tested random graphs.",
+      "method": "Analytical depth-1 expectation value via a Pauli-solver calculation, followed by noiseless statevector simulation with JuliQAOA and L-BFGS optimisation of the angles and phantom weights.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "graph instances in learned-weight simulations",
+          "value": "20 connected 12-node Erdős–Rényi graphs",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "approximation ratio of learned-weight PV-QAOA at depth 1",
+          "value": "1",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "approximation ratio of standard QAOA on star graphs",
+          "value": "3/4",
+          "section": "IV.2.1 Standard QAOA on Star Graphs"
+        },
+        {
+          "quantity": "nodes in the star graph example",
+          "value": "16-node",
+          "section": "IV.2.2 Phantom-Vertex QAOA on Star Graphs"
+        }
+      ]
+    },
+    "keywords": [
+      "phantom vertex",
+      "QAOA",
+      "MaxCut",
+      "star graphs",
+      "approximation ratio",
+      "multi-angle QAOA",
+      "learned phantom-edge weights"
+    ],
+    "builds_on": "Extends the phantom-edge QAOA of Ref. [9] and the modified phase operators of Wilkie et al. [14]; here all added interactions share one auxiliary vertex rather than joining original vertices."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/090775087"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2009.10095"
+      ],
+      "dois": [
+        "10.22331/q-2021-06-17-479"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2004.09002"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3624062.3624220"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/a12020034"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1805.03265"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-022-10555-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qcnc64685.2025.00016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.16141"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.97.022304"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2402.18412"
+      ],
+      "dois": [
+        "10.1103/physreva.110.022441"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.021067"
+      ]
+    }
+  ]
+}

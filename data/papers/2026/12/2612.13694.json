@@ -1,0 +1,574 @@
+{
+  "schema_version": 1,
+  "id": "2612.13694",
+  "version": 1,
+  "title": "Quantum attacks on elliptic curve cryptography within the block times of most cryptocurrencies",
+  "authors": [
+    "Tanuj Khattar",
+    "Adam Zalcman",
+    "Martin Ekerå",
+    "Ryan Babbush",
+    "Craig Gidney"
+  ],
+  "abstract": "Shor's algorithm for the discrete logarithm problem splits into a pre-key phase, in which the quantum computer is primed given a description and a generator of the group, and a post-key phase that depends on the target public key. In this work, we show how to distribute the recovery of an $m$-bit private key across a sufficiently large network of primed quantum computers to reduce the post-key latency from ${\\sim}\\,m/w$ windowed group operations on a single primed machine down to just one such operation, for a window size of $w$ qubits. Using classical networking alone, this latency may be reached for moderate $m$ via Ekerå's multi-run tradeoffs, but this requires a large fleet in which each machine independently executes the pre-key phase, and the lattice-based post-processing limits the scaling in $m$ for fixed $w$. For arbitrary $m$, the fleet size can be reduced by using a quantum network to entangle ${\\sim}\\,m/w$ machines prior to priming. Once this initial entanglement is established, no further quantum communication is needed. The computation reduces to a single-machine run split across the fleet, and the pre-key phase executes almost as quickly as the post-key phase. In both cases, once the machines have been primed, the primed state may be re-used to target many distinct private keys one at a time at the cost of executing only the post-key phase for each target. We estimate that at most 13 quantumly networked machines or at most 37 classically networked machines are sufficient to cut the private-key recovery time down to ${\\sim}\\,21$ seconds on a fast-clock superconducting architecture for the secp256k1 elliptic curve group used by major cryptocurrencies. This increases the success probability of on-spend attacks in Bitcoin from ${\\sim}\\,61\\%$ to ${\\sim}\\,96\\%$ and, for the first time, brings the specter of on-spend attacks to Ethereum.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-09",
+  "submitted": "2026-12-08T18:59:23Z",
+  "license": null,
+  "comment": "21 pages, 4 figures, 2 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 89859,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "cryptography",
+        "quantum-algorithms",
+        "resource-estimation"
+      ],
+      "application_area": [
+        "cryptanalysis"
+      ],
+      "impact_field": [
+        "cybersecurity"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "low",
+      "nature": "high"
+    },
+    "summary": "The authors split the recovery of an elliptic-curve private key with Shor's algorithm across a fleet of primed quantum computers, linked either by a quantum network or by classical networking, so that the post-key step reduces to one windowed group operation. They estimate that at most 13 quantumly networked or 37 classically networked machines would bring recovery time for secp256k1 down to about 21 seconds on a fast superconducting architecture. The authors argue this raises the success probability of on-spend attacks on Bitcoin and makes them feasible against Ethereum.",
+    "key_facts": {
+      "main_claim": "Distributing the post-key phase of Shor's discrete-log algorithm across a fleet of primed quantum computers reduces post-key latency to a single windowed point addition, giving about 21 seconds for secp256k1 on a fast-clock superconducting architecture.",
+      "method": "Pre-key priming with Ekera's single-run or multi-run tradeoffs, using either classical post-processing with lattice reduction or a quantum-network entangling step (tree of point subtractions) before priming, with costs estimated from the windowed point-addition circuit.",
+      "platform_or_code": "Shor's algorithm for the elliptic-curve discrete logarithm on secp256k1; fast-clock superconducting architecture cost model",
+      "headline_numbers": [
+        {
+          "quantity": "quantumly networked machines sufficient for private-key recovery",
+          "value": "at most 13",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "classically networked machines sufficient for private-key recovery",
+          "value": "at most 37",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "private-key recovery time on a fast-clock superconducting architecture",
+          "value": "~21 seconds",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "success probability of on-spend attacks in Bitcoin",
+          "value": "from ~61% to ~96%",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "Shor's algorithm",
+      "discrete logarithm",
+      "secp256k1",
+      "windowed point addition",
+      "cloned priming",
+      "on-spend attack",
+      "Ekera tradeoffs",
+      "lattice post-processing"
+    ],
+    "builds_on": "Extends the single-machine ECDLP circuits and Ekera's multi-run tradeoffs (with lattice post-processing) by splitting the post-key work across a fleet of machines, which Babbush et al. and Häner et al. do not do."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1520/f3586-22"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1520/f3411-22a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02579403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/j3xf-bw18"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s13389-012-0027-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-642-34931-7%5f19"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/11745853%5f14"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-540-88702-7%5f1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.59576/sr.1112"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.17487/rfc9153"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.17487/rfc9434"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-032-01878-6%5f13"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-032-25291-3%5f13"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.2000.892140"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.17487/rfc5280"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1904.05234"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sp61157.2025.00061"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-62746-0%5f10"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-319-59879-6%5f20"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1905.09084"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1905.07682"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.040602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.76.3228"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.22367"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.31585"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-44223-1%5f23"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.05625"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-68391-6%5f1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/v9ln-c4v2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2008.04577"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.17487/rfc8032"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.17487/rfc10024"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.17487/rfc7748"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab788a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01457454"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2306.08585"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.09582"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.28882"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.13816"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.07716"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.46586/tosc.v2022.i1.183-211"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/3-540-49208-9%5f15"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.17487/rfc9374"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.17487/rfc7401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.85.3049"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0025-5718-1978-0491431-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic3.4-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3576915.3624026"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sp46214.2022.9833734"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3708471"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.17487/rfc9846"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-319-70697-9%5f9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic14.9-10-11"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01581144"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.02235"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-18283-9%5f28"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.1994.365700"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539795293172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.71.052320"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/pl00003816"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.17487/rfc9266"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.17487/rfc9575"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.17487/rfc9886"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.17487/rfc5056"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic23.1-2-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.03951"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1117/12.546504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sp40001.2021.00027"
+      ]
+    }
+  ]
+}

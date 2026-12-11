@@ -1,0 +1,554 @@
+{
+  "schema_version": 1,
+  "id": "2612.16668",
+  "version": 1,
+  "title": "Learning Target-Equivalent Noise Channels with Applications in Hamiltonian Simulation",
+  "authors": [
+    "Ruiqi Zhang",
+    "Zhiwen Zong",
+    "Yi-Cong Zheng",
+    "Rui-Cheng Guo",
+    "Zhenxing Zhang",
+    "Yulei Ye",
+    "Weixiao Sun",
+    "Sainan Huai",
+    "Shuo Zhou",
+    "Shengyu Zhang",
+    "Zhaohui Wei"
+  ],
+  "abstract": "Many quantum error mitigation (QEM) protocols rely on detailed knowledge of the underlying noise, but obtaining such information through complete noise-channel reconstruction can be costly. We introduce target-equivalent noise learning (TENL), a QEM framework that learns a sparse Pauli--Lindblad (SPL) model from noisy Pauli expectation values obtained from structure-matched Clifford circuits. This target-equivalent model reproduces the noisy expectation values of a target circuit without necessarily reconstructing the full and more complicated physical noise model. Under an angle-independent SPL noise assumption, we prove that exact agreement on the complete structure-matched Clifford circuit family extends to arbitrary rotation angles, including those yielding non-Clifford circuits. We further establish that target-equivalent models support common QEM protocols, including zero-noise extrapolation (ZNE) and probabilistic error cancellation (PEC) and perform well on actual noisy quantum circuits. Using nine connected qubits of a 13-qubit superconducting quantum processor, we experimentally demonstrate that TENL-assisted ZNE substantially reduces computational errors in finite-step Ising dynamics, while subsequent Trotter-error extrapolation further improves agreement with the continuous-time reference. For a ten-step circuit containing up to 180 native controlled-$Z$ gates, TENL-assisted mitigation gives a zero-noise point estimate within $10^{-2}$ of the noiseless finite-$N$ reference. Finite-shot numerical simulations on circuits with up to 64 qubits provide further evidence of the effectiveness of TENL at larger circuit sizes.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T12:42:34Z",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "comment": "32 pages, 14 figures. Comments are welcome",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 104478,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "error-mitigation",
+        "hardware-superconducting",
+        "quantum-simulation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors learn a sparse Pauli-Lindblad noise model that reproduces the noisy expectation values of one specific target circuit, rather than reconstructing the full device noise. The model is fitted from measured Pauli expectation values of structure-matched Clifford circuits and then used for zero-noise extrapolation and probabilistic error cancellation. Tested on nine qubits of a 13-qubit superconducting processor for Ising dynamics, it reduces errors by more than an order of magnitude at short depths and gives a useful estimate at 180 controlled-Z gates.",
+    "key_facts": {
+      "main_claim": "A target-equivalent sparse Pauli-Lindblad noise model, learned from Clifford training circuits, reproduces the noisy target expectation values and supports error mitigation on hardware.",
+      "method": "Noise rates are fitted by non-negative least squares from measured Pauli expectation values of structure-matched Clifford circuits, then used to amplify noise for zero-noise extrapolation.",
+      "platform_or_code": "13-qubit superconducting quantum processor (nine connected qubits used)",
+      "headline_numbers": [
+        {
+          "quantity": "qubits used in the hardware experiment",
+          "value": "nine connected qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "native controlled-Z gates in the deepest circuit",
+          "value": "up to 180",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "distance of zero-noise point estimate from noiseless reference, ten-step circuit",
+          "value": "within $10^{-2}$",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "qubits in numerical simulations",
+          "value": "up to 64 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "zero-noise estimate of average magnetization, N=10 Trotter steps",
+          "value": "0.3243 ± 0.0216",
+          "section": "II.4 Experimental demonstration of TENL-assisted ZNE for Trotterized Ising dynamics"
+        },
+        {
+          "quantity": "Clifford training circuits per learned model",
+          "value": "40",
+          "section": "II.4 Experimental demonstration of TENL-assisted ZNE for Trotterized Ising dynamics"
+        }
+      ]
+    },
+    "keywords": [
+      "target-equivalent noise learning",
+      "sparse Pauli-Lindblad model",
+      "zero-noise extrapolation",
+      "probabilistic error cancellation",
+      "Trotterized Ising dynamics",
+      "Clifford training circuits"
+    ],
+    "builds_on": "Extends layerwise sparse Pauli-Lindblad noise learning, which shares one noise model across all occurrences of a layer, by learning a separate target-specific model for each layer occurrence."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.180509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.021050"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.031027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1040-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1674-1056/ac7b1e"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.045005"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.10985"
+      ],
+      "dois": [
+        "10.1103/prxquantum.6.010354"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.033178"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2012.10959"
+      ],
+      "dois": [
+        "10.22331/q-2021-12-07-600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-022-00517-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-023-02042-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-66775-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2307.11740"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2403.13542"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.033217"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-025-03144-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.210501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce49297.2020.00045"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.012426"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-11-14-1909"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06096-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.77.032322"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.76.722"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjd/e2004-00196-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.88.012314"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0992-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.010322"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.040311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-12-10-1556"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23879"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-26-592"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-35759-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/69wc-gzl6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.06496"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.9.021045"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic20.15-16-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-09-11-321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040338"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040330"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2412.09518"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00955-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.21606"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.033098"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-00972-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.012334"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-02-26-1266"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/kw39-yxq5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02650179"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511973765"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature24654"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/11526216_2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.96.022330"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5089550"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9807006"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9781611971217"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01314-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-08-29-1840"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adk4321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.120603"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.12578"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0269149"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.020302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-04-24-257"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.042605"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rsta.1927.0008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.062420"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.052406"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.116.250501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-1-4899-4541-9"
+      ]
+    }
+  ]
+}

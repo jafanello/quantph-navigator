@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "id": "2612.16842",
+  "version": 1,
+  "title": "EnsembleCut: A Hierarchical Execution Framework for Resource-Constrained Heterogeneous Quantum Ensembles",
+  "authors": [
+    "Alberto Marchisio",
+    "Muhammad Kashif",
+    "Muhammad Shafique"
+  ],
+  "abstract": "Near-term noisy intermediate-scale quantum (NISQ) processors are constrained by limited qubit capacity, connectivity, and coherence, preventing the execution of large quantum neural networks (QNNs) on a single device. Meanwhile, chiplet-based quantum architectures are becoming practical, as exemplified by Rigetti's modular multi-chip quantum processors. This work presents EnsembleCut, a hierarchical execution framework for heterogeneous multi-chiplet quantum systems that combines ensemble learning, intra-model circuit cutting, and pipelined execution to scale QNN inference beyond the resource limits of individual quantum processors. The proposed framework maps each ensemble model to a dedicated quantum chiplet, partitions each model into resource-compliant subcircuits, and executes them through a pipelined workflow that improves throughput while preserving prediction accuracy. Experimental evaluation on the MNIST, Fashion-MNIST, and Digits (typical benchmarks for QNNs) using ideal simulation, hardware-calibrated IBM noisy backends, and real IBM Quantum hardware demonstrates that EnsembleCut executes larger logical QNNs under strict qubit constraints, achieves up to 8% higher classification accuracy, and achieves up to 8.9x speedup improvement over conventional sequential execution under our hardware-calibrated analytical timing model. These results demonstrate the feasibility and competitive performance of combining heterogeneous quantum resources, intra-model circuit cutting, and ensemble execution, motivating future system design research on distributed quantum system execution and resource partitioning.",
+  "categories": [
+    "quant-ph",
+    "cs.AR",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T14:36:51Z",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "comment": "To appear at the IEEE/ACM Design, Automation and Test in Europe Conference (DATE), Dresden, Germany, March 2027",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 33039,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-machine-learning",
+        "compilation-architecture",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The authors propose a framework that places each member of a quantum neural network ensemble on its own chiplet, splits each member's circuit into subcircuits that fit that chiplet's qubit count, and runs the subcircuits as a pipeline. Tests on MNIST, Fashion-MNIST and Digits use ideal and noisy simulators and IBM hardware, and show larger logical models than a single chip can hold, with up to 8% higher accuracy and up to 8.9x throughput gain under a timing model calibrated to the backends.",
+    "key_facts": {
+      "main_claim": "Chiplet-based ensembles with intra-model circuit cutting and pipelined execution can run quantum neural networks larger than any single chiplet and can raise classification accuracy over single-model baselines.",
+      "method": "Each ensemble member is assigned to one chiplet, cut into subcircuits with the cutting method of Ref. [29], and the pipeline throughput is estimated from transpiled circuits and backend calibration data; accuracy is measured in simulation and on IBM hardware.",
+      "platform_or_code": "IBM Quantum processors (ibm_miami, ibm_fez, ibm_aachen) and FakeBackend models; PennyLane with TensorFlow/Keras",
+      "headline_numbers": [
+        {
+          "quantity": "classification accuracy gain over the single-model baseline",
+          "value": "up to 8%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "speedup over conventional sequential execution",
+          "value": "up to 8.9×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "logical qubits of the largest MNIST model run on 5-qubit chiplets",
+          "value": "12",
+          "section": "IV-B Architectural Feasibility Under Chiplet Constraints"
+        },
+        {
+          "quantity": "pipeline rate of the IBM Miami 8-3 configuration",
+          "value": "14.9K samples/s",
+          "section": "IV-D Pipeline Execution Efficiency and Throughput"
+        }
+      ]
+    },
+    "keywords": [
+      "circuit cutting",
+      "quantum chiplets",
+      "ensemble learning",
+      "pipelined execution",
+      "quantum neural networks",
+      "IBM FakeBackend"
+    ],
+    "builds_on": "Applies the circuit cutting methodology of Ref. [29] within each member of the quantum ensemble classifiers of Ref. [10], and differs by deploying one model per chiplet with cut-aware pipelined execution across heterogeneous chiplets."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2501.08478"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.02645"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2207.00933"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.16233"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2402.06026"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1811.04968"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "id": "2612.06404",
+  "version": 1,
+  "title": "Classical Local Algorithms Beat QAOA on the Ring of Disagrees",
+  "authors": [
+    "V Vijendran",
+    "Dax Enshan Koh",
+    "Syed M Assad"
+  ],
+  "abstract": "The ring of disagrees, or MaxCut on a cycle, is a minimal setting for studying optimisation with limited local information. The optimal expected cut fraction of the quantum approximate optimisation algorithm (QAOA) at level $p$ was recently shown to be $(2p+1)/(2p+2)$ on cycles of length $n\\ge2p+2$. Can a classical local algorithm, in which every vertex applies the same rule to independent random seeds within radius $p$, exceed this value? For independent uniform seeds in $[-1,1]$, we prove that the answer is no if the rule is spin-flip odd, meaning that its output reverses almost surely when all input seeds are negated. The optimum among such rules is exactly the QAOA value, attained both by a cosine-weighted linear rule and by a nonlinear rule using the seed of largest magnitude. Relaxing oddness permits better cuts at every radius. At radius one, a four-symbol rule achieves $97/128>3/4$. For every $p\\ge2$, a translation-equivariant, reflection-invariant rule based on the positions of the three largest seeds cuts a larger expected fraction of edges than QAOA, by $Θ(p^{-2})$ as $p$ grows. Consulting further ranks of the window raises the expected cut fraction for $p\\ge3$, and a correction based on the signs of the seeds adds a further $1/(4^p((p+1)!)^2)$ for every $p\\ge2$. These rules are explicit and require no parameter optimisation. Moreover, a finite-label version of the top-three rule beats QAOA using $O(\\log p)$ independent fair bits per vertex. A universal upper bound of $(2p+2)/(2p+3)$ places the top-three rule within $O(p^{-4})$ of the optimum over all measurable local rules in this model. Consequently, this optimum exceeds the level-$p$ QAOA value by $1/(4p^2)-5/(8p^3)+O(p^{-4})$ as $p\\to\\infty$.",
+  "categories": [
+    "quant-ph",
+    "cs.DC",
+    "cs.DS",
+    "math.CO"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-07",
+  "submitted": "2026-12-03T19:00:01Z",
+  "license": null,
+  "comment": "48 pages (including 5 appendices), 4 figures, 3 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 191494,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:51+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "complexity",
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors compare shallow QAOA on the ring of disagrees (MaxCut on a cycle) with classical rules in which each vertex sees only its radius-p neighbourhood of random seeds. They prove that spin-flip-odd classical rules can at best match the QAOA cut fraction, and they give explicit non-odd rules that cut more edges than QAOA at every radius from two upwards.",
+    "key_facts": {
+      "main_claim": "Explicit classical local rules beat level-p QAOA on the ring of disagrees for every p of at least 2, while spin-flip-odd rules can only match it.",
+      "method": "Analytic proofs using a parity argument on auxiliary odd cycles, explicit construction of top-k rank rules and a sign correction, and exact finite enumeration of cut probabilities for small radius.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "expected cut fraction of the four-symbol radius-one rule",
+          "value": "97/128",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "exact one-bit optimum cut fraction at radius two",
+          "value": "27/32",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "exact one-bit optimum cut fraction at radius three",
+          "value": "113/128",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "expected cut fraction of the top-three rule at radius two",
+          "value": "38/45",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "expected cut fraction of the full rule at radius three",
+          "value": "1117/1260",
+          "section": "E.5 Summing the Gains and Finding the Last Useful Rank"
+        }
+      ]
+    },
+    "keywords": [
+      "ring of disagrees",
+      "MaxCut on cycles",
+      "classical local algorithms",
+      "spin-flip odd rules",
+      "top-k rank rules",
+      "block factor of i.i.d. randomness"
+    ],
+    "builds_on": "Extends the QAOA ring-of-disagrees benchmark (2p+1)/(2p+2) of Farhi, Goldstone and Gutmann, now proved by Marwaha and by Kol et al., by comparing it with classical local rules of the same radius rather than with global classical algorithms."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.94.015004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/18/2/023023"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2004.09002"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2005.08747"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.97.022304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0019-9958(86)80023-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0215074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0221015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539793254571"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2431211.2431223"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1401.4197"
+      ],
+      "dois": [
+        "10.1017/s096354831600033x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1402.2543"
+      ],
+      "dois": [
+        "10.37236/6862"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1905.07047"
+      ],
+      "dois": [
+        "10.26421/qic19.13-14-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2101.05513"
+      ],
+      "dois": [
+        "10.22331/q-2021-04-20-437"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2106.05900"
+      ],
+      "dois": [
+        "10.4230/lipics.itcs.2022.14"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9781611977066.17"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2110.14206"
+      ],
+      "dois": [
+        "10.4230/lipics.tqc.2022.7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2111.12641"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.04409"
+      ],
+      "dois": [
+        "10.1103/jypq-v1fn"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.approx-random.2015.110"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1412.6062"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1910.08980"
+      ],
+      "dois": [
+        "10.1103/physrevlett.125.260505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/ae20d7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-07-15-2158"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-024-04286-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/dw96-xxfy"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.29562"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.29687"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1906.08948"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ad200a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.104.062428"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2411.09745"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.04235"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/ecp.v19-3341"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0304-3975(76)90059-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/227683.227684"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/502090.502098"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539705447372"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/s0963548398003393"
+      ]
+    }
+  ]
+}

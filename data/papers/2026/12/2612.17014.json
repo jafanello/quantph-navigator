@@ -1,0 +1,584 @@
+{
+  "schema_version": 1,
+  "id": "2612.17014",
+  "version": 1,
+  "title": "Learning Atom Loss with Scalable Neural Decoders for Quantum Error Correction",
+  "authors": [
+    "J. Chen",
+    "Y. Jing",
+    "D. Niu",
+    "E. Xiong",
+    "W. Geng",
+    "C. Zhu",
+    "J. Liu",
+    "X. Lv"
+  ],
+  "abstract": "Neutral-atom quantum processors provide a scalable platform for fault-tolerant quantum computing, with atom loss representing a primary physical error mechanism. Lost atoms complicate syndrome decoding and must be actively replaced before vacancies accumulate. We address both challenges on surface codes with a single causal, multi-scale convolutional architecture, ASCEND. Progressively grown from distance 3 to 19 with favorable depth scaling, ASCEND reduces the logical error rate at distance 19 to 0.15 times that of envelope matching and 0.44 times that of its correlated variant under circuit-level noise. With final-readout loss flags, its effective loss distance scales nearly as $d$. Using only feed-forward convolutions without recurrent state, ASCEND decodes continuously in a streaming mode by evaluating each round once and maintains a stable logical error per round over 1,025 rounds at distance 9. We further explore using ASCEND for closed-loop atom replacement by adding an output head that estimates per-site loss probabilities. At $d=7$ under a projected rubidium noise model with a one-round feedback delay, this approach nearly halves the logical error per round compared with the best periodic schedule, while requiring only about one-sixth as many replacements. A single neural architecture therefore has the potential to unify scalable decoding and closed-loop control for neutral-atom qubits.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T16:11:56Z",
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "comment": "28 pages, 20 figures, 10 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 121343,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "quantum-machine-learning",
+        "hardware-neutral-atoms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors introduce ASCEND, a feed-forward convolutional neural decoder for surface codes that is grown from distance 3 to 19 and runs causally, round by round. It is trained on simulated shots that include atom loss, and an added output head estimates per-site vacancies to steer mid-circuit atom replacement. In simulation it lowers the logical error rate relative to envelope matching and the closed-loop replacement policy needs fewer replacements than the best periodic schedule.",
+    "key_facts": {
+      "main_claim": "A single causal multi-scale convolutional decoder handles atom loss on surface codes, outperforms envelope matching and its correlated variant at distance 19, streams indefinitely with a stable per-round error, and can drive closed-loop atom replacement.",
+      "method": "Progressive growth of a causal convolutional network across code distances, trained on fresh simulated shots under circuit-level noise with atom-loss flags as an input channel; a vacancy head calibrated with Platt scaling sets the replacement requests.",
+      "platform_or_code": "Rotated surface codes on neutral-atom arrays; projected rubidium and ytterbium noise parameter sets with the Mid-SWAP replacement circuit",
+      "headline_numbers": [
+        {
+          "quantity": "logical error rate at distance 19, ASCEND relative to envelope matching",
+          "value": "0.15 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "logical error rate at distance 19, ASCEND relative to envelope correlated matching",
+          "value": "0.44 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "streaming run length at distance 9 with stable logical error per round",
+          "value": "1,025 rounds",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "replacements of the closed-loop controller relative to the best periodic schedule",
+          "value": "about one-sixth as many",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "error-suppression factor Lambda for ASCEND over d=5 to 19 at p=0.003",
+          "value": "3.25",
+          "section": "III.3 Results"
+        }
+      ]
+    },
+    "keywords": [
+      "ASCEND",
+      "neural decoder",
+      "atom loss",
+      "surface code",
+      "streaming decoding",
+      "closed-loop atom replacement"
+    ],
+    "builds_on": "Extends the envelope matching decoder of Liu et al. (ref. 34) for atom loss and the window-parity decomposition of ref. 67 for streaming; unlike the Cascade decoder (ref. 24), its depth grows logarithmically with distance through a multi-scale backbone and it carries no recurrent state."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2207.06431"
+      ],
+      "dois": [
+        "10.1038/s41586-022-05434-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.13687"
+      ],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.04079"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1706.04912"
+      ],
+      "dois": [
+        "10.1103/physreva.96.042316"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.20558"
+      ],
+      "dois": [
+        "10.1103/ycwc-3myc"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.00054"
+      ],
+      "dois": [
+        "10.1088/2399-1984/aceba6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2310.05900"
+      ],
+      "dois": [
+        "10.1038/s41586-024-08148-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.03982"
+      ],
+      "dois": [
+        "10.1038/s41586-023-06927-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.20661"
+      ],
+      "dois": [
+        "10.1038/s41586-025-09848-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2112.03923"
+      ],
+      "dois": [
+        "10.1038/s41586-022-04592-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.11370"
+      ],
+      "dois": [
+        "10.1103/vjn1-mbxl"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2410.05202"
+      ],
+      "dois": [
+        "10.1038/s41467-026-73331-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.12841"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1511.05641"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.20660"
+      ],
+      "dois": [
+        "10.1038/s41586-025-09596-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0110143"
+      ],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2304.05420"
+      ],
+      "dois": [
+        "10.1038/s41586-023-06481-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.25987"
+      ],
+      "dois": [
+        "10.1126/science.aei1312"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1208.0928"
+      ],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1310.0863"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2110.05854"
+      ],
+      "dois": [
+        "10.22331/q-2023-07-12-1058"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.16113"
+      ],
+      "dois": [
+        "10.1088/2058-9565/ae5fc9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2103.02202"
+      ],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.08358"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/rqkg-dw31"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.15933"
+      ],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1503.01889"
+      ],
+      "dois": [
+        "10.1007/s12532-017-0130-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9707021"
+      ],
+      "dois": [
+        "10.1016/s0003-4916%2802%2900018-0"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1905.00414"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2112.03708"
+      ],
+      "dois": [
+        "10.1038/s41586-022-04566-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.03869"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.24077"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.01473"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.04156"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1711.05101"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1701.04128"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.21600"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.09936"
+      ],
+      "dois": [
+        "10.1103/v7ny-fg31"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2411.11708"
+      ],
+      "dois": [
+        "10.1103/prxquantum.6.020334"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.29603"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10628-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2412.07841"
+      ],
+      "dois": [
+        "10.22331/q-2025-10-13-1884"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.7551/mitpress/1113.003.0008"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2111.12654"
+      ],
+      "dois": [
+        "10.1038/s41586-022-04721-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.13908"
+      ],
+      "dois": [
+        "10.1126/science.aee7961"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2107.07505"
+      ],
+      "dois": [
+        "10.1103/physrevx.11.041058"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2404.16728"
+      ],
+      "dois": [
+        "10.1126/science.adp6016"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2106.07414"
+      ],
+      "dois": [
+        "10.1103/physrevapplied.16.034013"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.07737"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2209.08552"
+      ],
+      "dois": [
+        "10.1038/s41467-023-42482-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0904.3556"
+      ],
+      "dois": [
+        "10.1103/physrevlett.102.200501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.34891"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2209.09219"
+      ],
+      "dois": [
+        "10.1103/prxquantum.4.040344"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1302.3428"
+      ],
+      "dois": [
+        "10.1103/revmodphys.87.307"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2407.20184"
+      ],
+      "dois": [
+        "10.1103/prxquantum.6.010331"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2208.05758"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2307.03280"
+      ],
+      "dois": [
+        "10.1103/physrevresearch.7.013029"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.07862"
+      ],
+      "dois": [
+        "10.1088/0256-307x/43/6/060601"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.14269"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1603.01670"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.12046"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.27119"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.04892"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1901.09321"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.03954"
+      ],
+      "dois": [
+        "10.1145/3858417"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.09921"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2112.13505"
+      ],
+      "dois": [
+        "10.1103/physrevlett.129.030501"
+      ]
+    }
+  ]
+}

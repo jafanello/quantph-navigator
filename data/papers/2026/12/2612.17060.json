@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "id": "2612.17060",
+  "version": 1,
+  "title": "Exact Quadratic Functional Boosting for IQP Circuit Born Machines",
+  "authors": [
+    "Emiliano Tolotti",
+    "Oriol Balló-Gimbernat",
+    "Laia Domingo",
+    "Enrico Blanzieri",
+    "Fernando Vilariño"
+  ],
+  "abstract": "Instantaneous quantum polynomial-time (IQP) circuits can be trained classically and then sampled on quantum hardware, while certain families are conjectured to be classically hard to sample. Shallow IQP circuits with hardware-native connectivity are therefore practical quantum circuit Born machines (QCBMs) for near-term processors, although a single shallow circuit often fails to model complex distributions. Ensembles of shallow circuits add expressivity without adding depth, but first-order Frank-Wolfe boosting is degenerate for the squared maximum mean discrepancy (MMD), since its linear minimization oracle is solved by a point mass. Here we show that the residual objective for a prescribed mixing weight has a closed form, because the squared MMD is exactly quadratic in distribution space. The resulting dual-MMD loss balances attraction to the data, repulsion from the current ensemble and a self-energy term that penalizes point-mass solutions. For IQP-QCBMs, every term reduces to classically estimable Pauli-Z moments, so training never samples the quantum circuit. On 20-qubit benchmarks, fully corrective ensembles of sparse shallow IQP-QCBMs reduce the exact total variation distance by up to 83% relative to compute-matched single-circuit baselines. On a 54-qubit quantum processor, the fully corrective ensemble keeps balanced mode coverage and nearly halves the mean Hamming distance to the nearest target mode relative to its first component. The residual objective is exact for any kernel, and classical training extends to any shift-invariant kernel and any circuit whose Pauli-Z moments can be estimated classically.",
+  "categories": [
+    "quant-ph",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T16:37:05Z",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "comment": "22 pages, 7 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 97743,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-machine-learning",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors train ensembles of shallow IQP circuits as generative models, fitting each new member with a closed-form squared-MMD objective that depends only on classically estimable Pauli-Z moments, so training never runs the quantum circuit. Ensembles of sparse shallow circuits beat compute-matched single circuits on 20-qubit targets, and the method is also run on a 54-qubit superconducting processor where it improves mode coverage.",
+    "key_facts": {
+      "main_claim": "Boosting IQP circuit Born machines with an exact quadratic squared-MMD residual, trained classically, gives ensembles of shallow circuits that markedly outperform single circuits on 20-qubit targets and improve mode coverage on a 54-qubit processor.",
+      "method": "Each boosting component is trained on a dual-MMD loss computed from Pauli-Z moments estimated classically, and the mixture weights are then refit with a fully corrective quadratic program.",
+      "platform_or_code": "54-qubit superconducting quantum processor (square-lattice connectivity of the IQM Crystal architecture); iqpopt library",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in exact total variation distance relative to compute-matched single-circuit baselines (20-qubit benchmarks)",
+          "value": "up to 83%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "qubits in the quantum processor experiment",
+          "value": "54 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean Hamming distance to nearest target mode, first component",
+          "value": "19.53",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "mean Hamming distance to nearest target mode, fully corrective ensemble",
+          "value": "10.56",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "IQP circuits",
+      "circuit Born machine",
+      "squared MMD",
+      "Frank-Wolfe boosting",
+      "fully corrective weights",
+      "Pauli-Z moments",
+      "mode coverage"
+    ],
+    "builds_on": "Extends first-order Frank-Wolfe functional boosting for MMD-trained ensembles, which the paper shows collapses to point masses, by keeping the exact quadratic residual of the squared MMD instead of linearizing it."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2001.10833"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1907.10902"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.10258"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1005.1407"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01037-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1603.02754"
+      ],
+      "dois": [
+        "10.1145/2939672.2939785"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1203.3472"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0911.1624"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/nav.3800030109"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/aos/1013203451"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.24801"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3618260.3649722"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.13625"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1412.6980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.08476"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1511.05932"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-025-00813-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.27883"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.14576"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.062324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.20935"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjp/i2014-14152-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.02934"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2501.04776"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00902-0"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.11042"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0809.0847"
+      ],
+      "dois": [
+        "10.1098/rspa.2008.0443"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.27735"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0907.5309"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1553374.1553517"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.15545"
+      ],
+      "dois": []
+    }
+  ]
+}

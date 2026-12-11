@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "id": "2612.13563",
+  "version": 1,
+  "title": "Fast and efficient algorithm for scalable atomic rearrangement using lightweight convolutional neural networks",
+  "authors": [
+    "Jingjie Zhou",
+    "Zihheng Liang",
+    "Bo Song"
+  ],
+  "abstract": "Atomic rearrangement is crucial for scaling up neutral-atom arrays for quantum computing and simulation. Notably, recently proposed implementations of Shor's algorithm require tens of thousands of reconfigurable qubits. However, path optimization and its computational cost remain challenging in scaling up atom arrays. Here, we develop an atomic rearrangement algorithm based on a convolutional neural network (CNN) initially trained on data generated using breadth-first search (BFS), and benchmark its performance for both acousto-optic deflectors (AODs) and spatial light modulators (SLMs). Our algorithm generates fast rearrangement paths while efficiently reducing computational overhead, with planning times of 20$\\,$ms for AOD transport and 2.5$\\,$ms for SLM transport for a 10,000 atom array with a 90% filling fraction. Furthermore, we demonstrate the generality of our algorithm by applying it to different geometries and filling fractions. Our method paves the way for efficient manipulation of large-scale atom arrays.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.quant-gas"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-09",
+  "submitted": "2026-12-08T17:32:00Z",
+  "license": null,
+  "comment": "9 pages, 6 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 33804,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "compilation-architecture",
+        "hardware-neutral-atoms",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors train a small convolutional neural network on optimal rearrangement paths for small arrays and use it to plan how to move atoms into a defect-free target pattern. The planner is adapted to two transport methods for neutral-atom tweezers, acousto-optic deflectors and spatial light modulators, and is benchmarked against exact search, Hungarian matching and Tetris. It gives planning times of a few milliseconds for arrays of about ten thousand atoms, with fewer line operations or shorter longest moves than the baselines.",
+    "key_facts": {
+      "main_claim": "A lightweight CNN trained on breadth-first search trajectories gives near-optimal and fast rearrangement plans for large neutral-atom arrays with both AOD and SLM transport.",
+      "method": "A fully convolutional network predicts site-wise move scores, which feed a dynamic-programming line planner for AODs and a sparse matching decoder with continuous clearance checks for SLMs.",
+      "platform_or_code": "Neutral-atom tweezer arrays with acousto-optic deflectors and spatial light modulators",
+      "headline_numbers": [
+        {
+          "quantity": "AOD planning time for a 10,000 atom array at 90 % filling",
+          "value": "20 ms",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "SLM transport planning time for a 10,000 atom array at 90 % filling",
+          "value": "2.5 ms",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "atom array size",
+          "value": "10,000 atoms",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in AOD line operations compared with the Hungarian algorithm",
+          "value": "70%",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "trainable parameters of the backbone",
+          "value": "2,625",
+          "section": "III Architecture"
+        }
+      ]
+    },
+    "keywords": [
+      "atomic rearrangement",
+      "convolutional neural network",
+      "breadth-first search",
+      "acousto-optic deflector",
+      "spatial light modulator",
+      "Hungarian matching",
+      "tweezer array",
+      "neutral atoms"
+    ],
+    "builds_on": "Benchmarked against the Tetris line-move rearrangement of ref. 14 and global Hungarian matching; the new planner replaces hand-designed moves with a CNN policy trained on exact BFS trajectories of small arrays."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0733-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01357-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aal3837"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09641-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.02715"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.28627"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aah3778"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aah3752"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.053424"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/oe.27.002184"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.063107"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.023008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.19.034048"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.19.054032"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/2ym8-vs82"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.19.4.118"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.27053"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.08669"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.91.045002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/ol.596039"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.08906"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.18071"
+      ],
+      "dois": []
+    }
+  ]
+}

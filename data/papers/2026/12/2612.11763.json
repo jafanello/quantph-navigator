@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "id": "2612.11763",
+  "version": 1,
+  "title": "Line Connectivity Is All You Need to Compile Quantum Conditionals",
+  "authors": [
+    "John Zhuoyang Ye",
+    "Jens Palsberg"
+  ],
+  "abstract": "Quantum conditionals (multi-controlled X gates) are widely used in quantum algorithms, but restricted qubit connectivity makes their compilation costly. Previously known circuits without helper qubits either require quadratically many CNOTs on a line or achieve a linear CNOT count only with unrestricted connectivity. We overcome this limitation with an exact $N$-qubit conditional using at most $66(N-1)$ CNOTs, all between adjacent qubits on a line, and no helper qubits. It runs on any path of $N$ qubits without routing. It also needs fewer T gates than the state of the art: at most $36(N-1)$ T gates and $4N-1$ rotations, where the linear-size scheme of Huang and Palsberg uses about $100N$ T gates. With one clean helper qubit, we give a line circuit with $10n-12$ CNOTs for $n$ controls. We formalize the correctness and resource bounds of both circuits in Lean 4. Compared with the best quadratic scheme placed on a line by hand, our circuit uses 1.8x fewer CNOTs on geometric mean over 8-33 qubits, reaching 3.0x at 33 qubits. Against the best of four existing schemes after compilation, the geometric-mean reductions are 2.6x on a line, 2.7x on a heavy-hex lattice, and 2.1x on a square grid. These savings extend to Grover's search and quantum walks, and the estimated T count after rotation synthesis is 2.1x below the best existing scheme. We also show that our scheme works better than the baselines on real IBM quantum hardware. On four processors, it achieves a higher fidelity than the scheme of Huang and Palsberg for conditionals on 4 to 6 qubits, Grover's search, a qubitization step, and table lookup, for example 0.45 against 0.09 for Grover's search on five qubits. It is also ahead of the scheme of da Silva and Park on Grover's search, qubitization, and table lookup.",
+  "categories": [
+    "cs.PL",
+    "quant-ph"
+  ],
+  "primary_category": "cs.PL",
+  "is_cross_list": true,
+  "announced": "2026-12-09",
+  "submitted": "2026-11-13T08:20:45Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 132249,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "both",
+      "layer": "software",
+      "nature": "experiment",
+      "research_area": [
+        "compilation-architecture",
+        "quantum-algorithms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The authors give an exact circuit for an N-qubit multi-controlled X gate that uses only neighbouring qubits on a line and no helper qubits, with at most 66(N-1) CNOTs and fewer T gates than the best existing schemes. The circuit is built from a phase-adjusted increment, and the correctness and resource bounds are formalised in Lean 4. The authors also run the conditional and Grover-type programs on four IBM processors, where fidelities exceed those of the baseline scheme.",
+    "key_facts": {
+      "main_claim": "An exact N-qubit conditional can be compiled onto a line of qubits with no helper qubits and at most 66(N-1) adjacent CNOTs, which is fewer than the best existing schemes for this layout.",
+      "method": "An increment circuit that may add phases is wrapped between phase operations, so that the phase errors cancel and the product equals the conditional.",
+      "platform_or_code": "IBM quantum processors with line, heavy-hex and square-grid connectivity",
+      "headline_numbers": [
+        {
+          "quantity": "CNOT count of the exact N-qubit conditional",
+          "value": "at most 66(N-1) CNOTs",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "T gate count of the exact N-qubit conditional",
+          "value": "at most 36(N-1) T gates",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "CNOT reduction against the best of four existing schemes, geometric mean on a line",
+          "value": "2.6x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "CNOT count with one clean helper qubit",
+          "value": "10n-12 CNOTs for n controls",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Grover's search fidelity on five qubits against the baseline",
+          "value": "0.45 against 0.09",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum conditional",
+      "multi-controlled X gate",
+      "linear nearest-neighbour layout",
+      "CNOT count",
+      "T count",
+      "Grover search",
+      "Lean 4 formalisation"
+    ],
+    "builds_on": "Extends the helper-free constructions of Huang and Palsberg and the quadratic line schemes of Saeedi and Pedram; the new circuit uses an increment that may add phases so that every CNOT joins adjacent qubits."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-024-04511-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1666-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.3457"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06927-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.011022"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0410184"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.042602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-04-15-433"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.79.325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3434318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/14/12/123011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3656436"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-05-21-1752"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3550488"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3297858.3304023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-03-05-128"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.93.022311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-03318-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10676-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic16.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.87.062318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539795293172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab8e92"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0910.2530"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2023.3327102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3519939.3523433"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.00695"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.08368"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2018.2846658"
+      ]
+    }
+  ]
+}

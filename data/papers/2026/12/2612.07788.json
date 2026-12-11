@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "id": "2612.07788",
+  "version": 1,
+  "title": "Towards Real-World Solutions: QSVM with NSGA-II Feature Map Search for Imbalanced Classification",
+  "authors": [
+    "Jay Patel",
+    "Yaqi Han",
+    "Erin Li",
+    "Jamal Kawach"
+  ],
+  "abstract": "We assess whether quantum models can be a practical choice for imbalanced datasets where good minority class performance is required. The proposed pipeline uses a multi-objective genetic search (NSGA-II) to discover compact feature maps under fixed qubit and depth budgets and pre-computes Gram matrices on GPU for efficiency. We compare against classical baselines on a financial dataset and measure the effect of decision-threshold selection on F1. Using QSVM as a base model of the pipeline, we obtain an F1 within about one hundredth of strong classical baselines at the default threshold and observe a stable precision--recall trade-off across a broad range of thresholds. Taken together, these results suggest that compact feature-map search and efficient circuit evaluation are key ingredients for deploying competitive quantum models for minority-class classification at this data scale.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-07",
+  "submitted": "2026-12-04T16:46:05Z",
+  "license": null,
+  "comment": "Author-accepted manuscript; 2026 International Conference on Quantum Communications, Networking, and Computing (QCNC); 6 pages, 3 figures,",
+  "journal_ref": "2026 International Conference on Quantum Communications, Networking, and Computing (QCNC), Kobe, Japan, 2026, pp. 317-322",
+  "doi": "10.1109/QCNC69040.2026.00053",
+  "source": "fulltext",
+  "fulltext_chars": 23000,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:51+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-machine-learning",
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors ask whether quantum support vector machines can be a practical choice for highly imbalanced classification. A genetic algorithm (NSGA-II) searches for compact quantum feature maps under fixed qubit and depth budgets, with the kernel matrices computed by GPU-accelerated state-vector simulation. On a credit-card fraud dataset the resulting QSVM reaches an F1 score close to strong classical baselines at the default decision threshold.",
+    "key_facts": {
+      "main_claim": "A QSVM whose feature map is found by a multi-objective genetic search reaches an F1 within about one hundredth of strong classical baselines on an imbalanced financial dataset at the default threshold.",
+      "method": "NSGA-II searches gate-based feature maps under a penalty-adjusted fitness, and the resulting quantum kernel Gram matrices are computed by GPU state-vector simulation and passed to an SVM.",
+      "platform_or_code": "Classically simulated quantum feature maps (state-vector simulation with CuPy on an NVIDIA A100); no quantum hardware.",
+      "headline_numbers": [
+        {
+          "quantity": "Test-set F1 of QSVM with genetic search at threshold 0.50",
+          "value": "0.857",
+          "section": "IV-A Aggregate Metrics"
+        },
+        {
+          "quantity": "QSVM training time",
+          "value": "3.0 s",
+          "section": "IV-D Runtime Comparison"
+        },
+        {
+          "quantity": "QSVM inference time per sample",
+          "value": "57 µs",
+          "section": "IV-D Runtime Comparison"
+        },
+        {
+          "quantity": "Genetic search cost per generation",
+          "value": "150 s",
+          "section": "IV-D Runtime Comparison"
+        },
+        {
+          "quantity": "Undersampled and oversampled training class sizes",
+          "value": "21,000 : 600 (negative : positive)",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "QSVM",
+      "NSGA-II",
+      "feature-map search",
+      "imbalanced classification",
+      "quantum kernel",
+      "credit-card fraud dataset",
+      "GPU Gram matrix"
+    ],
+    "builds_on": "Extends the prior automatic feature-map design of Ref. [17] by changing the search space and objectives, adding a precision-recall penalty and an imbalance-aware fitness, at a larger data scale."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00107514.2014.964942"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23474"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ijcnn60899.2024.10651123"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-12-22-881"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2021.3103050"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce52317.2021.00087"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2403.02405"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2022.3213474"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-024-00165-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/acb0b4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2022.3176806"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-021-00498-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-023-38558-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s0219749923500442"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2211.00004"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac1ab1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/4235.996017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2330784.2330799"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1613/jair.953"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2939672.2939785"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3292500.3330744"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    }
+  ]
+}

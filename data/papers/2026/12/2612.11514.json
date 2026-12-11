@@ -1,0 +1,438 @@
+{
+  "schema_version": 1,
+  "id": "2612.11514",
+  "version": 1,
+  "title": "Ultra-high-rate qLDPC codes with static qubits",
+  "authors": [
+    "Laura Pecorari",
+    "Guido Pupillo"
+  ],
+  "abstract": "Quantum error correction can enable reliable quantum computation, but its physical-qubit overhead remains a major obstacle. High-rate codes, which encode many logical qubits within one block, reduce this overhead, but at the highest rates their connectivity requirements have mostly tied them to reconfigurable qubit platforms. Here we show that compact ultra-high-rate quantum low-density parity-check codes can instead run on static processors. Removing selected checks from bivariate bicycle codes with heavier checks caps the distance at the check weight. We develop a family of codes that saturate this cap at rates up to $3/7$ with exactly certified distances up to $18$ with just a few hundred data qubits, while higher rates are reached below the cap. Their checks are either confined to a bounded disk, as required for neutral atoms coupled through atomic buses, or combine a compact core with a few long-range links, as suited to multilayer superconducting circuits. Under circuit-level noise at a physical error rate of $10^{-3}$, a distance-$16$ code reaches a logical error rate of $\\sim2\\times10^{-11}$ per logical qubit and round with fewer than four physical qubits per logical qubit, and an extrapolated $\\sim10^{-17}$ under erasure-dominated gate noise, as relevant for erasure conversion and detected atom loss. In static atom arrays, the estimated gate and readout times per logical qubit are two to three orders of magnitude shorter than in shuttling-based experiments. These results open a route to compact, fast quantum memories without qubit transport.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-08",
+  "submitted": "2026-12-07T17:11:07Z",
+  "license": null,
+  "comment": "18 pages, 2 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 86789,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "hardware-neutral-atoms",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors remove selected stabilizers from bivariate bicycle codes with heavier checks, which raises the encoding rate while capping the distance at the check weight. They certify distances exactly for codes up to rate 3/7 and lay out the codes for static neutral-atom arrays and for superconducting circuits, estimating cycle times and simulating circuit-level Pauli and erasure noise. The compact codes show low logical error rates per logical qubit and round in these simulations.",
+    "key_facts": {
+      "main_claim": "Puncturing high-weight bivariate bicycle codes gives compact qLDPC codes with rates up to 3/7 whose distance reaches the stabilizer weight, and these codes can run on static hardware without qubit transport.",
+      "method": "Puncturing of bivariate bicycle codes with stabilizer weights 10 to 18, a randomized distance search with exact certification, layout embedding for two static platforms, and circuit-level Monte Carlo simulation with a telescoping decoder.",
+      "platform_or_code": "Static neutral-atom arrays and multilayer superconducting circuits; bivariate bicycle qLDPC codes",
+      "headline_numbers": [
+        {
+          "quantity": "maximum encoding rate of the codes",
+          "value": "3/7",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "certified code distances",
+          "value": "up to 18",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "logical error rate per logical qubit and round, distance-16 code at physical error rate 10^-3",
+          "value": "~2×10^-11",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "physical qubits per logical qubit, distance-16 code",
+          "value": "fewer than four",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "extrapolated logical error rate under erasure-dominated gate noise",
+          "value": "~10^-17",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "example code parameters with distance 16",
+          "value": "[[476,204,16]]",
+          "section": "Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "bivariate bicycle codes",
+      "puncturing",
+      "static qubits",
+      "qLDPC codes",
+      "telescoping decoder",
+      "heralded erasures",
+      "cluster-and-rung layout"
+    ],
+    "builds_on": "Extends the bivariate bicycle (Gross) codes of Ref. [23] by admitting heavier stabilizers and switching off some of them to raise the rate, while keeping all stabilizers local; differs from the non-abelian ultra-high-rate constructions of Ref. [4], which need reconfigurable atoms."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040101"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2111.03654"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-09-09-2205"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.07431"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.30069"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.28795"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.02773"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.104.050503"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.16209"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.28538"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09641-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.02715"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06481-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.25987"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.05060"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09848-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.04079"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.111.022433"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/n1ll-yxtt"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-56255-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.022607"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2406.19151"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01243-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-025-03157-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.20410"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/9789811231711_0003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-32094-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-10-13-1884"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.24237"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.19250"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.12685"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.98.190504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.28627"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-05-13-712"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.13247"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.062610"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adr7075"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.12152"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/kfy3-bwgr"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/66s8-jj18"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.90.023415"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.020326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05434-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06438-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/mgkt-ctv8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.041022"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2221736120"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.14.011051"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02539-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/ycwc-3myc"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21105/joss.04120"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.01779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-70556-3"
+      ]
+    }
+  ]
+}

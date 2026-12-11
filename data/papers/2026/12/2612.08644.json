@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "id": "2612.08644",
+  "version": 1,
+  "title": "Optimizing Quantum Measurement Shots",
+  "authors": [
+    "Tong Li",
+    "Yipei Liu",
+    "Jinyang Li",
+    "Lei Yang"
+  ],
+  "abstract": "In today's quantum-as-a-service cloud offerings, users are charged by the number of measurement shots, and the shot count also directly determines output fidelity. Existing tools either stop execution online or derive a budget from a closed-form noise model; neither predicts the fidelity a given circuit will actually reach. We propose an automated optimization framework for quantum measurement shots: given a query circuit and a target backend, it determines a shot budget that balances fidelity and cost. Its main path retrieves behaviorally similar records from an offline shot-fidelity database, fits a parametric convergence model, and derives a confidence-bounded recommendation. On 327 test circuits spanning four circuit families and six noise snapshots, the framework raises the fidelity attainment rate of the 271 circuits served by its main path from 80.4% to 93.0% under the same total budget and, over all circuits, meets the fidelity target with 23% fewer shots (790 on average) than a uniform baseline. Validation on a real IBM Quantum device confirms that the recommendations transfer to hardware: the measured fidelity matches the simulation within 0.0033, and the recommended budget is near-optimal, with further shots yielding only marginal reliability gains.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-08",
+  "submitted": "2026-12-05T07:22:30Z",
+  "license": null,
+  "comment": "7 pages, 7 figures, 1 table",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 32785,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "resource-estimation",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The authors propose a framework that recommends how many measurement shots to run for a given circuit on a given noisy backend, so that a user-set fidelity target is reached. It matches the circuit to similar records in an offline shot-fidelity database, uses a few pilot runs to compare convergence curves, and fits a convergence model with a confidence bound. On simulated IBM noise snapshots it reaches the target more often than uniform allocation at the same budget and with fewer shots, and the recommendations also hold on a real IBM device.",
+    "key_facts": {
+      "main_claim": "A pre-execution shot recommender that predicts fidelity against shot count reaches the fidelity target more often than uniform allocation at equal budget and needs fewer shots on average.",
+      "method": "Density-based clustering routes each circuit to a regression path that matches pilot progressive-fidelity curves to database records, then fits a parametric convergence model with a confidence-bounded rule, with a GNN fallback for outliers.",
+      "platform_or_code": "IBM Quantum superconducting backends (ibm_marrakesh, ibm_pittsburgh) with noise snapshots",
+      "headline_numbers": [
+        {
+          "quantity": "fidelity attainment rate of 271 regression-path circuits, framework versus uniform allocation at equal budget",
+          "value": "80.4% to 93.0%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "shots saved at target fidelity versus uniform baseline",
+          "value": "23% fewer shots (790 on average)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "test circuits in the evaluation",
+          "value": "327",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "gap between measured hardware fidelity and simulated fidelity",
+          "value": "0.0033",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "shot-fidelity records in the benchmark database",
+          "value": "3,274",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "circuits run on the real device with repetitions",
+          "value": "40 circuits x 30 repetitions",
+          "section": "VI-D Experiment 3: Real-Hardware Validation"
+        }
+      ]
+    },
+    "keywords": [
+      "measurement shots",
+      "shot budget",
+      "Hellinger fidelity",
+      "progressive fidelity",
+      "HDBSCAN clustering",
+      "GNN fallback",
+      "IBM Quantum noise snapshots"
+    ],
+    "builds_on": "Extends the closed-form shot count of Kulkarni and Mandal and the online stopping rule of Bisicchia et al.; here the budget is predicted before execution from the shot-fidelity behaviour of similar circuits under similar noise, together with a predicted fidelity and a confidence bound."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3841468"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3816440.3818544"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2501.03194"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1609.02907"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.2562111"
+      ]
+    }
+  ]
+}

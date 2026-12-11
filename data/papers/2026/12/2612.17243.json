@@ -1,0 +1,811 @@
+{
+  "schema_version": 1,
+  "id": "2612.17243",
+  "version": 1,
+  "title": "Parallel embedding for efficient magic in high-rate qLDPC codes",
+  "authors": [
+    "Friederike Butt",
+    "Kaavya Sahay",
+    "Gefen Baranes",
+    "Rohan Mehta",
+    "Mikhail D. Lukin"
+  ],
+  "abstract": "High-rate quantum low-density parity-check (qLDPC) codes have the potential to significantly reduce the overhead required to protect quantum information by storing many logical qubits within a single block of physical qubits. However, performing universal operations on selected logical qubits in these qLDPC codes without losing their encoding advantage is challenging. We introduce a new framework for efficient addressable non-Clifford magic operations on high-rate codes. Our approach is based on embedding small codes into larger qLDPC code blocks. By first reliably preparing small codes in specific resource states using magic-state cultivation, we can, under certain conditions, assign the qubits of the cultivated small codes to positions in a larger host code, enabling postselected code switching while preserving logical information. Selected logical gates on an identical data qLDPC code can then be implemented by transversal entanglement of the host code followed by its measurement. We use our approach to design high-fidelity addressable $\\mathrm{T}$, $\\sqrt{\\mathrm{T}}$, $\\mathrm{CS}$ and $\\mathrm{CC}Z$ gates on a range of code families including bicycle, tricycle, and ultra-high-rate codes, demonstrating savings of up to a factor of 8 in spacetime volume and up to a factor of 40 in logical error rate compared to state-of-the-art protocols. Further, these components can be integrated into arithmetic and quantum-simulation circuits, resulting in significant reductions in algorithmic spacetime overhead and accumulated logical error. Our results establish a new route towards spacetime efficient fault-tolerant quantum computation with high-rate qLDPC codes.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-11",
+  "submitted": "2026-12-10T18:22:31Z",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "comment": "32 pages, 23 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 116403,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:55+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors cultivate small magic-state codes in parallel and embed them into a larger high-rate qLDPC host code, where they are consumed by transversal teleportation to a data register. This gives addressable T, sqrt(T), CS and CCZ gates without code surgery. Circuit-level simulations on several qLDPC families report lower spacetime cost and logical error rate than surgery-based benchmarks.",
+    "key_facts": {
+      "main_claim": "Embedding cultivated small-code magic states into a high-rate qLDPC host enables addressable non-Clifford gates with lower spacetime overhead and logical error rate than state-of-the-art protocols.",
+      "method": "Embedding conditions (logical alignment, stabilizer preservation, fault-distance preservation) are searched at code-capacity level and checked by circuit-level Monte Carlo simulation under a uniform physical error rate.",
+      "platform_or_code": "qLDPC code families (bivariate bicycle, tricycle, quadcycle, hypergraph product and ultra-high-rate pair-partition codes), simulated",
+      "headline_numbers": [
+        {
+          "quantity": "spacetime volume reduction compared with state-of-the-art protocols",
+          "value": "up to a factor of 8",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "logical error rate reduction compared with state-of-the-art protocols",
+          "value": "up to a factor of 40",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "cost per logical T gate, three-copy [[7,1,3]] construction in BB72",
+          "value": "approximately 1.9×10^3",
+          "section": "IV.1 Parallel high-fidelity T gates in BB72"
+        },
+        {
+          "quantity": "logical error rate, three-copy [[7,1,3]] construction in BB72",
+          "value": "approximately 3.2×10^-6",
+          "section": "IV.1 Parallel high-fidelity T gates in BB72"
+        },
+        {
+          "quantity": "cost of six-copy construction per applied T gate at p=10^-3",
+          "value": "1400 qubit-layers",
+          "section": "IV.2 Beyond BB72: Arbitrary host qLDPC codes"
+        }
+      ]
+    },
+    "keywords": [
+      "magic-state cultivation",
+      "code embedding",
+      "high-rate qLDPC codes",
+      "bivariate bicycle code",
+      "transversal teleportation",
+      "postselection",
+      "addressable non-Clifford gates"
+    ],
+    "builds_on": "Extends magic-state cultivation in surface and colour codes followed by code surgery into qLDPC codes, as in the benchmarks the paper cites; here the cultivated states are embedded in a high-rate host and consumed transversally."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.10988"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010337"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/93zr-1ykb"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic6.2-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.080501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.tqc.2013.192"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.02482"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.11723"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.28795"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06927-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09848-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.97.180501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.98.160502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.052329"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.71.022316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020345"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.54.1098"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-05-20-143"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.17706"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.02157"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.121.050502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/9kys-3whh"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.05232"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.09779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.abn1717"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-05-14-1344"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2407.18393"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0410184"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/dck4-x9c2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.023080"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.06730"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.102.110502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06481-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-06-18-74"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.06760"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/srep19578"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/46503"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9705052"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/isit.2013.6620283"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.22367"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.033104"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.062417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.013177"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-08-05-517"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.12.011032"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.20591"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/14/12/123011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.030301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.15.021088"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/j2fw-ccmy"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.25011"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.08191"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.32267"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06096-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.19250"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.20927"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.91.032330"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.07269"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.96.032341"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adz9952"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01303-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.15561"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.16910"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-03-05-128"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-12-02-205"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.05126"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2004.834737"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.19485"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.06749"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.06828"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/ghhp-cytl"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.10731"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.18879"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.041052"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.01779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.17612"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.14091"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.10191"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-22-585"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.19574"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04721-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10676-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aee7961"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic16.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.03594"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/gpvl-lg4c"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.02999"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.1996.548464"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.793"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1996.0136"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/fby6-xjbm"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/1g44-jp62"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3770743.3803913"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.08552"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.013401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2013.2292061"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.15.021057"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.22891"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01322-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.01743"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/b9s1-6r44"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-02-23-2009"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-026-03220-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.03605"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.06159"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.20546"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.25797"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.03094"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.6.031039"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.05984"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3695053.3731039"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.39874"
+      ],
+      "dois": []
+    }
+  ]
+}

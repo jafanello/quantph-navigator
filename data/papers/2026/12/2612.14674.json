@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "id": "2612.14674",
+  "version": 1,
+  "title": "FTCertQOS - A verified operating system for fault-tolerant quantum computers",
+  "authors": [
+    "John Zhuoyang Ye",
+    "Junyi Liu",
+    "Xiaodi Wu",
+    "Jens Palsberg",
+    "Ke Sun",
+    "Hartmut Häffner"
+  ],
+  "abstract": "Fault-tolerant quantum computation faces a system-level challenge. A large-scale fault-tolerant quantum computer requires a complex hybrid classical-quantum control system that not only executes correctly, but also responds fast and on time. A slow schedule makes encoded qubits idle, and the logical error rate (LER) rises. We present FTCertQOS, a verified operating system for fault-tolerant quantum computers, to address this challenge. We make FTCertQOS a microkernel of 1,838 lines of C that manages processes, qubit memory, fault-tolerance services, classical memory and classical traffic. We formalize four main properties of FTCertQOS in Lean and prove them: no deadlock, no starvation, on-time fault tolerance, and refinement of the C kernel. Since no such large-scale quantum computer exists yet, we build a novel full-stack digital design system for three kinds of quantum hardware to evaluate FTCertQOS. In evaluation, each of the 12,935 system calls with a proved latency bound finishes within its bound, across published experiments, small programs on seven hardware designs, and stress tests. In simulation, FTCertQOS completes workloads 2.9 times sooner than exclusive use of the machine, and no reserving process waits longer than in its exclusive run. FTCertQOS already scales to 16 concurrent processes on 1,436 physical qubits, where the worst code block has a logical error rate of $4.7 \\times 10^{-4}$ per round on trapped ions. We also publish an interactive website, https://quantumos.it.com, to illustrate FTCertQOS and our full-stack digital design system.",
+  "categories": [
+    "cs.OS",
+    "quant-ph"
+  ],
+  "primary_category": "cs.OS",
+  "is_cross_list": true,
+  "announced": "2026-12-10",
+  "submitted": "2026-12-08T12:01:31Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 57558,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:54+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture",
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "FTCertQOS is a microkernel operating system for fault-tolerant quantum computers that schedules programs, qubit memory and the syndrome rounds and decoding of each code block so that error correction is never left waiting. Its main properties are proved in Lean, and it is evaluated on a digital design system that simulates transmon, trapped-ion and neutral-atom machines. In simulation it completes workloads about 2.9 times sooner than exclusive use while each process keeps the waiting times of its exclusive run.",
+    "key_facts": {
+      "main_claim": "A verified operating system can guarantee that each code block of a fault-tolerant program receives its syndrome rounds within a deadline, and it completes workloads 2.9 times sooner than exclusive use of the machine.",
+      "method": "The kernel is written in C and its properties are proved in Lean; it is then evaluated by simulating compiled control programs on a full-stack digital design system with noise models.",
+      "platform_or_code": "FTCertQOS microkernel; transmon, trapped-ion and neutral-atom machine models",
+      "headline_numbers": [
+        {
+          "quantity": "lines of C in the microkernel",
+          "value": "1,838 lines",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "system calls with a proved latency bound",
+          "value": "12,935",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "throughput gain over exclusive use",
+          "value": "2.9 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "concurrent processes on physical qubits",
+          "value": "16 concurrent processes on 1,436 physical qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "logical error rate of the worst code block on trapped ions",
+          "value": "4.7 × 10^-4 per round",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "fault-tolerant operating system",
+      "syndrome round deadline",
+      "verified microkernel",
+      "Lean proofs",
+      "magic-state factory scheduling",
+      "RISC-Q control"
+    ],
+    "builds_on": "Quantum OS designs QOS [23], HyperQ [61], HALO [69] and QNodeOS [13], which schedule circuits without error correction; this work adds recurring syndrome rounds and decoding for each waiting process."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-025-03090-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2211.07629"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09848-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.28627"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-73331-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1210.4626"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9705052"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.04643"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.06484"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09061-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.14902"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2301.08419"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.39067"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3767295.3803584"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aee7961"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adp6016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09367-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.19481"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2108.12371"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.11457"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.07191"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "id": "2612.11582",
+  "version": 1,
+  "title": "Fault-Tolerant Compilation of Guppy Programs",
+  "authors": [
+    "Pablo Andres-Martinez",
+    "Henry Semenenko",
+    "Maximilian Rüsch",
+    "Callum Macpherson",
+    "Alec Edgington",
+    "Douglas Wilson",
+    "Seyon Sivarajah"
+  ],
+  "abstract": "We present Guppy FT, an open-source framework for fault-tolerant compilation of quantum programs written in Guppy. With Guppy FT, users with no QEC background can automatically encode their programs using quantum error correction (QEC) architectures that are independently developed by experts. QEC architecture developers enjoy all the expressivity Guppy provides to implement their gadgets, being able to create their own data structures and program arbitrary classical logic alongside their quantum gates. Guppy FT leverages the real-time capabilities of the Quantinuum software stack, enabling developers to program real-time criteria for the management of the QEC architecture's resources. We demonstrate the use of Guppy FT to automatically encode an application-inspired benchmark, and report results from running it on the Quantinuum Helios-1 quantum computer. The experiment uses a Steane code architecture that supports automated QEC cycle insertion and parallel preparation of resource states; both features are shown to contribute to error suppression.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-08",
+  "submitted": "2026-12-07T17:58:08Z",
+  "license": null,
+  "comment": "11 pages, 9 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 40865,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture",
+        "error-correction",
+        "hardware-trapped-ions"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "Guppy FT is an open-source compiler pass that rewrites Guppy programs into logical gadgets of quantum error correction architectures written by experts, so that users without QEC background can encode their programs. The authors encode a mirrored HHL-inspired benchmark with a Steane-code architecture and run it on Quantinuum's Helios-1 device. Parallel state preparation and periodic QEC cycle insertion both improve the fraction of successful shots.",
+    "key_facts": {
+      "main_claim": "An automated encoding framework lets Guppy programs run with QEC architectures, and on the Helios-1 device parallel state preparation and QEC cycle insertion both improve performance of an encoded benchmark.",
+      "method": "A compiler pass inserts an FT shim that implements logical gadgets, manages state factories and inserts QEC cycles; the encoded mirrored HHL circuit was run for 500 shots per configuration.",
+      "platform_or_code": "Quantinuum Helios-1 trapped-ion device; Steane code; Guppy FT framework",
+      "headline_numbers": [
+        {
+          "quantity": "physical qubits on the Helios device",
+          "value": "98",
+          "section": "4.2 QEC architecture settings"
+        },
+        {
+          "quantity": "physical qubits needed by the encoded HHL circuit",
+          "value": "47",
+          "section": "4.2 QEC architecture settings"
+        },
+        {
+          "quantity": "shots per configuration",
+          "value": "500",
+          "section": "4.3 Results"
+        },
+        {
+          "quantity": "best fidelity of the encoded mirrored HHL experiment",
+          "value": "0.714 (+0.040/-0.043)",
+          "section": "4.3 Results"
+        },
+        {
+          "quantity": "acceptance rate of the best setting",
+          "value": "0.908 (+0.022/-0.029)",
+          "section": "4.3 Results"
+        },
+        {
+          "quantity": "shot time change with parallel state preparation and no QEC cycles",
+          "value": "-24%",
+          "section": "4.3 Results"
+        }
+      ]
+    },
+    "keywords": [
+      "Guppy",
+      "HUGR",
+      "Steane code",
+      "QEC cycle insertion",
+      "state factories",
+      "mirrored benchmarking",
+      "Helios-1"
+    ],
+    "builds_on": "Extends the Steane-encoded HHL experiment of Ref. [11] and the Guppy language of Ref. [1] by automating the encoding for any Guppy program, with the QEC architecture supplied as a plug-in rather than written by hand."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.22211"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.03194"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.24077"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.12146"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.29137"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.11420"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/gnq3-c2df"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.10390"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.18753"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/abc6f4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2306.13752"
+      ],
+      "dois": []
+    }
+  ]
+}

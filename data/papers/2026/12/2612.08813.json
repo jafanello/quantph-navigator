@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "id": "2612.08813",
+  "version": 1,
+  "title": "Instance hardness and hardware readiness for quantum optimization in breast-cancer screening: a pre-specified benchmark at operations and per-exam scale",
+  "authors": [
+    "Achraf Toufah",
+    "Rana Saad",
+    "Moulay Youssef El Hafidi"
+  ],
+  "abstract": "Quantum optimization is a promising direction for healthcare operations, and identifying the instances that are hard for state-of-the-art classical solvers is the first step towards targeting it. We present a pre-specified benchmark of quantum-optimization candidates at the two scales of a breast-cancer screening service: national screening operations and the per-exam imaging pipeline. Twelve operations candidates were enumerated; five were benchmarked on seeded synthetic instances calibrated to published Saudi screening statistics, and seven were assessed analytically. A pre-specified rule classified a candidate as classically certified when a classical solver proved an optimality gap of at most 1.0% within the operational time limit on every realistic instance. CP-SAT proved optimality at national scale for radiologist rostering (3,864 binary variables, 0.28-0.41 s), double-reading assignment and matched-cohort selection, and reached a worst proven gap of 0.16% for screening-site location, so four of five candidates were classically certified. Mobile-unit routing remains open: LKH-3 and OR-Tools routes agree to within about 2%, but the best valid lower bounds leave gaps of 72.7-96.8% at cluster and national scale. National instances exceed the larger current annealer clique-embedding ceiling by factors of 21.5 to 20,881. At the per-exam scale, cross-view lesion correspondence posed as a QUBO went beyond a linear assignment in 7 of 200 patient-sides (6 of 151 on a held-out cohort), three solvers returned identical matches, and the highest-confidence pairing had the highest dual-view ground-truth overlap in both analysis runs. We release the generators, formulations and embedding measurements as a readiness benchmark for future hardware and for tighter routing bounds.",
+  "categories": [
+    "quant-ph",
+    "cs.ET"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-08",
+  "submitted": "2026-12-05T11:52:50Z",
+  "license": null,
+  "comment": "21 pages, 4 figures, 8 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 44959,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:52+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-algorithms",
+        "resource-estimation"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": [
+        "logistics",
+        "other"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors define a pre-specified benchmark of twelve screening-programme optimisation candidates and check which ones classical solvers can already solve to certified optimality on seeded synthetic instances. Four of the five benchmarked problems are solved to proven optimality at national scale, while mobile-unit routing stays open because its lower bounds are weak. A QUBO formulation of per-exam lesion matching is also compared with classical matching rules, and its embedding size is compared with annealer clique ceilings.",
+    "key_facts": {
+      "main_claim": "Four of five benchmarked screening-operations candidates are classically certified at national scale, while mobile-unit routing remains open because of its lower bound, and the per-exam QUBO goes beyond a linear assignment in only 7 of 200 patient-sides.",
+      "method": "A seeded instance generator and pre-specified certification rule are used with CP-SAT for the five formulations and with OR-Tools and LKH-3 as routing baselines; the per-exam QUBO is solved with simulated annealing and simulated quantum annealing on CPU.",
+      "platform_or_code": "Classical solvers: OR-Tools CP-SAT, LKH-3, D-Wave Ocean (neal, dimod) and OpenJij; reference clique ceilings for Pegasus P16 and Advantage2 (Zephyr) annealer topologies",
+      "headline_numbers": [
+        {
+          "quantity": "Binary variables of radiologist rostering at national scale",
+          "value": "3,864",
+          "section": "3.1 Candidates and outcomes"
+        },
+        {
+          "quantity": "CP-SAT wall-clock to proven optimality for radiologist rostering at national scale",
+          "value": "0.28-0.41 s",
+          "section": "3.2 Certified optima at national scale"
+        },
+        {
+          "quantity": "Worst proven optimality gap for screening-site location at national scale",
+          "value": "0.16%",
+          "section": "3.2 Certified optima at national scale"
+        },
+        {
+          "quantity": "Gap of best feasible routes to best valid lower bound for mobile-unit routing at national scale",
+          "value": "95.8-96.8%",
+          "section": "3.8 Mobile-unit routing: the open candidate"
+        },
+        {
+          "quantity": "Factor by which the national radiologist rostering instance exceeds the Pegasus P16 clique ceiling",
+          "value": "21.5x",
+          "section": "3.3 Embedding gap to current annealers"
+        },
+        {
+          "quantity": "Patient-sides where the cross-view QUBO went beyond a linear assignment (main cohort)",
+          "value": "7 of 200",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "CP-SAT",
+      "QUBO formulation",
+      "periodic vehicle routing",
+      "clique embedding ceiling",
+      "cross-view lesion matching",
+      "simulated quantum annealing",
+      "LKH-3"
+    ],
+    "builds_on": "The quantum-advantage framework of Lanes et al. (the IBM/Pasqal framework), whose call for certified classical baselines is applied here to screening operations; the per-exam QUBO follows earlier quantum computer-vision graph-matching formulations on annealers."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2101.07755"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2203.12633"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.20658"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2504.03832"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

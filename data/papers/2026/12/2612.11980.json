@@ -1,0 +1,423 @@
+{
+  "schema_version": 1,
+  "id": "2612.11980",
+  "version": 1,
+  "title": "Fast and shot-efficient Pauli-basis measurement design for Hamiltonian expectation values",
+  "authors": [
+    "Bruno Murta",
+    "Abbas Ebadi",
+    "Alexander Gresch",
+    "Martin Kliesch"
+  ],
+  "abstract": "When estimating expectation values on quantum computers, one often trades shorter circuits for more samples. This is particularly relevant for sparse observables measured in local Pauli bases, as is common on noisy intermediate-scale quantum devices. For this task, ShadowGrouping [Nat. Commun. 16, 689 (2025)] is the most sample-efficient protocol with single-qubit bases for standard molecular benchmarks. We trace its performance back to two effects. Its adaptively generated measurement groups yield lower shot noise than static groupings, and its greedy shot allocation matches a global optimization over these groups at large shot budgets. We then reduce its classical preprocessing time by more than an order of magnitude at comparable precision, from hours to minutes for the largest standard benchmark. This enables benchmarks for molecular Hamiltonians with up to 30 qubits. Extrapolating them, we predict that about $10^9$ samples suffice to reach chemical precision for 40-qubit molecular Hamiltonians in a minimal (STO-3G) basis. At the repetition rates of superconducting qubits, such a quantum computation would take about a day.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-09",
+  "submitted": "2026-12-07T19:34:13Z",
+  "license": null,
+  "comment": "Main text: 5 pages, 3 figures. Appendix: 17 pages, 5 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 61698,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.0",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-11T14:05:53+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "quantum-simulation"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors analyse why the ShadowGrouping protocol needs few shots to estimate Pauli-basis expectation values with single-qubit measurement bases, and attribute its efficiency to adaptive group generation and near-optimal shot allocation. They introduce a variant that stops generating groups shot by shot once the group distribution reaches a steady state, which cuts classical preprocessing from hours to minutes. Numerical benchmarks on molecular Hamiltonians up to 30 qubits lead to an extrapolated shot-count estimate for 40 qubits.",
+    "key_facts": {
+      "main_claim": "Adaptive group generation gives lower shot noise than static groupings, and a steady-state variant reduces ShadowGrouping preprocessing time by more than an order of magnitude while keeping precision.",
+      "method": "Numerical simulations on standard molecular Pauli Hamiltonians, comparing measurement-group pools under a convex shot-allocation optimisation, with extrapolation of shot counts.",
+      "platform_or_code": "ShadowGrouping 1.1 measurement protocol (software; no specific device)",
+      "headline_numbers": [
+        {
+          "quantity": "Molecular Hamiltonian size in benchmarks",
+          "value": "up to 30 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Preprocessing time reduction",
+          "value": "more than an order of magnitude",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Preprocessing time for largest standard benchmark",
+          "value": "from hours to minutes",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Extrapolated samples for chemical precision",
+          "value": "about 10^9 samples for 40-qubit molecular Hamiltonians (STO-3G)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Qubit count of standard benchmark Hamiltonians",
+          "value": "12, 14, 14, 16 qubits (LiH, BeH2, H2O, NH3)",
+          "section": "III.B Hamiltonian benchmark sets"
+        },
+        {
+          "quantity": "Pauli strings in NH3 Hamiltonian",
+          "value": "3056 Pauli strings",
+          "section": "III.B Hamiltonian benchmark sets"
+        }
+      ]
+    },
+    "keywords": [
+      "ShadowGrouping",
+      "Pauli measurement grouping",
+      "shot allocation",
+      "qubit-wise commutativity",
+      "chemical precision",
+      "STO-3G Hamiltonians",
+      "steady-state group generation"
+    ],
+    "builds_on": "Extends the ShadowGrouping 1.0 protocol of the same authors (Ref. 28) by stopping its explicit shot-by-shot group generation once the group histogram reaches a steady state, and compares it with static grouping protocols such as SI, OGM and LDF."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.8b00803"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.92.015003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00839-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9511026"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511976667"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.94.015004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2022.08.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2516-1075/ad3592"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-12-23-1954"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1809.05523"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/wcms.70020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/18/2/023023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23879"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1907.07859"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5141458"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.0c00008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2020.3035814"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-01-20-385"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-01-13-896"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-023-00683-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.2c00837"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-09-07-906"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-04-07-1694"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.07156"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2305.02439"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-54859-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.030503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.20029"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0167-6377(02)00231-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/nav.3800030109"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2105.12207"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-00341-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.033154"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2412.18973"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c00370"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040342"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/md4g-kjy3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/q9lf-cp11"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/4c6g-zx6c"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.17741"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-022-00535-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1408.1000"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

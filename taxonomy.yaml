@@ -1,0 +1,342 @@
+# quant-ph Navigator taxonomy
+#
+# STATUS: APPROVED on 2026-12-11 as version 1.0.0.
+# Changes after approval need the maintainer's agreement and a new version.
+#
+# How this file is used
+# - Every facet has a closed list of values. The validator rejects anything else.
+# - single: exactly one value. multi: zero or more values, within min/max.
+# - `rules` are tie-breakers the classifier must apply; they are part of the
+#   taxonomy, so changing one bumps the version too.
+# - `example` is one well-known paper that clearly carries the value.
+# - Any change to this file bumps `version`; every record stores the version it
+#   was tagged with.
+
+version: "1.0.0"
+
+facets:
+
+  regime:
+    label: Regime
+    type: single
+    question: Which era of quantum computing hardware does the work need or target?
+    rules:
+      - Judge by what the method needs to run, not by whether the paper uses the word. An algorithm that needs deep coherent circuits, oracles, QRAM, phase estimation or an asymptotic speed-up is fault-tolerant even if error correction is never mentioned.
+      - Use not-applicable only when the paper is not about running computations on quantum hardware (physics, foundations, sensing, communication, pure complexity or information theory).
+      - Use both only when the paper treats the two regimes explicitly, not as a compromise when unsure.
+    values:
+      - id: fault-tolerant
+        label: Fault-tolerant
+        definition: Needs or builds error-corrected logical qubits (QEC codes, logical gates, magic states, algorithms with deep circuits or costed in T or Toffoli gates).
+        example: {id: "1905.09749", title: "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits"}
+      - id: nisq
+        label: NISQ / near-term
+        definition: Targets noisy devices without full error correction (variational algorithms, error mitigation, analogue simulators and annealers, shallow circuits on today's hardware).
+        example: {id: "1801.00862", title: "Quantum Computing in the NISQ era and beyond"}
+      - id: both
+        label: Both
+        definition: Explicitly addresses both regimes or the transition between them (early fault tolerance, partial error correction, cross-regime comparisons).
+        example: {id: "2311.14814", title: "Early Fault-Tolerant Quantum Computing"}
+      - id: not-applicable
+        label: Not applicable
+        definition: Not about running computations on quantum hardware.
+        example: {id: "1711.03528", title: "Quantum many-body scars"}
+
+  layer:
+    label: Layer
+    type: single
+    question: Does the work sit at the physical device or above it?
+    rules:
+      - hardware needs device-level content (device physics, fabrication, pulses, readout, laboratory apparatus).
+      - both needs a method whose result is shaped by one platform's constraints (native gates, connectivity, measured noise) or demonstrated on a device. Naming a platform as motivation is not enough; that stays software.
+    values:
+      - id: hardware
+        label: Hardware
+        definition: Physical devices and their control (qubits, gates, readout, fabrication, device physics).
+        example: {id: "2202.09252", title: "Universal control of a six-qubit quantum processor in silicon"}
+      - id: software
+        label: Algorithms / software
+        definition: Algorithms, protocols, codes, compilers, complexity and information theory, independent of a specific device.
+        example: {id: "1806.01838", title: "Quantum singular value transformation and beyond: exponential improvements for quantum matrix arithmetics"}
+      - id: both
+        label: Both
+        definition: Co-design, or an algorithm or code demonstrated on or tailored in detail to a specific device.
+        example: {id: "2408.13687", title: "Quantum error correction below the surface code threshold"}
+      - id: neither
+        label: Neither
+        definition: Not about a quantum technology stack (general quantum physics, foundations, mathematical physics).
+        example: {id: "1508.05949", title: "Experimental loophole-free violation of a Bell inequality using entangled electron spins separated by 1.3 km"}
+
+  nature:
+    label: Nature
+    type: single
+    question: What kind of contribution is it?
+    rules:
+      - "When two values fit, the first in this order wins: review, tooling-benchmark, experiment, application, theory."
+      - tooling-benchmark wins over experiment only when the tool, dataset or benchmark is the contribution; hardware runs that test a physics or algorithm claim are experiment.
+      - application needs results for a named problem from another domain (a specific molecule, material, dataset or market instance), not a generic algorithm motivated by that domain.
+    values:
+      - id: review
+        label: Review / perspective
+        definition: Survey, tutorial, roadmap, perspective or lecture notes.
+        example: {id: "1511.04206", title: "Quantum algorithms: an overview"}
+      - id: tooling-benchmark
+        label: Tooling / benchmark
+        definition: Software package, dataset, benchmark suite or systematic benchmarking study.
+        example: {id: "2103.02202", title: "Stim: a fast stabilizer circuit simulator"}
+      - id: experiment
+        label: Experiment
+        definition: Reports new laboratory or hardware data, including runs on cloud quantum processors.
+        example: {id: "2312.03982", title: "Logical quantum processor based on reconfigurable atom arrays"}
+      - id: application
+        label: Application
+        definition: Applies quantum methods to a concrete problem from another domain and reports results for that problem.
+        example: {id: "1605.03590", title: "Elucidating Reaction Mechanisms on Quantum Computers"}
+      - id: theory
+        label: Theory
+        definition: Analytical or numerical theory (proofs, models, new algorithms or codes, simulations of physics) without new laboratory data.
+        example: {id: "2308.07915", title: "High-threshold and low-overhead fault-tolerant quantum memory"}
+      - id: other
+        label: Other / not applicable
+        definition: None of the above fits (a comment, an erratum, a historical note).
+        example: null
+
+  research_area:
+    label: Research area
+    type: multi
+    min: 1
+    max: 3
+    question: Which research areas does the paper contribute to? One to three, most important first.
+    rules:
+      - Tag areas the paper contributes to, not every topic it mentions or uses as a tool.
+      - Tag a hardware platform only when the work is specific to it (experiment on it, or theory built on its device model).
+      - Use other only when no listed area fits, and name the area in the keywords.
+    values:
+      - id: quantum-algorithms
+        label: Quantum algorithms
+        definition: Design or analysis of quantum algorithms and subroutines (QSVT, phase estimation, quantum walks, variational algorithms).
+        example: {id: "1806.01838", title: "Quantum singular value transformation and beyond: exponential improvements for quantum matrix arithmetics"}
+      - id: error-correction
+        label: Error correction and fault tolerance
+        definition: QEC codes, decoders, logical gates, magic-state preparation, thresholds, fault-tolerant protocols.
+        example: {id: "1208.0928", title: "Surface codes: Towards practical large-scale quantum computation"}
+      - id: error-mitigation
+        label: Error mitigation
+        definition: Reducing the effect of noise without full error correction (zero-noise extrapolation, probabilistic error cancellation).
+        example: {id: "1612.02058", title: "Error mitigation for short-depth quantum circuits"}
+      - id: compilation-architecture
+        label: Compilation and architecture
+        definition: Circuit synthesis and optimisation, routing, scheduling, layouts, instruction sets, modular or distributed architectures.
+        example: {id: "1808.02892", title: "A Game of Surface Codes: Large-Scale Quantum Computing with Lattice Surgery"}
+      - id: resource-estimation
+        label: Resource estimation
+        definition: Quantified qubit, gate or runtime costs of running an algorithm on a target machine.
+        example: {id: "2211.07629", title: "Assessing requirements to scale to practical quantum advantage"}
+      - id: hardware-superconducting
+        label: Hardware, superconducting
+        definition: Superconducting circuits (transmons, fluxonium, cat qubits, circuit QED).
+        example: {id: "2408.13687", title: "Quantum error correction below the surface code threshold"}
+      - id: hardware-trapped-ions
+        label: Hardware, trapped ions
+        definition: Trapped-ion qubits and their control.
+        example: {id: "2003.01293", title: "Demonstration of the trapped-ion quantum-CCD computer architecture"}
+      - id: hardware-neutral-atoms
+        label: Hardware, neutral atoms
+        definition: Neutral-atom arrays, Rydberg gates, optical lattices used as processors or simulators.
+        example: {id: "1707.04344", title: "Probing many-body dynamics on a 51-atom quantum simulator"}
+      - id: hardware-photonics
+        label: Hardware, photonics
+        definition: Photonic and continuous-variable platforms, single-photon sources and detectors, integrated photonics.
+        example: {id: "2012.01625", title: "Quantum computational advantage using photons"}
+      - id: hardware-spins
+        label: Hardware, spins and semiconductors
+        definition: Semiconductor spin qubits, quantum dots, donors, colour centres used as qubits.
+        example: {id: "2202.09252", title: "Universal control of a six-qubit quantum processor in silicon"}
+      - id: hardware-other
+        label: Hardware, other
+        definition: Other platforms (topological and Majorana devices, molecules, mechanical and hybrid systems).
+        example: {id: "2207.02472", title: "InAs-Al hybrid devices passing the topological gap protocol"}
+      - id: control-characterisation
+        label: Control and characterisation
+        definition: Pulse engineering and optimal control, calibration, tomography, randomised benchmarking, noise spectroscopy.
+        example: {id: "1009.3639", title: "Robust randomized benchmarking of quantum processes"}
+      - id: quantum-simulation
+        label: Quantum simulation
+        definition: Simulating quantum systems on quantum hardware, digital or analogue (Hamiltonian simulation, state preparation, dynamics).
+        example: {id: "1610.06546", title: "Hamiltonian Simulation by Qubitization"}
+      - id: classical-simulation
+        label: Classical simulation methods
+        definition: Classical algorithms for quantum systems (tensor networks, Monte Carlo, stabiliser methods, neural quantum states).
+        example: {id: "2103.03074", title: "Simulating the Sycamore quantum supremacy circuits"}
+      - id: quantum-machine-learning
+        label: Quantum machine learning
+        definition: Learning with quantum models or data (quantum neural networks, kernels, learning theory), and machine learning applied to quantum tasks.
+        example: {id: "1803.11173", title: "Barren plateaus in quantum neural network training landscapes"}
+      - id: cryptography
+        label: Cryptography and QKD
+        definition: Quantum key distribution, quantum cryptographic protocols, post-quantum cryptography, quantum attacks on cryptosystems.
+        example: {id: "1811.06826", title: "Overcoming the rate-distance barrier of quantum key distribution without using quantum repeaters"}
+      - id: communication-networks
+        label: Communication and networks
+        definition: Quantum channels, repeaters, entanglement distribution, quantum internet, teleportation protocols.
+        example: {id: "0806.4195", title: "The quantum internet"}
+      - id: sensing-metrology
+        label: Sensing and metrology
+        definition: Quantum-enhanced measurement, clocks, magnetometry, interferometry, estimation theory.
+        example: {id: "1611.02427", title: "Quantum sensing"}
+      - id: information-theory
+        label: Quantum information theory
+        definition: Entanglement and resource theories, channel capacities, entropies, nonlocality as an information resource.
+        example: {id: "1806.06107", title: "Quantum resource theories"}
+      - id: complexity
+        label: Complexity and computation theory
+        definition: Complexity classes, query and communication complexity, quantum advantage arguments, hardness of classical simulation.
+        example: {id: "2001.04383", title: "MIP*=RE"}
+      - id: foundations
+        label: Foundations
+        definition: Interpretations, the measurement problem, contextuality, Bell tests, quantum reference frames, causality.
+        example: {id: "1508.05949", title: "Experimental loophole-free violation of a Bell inequality using entangled electron spins separated by 1.3 km"}
+      - id: many-body-physics
+        label: Many-body physics
+        definition: Phases, dynamics, thermalisation, scars, localisation, entanglement in many-body systems.
+        example: {id: "1711.03528", title: "Quantum many-body scars"}
+      - id: open-systems
+        label: Open systems and noise
+        definition: Decoherence, master equations, non-Markovian dynamics, dissipative engineering, noise models.
+        example: {id: "1505.01385", title: "Non-Markovian dynamics in open quantum systems"}
+      - id: quantum-optics-amo
+        label: Quantum optics and AMO
+        definition: Light-matter interaction, cavity and waveguide QED, cold atoms and molecules, optomechanics, not framed as a computing platform.
+        example: {id: "1303.0733", title: "Cavity optomechanics"}
+      - id: thermodynamics
+        label: Quantum thermodynamics
+        definition: Heat engines, quantum batteries, work extraction, fluctuation theorems in the quantum regime.
+        example: {id: "1505.07835", title: "The role of quantum information in thermodynamics --- a topical review"}
+      - id: molecular-chemical-physics
+        label: Molecular and chemical physics
+        definition: Quantum effects in molecules and in chemical or biological systems (spectroscopy, energy transfer, quantum biology), studied as physics rather than computed on a quantum computer.
+        example: {id: "1205.0883", title: "Functional quantum biology in photosynthesis and magnetoreception"}
+      - id: field-theory-gravity
+        label: Field theory and gravity
+        definition: Quantum field theory, holography, black-hole information, quantum aspects of gravity and cosmology.
+        example: {id: "1411.7041", title: "Bulk Locality and Quantum Error Correction in AdS/CFT"}
+      - id: mathematical-physics
+        label: Mathematical physics
+        definition: Mathematical structures and methods of quantum theory (operator algebras, integrability, spectral theory, semiclassics).
+        example: {id: "1008.5137", title: "Locality in Quantum Systems"}
+      - id: other
+        label: Other
+        definition: A research area not covered above. Name it in the keywords.
+        example: null
+
+  application_area:
+    label: Application area
+    type: multi
+    question: Which computational problem class does the work apply quantum methods to? Empty when there is none.
+    rules:
+      - Tag only when the paper applies a quantum method to that problem class. A physics paper about molecules is not a chemistry application.
+      - An empty list is the normal answer for papers that are not about quantum computing applications.
+    values:
+      - id: chemistry
+        label: Chemistry
+        definition: Molecular electronic structure, reaction mechanisms, molecular dynamics and spectroscopy.
+        example: {id: "2011.03494", title: "Even more efficient quantum computations of chemistry through tensor hypercontraction"}
+      - id: materials
+        label: Materials and condensed matter
+        definition: Properties of solids and lattice models as a computational target (Hubbard-type models, superconductors, magnets).
+        example: {id: "1706.00023", title: "Low Depth Quantum Simulation of Electronic Structure"}
+      - id: high-energy-nuclear
+        label: High-energy and nuclear physics
+        definition: Lattice gauge theories, scattering, nuclear structure as a computational target.
+        example: {id: "1111.3633", title: "Quantum Algorithms for Quantum Field Theories"}
+      - id: optimisation
+        label: Optimisation
+        definition: Combinatorial and continuous optimisation (QAOA, annealing, quantum-inspired solvers).
+        example: {id: "1411.4028", title: "A Quantum Approximate Optimization Algorithm"}
+      - id: machine-learning
+        label: Machine learning
+        definition: Classification, generative modelling, reinforcement learning and other learning tasks on classical data.
+        example: {id: "1804.11326", title: "Supervised learning with quantum enhanced feature spaces"}
+      - id: linear-algebra
+        label: Linear algebra
+        definition: Linear systems, eigenvalue and matrix-function problems posed as the end task.
+        example: {id: "0811.3171", title: "Quantum algorithm for solving linear systems of equations"}
+      - id: differential-equations
+        label: Differential equations
+        definition: Ordinary and partial differential equations, fluid dynamics, plasma and other classical dynamics.
+        example: {id: "1010.2745", title: "High-order quantum algorithm for solving linear differential equations"}
+      - id: search-sampling
+        label: Search and sampling
+        definition: Unstructured search, amplitude estimation, Monte Carlo and sampling tasks.
+        example: {id: "1504.06987", title: "Quantum speedup of Monte Carlo methods"}
+      - id: cryptanalysis
+        label: Cryptanalysis
+        definition: Factoring, discrete logarithms, lattice problems and other attacks on cryptosystems.
+        example: {id: "quant-ph/9508027", title: "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer"}
+      - id: finance
+        label: Finance
+        definition: Pricing, risk and portfolio problems.
+        example: {id: "1905.02666", title: "Option Pricing using Quantum Computers"}
+      - id: other
+        label: Other
+        definition: A concrete application not covered above. Name it in the keywords.
+        example: null
+
+  impact_field:
+    label: Impact field
+    type: multi
+    question: Which sector outside quantum science would benefit if the work succeeds? Empty unless the paper says so.
+    rules:
+      - Tag only when the paper itself names the sector as a motivation or target. Do not infer it from the method.
+      - An empty list is the normal answer for most papers.
+    values:
+      - id: drug-design
+        label: Drug design and life sciences
+        definition: Pharmaceutical chemistry, biomolecules, enzymes, medical applications.
+        example: {id: "2202.01244", title: "Reliably assessing the electronic structure of cytochrome P450 on today's classical computers and tomorrow's quantum computers"}
+      - id: batteries-energy
+        label: Batteries and energy
+        definition: Battery materials, catalysis for energy, photovoltaics, fusion, power grids.
+        example: {id: "2204.11890", title: "Simulating key properties of lithium-ion batteries with a fault-tolerant quantum computer"}
+      - id: materials-industry
+        label: Materials and chemicals industry
+        definition: Industrial catalysts, fertilisers, polymers, alloys, superconductors for technology.
+        example: {id: "2007.14460", title: "Quantum computing enhanced computational catalysis"}
+      - id: cybersecurity
+        label: Cybersecurity
+        definition: Security of communications and data, migration to quantum-safe cryptography.
+        example: {id: "1906.01645", title: "Advances in Quantum Cryptography"}
+      - id: telecommunications
+        label: Telecommunications
+        definition: Network infrastructure, fibre and satellite links, timing distribution.
+        example: {id: "1707.00542", title: "Satellite-to-ground quantum key distribution"}
+      - id: finance
+        label: Finance
+        definition: Banking, insurance, trading.
+        example: {id: "2006.14510", title: "Quantum computing for Finance: state of the art and future prospects"}
+      - id: logistics
+        label: Logistics and operations
+        definition: Routing, scheduling, supply chains, manufacturing planning.
+        example: {id: "1811.07403", title: "A Hybrid Solution Method for the Capacitated Vehicle Routing Problem Using a Quantum Annealer"}
+      - id: computing-ai
+        label: Computing and AI
+        definition: Classical computing and AI industry (accelerators, data-centre workloads, model training).
+        example: {id: "1611.09347", title: "Quantum Machine Learning"}
+      - id: navigation-sensing
+        label: Navigation, imaging and sensing
+        definition: Inertial navigation, medical and geophysical imaging, precision timing.
+        example: {id: "1611.02427", title: "Quantum sensing"}
+      - id: climate-environment
+        label: Climate and environment
+        definition: Weather and climate modelling, carbon capture, environmental monitoring.
+        example: {id: "2107.05362", title: "Quantum technologies for climate change: Preliminary assessment"}
+      - id: aerospace-engineering
+        label: Aerospace and engineering
+        definition: Fluid dynamics, structural design and other engineering simulation.
+        example: {id: "2307.05157", title: "Quantum computing for fluids: where do we stand?"}
+      - id: other
+        label: Other
+        definition: A sector not covered above. Name it in the keywords.
+        example: null
+
+confidence_levels: [high, medium, low]

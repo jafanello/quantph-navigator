@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "quant-ph Navigator classifier output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "taxonomy_version",
+    "tags",
+    "confidence",
+    "summary",
+    "key_facts",
+    "keywords",
+    "builds_on"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(\\d{4}\\.\\d{4,5}|[a-z\\-]+(\\.[A-Z]{2})?/\\d{7})$"
+    },
+    "taxonomy_version": {
+      "const": "1.0.0"
+    },
+    "tags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "regime",
+        "layer",
+        "nature",
+        "research_area",
+        "application_area",
+        "impact_field"
+      ],
+      "properties": {
+        "regime": {
+          "enum": [
+            "fault-tolerant",
+            "nisq",
+            "both",
+            "not-applicable"
+          ]
+        },
+        "layer": {
+          "enum": [
+            "hardware",
+            "software",
+            "both",
+            "neither"
+          ]
+        },
+        "nature": {
+          "enum": [
+            "review",
+            "tooling-benchmark",
+            "experiment",
+            "application",
+            "theory",
+            "other"
+          ]
+        },
+        "research_area": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "quantum-algorithms",
+              "error-correction",
+              "error-mitigation",
+              "compilation-architecture",
+              "resource-estimation",
+              "hardware-superconducting",
+              "hardware-trapped-ions",
+              "hardware-neutral-atoms",
+              "hardware-photonics",
+              "hardware-spins",
+              "hardware-other",
+              "control-characterisation",
+              "quantum-simulation",
+              "classical-simulation",
+              "quantum-machine-learning",
+              "cryptography",
+              "communication-networks",
+              "sensing-metrology",
+              "information-theory",
+              "complexity",
+              "foundations",
+              "many-body-physics",
+              "open-systems",
+              "quantum-optics-amo",
+              "thermodynamics",
+              "molecular-chemical-physics",
+              "field-theory-gravity",
+              "mathematical-physics",
+              "other"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "application_area": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "chemistry",
+              "materials",
+              "high-energy-nuclear",
+              "optimisation",
+              "machine-learning",
+              "linear-algebra",
+              "differential-equations",
+              "search-sampling",
+              "cryptanalysis",
+              "finance",
+              "other"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 0
+        },
+        "impact_field": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "drug-design",
+              "batteries-energy",
+              "materials-industry",
+              "cybersecurity",
+              "telecommunications",
+              "finance",
+              "logistics",
+              "computing-ai",
+              "navigation-sensing",
+              "climate-environment",
+              "aerospace-engineering",
+              "other"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 0
+        }
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "regime",
+        "layer",
+        "nature"
+      ],
+      "properties": {
+        "regime": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "layer": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "nature": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 120,
+      "maxLength": 900
+    },
+    "key_facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "main_claim",
+        "method",
+        "platform_or_code",
+        "headline_numbers"
+      ],
+      "properties": {
+        "main_claim": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 400
+        },
+        "method": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "platform_or_code": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 200
+            }
+          ]
+        },
+        "headline_numbers": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "quantity",
+              "value",
+              "section"
+            ],
+            "properties": {
+              "quantity": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 120
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "section": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              }
+            }
+          }
+        }
+      }
+    },
+    "keywords": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 60
+      }
+    },
+    "builds_on": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400
+        }
+      ]
+    }
+  }
+}

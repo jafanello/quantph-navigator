@@ -24,16 +24,17 @@
   "fulltext_chars": 211269,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
       "nature": "theory",
       "research_area": [
-        "error-correction"
+        "error-correction",
+        "complexity"
       ],
       "application_area": [],
       "impact_field": []
@@ -43,22 +44,29 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors introduce a local inference decoder for quantum LDPC codes that does not rely on the algebraic structure of any particular code. Its guarantees follow from the energy landscape of the code, namely linear confinement, and it tolerates measurement errors in a single round. The paper proves a non-zero threshold and expected linear decoding time for such codes, and numerical tests show better thresholds than small-set-flip on quantum expander codes.",
+    "summary": "The authors propose a decoder for quantum error-correcting codes that grows small regions of the check graph around syndrome defects and makes corrections that lower a syndrome free energy, using local marginals computed by inference. They show that for any CSS qLDPC family with linear confinement the decoder has a non-zero threshold, runs in linear expected time and is robust to measurement errors. Numerical tests on quantum expander codes show a better threshold than the small-set-flip decoder.",
     "key_facts": {
-      "main_claim": "For any CSS qLDPC code family with linear confinement, a local inference decoder has a non-zero threshold and expected decoding time O(n).",
-      "method": "Windows around active syndrome checks are grown until they are certified, then belief-propagation-approximated local marginals guide energy-decreasing corrections.",
-      "platform_or_code": "CSS quantum LDPC codes with linear confinement, including quantum expander codes, with numerics on Bivariate Bicycle and Mitten codes",
-      "headline_numbers": []
+      "main_claim": "For any CSS qLDPC code family with linear confinement, a local inference decoder achieves a non-zero threshold against local stochastic errors with expected decoding time O(n).",
+      "method": "A local decoder certifies connected windows of the Tanner graph and performs inference-guided, free-energy-decreasing corrections, with guarantees derived from the energy landscape of the code.",
+      "platform_or_code": "CSS qLDPC code families, including quantum expander codes, with numerical tests on bivariate bicycle and Mitten codes",
+      "headline_numbers": [
+        {
+          "quantity": "expected decoding time",
+          "value": "O(n)",
+          "section": "Abstract"
+        }
+      ]
     },
     "keywords": [
-      "local inference",
-      "energy landscape",
+      "local inference decoder",
       "linear confinement",
       "bounded local descent",
       "single-shot decoding",
-      "small-set-flip"
+      "quantum expander codes",
+      "small-set-flip",
+      "decoding complexity"
     ],
-    "builds_on": "Extends the small-set-flip decoder of Refs. [57, 30] and the confinement and single-shot ideas of Refs. [7, 74]; unlike code-specific decoders, it needs only the energetic property of the code, and it reports improved thresholds over small-set-flip on quantum expander codes."
+    "builds_on": "Extends small-set-flip decoding of quantum expander codes, which it outperforms numerically, and the shadow-decoder single-shot threshold for linearly confined codes, by giving an efficient graph-local decoder with worst-case linear-time guarantees."
   },
   "references": [
     {

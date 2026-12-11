@@ -26,13 +26,13 @@
   "fulltext_chars": 344203,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
-      "layer": "neither",
+      "layer": "software",
       "nature": "theory",
       "research_area": [
         "classical-simulation",
@@ -43,42 +43,37 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "high",
+      "regime": "medium",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors give a classical framework that estimates ground-state energies and partition functions of general local Hamiltonians in subexponential time and polynomial space. They rewrite these quantities as traces of products of local operators, which are evaluated as linear-size tensor networks using a signed tensor crossing method. The results include a Gibbs-state estimate at fixed positive temperature for extensive systems and a ground-state energy estimate that refutes the quantum gap exponential-time hypothesis.",
+    "summary": "The authors give classical algorithms that estimate the partition function, Gibbs states and ground-state energies of general local Hamiltonians in subexponential time and polynomial space, where earlier general methods needed exponential time. The method writes these quantities as traces of paired products of local operators and contracts the resulting tensor networks with a signed tensor-crossing technique. The ground-state result also refutes a quantum gap exponential-time hypothesis.",
     "key_facts": {
-      "main_claim": "Ground-state energies and partition functions of general local Hamiltonians can be estimated by classical algorithms in subexponential time and polynomial space, which refutes the quantum gap exponential-time hypothesis.",
-      "method": "Ground-state and Gibbs quantities are written as Gram traces of products of local filter operators, and each trace is contracted as a linear-size tensor network by signed tensor crossing.",
+      "main_claim": "Equilibrium properties of general local Hamiltonians, including ground-state energy and partition function, can be estimated classically in subexponential time and polynomial space.",
+      "method": "Gibbs and ground-state quantities are written as traces of paired products of local filters, each contracted as a linear-size tensor network by signed tensor crossing.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "running time of the randomized partition-function algorithm for beta M = O(n)",
+          "quantity": "running time of the randomized partition-function and Gibbs-state algorithm",
           "value": "2^{O(n/(log n)^{1/4})}",
-          "section": "Thermal states."
+          "section": "Thermal states"
         },
         {
-          "quantity": "running time of the deterministic ground-state algorithm on arbitrary interaction graphs",
+          "quantity": "running time of the deterministic ground-state energy algorithm",
           "value": "2^{O(n/sqrt(log n))}",
-          "section": "Ground states."
-        },
-        {
-          "quantity": "two-spin correlations of the Gibbs state reproduced by one average of 400 products",
-          "value": "182 correlations to within 0.007",
-          "section": "Thermal states."
+          "section": "Ground states"
         }
       ]
     },
     "keywords": [
-      "Gram trace",
-      "signed tensor crossing",
+      "subexponential classical algorithm",
       "tensor networks",
-      "filter products",
-      "Gibbs state estimation",
-      "quantum gap exponential-time hypothesis"
+      "signed tensor crossing",
+      "Gibbs state",
+      "ground-state energy",
+      "gap-ETH"
     ],
-    "builds_on": "Improves on the stochastic trace estimator of Bravyi et al., which needs exponential time and space for the partition function on arbitrary graphs, and on the polynomial-space ground-state algorithm of Le Gall, which takes 2^{O(n)} time; here both are reduced to subexponential time."
+    "builds_on": "Extends the exponential-time general-graph ground-state and partition-function methods of Le Gall, Buhrman et al. and Bravyi et al. by using signed tensor crossing to contract Gram-trace networks of random filter products."
   },
   "references": [
     {

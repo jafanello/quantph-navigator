@@ -34,17 +34,17 @@
   "fulltext_chars": 85019,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "hardware",
       "nature": "experiment",
       "research_area": [
         "hardware-spins",
-        "control-characterisation"
+        "sensing-metrology"
       ],
       "application_area": [],
       "impact_field": []
@@ -52,41 +52,46 @@
     "confidence": {
       "regime": "high",
       "layer": "high",
-      "nature": "medium"
+      "nature": "high"
     },
-    "summary": "The authors adapt number-and-brightness statistics from fluorescence microscopy to count solid-state quantum emitters from the spread of photoluminescence brightness across many nominally identical ensembles. They test the estimator on nitrogen-vacancy centres in diamond nanopillars, silicon carbide nanopillars and implanted diamond anvils. The estimates agree with optically detected magnetic resonance counts at low occupancy and give NV densities and formation yields for the denser samples.",
+    "summary": "The authors adapt the number and brightness method from fluorescence microscopy to count solid-state quantum emitters, using the mean and variance of brightness across many nominally identical ensembles. The estimator needs no absolute single-emitter brightness reference, and it is corrected for brightness heterogeneity and instrumental noise. Tested on NV centres in diamond and silicon carbide nanopillars and on implanted diamond anvils, it agrees with optically detected magnetic resonance counts at low occupancy.",
     "key_facts": {
-      "main_claim": "Spatial number and brightness analysis estimates the mean number of solid-state emitters per ensemble without an absolute single-emitter brightness reference, agreeing with ODMR counts at low occupancy.",
-      "method": "The mean and variance of ensemble brightness across many nominally identical ensembles are combined as a moment ratio, corrected for brightness heterogeneity and instrumental noise, and compared with empty-fraction and ODMR counts.",
-      "platform_or_code": "Nitrogen-vacancy centres in diamond nanopillars, 4H silicon carbide nanopillars and implanted diamond anvils",
+      "main_claim": "Spatial number and brightness analysis estimates the mean number of solid-state emitters per ensemble from the mean and variance of ensemble brightness, without a single-emitter brightness reference.",
+      "method": "The brightness of many nominally identical nanopillars or optically defined spots is measured, and the ratio of squared mean to variance is corrected for brightness heterogeneity and instrumental noise, then compared with ODMR counts.",
+      "platform_or_code": "NV centres in diamond nanopillars, 4H-SiC nanopillars and implanted diamond anvils",
       "headline_numbers": [
         {
-          "quantity": "NV areal density from through-origin fit to sN&B points",
+          "quantity": "detected areal density of NV centres from sN&B through-origin fit (diamond nanopillars)",
           "value": "(12.2±0.5) NV/μm2",
           "section": "III.1 Diamond Nanopillars: Comparison with ODMR"
         },
         {
-          "quantity": "common-density fit for hk NV configuration in SiC nanopillars",
-          "value": "4.15^{+0.16}_{-0.56} × 10^10 cm-2",
+          "quantity": "mean occupancies of the sparsest arrays where the corrected sN&B estimate agrees with ODMR",
+          "value": "0.10 to 0.89",
+          "section": "III.1 Diamond Nanopillars: Comparison with ODMR"
+        },
+        {
+          "quantity": "provisional common NV density in 4H-SiC nanopillars for the hk configuration",
+          "value": "4.15 (+0.16/−0.56) × 10^10 cm-2",
           "section": "III.2 4H-SiC Nanopillars: Moderate-Density Ensembles"
         },
         {
-          "quantity": "hk yield per implanted nitrogen ion",
-          "value": "0.415^{+0.016}_{-0.056} %",
+          "quantity": "hk yield per implanted nitrogen ion in 4H-SiC (conditional)",
+          "value": "0.415 (+0.016/−0.056) %",
           "section": "III.2 4H-SiC Nanopillars: Moderate-Density Ensembles"
         }
       ]
     },
     "keywords": [
       "spatial number and brightness",
-      "NV centres",
+      "NV ensembles",
+      "emitter counting",
       "silicon carbide",
       "diamond anvil cell",
-      "emitter counting",
-      "photoluminescence brightness",
-      "compound Poisson"
+      "Poisson statistics",
+      "ODMR"
     ],
-    "builds_on": "Adapts the Number and Brightness analysis of fluorescence microscopy, which counts diffusing molecules from temporal fluctuations, to static solid-state emitters using fabrication-induced spatial variation between ensembles."
+    "builds_on": "Number and brightness analysis from fluorescence microscopy, adapted from freely diffusing molecules to fixed solid-state emitters by using the spatial variation of emitter number across ensembles."
   },
   "references": [
     {

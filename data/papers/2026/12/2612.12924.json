@@ -25,40 +25,39 @@
   "fulltext_chars": 22626,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
-      "layer": "software",
+      "layer": "neither",
       "nature": "theory",
       "research_area": [
-        "complexity",
-        "quantum-algorithms"
+        "complexity"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "high",
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The paper studies exact quantum query algorithms, which must output the correct value with certainty, for symmetric Boolean functions. It proves that every nonconstant symmetric function on n bits needs at least ceil(n/2) queries, so exact quantum algorithms give at most a factor of two speed-up over deterministic ones. The proof uses a sum-of-squares decomposition, extended to partial functions defined on several Hamming layers.",
+    "summary": "The paper proves a lower bound on exact quantum query complexity for symmetric Boolean functions, showing that every nonconstant total function on n bits needs at least ceil(n/2) queries. Its proof writes the output probabilities as sums of squares and decomposes them into univariate squares, then extends the bound to partial functions defined on a set of Hamming layers. The parity function shows the bound is tight, and the extremal partial functions are characterised.",
     "key_facts": {
-      "main_claim": "Every nonconstant symmetric total Boolean function on n bits has exact quantum query complexity at least ceil(n/2), so D(f) <= 2 Q_E(f).",
-      "method": "Analytic proof based on Blekherman's decomposition of symmetrised sum-of-squares representations of f and 1-f.",
+      "main_claim": "Every nonconstant symmetric total Boolean function on n bits has exact quantum query complexity at least ceil(n/2), so exact quantum algorithms give at most a twofold speed-up over deterministic queries on this class.",
+      "method": "Lower bound from the sum-of-squares degree of the acceptance probabilities, using Blekherman's univariate decomposition and a Rolle's theorem argument on the root counts.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "lower bound on exact quantum query complexity of nonconstant symmetric total Boolean functions",
-          "value": "\\lceil n/2 \\rceil",
+          "quantity": "maximum exact speed-up D(f)/Q_E(f) on symmetric total functions",
+          "value": "twofold",
           "section": "Abstract"
         },
         {
-          "quantity": "bound for symmetric partial Boolean functions defined on N Hamming weights",
-          "value": "\\lfloor N/2 \\rfloor",
+          "quantity": "lower bound on exact query complexity for symmetric partial functions on N Hamming weights",
+          "value": "floor(N/2)",
           "section": "Abstract"
         }
       ]
@@ -67,10 +66,11 @@
       "exact quantum query complexity",
       "symmetric Boolean functions",
       "sum-of-squares degree",
+      "Blekherman decomposition",
       "Deutsch-Jozsa function",
-      "deterministic query complexity"
+      "parity function"
     ],
-    "builds_on": "Extends the polynomial and sum-of-squares lower bounds of Ambainis, Iraids and Nagaj, answering their open question for total functions and removing the restriction to two accepting weights."
+    "builds_on": "Answers the open question of Ambainis, Iraids and Nagaj on whether D(f) is at most 2Q_E(f) for symmetric total functions, using a sum-of-squares decomposition extended to partial functions and a simpler argument than the independent work of Xu et al."
   },
   "references": [
     {

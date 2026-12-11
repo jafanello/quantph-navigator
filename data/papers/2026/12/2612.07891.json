@@ -25,14 +25,14 @@
   "fulltext_chars": 39797,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
-      "nature": "theory",
+      "nature": "application",
       "research_area": [
         "quantum-machine-learning"
       ],
@@ -45,52 +45,46 @@
     },
     "confidence": {
       "regime": "medium",
-      "layer": "medium",
+      "layer": "high",
       "nature": "medium"
     },
-    "summary": "The authors combine a low-rank Nystrom approximation of quantum fidelity kernels, estimated from finite measurement shots and projected onto the positive semidefinite cone, with a distributionally robust support vector machine that reweights training samples. They derive stability and finite-shot error bounds for the robust training objective and test the approach by simulation on four binary image benchmarks under subpopulation shifts. The robust variant gives modest gains over matched quantum empirical risk minimisation while cutting the number of distinct fidelity queries.",
+    "summary": "The authors use a fixed six-qubit data re-uploading circuit to compute quantum fidelity kernels from finite measurement shots, then compress them with a Nystrom approximation and train a robust support vector machine that guards against reweighting of training samples. They derive analytic bounds on how kernel and shot errors affect the robust training objective. On four binary image benchmarks, including two medical image sets, the method improves accuracy under subpopulation shift over matched quantum training, but it does not beat a classical RBF SVM on most tasks.",
     "key_facts": {
-      "main_claim": "A Pearson chi-squared distributionally robust SVM on finite-shot Nystrom quantum kernels has an exact convex conic formulation and end-to-end guarantees on the robust training value, with modest gains under represented mixture shifts.",
-      "method": "A fixed 6-qubit data-reuploading feature map gives fidelity kernels estimated with ideal finite-shot sampling; a PSD-stabilised Nystrom approximation feeds a convex robust SVM, and concentration and perturbation bounds are derived.",
-      "platform_or_code": null,
+      "main_claim": "A quantum fidelity-kernel classifier with finite-shot Nystrom features and a Pearson chi-squared robust SVM cuts the number of fidelity queries from quadratic to linear in the training set size and improves robustness to subpopulation shift over matched quantum empirical risk minimisation.",
+      "method": "Fidelity kernels are estimated from a fixed 6-qubit encoding under ideal finite-shot sampling, PSD-stabilised Nystrom features are built from landmarks, and a convex conic robust SVM is solved, with high-probability bounds derived analytically.",
+      "platform_or_code": "Fixed 6-qubit data re-uploading fidelity-kernel circuit, evaluated with ideal finite-shot sampling",
       "headline_numbers": [
         {
-          "quantity": "reduction in distinct training fidelity queries versus full-kernel construction (n=2000, m=64)",
+          "quantity": "reduction in distinct training fidelity queries (n=2000, m=64)",
           "value": "93.7%",
           "section": "1 Introduction"
         },
         {
-          "quantity": "number of qubits in the fixed feature map",
-          "value": "6 qubits",
-          "section": "3.1 Quantum Feature Maps"
-        },
-        {
-          "quantity": "shots per fidelity query in the main experiments",
-          "value": "256 shots",
-          "section": "5.1 Evaluation Setting"
-        },
-        {
-          "quantity": "average improvement in shifted AUROC over matched Q-ERM",
+          "quantity": "average gain in shifted AUROC over matched quantum ERM",
           "value": "0.0195",
           "section": "1 Introduction"
         },
         {
-          "quantity": "average improvement in worst-group accuracy over matched Q-ERM",
+          "quantity": "average gain in worst-group accuracy over matched quantum ERM",
           "value": "3.3 percentage points",
           "section": "1 Introduction"
+        },
+        {
+          "quantity": "qubits in the feature map",
+          "value": "6 qubits",
+          "section": "3.1 Quantum Feature Maps"
         }
       ]
     },
     "keywords": [
-      "distributionally robust learning",
-      "Pearson chi-squared ambiguity set",
+      "quantum fidelity kernel",
       "Nystrom approximation",
-      "finite-shot fidelity kernel",
-      "PSD stabilisation",
+      "Pearson chi-squared DRO",
+      "finite-shot estimation",
       "robust SVM",
-      "BreastMNIST"
+      "medical image classification"
     ],
-    "builds_on": "Extends matched quantum Nystrom empirical risk minimisation (Q-ERM) and the finite-shot quantum kernel methods AQKA and ICAQKL by adding Pearson chi-squared distributionally robust training of the SVM and a sensitivity bound for its training value."
+    "builds_on": "Quantum kernel methods with Nystrom low-rank acquisition (refs 1, 5) and f-divergence distributionally robust SVMs (refs 19, 20); this adds a radius-dependent stability bound and an end-to-end finite-shot guarantee on the robust training value."
   },
   "references": [
     {

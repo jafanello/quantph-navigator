@@ -23,53 +23,53 @@
   "fulltext_chars": 76655,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
-      "regime": "fault-tolerant",
+      "regime": "both",
       "layer": "software",
       "nature": "review",
       "research_area": [
         "quantum-algorithms",
         "resource-estimation"
       ],
-      "application_area": [],
-      "impact_field": [
-        "navigation-sensing"
-      ]
+      "application_area": [
+        "other"
+      ],
+      "impact_field": []
     },
     "confidence": {
       "regime": "medium",
       "layer": "high",
       "nature": "high"
     },
-    "summary": "This critical review maps the three classical routes to image denoising (neighbourhood statistics, sparse transforms and linear systems) onto quantum algorithms, and compares the qubit and preparation costs of the main quantum image encodings. It argues that state preparation and readout, not the core algorithm, set the end-to-end cost, so no near-term advantage is expected for moderate image sizes. Python scripts check small-instance circuits in simulation and give classical baselines on one test image.",
+    "summary": "The authors review quantum algorithms for image denoising and map three classical routes (neighbourhood statistics, sparse transforms and regularised linear systems) onto quantum operators. They account for qubits, gates and depth for each family, and conclude that state preparation and readout, not the algorithm itself, set the end-to-end cost. Their classical baselines on one 256x256 test image are run alongside small state-vector simulations of the quantum circuits.",
     "key_facts": {
-      "main_claim": "For moderate image sizes quantum denoising offers no end-to-end advantage in the NISQ era, because state preparation and readout dominate the cost.",
-      "method": "Comparison of quantum image representations and algorithm families with a uniform cost accounting, supported by state-vector simulations of small instances and classical baselines on the cameraman image.",
-      "platform_or_code": null,
+      "main_claim": "Quantum image denoising offers no end-to-end advantage for moderate image sizes in the NISQ era, because state preparation and readout dominate the cost rather than the algorithm.",
+      "method": "Literature review with a four-stage cost decomposition for quantum image representations and denoising algorithm families, plus state-vector simulations of small circuits and classical baselines on a cameraman test image.",
+      "platform_or_code": "qiskit state-vector simulator with Python scripts",
       "headline_numbers": [
         {
-          "quantity": "PSNR of non-local means at sigma 0.10",
-          "value": "28.02±0.03 dB",
+          "quantity": "classical baseline PSNR of non-local means at sigma = 0.10",
+          "value": "28.02 +/- 0.03 dB",
           "section": "6.5 Classical baselines"
         },
         {
-          "quantity": "PSNR of noisy input at sigma 0.10",
-          "value": "20.52±0.03 dB",
-          "section": "6.5 Classical baselines"
+          "quantity": "three-element quantum sorting network size",
+          "value": "10 qubits and 24 gates",
+          "section": "4.1 Neighbourhood order statistics: quantum median filtering"
         },
         {
-          "quantity": "PSNR of median 5x5 filter at sigma 0.10",
-          "value": "24.75±0.05 dB",
-          "section": "6.5 Classical baselines"
+          "quantity": "classical baseline test image size",
+          "value": "256 x 256 pixels",
+          "section": "Abstract"
         },
         {
-          "quantity": "gates of NEQR encoding for a 4x4 image with q=8",
-          "value": "41 gates, depth 38",
-          "section": "3.2 NEQR: digital encoding"
+          "quantity": "quantum simulation instance sizes",
+          "value": "4 x 4 to 8 x 8 pixels",
+          "section": "Abstract"
         }
       ]
     },
@@ -77,11 +77,12 @@
       "quantum image denoising",
       "NEQR",
       "HHL",
-      "state preparation cost",
       "cost accounting",
-      "median filtering"
+      "state preparation",
+      "reversible sorting network",
+      "classical baselines"
     ],
-    "builds_on": "The quantum image review of Lü and Wu, which organises the field by representation, operation and security; this work instead maps the classical denoising routes onto quantum operators and adds cost accounting and runnable scripts."
+    "builds_on": "The review of Lü and Wu, which organises quantum image processing by representation, operation and security; this paper instead maps classical denoising routes onto quantum operators and adds an end-to-end cost accounting with runnable scripts."
   },
   "references": [
     {

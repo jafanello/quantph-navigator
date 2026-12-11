@@ -32,17 +32,17 @@
   "fulltext_chars": 42266,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "experiment",
       "research_area": [
-        "error-mitigation",
         "quantum-algorithms",
+        "error-mitigation",
         "hardware-superconducting"
       ],
       "application_area": [
@@ -53,55 +53,46 @@
     "confidence": {
       "regime": "high",
       "layer": "medium",
-      "nature": "medium"
+      "nature": "high"
     },
-    "summary": "Energy estimates assembled from separately measured Hamiltonian terms can fall below the ground-state energy when the noise differs from one measurement circuit to the next. The authors show that the size of this non-variational bias follows the inhomogeneity of the noise, and they demonstrate it on a superconducting processor for molecular systems of up to 72 qubits. Post-selection and configuration recovery can make the bias larger, not smaller.",
+    "summary": "The authors estimate molecular energies term by term from samples taken on an IBM superconducting processor and in noise simulations. When the circuits for different Hamiltonian terms suffer unequal noise, the measured energy can fall below the true ground-state energy, which the variational principle forbids. Post-selection and configuration recovery can make this effect stronger.",
     "key_facts": {
-      "main_claim": "Circuit-dependent noise makes the measured energy non-variational, and the size of the bias is controlled by how inhomogeneous the noise is across measurement circuits.",
-      "method": "Double-factorised molecular Hamiltonian measured term by term on the ibm_boston processor, with noise-model and synthetic-noise analysis of post-selection and configuration recovery.",
-      "platform_or_code": "IBM ibm_boston superconducting processor (Heron r3); ffsim and Qiskit for circuits",
+      "main_claim": "Circuit-dependent noise that differs between the measurement circuits of Hamiltonian terms can push the measured energy below the ground-state energy, and error mitigation can amplify this non-variational bias.",
+      "method": "Double-factorized electronic-structure Hamiltonians for water, stilbene and [4Fe-4S] are measured on the ibm_boston device, with post-selection and configuration recovery applied to the samples, and complemented by synthetic depolarizing-noise and interpolation models.",
+      "platform_or_code": "IBM ibm_boston Heron r3 superconducting processor; ffsim, Qiskit, Fulqrum",
       "headline_numbers": [
         {
-          "quantity": "Qubits in the largest active space ([4Fe-4S])",
-          "value": "72 qubits",
-          "section": "QPU calculations (settings)"
-        },
-        {
-          "quantity": "Maximum two-qubit gates in the water circuits",
+          "quantity": "maximum two-qubit gates in the water measurement circuits",
           "value": "40",
           "section": "QPU calculations (results)"
         },
         {
-          "quantity": "Maximum two-qubit gates in the stilbene circuits",
-          "value": "198",
-          "section": "QPU calculations (results)"
-        },
-        {
-          "quantity": "Maximum two-qubit gates in the [4Fe-4S] circuits",
+          "quantity": "maximum two-qubit gates in the [4Fe-4S] measurement circuits",
           "value": "972",
           "section": "QPU calculations (results)"
         },
         {
-          "quantity": "Water energy estimate from QPU samples, E(1,1)",
-          "value": "0.83 ± 0.01 hartrees",
-          "section": "Illustrative example"
+          "quantity": "qubits in the [4Fe-4S] active space",
+          "value": "72",
+          "section": "QPU calculations (settings)"
         },
         {
-          "quantity": "Minimum water energy estimate, E(0,1)",
+          "quantity": "minimum water energy from the fully noisy interpolation, E(0,1)",
           "value": "-1.46 ± 0.01 hartrees",
           "section": "Illustrative example"
         }
       ]
     },
     "keywords": [
+      "variational principle",
       "non-variational bias",
-      "circuit-dependent noise",
+      "double factorization",
       "configuration recovery",
       "post-selection",
-      "double factorisation",
-      "variational principle"
+      "circuit-dependent noise",
+      "VQE"
     ],
-    "builds_on": "Extends the variational-violation reports of Suchsland et al. and Karim et al. and the configuration recovery of sample-based diagonalisation (Ref. 14), identifying noise inhomogeneity across measurement circuits as the mechanism."
+    "builds_on": "Builds on the non-variational energies reported under finite shots and error-mitigated VQE (Suchsland et al.) and on the configuration recovery of Ref. 14, which the paper applies outside the sample-based subspace setting where it was introduced."
   },
   "references": [
     {

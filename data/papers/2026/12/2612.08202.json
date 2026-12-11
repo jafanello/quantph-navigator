@@ -31,18 +31,18 @@
   "fulltext_chars": 236634,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "both",
       "nature": "theory",
       "research_area": [
         "error-correction",
-        "hardware-spins",
-        "compilation-architecture"
+        "compilation-architecture",
+        "hardware-spins"
       ],
       "application_area": [
         "chemistry",
@@ -53,13 +53,13 @@
     "confidence": {
       "regime": "high",
       "layer": "medium",
-      "nature": "medium"
+      "nature": "high"
     },
-    "summary": "The authors model a surface-code architecture for silicon spin qubits in which electrons are shuttled around looped tracks, so several logical qubits can share one two-dimensional patch. Using silicon-specific pulse-level noise models and a two-tier decoder, they find that surface codes with logical error suppression near 10 are reachable with current or near-current component fidelities. They also show that transversal operations between logical patches make quantum addition markedly faster, and they estimate that large chemistry and cryptanalysis workloads would fit on a chip of a few square millimetres.",
+    "summary": "The authors study a shuttling-based silicon spin architecture, the Looped Pipeline, in which several surface-code logical qubits share one two-dimensional patch. Using silicon-specific noise models and a two-tier decoder, they find that surface codes with error suppression factor about 10 are reachable with current component fidelities, and that transversal operations speed up quantum addition. They estimate that large applications such as FeMoco and RSA would fit on a chip of a few square millimetres.",
     "key_facts": {
-      "main_claim": "A looped shuttling architecture in silicon spin qubits supports surface-code error suppression near Lambda of 10 with near-current component fidelities, and could run utility-scale applications on a chip of a few square millimetres.",
-      "method": "Pulse-level and circuit-level numerical simulation (Stim) of logical error rates under silicon-specific noise, with a switching decoder (matching plus Tesseract), followed by resource estimates for transversal logical operations and quantum addition.",
-      "platform_or_code": "Silicon spin qubits with shuttling (Looped Pipeline architecture); surface code and XZZX code",
+      "main_claim": "A Looped Pipeline spin-shuttling architecture in silicon can support surface-code QEC at error suppression about 10 with component fidelities that are current or near-current, and could host utility-scale applications on a few square millimetres of chip.",
+      "method": "Numerical circuit-level simulation of surface-code memories under silicon-specific noise models with a switching decoder, combined with resource estimates for logical operations and quantum addition.",
+      "platform_or_code": "silicon spin qubits with spin shuttling; surface code and XZZX code",
       "headline_numbers": [
         {
           "quantity": "logical error suppression factor Lambda",
@@ -67,12 +67,12 @@
           "section": "Abstract"
         },
         {
-          "quantity": "permissible two-qubit gate error rate",
+          "quantity": "permissible two-qubit gate error rate when shuttling and gate noise are biased",
           "value": "0.3%",
           "section": "Abstract"
         },
         {
-          "quantity": "component dropout tolerated in resource estimate",
+          "quantity": "component dropout tolerated in the estimate",
           "value": "1%",
           "section": "Abstract"
         },
@@ -82,22 +82,28 @@
           "section": "Abstract"
         },
         {
-          "quantity": "total logical error per experiment at d=23 for CSS code",
-          "value": "about 3e-13",
-          "section": "Simulation Results"
+          "quantity": "two-qubit cz gate error rate in the CSS noise set",
+          "value": "1.5 x 10^-3",
+          "section": "III.2 Noise models"
+        },
+        {
+          "quantity": "shuttling error per edge",
+          "value": "3 x 10^-4",
+          "section": "III.2 Noise models"
         }
       ]
     },
     "keywords": [
+      "LoPi architecture",
       "spin shuttling",
-      "Looped Pipeline",
       "silicon spin qubits",
+      "surface code",
       "XZZX code",
-      "transversal gates",
       "decoder switching",
+      "transversal gates",
       "quantum addition"
     ],
-    "builds_on": "Extends the Looped Pipeline architecture first introduced in the paper's reference [15] with a full error-rate and logical-operations analysis, and compares its XZZX and CSS surface-code variants against the standard surface-code assumptions of resource estimates."
+    "builds_on": "Extends the Looped Pipeline architecture introduced in the paper's ref. [15] with a silicon-specific noise model, decoder switching and transversal logic, using the 2024 shuttling experiment of ref. [26] as the shuttling-error baseline."
   },
   "references": [
     {

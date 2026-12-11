@@ -24,58 +24,73 @@
   "fulltext_chars": 91787,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
-      "nature": "application",
+      "nature": "theory",
       "research_area": [
         "quantum-algorithms",
-        "quantum-simulation"
+        "quantum-simulation",
+        "quantum-optics-amo"
       ],
-      "application_area": [],
+      "application_area": [
+        "other"
+      ],
       "impact_field": []
     },
     "confidence": {
       "regime": "high",
-      "layer": "high",
-      "nature": "low"
+      "layer": "medium",
+      "nature": "medium"
     },
-    "summary": "The authors map the hyperfine and Zeeman Hamiltonians of hydrogen and five alkali-metal isotopes onto two- and three-qubit operators and find their ground and excited states with the variational eigensolver and variational deflation. The energies are compared with analytical Breit-Rabi values over a range of magnetic fields, with the simulations run on classical statevector and noisy simulators. The results match the analytical values closely, and noise lowers accuracy as coherence times shorten.",
+    "summary": "The authors map the hyperfine and Zeeman Hamiltonians of hydrogen and five alkali isotopes onto two- and three-qubit registers and compute ground and excited states with VQE and VQD. The simulations use classical statevector and noisy density-matrix backends, not hardware. Variational energies match analytical Breit-Rabi values across magnetic fields, while T1 and T2 noise shifts the energies and lowers state fidelity.",
     "key_facts": {
-      "main_claim": "Variational quantum eigensolver and variational quantum deflation reproduce the field-dependent hyperfine and Zeeman spectra of hydrogen and alkali isotopes, with decoherence degrading the accuracy.",
-      "method": "Hyperfine and Zeeman Hamiltonians are expressed as Pauli sums and optimised with hardware-efficient ansatze, using VQE for ground states and VQD with overlap penalties for excited states, in classical quantum-state simulation.",
-      "platform_or_code": "Qiskit classical statevector and density-matrix simulators",
+      "main_claim": "VQE and VQD reproduce the Breit-Rabi hyperfine and Zeeman spectra of hydrogen and alkali atoms in simulation, and decoherence degrades the accuracy.",
+      "method": "The atomic Hamiltonians are mapped to Pauli-operator qubit Hamiltonians and minimised with VQE for the ground state and VQD for excited states, with T1 and T2 noise models.",
+      "platform_or_code": "Qiskit (statevector and density-matrix simulators)",
       "headline_numbers": [
         {
-          "quantity": "Qubits used for hydrogen",
+          "quantity": "qubits for the hydrogen Hamiltonian",
           "value": "two qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "Qubits used for 6Li, 7Li, 23Na, 39K and 87Rb",
+          "quantity": "qubits for 6Li, 7Li, 23Na, 39K and 87Rb",
           "value": "three qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "Magnetic field sweep in the VQD hydrogen table",
-          "value": "40 field steps (0-200 mT)",
+          "quantity": "MAE of VQD frequencies against Breit-Rabi, hydrogen, m_F=+1 column",
+          "value": "4.63×10^-3 MHz",
+          "section": "Appendix B"
+        },
+        {
+          "quantity": "MaxErr of VQD frequencies against Breit-Rabi, hydrogen, m_F=+1 column",
+          "value": "1.85×10^-1 MHz",
+          "section": "Appendix B"
+        },
+        {
+          "quantity": "magnetic field sweep for hydrogen VQD comparison",
+          "value": "0–200 mT",
           "section": "Appendix B"
         }
       ]
     },
     "keywords": [
-      "variational quantum deflation",
-      "Breit-Rabi",
+      "VQE",
+      "VQD",
       "hyperfine structure",
       "Zeeman splitting",
-      "alkali isotopes",
-      "Pauli decomposition"
+      "Breit-Rabi formula",
+      "alkali-metal isotopes",
+      "Qiskit",
+      "T1 and T2 decoherence"
     ],
-    "builds_on": "Extends the VQE hyperfine study of Martin and Martin, which treated a zero-field two-qubit coupling, to multi-isotope field-dependent spectra, excited states via VQD, and comparative noise analysis."
+    "builds_on": "Extends the VQE hyperfine study of Martin and Martin (2026), which treated a zero-field two-qubit coupling, to several isotopes across magnetic fields, to excited states via VQD, and to noise sensitivity."
   },
   "references": [
     {

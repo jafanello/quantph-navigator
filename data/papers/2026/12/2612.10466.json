@@ -25,10 +25,10 @@
   "fulltext_chars": 55079,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -44,38 +44,53 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors build a family of qLDPC stabilizer codes called paired-frame lifts from a 77-qubit mother structure, and they compute exact distances for many lifts. They trace a distance bound to a specific weight-11 logical operator and use torsion in the integral homology to choose a lift that avoids it. The resulting [[1771,759,d]] code is certified to have distance between 12 and 16.",
+    "summary": "The authors build quantum LDPC stabilizer codes by lifting a small 77-qubit mother structure with paired Pauli frames and cyclic permutations. They show that cyclic lifts whose voltages come from integer characters cannot exceed distance 11, and that voltages chosen from order-23 torsion in the homology of the construction avoid this bound. The resulting [[1771,759]] code is certified to have distance between 12 and 16.",
     "key_facts": {
-      "main_claim": "A weight-11 logical operator bounds the distance of every cyclic lift of the PFL77 family, and an order-23 torsion voltage removes it, giving a certified [[1771,759,d]] code with 12 ≤ d ≤ 16.",
-      "method": "Construction of paired-frame lifts with exact distance computations and cancellation-network analysis of logical operators, with integral homology used to choose cyclic voltages, and a certified search for the final code.",
-      "platform_or_code": "Paired-frame lifts (PFL) of qLDPC stabilizer codes, mother structure PFL77",
+      "main_claim": "Order-23 homological torsion supplies cyclic voltages that remove a distance-11 bound shared by all integer-character lifts, giving a certified [[1771,759,d]] code with 12 ≤ d ≤ 16.",
+      "method": "Exact distance computations on small lifts, integral homology of the pairing complex, and a grouped F4 search that certifies the lower bound for the chosen lift.",
+      "platform_or_code": "Paired-frame lifts (PFL) of qLDPC stabilizer codes built on the PFL77 mother structure",
       "headline_numbers": [
         {
-          "quantity": "physical and logical qubits with distance bounds of the certified code",
-          "value": "[[1771,759,d]] with 12 ≤ d ≤ 16",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "distance upper bound of the lift family at every lift degree",
-          "value": "d ≤ 11",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "mother structure size",
+          "quantity": "qubits of the mother structure",
           "value": "77 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "check weight of the lifted code",
+          "value": "14",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "physical qubits of the lifted code",
+          "value": "1771",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "logical qubits of the lifted code",
+          "value": "759",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "distance bounds of the lifted code",
+          "value": "12 ≤ d ≤ 16",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "distance upper bound for all integer-character lifts",
+          "value": "d ≤ 11",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "qLDPC codes",
-      "lifted codes",
-      "paired-frame lifts",
+      "lifted qLDPC codes",
+      "paired-frame lift",
       "homological torsion",
-      "cancellation networks",
-      "code distance"
+      "cyclic voltages",
+      "logical operator cancellation",
+      "distance bound"
     ],
-    "builds_on": "The lifted qLDPC constructions, including lifted products and fiber-bundle codes, which bound distances through general parameters or random permutation choices; this work instead traces the bound to a specific weight-11 logical and selects permutations to remove it using integral torsion."
+    "builds_on": "The lifted qLDPC constructions of pair-partition and fiber-bundle codes cited in the paper, which choose permutations at random or by screening; here the permutations are chosen from the homology of the pairing complex to remove a specific short logical operator."
   },
   "references": [
     {

@@ -23,10 +23,10 @@
   "fulltext_chars": 75137,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
@@ -46,40 +46,40 @@
       "layer": "medium",
       "nature": "medium"
     },
-    "summary": "The author places the variables of a trained quantum generative model onto the qubits of IBM superconducting processors, using structural brain connectivity from diffusion MRI to decide which brain regions sit on coupled qubits. Hardware samples from these layouts reproduce more of the pairwise activity correlations of held-out subjects than random layouts on the same qubits. The circuits are classically simulable, and no quantum advantage is claimed.",
+    "summary": "Instead of routing gates, the authors place brain regions on qubits so that structurally connected regions share a coupler, using the white-matter connectome to choose the layout. IQP generative circuits are trained classically on resting-state co-activation statistics and sampled on two IBM superconducting processors. The connectome-guided layouts reproduce a larger share of held-out pairwise co-activation variance than random layouts on the same qubits, and the authors state that no quantum advantage is claimed.",
     "key_facts": {
-      "main_claim": "Connectome-guided assignment of brain regions to coupled qubits gives a higher explained share of pairwise co-activation than random layouts on the same hardware.",
-      "method": "IQP circuits trained classically on rs-fMRI binary patterns, with regions assigned to qubits by simulated annealing on a connectome-based weight, then sampled on IBM processors and compared with ten random layouts.",
-      "platform_or_code": "IBM Heron (156-qubit) and Nighthawk (120-qubit) superconducting processors; IQP circuits",
+      "main_claim": "Connectome-guided qubit layouts make an IQP generative model reproduce more held-out pairwise brain co-activation than random layouts on identical hardware qubits and couplers.",
+      "method": "IQP circuits trained classically on training-subject statistics, with regions assigned to coupled qubits by maximising summed structural connectivity, then run without error mitigation on IBM processors and compared with ten random layouts.",
+      "platform_or_code": "IBM Heron r3 (ibm_aachen) and IBM Nighthawk r1 (ibm_berlin) superconducting processors",
       "headline_numbers": [
         {
-          "quantity": "qubits in the largest circuit",
-          "value": "100 qubits",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "two-qubit gates in the largest circuit",
-          "value": "300 CZ gates",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "hardware explained share, connectome-guided layout, 34 areas on ibm_aachen",
+          "quantity": "hardware explained share of the connectome-guided layout, 34 areas on ibm_aachen",
           "value": "14.8%",
           "section": "Abstract"
         },
         {
-          "quantity": "hardware explained share, connectome-guided layout, 34 areas on ibm_berlin",
+          "quantity": "hardware explained share of the connectome-guided layout, 34 areas on ibm_berlin",
           "value": "24.3%",
           "section": "Abstract"
         },
         {
-          "quantity": "hardware explained share, connectome-guided layout, 100 regions on ibm_berlin",
+          "quantity": "hardware explained share of the connectome-guided layout, 100 regions on ibm_berlin",
           "value": "12.6%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "explained share of count-guided versus length-guided layouts at 100 qubits",
+          "value": "12.5% against 9.6%",
           "section": "Abstract"
         },
         {
           "quantity": "explained share with homotopic connections added at 100 qubits",
           "value": "15.8%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "maximum CZ gates and qubits in the hardware circuits",
+          "value": "300 CZ gates, up to 100 qubits",
           "section": "Abstract"
         }
       ]
@@ -88,11 +88,12 @@
       "IQP circuits",
       "Born machine",
       "connectome-guided layout",
-      "coupler share",
-      "diffusion MRI connectome",
-      "rs-fMRI co-activation"
+      "qubit layout",
+      "resting-state fMRI co-activation",
+      "explained share",
+      "coupler share"
     ],
-    "builds_on": "Extends the trained IQP Born machines sampled on superconducting processors in refs [5] and [6] by choosing which region goes on which qubit from the connectome, instead of the natural order of the data."
+    "builds_on": "The IQP Born-machine approach of refs. [2-4], extended by the structure-informed circuit designs of refs. [8, 9] (studied in simulation) by testing a connectome-derived layout on hardware against matched random controls."
   },
   "references": [
     {

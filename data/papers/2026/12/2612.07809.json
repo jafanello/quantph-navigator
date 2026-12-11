@@ -25,10 +25,10 @@
   "fulltext_chars": 179612,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
@@ -43,23 +43,33 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "low",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors give a spectral framework that splits the energy exchanged between a weakly coupled Gaussian bath and a system into heat and available work, using the KMS condition as the equilibrium reference. Applied to sideband cooling in optomechanics, the driven cavity is shown to act as the working medium of a refrigerator, powered either by a coherent tone or by filtered thermal noise. The analysis accounts for how a noise source much hotter than the mechanical resonator can still cool it, as reported in recent experiments.",
+    "summary": "The authors introduce a spectral framework for systems weakly coupled to stationary Gaussian baths. It uses the Kubo-Martin-Schwinger condition to split the exchanged energy into heat and available work, using only the bath spectra. Applied to sideband cooling in optomechanics, the driven cavity is shown to act as the working medium of a refrigerator, with its coefficient of performance and entropy production derived for coherent and filtered thermal drives.",
     "key_facts": {
-      "main_claim": "The driven cavity acts as the working medium of a refrigerator that pumps heat from the mechanical mode to the warmer electromagnetic background, with the drive supplying the work.",
-      "method": "A spectral decomposition of bath correlation spectra into a KMS reference and a nonthermal residual, combined with a weak-coupling second-order calculation of heat and free-energy currents for an optomechanical system.",
-      "platform_or_code": "Cavity optomechanical system (radiation-pressure sideband cooling)",
+      "main_claim": "In optomechanical sideband cooling the driven cavity acts as the working medium of a refrigerator that pumps heat from the mechanical mode to the warmer electromagnetic background, powered by the drive.",
+      "method": "Decomposition of the bath correlation spectra into a KMS equilibrium reference and a residual, which fixes the heat and free-energy currents through a frequency-dependent spectral temperature.",
+      "platform_or_code": "cavity optomechanical system",
       "headline_numbers": [
         {
-          "quantity": "Sideband-limited occupation n^(0)_ba,R at the experimental operating points",
-          "value": "1.2×10^-3",
+          "quantity": "upper bound on the sideband-limited occupation n^(0)_ba,R at the experimental operating points",
+          "value": "<= 1.2×10^-3",
           "section": "Experimental operating points"
         },
         {
-          "quantity": "Stokes term of the mechanical occupation at the experimental operating points",
+          "quantity": "lower bound on the mechanical occupation n_m at the experimental operating points",
+          "value": "n_m >= 2.8",
+          "section": "Experimental operating points"
+        },
+        {
+          "quantity": "upper bound on the Stokes term of the cooling coefficient at the experimental operating points",
           "value": "at most 3.1×10^-3",
+          "section": "Experimental operating points"
+        },
+        {
+          "quantity": "mechanical damping rate of the filtered-drive experiment (Ref. [11])",
+          "value": "γ/2π = 256 Hz",
           "section": "Experimental operating points"
         }
       ]
@@ -67,13 +77,13 @@
     "keywords": [
       "sideband cooling",
       "cooling by heating",
-      "heat-work decomposition",
       "KMS condition",
+      "heat and work decomposition",
       "spectral temperature",
       "coefficient of performance",
       "filtered thermal noise"
     ],
-    "builds_on": "The cavity-as-cold-bath description of sideband cooling and the microwave-noise cooling experiment of Wang et al.; the paper instead identifies the drive as the thermodynamic work resource through a spectral heat-work split."
+    "builds_on": "The weak-coupling description of sideband cooling in which the driven cavity is an effective cold bath, and the filtered-noise cooling experiment of Wang et al. [11]; here the thermodynamic resources are identified through a KMS-based split of the bath spectra into heat and work."
   },
   "references": [
     {

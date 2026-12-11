@@ -23,10 +23,10 @@
   "fulltext_chars": 20415,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -41,28 +41,23 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
-      "nature": "low"
+      "layer": "high",
+      "nature": "medium"
     },
-    "summary": "Simulates the standard (2,n) local-operations quantum secret sharing check under independent replacement noise on each qudit. Closed-form check-error and false-abort probabilities are validated by Monte Carlo sampling with 200,000 trials per point. More check rounds improve detection of a simplified intercept-resend attack but also raise the probability of aborting an honest session.",
+    "summary": "The paper runs a Monte Carlo study of a standard (2,n) local-operations secret-sharing protocol built on orthogonal multipartite qudit states. Each qudit is replaced by a maximally mixed state with a fixed probability, which gives closed-form check-error and false-abort probabilities. These are compared with a simplified intercept-resend benchmark, and the trade-off between attack detection and honest aborts is shown as a function of the number of checks.",
     "key_facts": {
-      "main_claim": "Under independent qudit replacement noise, increasing the number of checks in the (2,n) LOCC secret-sharing protocol raises the honest false-abort probability while improving detection of a fully randomising attack.",
-      "method": "Stochastic check-outcome model with closed-form error probabilities, validated by Monte Carlo sampling of the check outcomes.",
+      "main_claim": "Increasing the number of check rounds improves detection of the simplified attack but also raises the probability of falsely aborting an honest session under channel noise.",
+      "method": "Monte Carlo sampling of a classical check-outcome model under independent qudit replacement noise, compared with the analytic closed-form expressions.",
       "platform_or_code": null,
       "headline_numbers": [
         {
           "quantity": "Monte Carlo trials per parameter point",
           "value": "200,000",
-          "section": "IV-A Parameter space"
+          "section": "Abstract"
         },
         {
-          "quantity": "analytic false-abort probability, d=n=3, p=0.01, m=20",
+          "quantity": "analytic false-abort probability for d=n=3 at p=0.01 and m=20",
           "value": "32.967%",
-          "section": "V-B False-abort probability"
-        },
-        {
-          "quantity": "analytic false-abort probability, d=n=11, p=0.01, m=20",
-          "value": "86.462%",
           "section": "V-B False-abort probability"
         }
       ]
@@ -70,12 +65,12 @@
     "keywords": [
       "quantum secret sharing",
       "LOCC",
-      "qudit",
-      "intercept-resend benchmark",
+      "qudit replacement noise",
       "false-abort probability",
-      "Monte Carlo simulation"
+      "intercept-resend benchmark",
+      "Monte Carlo"
     ],
-    "builds_on": "Builds on the (2,n) LOCC-QSS construction of Yang et al. using orthogonal multipartite qudit states; adds an explicit independent replacement-noise model and finite-check false-abort analysis, without proposing a new protocol."
+    "builds_on": "The (2,n) LOCC secret-sharing construction of Yang et al. based on orthogonal multipartite qudit states; this work adds a finite-check noise model and does not propose a new protocol."
   },
   "references": [
     {

@@ -27,10 +27,10 @@
   "fulltext_chars": 117470,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
@@ -43,20 +43,25 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
-      "layer": "high",
+      "regime": "high",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors apply neural quantum states, classical variational wavefunctions optimised with Monte Carlo sampling, to a real scalar field theory in 1+1 dimensions on a small lattice. They extract low-lying energy levels by imaginary-time evolution of a subspace and test an a posteriori error bound for real-time evolution. The energies agree with exact free-theory values and with path-integral results, and the real-time bound holds but overestimates the error by roughly an order of magnitude.",
+    "summary": "The paper uses neural quantum states, run on a classical computer, to study a real scalar field theory in 1+1 dimensions in the Hamiltonian formulation. Several such states are evolved in imaginary time, and the Hamiltonian is diagonalised in the resulting subspace to obtain the low-lying spectrum with error bounds. The energies agree with exact results for the free theory and with path-integral computations for the interacting theories, and an a posteriori error bound for real-time evolution holds but overestimates the actual error by roughly an order of magnitude.",
     "key_facts": {
-      "main_claim": "Neural quantum states give lattice scalar field theory energy levels with quantified error bounds that agree with exact and path-integral results, and the a posteriori real-time error bound holds but is conservative.",
-      "method": "Several neural-network states are evolved in imaginary time with a variational (McLachlan) equation of motion, the Hamiltonian is diagonalised in the evolved subspace, and energies are measured on independent Monte Carlo samples.",
+      "main_claim": "Neural quantum states give energy levels with quantified systematic errors and real-time evolutions for a scalar lattice field theory, in agreement with exact and Euclidean path-integral results where these exist.",
+      "method": "Imaginary-time evolution of a subspace spanned by several neural-network wave functions via a McLachlan variational principle, followed by a generalised eigenvalue problem with out-of-sample energy measurements and Kato-Temple error bounds.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "lattice sites (spatial volume)",
+          "quantity": "number of lattice sites in the single volume studied",
           "value": "L=8",
           "section": "I Introduction"
+        },
+        {
+          "quantity": "basis penalty parameter zeta",
+          "value": "10^{-3}",
+          "section": "III.5 Control of the basis"
         },
         {
           "quantity": "condition number of the Gram matrix G",
@@ -64,7 +69,7 @@
           "section": "III.5 Control of the basis"
         },
         {
-          "quantity": "samples per set for the Ritz vectors",
+          "quantity": "samples per set used for the Ritz vectors",
           "value": "N_s=4000",
           "section": "Appendix A Implementation details"
         }
@@ -72,13 +77,14 @@
     },
     "keywords": [
       "neural quantum states",
-      "scalar lattice field theory",
+      "lattice field theory",
+      "scalar field theory",
       "imaginary-time evolution",
-      "Kato-Temple bound",
       "variational quantum dynamics",
-      "McLachlan variational principle"
+      "Kato-Temple bound",
+      "generalized eigenvalue problem"
     ],
-    "builds_on": "Extends the neural-quantum-state imaginary-time subspace methods of Refs. [8, 77, 79, 22, 16, 62, 52] and the variational real-time error estimate of Lubich [47] to a 1+1 dimensional scalar field theory, with a measured comparison of the a posteriori bound against the actual error."
+    "builds_on": "Extends neural-quantum-state excited-state methods and the generalised eigenvalue method of lattice QCD to a real scalar field theory, benchmarked against Euclidean path-integral results and the a posteriori bound of Lubich for variational real-time dynamics."
   },
   "references": [
     {

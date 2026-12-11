@@ -26,10 +26,10 @@
   "fulltext_chars": 85253,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -39,17 +39,19 @@
         "information-theory"
       ],
       "application_area": [],
-      "impact_field": []
+      "impact_field": [
+        "cybersecurity"
+      ]
     },
     "confidence": {
       "regime": "high",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors determine how much channel disturbance BB84 and six-state quantum key distribution can tolerate when the parties apply arbitrary classical postprocessing to their prescribed measurement outcomes. They find that a secret key can be extracted below 1/5 for BB84 and below about 27.64% for six-state QKD, and that no key is possible at or above these values. Bilateral two-qubit parity checks are also shown to reach the full LOCC entanglement limit.",
+    "summary": "The authors ask how much noise quantum key distribution can tolerate when the two parties only process their measurement records classically. They prove that the error threshold for BB84 is exactly 1/5 and for the six-state protocol is about 27.64%, closing a gap left by earlier lower bounds. They also show that local operations on two qubits per party reach the full threshold of unrestricted local operations and classical communication.",
     "key_facts": {
-      "main_claim": "Under general classical postprocessing with equal error rates, the BB84 error tolerance is exactly 1/5 and the six-state threshold is (5-√5)/10, matching Chau's lower bounds.",
-      "method": "A converse proof bounds Bob's entropy advantage over Eve by the entropy of the preshared randomness, paired with a compatible Pauli attack; quantum processing at both ends is handled by bilateral two-qubit parity checks.",
+      "main_claim": "Under general classical postprocessing the BB84 error tolerance is exactly 1/5, and the six-state tolerance is (5-sqrt(5))/10.",
+      "method": "Analytical proof: a compatible Pauli attack gives the upper bound, and advantage distillation with classical postprocessing gives the matching lower bound.",
       "platform_or_code": null,
       "headline_numbers": [
         {
@@ -58,21 +60,21 @@
           "section": "Abstract"
         },
         {
-          "quantity": "six-state QKD error tolerance under classical postprocessing",
-          "value": "(5-√5)/10 ≈ 27.64%",
+          "quantity": "six-state error tolerance",
+          "value": "(5-sqrt(5))/10 ≈ 27.64%",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "BB84 threshold",
+      "quantum key distribution",
+      "BB84",
       "six-state protocol",
+      "error tolerance threshold",
       "advantage distillation",
-      "preshared randomness",
-      "bilateral parity checks",
-      "conditional entropy comparison"
+      "bilateral parity checks"
     ],
-    "builds_on": "Chau's lower bounds of 1/5 (BB84) and about 27.64% (six-state), which this paper matches with upper bounds that also cover preshared randomness, unlike the parallel work of Sun, Bhatti and Elkouss and of Mishra and Senthilkumar."
+    "builds_on": "Chau's advantage-distillation lower bounds of 1/5 for BB84 and about 27.64% for the six-state protocol; this work proves these are also upper bounds under classical postprocessing."
   },
   "references": [
     {

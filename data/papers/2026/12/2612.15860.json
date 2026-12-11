@@ -24,10 +24,10 @@
   "fulltext_chars": 62861,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -39,39 +39,39 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "high",
       "layer": "medium",
-      "nature": "medium"
+      "nature": "high"
     },
-    "summary": "POQitA is a parallel branch-and-bound solver that finds the minimum number of SWAP gates needed to map a circuit onto a device with limited qubit connectivity. It uses a new lower bound built from precomputed tail estimates and spreads the search over up to 256 cores with work stealing. On 48 benchmark instances it certifies more optimal mappings than a leading SAT-based solver, already on a single core.",
+    "summary": "The paper presents POQitA, a parallel branch-and-bound solver that finds the minimum number of SWAP gates needed to map a quantum circuit onto a device with limited qubit connectivity. It combines problem-specific branching and a new lower bound with an asynchronous work-stealing search that scales to 256 cores on one node. On 48 benchmark circuits it certifies more optimal solutions than a leading SAT-based exact solver under the same time budget.",
     "key_facts": {
-      "main_claim": "A problem-specific parallel branch-and-bound solver certifies more minimum-SWAP qubit mappings than the state-of-the-art SAT-based exact solver, even sequentially.",
-      "method": "Branch-and-bound with a head-tail lower bound, a tail-oracle ladder and an embedding-chain bound, parallelised with asynchronous receiver-initiated work stealing over MPI and checked by an external equivalence verifier.",
-      "platform_or_code": "IBM Falcon 27-qubit heavy-hex and Google Sycamore 54-qubit coupling graphs",
+      "main_claim": "A specialised parallel branch-and-bound solver certifies minimum-SWAP qubit mappings more often than the SAT-based exact solver Q-Synth under the same per-instance wall-clock budget, and already does so on one core.",
+      "method": "Branch-and-bound over partial compiled circuits with a head-tail lower bound, a tail-oracle ladder of precomputed bounds and a transposition table, parallelised with receiver-initiated work stealing over MPI processes.",
+      "platform_or_code": "coupling graphs of IBM Falcon (27-qubit) and Google Sycamore (54-qubit) devices; C++20 solver with MPI",
       "headline_numbers": [
         {
-          "quantity": "instances certified on one core",
+          "quantity": "share of instances certified optimal on one core",
           "value": "67%",
           "section": "Abstract"
         },
         {
-          "quantity": "instances certified with 256 processes",
+          "quantity": "share of instances certified by the SAT-based solver under the same budget",
+          "value": "52%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "share of instances certified with 16 processes",
+          "value": "81%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "share of instances certified with 256 processes",
           "value": "85%",
           "section": "Abstract"
         },
         {
-          "quantity": "search-phase speedup at 256 processes (first instance)",
-          "value": "616x",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "search-phase speedup at 256 processes (second instance)",
-          "value": "862x",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "optimality certificates not obtained by either competing exact solver",
-          "value": "19",
+          "quantity": "superlinear search-phase speedup at 256 processes on two instances",
+          "value": "616x and 862x",
           "section": "Abstract"
         },
         {
@@ -88,9 +88,10 @@
       "work stealing",
       "transposition table",
       "tail-oracle ladder",
-      "optimality certification"
+      "exact solver",
+      "NISQ compilation"
     ],
-    "builds_on": "The sequential branch-and-bound of Luteberget et al. and the SAT-based exact solver Q-Synth; POQitA adds a head-tail bound, a tail-oracle ladder and an asynchronous parallel search over the full qubit-mapping problem."
+    "builds_on": "The sequential branch-and-bound of Luteberget et al. with lazy qubit assignment, and the SAT-based Q-Synth; POQitA adds a head-tail bound, a parallel tail-oracle ladder and asynchronous work stealing."
   },
   "references": [
     {

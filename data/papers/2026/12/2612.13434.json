@@ -27,79 +27,76 @@
   "fulltext_chars": 94505,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
       "nature": "theory",
       "research_area": [
-        "quantum-machine-learning",
         "quantum-algorithms",
-        "classical-simulation"
+        "quantum-machine-learning",
+        "resource-estimation"
       ],
       "application_area": [
         "chemistry"
       ],
-      "impact_field": [
-        "drug-design"
-      ]
+      "impact_field": []
     },
     "confidence": {
       "regime": "high",
       "layer": "high",
       "nature": "low"
     },
-    "summary": "The paper presents Overlapotron, a machine-learning model that predicts the parameters of an initial-state preparation circuit for a molecule from its orbital description, with no target state needed at test time. It is trained on small molecules with classically computed target states and transfers to larger molecules of up to 112 qubits. Its brickwall circuit family exceeds a target-aware compiled benchmark in overlap at a lower T count and T depth.",
+    "summary": "The authors train a neural network that takes only a molecule's orbital description and outputs the angles of a circuit that prepares a high-overlap starting state for a chemistry algorithm, so no target state is needed at test time. Trained on classically computed targets, the model transfers from smaller training molecules to larger ones and to hydrogen chains, and a new brickwall circuit family gives higher overlap than a target-aware compilation benchmark at a fraction of its T count and T depth. The evidence is numerical, and the gain depends on the training-set size and on the bond dimension of the targets.",
     "key_facts": {
-      "main_claim": "A model trained on small molecules predicts initial-state circuits for unseen, larger molecules whose overlap exceeds that of a target-aware benchmark, at a fraction of its T count and T depth.",
-      "method": "An equivariant molecular-orbital encoder with size-independent circuit heads, trained to maximise squared overlap with exact CASCI or DMRG target states, with a new brickwall ansatz whose overlap is contracted as a tensor network.",
-      "platform_or_code": "Overlapotron model with MōLe equivariant encoder; UCCSD, CEO and brickwall circuit families",
+      "main_claim": "A single fixed-weight model predicts initial-state preparation circuits for unseen molecules from the molecule alone, and its brickwall circuits exceed the overlap of a target-aware benchmark at lower T cost on QM9 molecules.",
+      "method": "An equivariant molecular-orbital encoder with circuit-angle heads is trained by minimising one minus the squared overlap with classically computed CASCI or DMRG target states.",
+      "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "training set size of QM7 states",
+          "quantity": "QM7 training states",
           "value": "25,877 states",
           "section": "Abstract"
         },
         {
-          "quantity": "qubit range of QM7 training molecules",
-          "value": "at most 88 qubits",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "qubit range of QM9 transfer molecules",
+          "quantity": "qubit range of transferred QM9 test molecules",
           "value": "90 to 112 qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "brickwall T count relative to target-aware benchmark",
+          "quantity": "T count of brickwall circuits relative to the target-aware benchmark",
           "value": "84%",
           "section": "Abstract"
         },
         {
-          "quantity": "brickwall T depth relative to target-aware benchmark",
+          "quantity": "T depth of brickwall circuits relative to the target-aware benchmark",
           "value": "19%",
           "section": "Abstract"
         },
         {
-          "quantity": "overlap margin over benchmark on longest held-out hydrogen chain",
+          "quantity": "average margin over the benchmark on held-out hydrogen chains",
+          "value": "5x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "margin over the benchmark on the longest hydrogen chain",
           "value": "8x",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "Overlapotron",
+      "zero-shot state preparation",
       "brickwall ansatz",
-      "zero-shot circuit prediction",
-      "state preparation",
-      "matrix product state",
-      "UCCSD",
-      "CEO"
+      "equivariant molecular encoder",
+      "matrix product state targets",
+      "UCCSD and CEO circuits",
+      "T count and T depth"
     ],
-    "builds_on": "The MōLe equivariant molecular-orbital encoder of Thiede et al., extended with size-independent circuit heads, instead of per-molecule optimisation or the target-aware sequential disentangler of Ran (2020) that compiles each target state directly."
+    "builds_on": "The MoLe equivariant encoder of Thiede et al. and the UCCSD and CEO circuit families, extended to cross-molecule transfer and to DMRG matrix product state targets through a new brickwall ansatz, compared against the sequential disentangler of Ran (2020)."
   },
   "references": [
     {

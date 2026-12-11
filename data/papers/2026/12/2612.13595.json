@@ -28,10 +28,10 @@
   "fulltext_chars": 315636,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -43,47 +43,40 @@
       "application_area": [
         "differential-equations"
       ],
-      "impact_field": [
-        "aerospace-engineering"
-      ]
+      "impact_field": []
     },
     "confidence": {
       "regime": "high",
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors give a quantum algorithm that tests whether a candidate model of coupled classical oscillators reproduces measured experimental responses, with a quantum runtime bound that is certified in advance from cheap classical processing of experimental probes. They prove a quantum oracle separation, BQP-completeness for succinctly specified oscillator networks, and a conditional end-to-end cost advantage on a two-dimensional wave benchmark, supported by numerical simulations.",
+    "summary": "The authors propose a quantum algorithm, Quantum Spectral Verification, that tests whether a candidate coupled-oscillator model reproduces measured responses of a physical system. Cheap classical processing of experimental probes certifies a spectral truncation threshold, which gives an a priori bound on the quantum runtime before the computation is run. The work proves a query separation, a conditional end-to-end cost scaling on a two-dimensional benchmark, and BQP-completeness for succinctly specified networks.",
     "key_facts": {
-      "main_claim": "Quantum spectral verification decides whether a candidate oscillator model matches experimental data, with an a priori quantum runtime upper bound certified from experimental probes.",
-      "method": "The candidate is block-encoded via Hamiltonian simulation, and quantum singular value transformation with amplitude estimation evaluates a spectral loss whose truncation threshold is certified from classically processed experimental responses.",
+      "main_claim": "Experimental responses, processed classically, can certify an a priori quantum runtime bound for oscillator model verification, and the verification problem is BQP-complete for succinctly specified oscillator networks.",
+      "method": "Analytical derivation of a spectral-projection verification algorithm using block encodings from Hamiltonian simulation, quantum singular value transformation and amplitude estimation, with complexity proofs and numerical simulations of a two-dimensional benchmark.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "quantum oracle query separation between spectral verification and standard L2 comparisons",
+          "quantity": "quantum oracle query separation at constant failure probability",
           "value": "O(1) versus Ω(√N)",
           "section": "Abstract"
         },
         {
-          "quantity": "conditional end-to-end classical and quantum cost on the two-dimensional benchmark",
-          "value": "O(√N)",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "classical explicit full-field time stepping cost",
-          "value": "Ω(N^{3/2})",
+          "quantity": "end-to-end classical and quantum cost on the two-dimensional benchmark",
+          "value": "Õ(N^{1/2}) versus Ω(N^{3/2})",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
       "quantum spectral verification",
-      "coupled oscillator networks",
+      "oscillator networks",
       "block encoding",
-      "variable projection",
-      "singular value thresholding",
+      "Hamiltonian simulation",
+      "experimentally certifiable",
       "BQP-completeness"
     ],
-    "builds_on": "Extends the quantum Hamiltonian encoding of coupled oscillator networks from the prior work it cites (Ref. 13) and the classical variable projection method; it adds a verification algorithm whose runtime is bounded in advance using experimental access."
+    "builds_on": "The Hamiltonian block encodings and circuit-to-oscillator mapping of the cited prior works, extended here to verification with experimentally certified spectral thresholds and a quantum runtime bound."
   },
   "references": [
     {

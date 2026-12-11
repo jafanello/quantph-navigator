@@ -25,10 +25,10 @@
   "fulltext_chars": 65948,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -37,60 +37,61 @@
         "quantum-algorithms"
       ],
       "application_area": [
-        "linear-algebra",
         "other"
       ],
-      "impact_field": [
-        "climate-environment"
-      ]
+      "impact_field": []
     },
     "confidence": {
-      "regime": "high",
-      "layer": "medium",
+      "regime": "medium",
+      "layer": "high",
       "nature": "medium"
     },
-    "summary": "The authors propose a quantum algorithm for estimating the time difference of arrival between two microphone signals. It block-encodes a circulant matrix built from one signal and applies a polynomial approximation of a regularized pseudoinverse through the quantum singular value transformation. Classical simulations on a real anechoic recording give a time-delay estimate within about 0.7 percent of the expected value, with a claimed cost that grows logarithmically in signal length.",
+    "summary": "The authors propose a quantum algorithm that estimates the time difference of arrival between two microphone signals, the key step in locating a sound source from multiple microphone pairs. It block-encodes a circulant matrix built from one signal and applies a QSVT polynomial approximation of a regularised inverse to obtain the regression solution. Classical simulations on a recorded anechoic-chamber dataset give a time difference within about 0.7 percent of the expected value, with a claimed complexity of O(log N) against O(N log N) classically.",
     "key_facts": {
-      "main_claim": "The TDOA between two signals of length N can be estimated with quantum complexity O(log N), against O(N log N) for classical methods, and the approach is applied to sound source localization.",
-      "method": "Block-encoding of a circulant matrix, QSVT-based polynomial approximation of the regularized pseudoinverse, and classical simulation of the circuit on real microphone recordings.",
+      "main_claim": "A quantum algorithm estimates the time difference of arrival between two signals of length N with complexity O(log N), against O(N log N) for classical methods.",
+      "method": "One signal is encoded as a circulant matrix that is block-encoded, a QSVT polynomial approximation of x/(x^2+alpha) is applied to prepare the regularised pseudoinverse solution, and the mean of the resulting distribution gives the time difference.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "quantum complexity of computing the TDOA",
+          "quantity": "complexity of the quantum TDOA computation",
           "value": "O(log N)",
           "section": "Abstract"
         },
         {
-          "quantity": "classical complexity of computing the TDOA",
+          "quantity": "classical complexity of the TDOA computation",
           "value": "O(N log N)",
           "section": "Abstract"
         },
         {
-          "quantity": "signal length in the real-data simulation",
-          "value": "2^13 samples",
-          "section": "3 Numerical Results"
+          "quantity": "number of samples per signal in the simulation",
+          "value": "2^{13} samples",
+          "section": "Numerical Results"
         },
         {
-          "quantity": "qubits needed to encode the signals",
-          "value": "13 qubits",
-          "section": "3 Numerical Results"
+          "quantity": "estimated time difference of arrival for the recorded pair",
+          "value": "0.0054 s",
+          "section": "Numerical Results"
         },
         {
-          "quantity": "percentage error of the estimated TDOA",
+          "quantity": "percentage error of the estimated time difference",
           "value": "0.68%",
-          "section": "3 Numerical Results"
+          "section": "Numerical Results"
+        },
+        {
+          "quantity": "sampling frequency of the recordings",
+          "value": "48000 Hz",
+          "section": "Numerical Results"
         }
       ]
     },
     "keywords": [
-      "quantum circulant operators",
       "sound source localization",
       "time difference of arrival",
-      "QSVT",
-      "block-encoding",
-      "regularized regression"
+      "quantum circulant operators",
+      "quantum singular value transformation",
+      "block-encoding"
     ],
-    "builds_on": "Uses the QSVT pseudoinverse framework of Ref. [14] and differs from prior quantum linear-regression methods (Refs. [6-10]) in that its circuit depth does not depend on the condition number of the circulant data matrix."
+    "builds_on": "Quantum linear-regression algorithms cited as refs 6 to 10, whose circuit depth grows polynomially with 1/epsilon or with the condition number, and the classical GCC/GCC-PHAT TDOA estimators; here the depth scales as log(1/epsilon) and does not depend on the condition number."
   },
   "references": [
     {

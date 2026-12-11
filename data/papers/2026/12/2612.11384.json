@@ -24,16 +24,17 @@
   "fulltext_chars": 171044,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
       "nature": "theory",
       "research_area": [
-        "compilation-architecture"
+        "compilation-architecture",
+        "mathematical-physics"
       ],
       "application_area": [],
       "impact_field": []
@@ -43,39 +44,43 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The paper characterises exactly which unitary matrices can be built from prime-power Clifford-cyclotomic gate sets, both for qubits and for qudits of prime dimension. It uses arithmetic generation of the gate sets together with a catalytic embedding that needs only one clean ancilla. The result shows that one ancilla is always enough and cannot be dropped once the target acts on two or more wires.",
+    "summary": "The paper determines exactly which unitaries can be built from prime-power Clifford-cyclotomic gate sets for qudits of any prime dimension when one clean ancilla is allowed. The answer is the set of unitaries whose entries lie in a specific ring of cyclotomic numbers with denominators that are powers of the prime. One ancilla is shown to suffice in every case and to be optimal in the worst case, which improves earlier bounds that grew with the phase order.",
     "key_facts": {
-      "main_claim": "With one clean ancilla, the unitaries exactly implementable by prime-power Clifford-cyclotomic circuits are precisely those with entries in Z[1/p, ζ_{p^k}], and one ancilla is optimal in the worst case.",
-      "method": "Arithmetic generation of special unitary groups over cyclotomic rings, with a support-reduction and commutator argument and a catalytic embedding of four-level gates.",
-      "platform_or_code": "Clifford-cyclotomic gate sets (Clifford plus phase gate of order p^k on qudits of prime dimension p)",
+      "main_claim": "Unitaries exactly implementable by prime-power Clifford-cyclotomic circuits with one clean ancilla are precisely those with entries in Z[1/p, ζ_{p^k}], and one ancilla is optimal in the worst case.",
+      "method": "Arithmetic generation in four dimensions: the unitary group is reduced to four-level gates by support reduction and commutators, then handled by rational encoding and an inductive catalytic embedding up the phase-order tower.",
+      "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "clean ancillas needed to implement all unitaries over the ring",
+          "quantity": "clean ancillas sufficient for all prime-power Clifford-cyclotomic unitaries",
           "value": "one clean ancilla",
           "section": "Abstract"
         },
         {
-          "quantity": "previous ancilla upper bound for qubit cyclotomic synthesis",
+          "quantity": "previous qubit ancilla upper bound for phase order 2^k (Dinh and Ross)",
           "value": "k-3 ancillas",
           "section": "Abstract"
         },
         {
-          "quantity": "smallest qubit circuit example that needs an ancilla",
-          "value": "six-qubit implementation with one clean ancilla",
+          "quantity": "previous qutrit ancilla count (Kalra et al.)",
+          "value": "two ancillas",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "qubits in the implementation of the five-qubit Fourier transform with one ancilla",
+          "value": "six qubits",
           "section": "1.3 Results"
         }
       ]
     },
     "keywords": [
-      "Clifford-cyclotomic circuits",
+      "clifford-cyclotomic circuits",
       "exact synthesis",
       "clean ancilla",
-      "qudit gates",
+      "qudit gate sets",
       "cyclotomic rings",
-      "commutator reduction",
       "catalytic embedding"
     ],
-    "builds_on": "Extends the qubit Clifford+T characterization of Kliuchnikov, Maslov and Mosca and of Giles and Selinger, and the ancilla bounds of Dinh and Ross and of Glaudell et al.; it lowers the ancilla count to one for all prime-power orders."
+    "builds_on": "Extends the qubit Clifford+T characterization of Kliuchnikov, Maslov and Mosca and of Giles and Selinger, and the ancilla bounds of Dinh and Ross (qubits) and Glaudell et al. (qutrits), to all prime-power dimensions with a single ancilla."
   },
   "references": [
     {

@@ -26,14 +26,14 @@
   "fulltext_chars": 56275,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
-      "nature": "application",
+      "nature": "theory",
       "research_area": [
         "molecular-chemical-physics",
         "open-systems"
@@ -46,50 +46,50 @@
     "confidence": {
       "regime": "high",
       "layer": "high",
-      "nature": "medium"
+      "nature": "high"
     },
-    "summary": "The authors build an open-quantum-systems model of the photosynthetic reaction center of R. sphaeroides, covering both the visible and near-infrared absorption bands, and check it with numerically exact HEOM calculations. They then add a fluorescent dye attached at candidate lysine sites and use generalized Förster theory to estimate energy transfer from the dye to the reaction center. The model reproduces measured absorption and dye lifetime data, and the results show that the dye attachment geometry strongly controls the predicted transfer efficiency.",
+    "summary": "The authors build an open-quantum-systems model of the photosynthetic reaction center of R. sphaeroides, covering its visible and near-infrared absorption, and check it with numerically exact methods. They then estimate where a light-emitting dye can attach to the protein and how efficiently it transfers energy to the reaction center. Accounting for the attachment geometry changes the predicted transfer efficiency substantially, leaving only three candidate sites.",
     "key_facts": {
-      "main_claim": "Modelling the dye attachment geometry is necessary for a reliable prediction of the energy transfer efficiency from a dye to the reaction center in the bio-hybrid device.",
-      "method": "Six-pigment excitonic Hamiltonian with Drude-Lorentz baths solved with HEOM, combined with Monte Carlo sampling of dye attachment geometries and generalized Förster energy transfer rates.",
-      "platform_or_code": null,
+      "main_claim": "A numerically exact model of the reaction center reproduces its absorption spectrum, and modelling the dye attachment geometry is needed for a reliable energy-transfer efficiency.",
+      "method": "A six-pigment excitonic Hamiltonian with Qx and Qy transitions and Drude-Lorentz baths is solved with HEOM; dye attachment sites are sampled and energy transfer is computed with generalized Förster theory.",
+      "platform_or_code": "QuTiP implementation of HEOM",
       "headline_numbers": [
         {
-          "quantity": "sensitization quantum yield of the dye-to-reaction-center transfer",
+          "quantity": "sensitization quantum yield",
           "value": "71.2%",
           "section": "IV Energy transfer"
         },
         {
-          "quantity": "maximum overall quantum efficiency of light conversion at 600 nm",
+          "quantity": "overall quantum efficiency of light conversion at 600 nm",
           "value": "around 16%",
           "section": "IV Energy transfer"
         },
         {
-          "quantity": "Stokes shift of the AE dye",
+          "quantity": "Stokes shift of the dye",
           "value": "152 nm",
           "section": "III Properties of the functionalizing dye"
         },
         {
-          "quantity": "photoluminescence quantum yield of the AE dye",
-          "value": "23%",
+          "quantity": "lysine residues plausible for dye conjugation",
+          "value": "9",
           "section": "III Properties of the functionalizing dye"
         },
         {
-          "quantity": "transition dipole moment for emission of the AE dye",
-          "value": "4.46 D",
-          "section": "III Properties of the functionalizing dye"
+          "quantity": "accepted dye configurations per lysine",
+          "value": "5000",
+          "section": "IV Energy transfer"
         }
       ]
     },
     "keywords": [
       "photosynthetic reaction center",
+      "Rhodobacter sphaeroides",
       "dye functionalization",
-      "generalized Förster energy transfer",
+      "generalized Förster theory",
       "HEOM",
-      "lysine attachment sites",
       "bio-hybrid light harvesting"
     ],
-    "builds_on": "Extends earlier reaction-center models that covered only the near-infrared Q_y band (refs 37, 39, 2) to the visible Q_x band, and adds dye attachment and generalized FRET treatment."
+    "builds_on": "Extends earlier near-infrared models of the same reaction center, which included only the Qy transitions, by adding the visible Qx transitions and a dye-attachment analysis."
   },
   "references": [
     {

@@ -23,16 +23,17 @@
   "fulltext_chars": 22499,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
-      "regime": "fault-tolerant",
+      "regime": "not-applicable",
       "layer": "software",
       "nature": "tooling-benchmark",
       "research_area": [
-        "error-correction"
+        "error-correction",
+        "quantum-machine-learning"
       ],
       "application_area": [],
       "impact_field": []
@@ -40,56 +41,50 @@
     "confidence": {
       "regime": "medium",
       "layer": "high",
-      "nature": "medium"
+      "nature": "low"
     },
-    "summary": "The authors use a language-model agent to design a tailored search for the distance of large quantum LDPC codes, and to write machine-checked pruning rules for the lower-bound proofs. Across 30 codes, the agent gives exact distances for 26 and improves eight published upper bounds, and on five benchmark codes it finishes in minutes where an existing exact solver often times out. The contribution is a workflow for certifying code distances, with the lower-bound rules checked in Lean 4.",
+    "summary": "The authors use a language-model agent that reads the structure of a quantum LDPC code and writes its own search programs and pruning rules for that code. Across 30 codes it fixes the exact distance for 26 and tightens the published upper bound for eight, and on five benchmark codes it is faster than an exhaustive solver. The key pruning rules are checked in Lean 4, so the lower bounds come with machine-checked support.",
     "key_facts": {
-      "main_claim": "A language-model agent that designs code-specific search algorithms and pruning rules certifies exact distances for 26 of 30 large codes, improves eight published upper bounds, and is faster than an exhaustive solver on the benchmark codes.",
-      "method": "The agent analyses each code's structure, builds low-weight logical operators and a tailored exhaustive search, reuses memory across codes, and the pruning rules are formally verified in Lean 4.",
-      "platform_or_code": "Quantum LDPC codes (bivariate bicycle, lifted product, Okada-Kasai lifts, quantum Tanner and hypergraph-product codes)",
+      "main_claim": "A language-model agent that tailors its own search to each code determines exact code distances for 26 of 30 qLDPC codes and improves eight published upper bounds.",
+      "method": "The agent designs code-specific search algorithms and pruning rules, benchmarked against the QEDist exact distance solver, and the pruning rules are proved in Lean 4.",
+      "platform_or_code": "qLDPC CSS codes (bivariate bicycle, lifted product, Okada-Kasai lift, quantum Tanner)",
       "headline_numbers": [
         {
           "quantity": "largest code size studied",
-          "value": "32,768 qubits",
+          "value": "up to 32,768 qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "codes with exact distance determined by the agent",
-          "value": "26 of 30 codes",
+          "quantity": "codes for which the agent determines exact distances",
+          "value": "26 codes",
           "section": "Abstract"
         },
         {
-          "quantity": "codes with improved best published upper bound",
+          "quantity": "codes with previously unresolved distances among the 30",
+          "value": "25",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "codes whose best published upper bound is improved",
           "value": "eight",
           "section": "Abstract"
         },
         {
-          "quantity": "runtime of the agent on the benchmark codes",
+          "quantity": "run time per benchmark code distance search",
           "value": "4-22 min",
           "section": "Abstract"
-        },
-        {
-          "quantity": "speed-up of the agent's program over exhaustive search at weight 26",
-          "value": "about 275 times faster",
-          "section": "Benchmark against an existing solver"
-        },
-        {
-          "quantity": "time to exclude all weights up to 30 on code1",
-          "value": "13.5 min",
-          "section": "Benchmark against an existing solver"
         }
       ]
     },
     "keywords": [
-      "code distance certification",
+      "code distance",
       "qLDPC codes",
       "language-model agent",
       "pruning rules",
       "Lean 4 verification",
-      "Okada-Kasai lift",
-      "QEDist"
+      "exhaustive search"
     ],
-    "builds_on": "The exact distance solver QEDist and other general-purpose certifiers, which use predefined search frameworks; here the search is reformulated for each code by an agent rather than fixed in advance."
+    "builds_on": "The general-purpose exact distance solver QEDist, which searches within a fixed framework; here the search is reformulated for each code by an agent."
   },
   "references": [
     {

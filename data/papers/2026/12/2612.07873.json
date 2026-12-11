@@ -27,49 +27,43 @@
   "fulltext_chars": 202296,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
       "nature": "theory",
       "research_area": [
         "complexity",
-        "cryptography",
-        "information-theory"
+        "cryptography"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "low",
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors introduce nonlocal sampling games, in which a classical verifier receives a sample from a target distribution instead of a single accept or reject bit. They build a game that certifies, for every efficiently samplable quantum distribution, that any sufficiently successful strategy produces samples close to the target. The result yields classical verification protocols for quantum sampling, in both the two-prover and single-prover settings, under weaker computational assumptions than before.",
+    "summary": "The authors define nonlocal sampling games, in which a classical verifier receives a sample from the provers rather than only an accept or reject bit, and introduce sampling self-tests that certify the output distribution. They build a Hamiltonian-based game from existing nonlocal-game tests plus a new sampling test, and prove an effective version of the Gowers–Hatami rounding theorem to make the extraction efficient. The result is a classical verification protocol for every SampBQP distribution, in two-prover and single-prover forms, the latter under weaker cryptographic assumptions than before.",
     "key_facts": {
-      "main_claim": "Every sampling problem in SampBQP admits a nonlocal sampling game that self-tests its output distribution, giving classical verification of quantum sampling.",
-      "method": "A Hamiltonian sampling game combines a circuit-to-Hamiltonian reduction with energy, Pauli braiding, mixed-vs-pure basis and sampling tests, analysed against strongly mu-signaling strategies using an effective Gowers-Hatami rounding.",
+      "main_claim": "Every efficiently samplable quantum distribution (SampBQP) admits a nonlocal sampling game whose near-optimal strategies produce samples close to the target distribution, giving classical verification protocols for SampBQP.",
+      "method": "A Hamiltonian sampling game combines the energy, Pauli braiding and mixed-vs-pure basis tests of earlier nonlocal-game work with a sampling test, and an effective Gowers–Hatami theorem is used for extraction.",
       "platform_or_code": null,
-      "headline_numbers": [
-        {
-          "quantity": "spectral gap of the rescaled local XZ-Hamiltonian",
-          "value": "at least 3/4",
-          "section": "The Hamiltonian Sampling Game"
-        }
-      ]
+      "headline_numbers": []
     },
     "keywords": [
       "nonlocal sampling games",
       "sampling self-test",
       "SampBQP",
+      "Gowers–Hatami theorem",
       "classical verification",
-      "Gowers-Hatami theorem",
-      "compiled nonlocal games"
+      "compiled nonlocal games",
+      "Hamiltonian sampling game"
     ],
-    "builds_on": "Extends the single-prover circuit-to-Hamiltonian verification protocol of reference [15], which relies on LWE, and the nonlocal-game self-tests of references [21, 33]; the two-prover game is compiled with the compiler of reference [24] to reach protocols under weaker assumptions (OSP or TCF)."
+    "builds_on": "Extends the self-testing tests of nonlocal games (Energy Test of [21], Pauli Braiding Test of [33]) and the compiled nonlocal games framework of [24] from decision problems to sampling, and improves the single-prover protocol of [15], which relied on LWE."
   },
   "references": [
     {

@@ -22,10 +22,10 @@
   "fulltext_chars": 162263,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -38,34 +38,32 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "high",
+      "regime": "medium",
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The paper studies when two stabilizer codes are related by local unitaries and when such a code can be converted into a CSS code. It proves that CSS codes in the same local-unitary orbit are local Clifford equivalent and gives polynomial-time algorithms for both tasks. It also shows that a single transversal T layer can map a CSS code to a stabilizer code, implementing a logical T-dagger gate.",
+    "summary": "The work proves that two Calderbank-Shor-Steane codes related by a local unitary are related by a local Clifford map, so each local-unitary orbit contains at most one class of CSS codes. It gives algorithms that decide local-unitary equivalence between stabilizer codes and search for a CSS representative, both reduced to binary affine equations on graph-state supports. It also shows that a single transversal T layer can map a CSS code to a stabilizer code that implements a logical T-dagger, which turns an encoded plus state into a magic state in the new encoding.",
     "key_facts": {
-      "main_claim": "Any two CSS codes in the same local-unitary orbit are local Clifford equivalent, and a transversal diagonal layer on a CSS code yields a stabilizer code exactly when its phases satisfy a condition, in which case it implements a diagonal Clifford logical gate.",
-      "method": "Canonical purification of the code projector as a pure state, reduction of the equivalence and CSS-search problems to binary affine equations on graph-state representatives using minimal stabilizer supports.",
-      "platform_or_code": "CSS and general stabilizer codes, [[n,k]] codes, graph-state representations",
+      "main_claim": "Any two CSS codes in the same local-unitary orbit are local Clifford equivalent, so an orbit contains at most one local Clifford class with a CSS representative.",
+      "method": "The code projector is vectorised into a pure state on two registers, the problem is reduced to graph states with minimal stabilizer supports, and the resulting binary affine systems are solved to recover the local gates.",
+      "platform_or_code": "CSS stabilizer codes, with distance-three examples",
       "headline_numbers": [
         {
-          "quantity": "Bit operations of each algorithm for [[n,k]] codes with independent generators",
-          "value": "Õ(n^4) bit operations",
+          "quantity": "bit-operation cost of the local-unitary equivalence and LU-to-CSS algorithms for arbitrary [[n,k]] codes",
+          "value": "\\widetilde{O}(n^{4}) bit operations",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
       "local-unitary equivalence",
+      "local Clifford equivalence",
       "CSS codes",
-      "stabilizer codes",
       "graph states",
-      "local Clifford",
       "transversal T",
-      "magic state",
-      "canonical purification"
+      "magic state"
     ],
-    "builds_on": "Extends Zhang's count of stabilizer local-Clifford classes in a graph-state local-unitary orbit to the question of CSS representatives, and extends the LC-to-CSS recognition of earlier work to local unitaries."
+    "builds_on": "Zhang's count of stabilizer local-Clifford classes in graph-state local-unitary orbits and the standard form of Claudet and Perdrix, extended here to CSS codes through canonical purification."
   },
   "references": [
     {

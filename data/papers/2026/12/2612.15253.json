@@ -22,14 +22,14 @@
   "fulltext_chars": 179186,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
-      "nature": "theory",
+      "nature": "tooling-benchmark",
       "research_area": [
         "classical-simulation"
       ],
@@ -41,48 +41,49 @@
       "layer": "medium",
       "nature": "low"
     },
-    "summary": "The paper presents a classical method for simulating the time evolution of quantum systems in the Pauli basis, using a truncated Jacobi-Anger expansion of the Liouvillian instead of Trotter steps. It is benchmarked on one GPU against CPU and GPU Trotter implementations across spin lattices, molecular Hamiltonians and the SYK model. The method needs only the truncation cutoff tuned and gives faster runs at fixed error on several of the systems studied.",
+    "summary": "Pauli propagation simulates quantum dynamics by tracking operators in the Pauli basis, but Trotter-based versions need the step size and the truncation cutoff tuned against each other. The authors replace the Trotter steps with a truncated Jacobi-Anger expansion of the time evolution in the Liouvillian, so that only the truncation cutoff has to be chosen. Benchmarks on one GPU against leading CPU and GPU Trotter codes show gains on several Hamiltonians and on GPU commutator kernels, while the advantage over Trotter depends on the model.",
     "key_facts": {
-      "main_claim": "A Liouvillian-based Pauli propagation method with a single truncation cutoff as its parameter is more efficient than Trotter-based propagation on several systems, while GPU speed-ups for Trotter-based propagation are mostly not seen.",
-      "method": "A Chebyshev expansion of the propagator built from commutators with the Hamiltonian is applied to Pauli-string operators and compared with Trotter implementations at fixed error and runtime.",
-      "platform_or_code": "NVIDIA H100 GPU; Pauli propagation codes Monoprop and cuPauliProp",
+      "main_claim": "A Liouvillian-based Pauli propagation method is faster and more accurate than Trotter-based propagation on several Hamiltonians, and its only tuning parameter is the truncation cutoff.",
+      "method": "The time evolution of the operator is expanded as a Chebyshev polynomial in the Liouvillian commutator using a Jacobi-Anger truncation, and the resulting commutators are evaluated on a GPU and compared with Trotter codes at matched truncation cutoffs.",
+      "platform_or_code": "One NVIDIA H100 GPU, compared with Monoprop (64-core CPU node) and cuPauliProp (GPU)",
       "headline_numbers": [
         {
-          "quantity": "speed-up over Trotter-based propagation on LiH and methane at truncation cutoff 10^-6",
+          "quantity": "speed-up of the Liouvillian over Trotter on Lithium Hydride and Methane at truncation cutoff 10^-6",
           "value": "up to 16 times faster",
           "section": "Abstract"
         },
         {
-          "quantity": "error reduction on the SYK model with n = 20 modes",
+          "quantity": "error reduction of the Liouvillian relative to Trotter on the SYK model with n=20 modes",
           "value": "33 to 70 times lower",
           "section": "Abstract"
         },
         {
-          "quantity": "runtime on one H100 compared to 64 CPU threads",
+          "quantity": "runtime of the Liouvillian on one H100 compared with 64 CPU threads",
           "value": "12.8 to 18.5 times faster",
           "section": "Abstract"
         },
         {
-          "quantity": "sites in the 1D Heisenberg chain",
-          "value": "n=24 sites",
-          "section": "II.1 1D Heisenberg"
+          "quantity": "throughput of the Liouvillian per Trotter step or commutator compared with state-of-the-art Trotter propagation",
+          "value": "1.5 to 6.2 times",
+          "section": "Abstract"
         },
         {
-          "quantity": "sites in the 2D Heisenberg lattice",
-          "value": "n=64 sites",
-          "section": "II.2 2D Heisenberg"
+          "quantity": "error of the untuned Liouvillian relative to second order Trotter on the 1D Heisenberg model at t=6",
+          "value": "2.2 to 6.3 times lower",
+          "section": "Abstract"
         }
       ]
     },
     "keywords": [
       "Pauli propagation",
+      "Liouvillian",
       "Jacobi-Anger expansion",
-      "Liouvillian superoperator",
-      "Trotter-Suzuki formulas",
-      "cuPauliProp",
-      "SYK model"
+      "Trotter comparison",
+      "GPU acceleration",
+      "SYK model",
+      "truncation cutoff"
     ],
-    "builds_on": "Trotter-based Pauli propagation codes (Monoprop and cuPauliProp); this work replaces the Trotter step with a truncated Jacobi-Anger expansion of the Liouvillian, whose error does not couple to the step size."
+    "builds_on": "Trotter-based Pauli propagation codes (Monoprop and cuPauliProp); the Liouvillian method removes the coupling between step size and truncation error by using a Jacobi-Anger expansion instead of Trotter steps."
   },
   "references": [
     {

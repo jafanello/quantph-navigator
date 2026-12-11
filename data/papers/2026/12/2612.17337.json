@@ -26,10 +26,10 @@
   "fulltext_chars": 133642,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
@@ -43,37 +43,41 @@
     },
     "confidence": {
       "regime": "medium",
-      "layer": "high",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors study a one-dimensional Floquet circuit of spinful fermions in which brickwork hopping layers are followed by Gutzwiller projection onto single occupancy, producing nonunitary dynamics. The unique non-decaying state in each magnetization sector is a Dicke state, and exact one-magnon solutions locate exceptional points that separate relaxing modes from damped oscillatory ones. Many-body numerics show a crossover from diffusive relaxation to damped oscillations.",
+    "summary": "The authors study a one-dimensional circuit of spinful fermions in which brickwork hopping is followed by projection onto one fermion per site. The resulting nonunitary dynamics drives the chain toward a Dicke state, which is the only state that does not decay within each magnetization sector. An exact one-magnon solution identifies diffusive relaxing modes and exceptional points that separate them from damped oscillating modes.",
     "key_facts": {
-      "main_claim": "Repeated Gutzwiller projection onto single occupancy selects a Dicke state as the unique non-decaying state in each magnetization sector.",
-      "method": "Exact factorisation of the Floquet operator into local projected two-site gates, exact one-magnon diagonalisation with SU(2) symmetry, and MPS and exact diagonalisation simulations.",
+      "main_claim": "Repeated Gutzwiller projection after brickwork hopping selects a Dicke state as the unique nondecaying state in each conserved magnetization sector.",
+      "method": "Exact two-site gate analysis, an exact one-magnon Floquet spectrum extended by global SU(2) symmetry, and many-body exact diagonalization and matrix-product-state simulations.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "system size of the one-magnon reference curve",
-          "value": "L=1024",
-          "section": "Appendix F: One-magnon-descendant contribution to the fidelity residual"
+          "quantity": "dynamical exponent of the diffusive branch",
+          "value": "z = 2",
+          "section": "I Introduction and overview"
         },
         {
-          "quantity": "survival amplitude cos(4J) at J=0.4",
-          "value": "-0.029",
-          "section": "Appendix D: Finite-size scaling and initial-state dependence of the Dicke fidelity"
+          "quantity": "triplet point of the projected gate",
+          "value": "J = pi/8",
+          "section": "I Introduction and overview"
+        },
+        {
+          "quantity": "spin-SWAP point of the projected gate",
+          "value": "J = pi/4",
+          "section": "I Introduction and overview"
         }
       ]
     },
     "keywords": [
       "Gutzwiller projection",
-      "Dicke state",
       "Floquet circuit",
+      "Dicke state",
       "exceptional points",
       "singlet filtering",
-      "SU(2) symmetry",
-      "entanglement entropy"
+      "nonunitary dynamics"
     ],
-    "builds_on": "Adaptive circuits with local SWAP measurements and feedback that prepare Dicke states without postselection; here the Dicke state is instead selected by deterministic, SU(2)-symmetric Gutzwiller filtering with no measurement feedback."
+    "builds_on": "Replaces the unitary interaction step of digital Fermi-Hubbard simulations and Hubbard superexchange with repeated Gutzwiller projection, rather than preparing Dicke states by postselection or adaptive SWAP-measurement circuits as in refs. 30 and 16."
   },
   "references": [
     {

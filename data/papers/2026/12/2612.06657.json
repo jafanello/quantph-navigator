@@ -25,17 +25,18 @@
   "fulltext_chars": 51781,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
       "nature": "theory",
       "research_area": [
         "compilation-architecture",
-        "resource-estimation"
+        "resource-estimation",
+        "quantum-simulation"
       ],
       "application_area": [
         "materials"
@@ -44,56 +45,41 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
-      "nature": "high"
+      "layer": "high",
+      "nature": "medium"
     },
-    "summary": "The paper proposes SNAP, a way to synthesise arbitrary single-qubit z-rotations into Clifford+T gates under a single global error budget instead of a per-rotation error. A rotation is replaced by a nearby angle from a library of cheap ones whenever the remaining angles of the circuit can absorb the error, with a Hessian estimate that is checked by re-optimisation. Applied to state preparation and time evolution of an XXZ chain, it lowers the expected T count by several times compared with standard local synthesis, including in an end-to-end estimate for a dynamic structure factor on 80 qubits.",
+    "summary": "The authors propose SNAP, a method for compiling single-qubit Z rotations into Clifford+T gates. Instead of synthesising each rotation to a local error target, it replaces rotations with angles that are cheap to synthesise and lets the other angles compensate under a global error budget, using a Hessian estimate to select candidates. For state preparation and Trotterised time evolution of an XXZ chain, the expected T-count is markedly lower than with local synthesis, and an end-to-end dynamic structure factor calculation on 80 qubits needs 54k T gates against 118k to 458k for the local methods.",
     "key_facts": {
-      "main_claim": "A global-error synthesis protocol that snaps rotation angles to cheap Clifford+T angles and compensates with the other angles reduces the T-gate cost relative to local synthesis for state preparation, time evolution and a dynamic structure factor calculation.",
-      "method": "A Hessian of the global error predicts which snapped angles can be recovered by re-optimising the remaining angles, and each predicted snap is accepted only after re-optimisation confirms the error budget.",
+      "main_claim": "Global-error synthesis that snaps rotations to cheap angles reduces the T-gate cost of Clifford+T circuits relative to independent local synthesis, for the same target error.",
+      "method": "Library of low-T-count rotation gadgets, Hessian-based prediction of recoverable replacements, and re-optimisation of the remaining angles against a global overlap error, tested on tensor-network state preparation and iMPS time evolution.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "qubits in the end-to-end dynamic structure factor calculation",
+          "quantity": "number of qubits in the end-to-end dynamic structure factor calculation",
           "value": "80 qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "T gates required by local synthesis for the largest DSF circuit",
+          "quantity": "T gates required by local synthesis approaches for the largest DSF circuit",
           "value": "458k or 118k T gates",
           "section": "Abstract"
         },
         {
-          "quantity": "T gates required by SNAP for the same error",
+          "quantity": "T gates required by the SNAP protocol for the same error",
           "value": "54k T gates",
           "section": "Abstract"
-        },
-        {
-          "quantity": "median reduction in expected T-count relative to KN, state preparation",
-          "value": "factor of 2.05",
-          "section": "III.3 Results"
-        },
-        {
-          "quantity": "median reduction in expected T-count relative to RS, state preparation",
-          "value": "factor of 5.76",
-          "section": "III.3 Results"
-        },
-        {
-          "quantity": "median T-gate reduction relative to RS, time evolution at Jt=4",
-          "value": "5.0×",
-          "section": "IV.3 Results"
         }
       ]
     },
     "keywords": [
       "SNAP protocol",
-      "Clifford+T synthesis",
       "global error objective",
-      "Hessian-based angle selection",
-      "XXZ chain",
-      "dynamic structure factor"
+      "Clifford+T synthesis",
+      "Hessian-based angle optimisation",
+      "dynamic structure factor",
+      "XXZ chain"
     ],
-    "builds_on": "The local rotation synthesis of the Ross–Selinger (RS) algorithm [13] and the Kliuchnikov et al. fallback protocol [14], which synthesise each rotation to its own precision; here the error is treated globally and angles are snapped to cheap library values."
+    "builds_on": "The local rotation synthesis of Ross and Selinger and of Kliuchnikov et al., which synthesises each rotation independently; SNAP instead uses a global error objective and accepts cheap-angle replacements that the remaining angles can compensate."
   },
   "references": [
     {

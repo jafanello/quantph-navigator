@@ -28,10 +28,10 @@
   "fulltext_chars": 86389,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "both",
@@ -45,15 +45,15 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "high",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors present SynQBench, a benchmark of synthetic syndrome data for training and testing neural decoders of surface-code error correction. The noise model is built from the hardware profile of Google's Willow processor and calibrated to its detector statistics, and it is compared with standard homogeneous noise models. Decoders trained on this data perform better on the Willow shots and rank decoders more like the hardware does.",
+    "summary": "The authors present SynQBench, a synthetic benchmark for training and testing neural decoders of surface-code memory experiments. Its circuit-level noise model is built from per-qubit and per-coupler hardware parameters and then calibrated to detector statistics measured on Google's Willow processor. Decoders trained on this data reach lower logical error rates on Willow shots than those trained on the standard SI1000 and uniform noise models, and its evaluations track hardware rankings more closely.",
     "key_facts": {
-      "main_claim": "A circuit-level noise model calibrated to Willow syndrome statistics gives more hardware-faithful training and evaluation data for neural QEC decoders than standard noise models.",
-      "method": "Location-specific Pauli noise channels from a hardware profile, calibrated by statistics-guided Gauss-Newton updates on detector statistics, sampled with Stim and used to train four decoder architectures.",
-      "platform_or_code": "Google Willow superconducting processor; distance-5 surface-code memory",
+      "main_claim": "A hardware-grounded synthetic noise benchmark gives a closer match to Willow detector statistics than standard noise models, and decoders trained on it perform better on Willow hardware shots.",
+      "method": "Pauli-channel noise model constructed from a device hardware profile, calibrated by a statistics-guided Gauss-Newton procedure, sampled with Stim, and used to train four neural decoder architectures compared against MWPM on held-out Willow shots.",
+      "platform_or_code": "Google Willow superconducting processor; distance-5 surface code, 10 rounds, Z basis",
       "headline_numbers": [
         {
           "quantity": "reduction in mean absolute error of detector-event rates relative to SI1000",
@@ -61,42 +61,33 @@
           "section": "Abstract"
         },
         {
-          "quantity": "reduction in hardware logical error rate from training on SynQBench, relative to conventional baselines",
+          "quantity": "reduction in hardware logical error rate from training on SynQBench relative to conventional baselines",
           "value": "30.6 to 52.5%",
           "section": "Abstract"
         },
         {
-          "quantity": "reduction in hardware logical error rate from training on SynQBench, relative to calibrated baselines",
-          "value": "12.6 to 18.7%",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "narrowing of the sim-to-real gap in logical error rate",
-          "value": "more than 16×",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "Spearman correlation of the decoder ranking with the hardware ranking",
+          "quantity": "Spearman correlation of decoder ranking with hardware ranking for SynQBench",
           "value": "0.97",
           "section": "5.2 Training Utility and Evaluation Fidelity"
         },
         {
-          "quantity": "mean absolute error of detector-event rates for SynQBench after calibration",
-          "value": "0.50 pp",
-          "section": "4.2 Multi-Level Statistical Agreement"
+          "quantity": "reduction in sim-to-real logical error rate gap relative to SI1000",
+          "value": "more than 16×",
+          "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "neural decoders",
-      "synthetic syndrome benchmark",
-      "circuit-level noise model",
+      "SynQBench",
+      "neural QEC decoders",
+      "surface code",
       "SI1000 noise model",
-      "statistics-guided calibration",
-      "surface code memory",
-      "Willow processor"
+      "detector-event rates",
+      "sim-to-real gap",
+      "Willow",
+      "Stim"
     ],
-    "builds_on": "Extends the SI1000 circuit-level noise model of Gidney et al. and the PAEMS hardware-profile framework of He et al. by adapting it to surface-code circuits and calibrating it to syndrome statistics."
+    "builds_on": "Extends the PAEMS hardware-aware noise framework of He et al. from repetition codes to surface-code circuits, adds calibration to hardware syndrome statistics, and compares against the SI1000 model of Gidney et al."
   },
   "references": [
     {

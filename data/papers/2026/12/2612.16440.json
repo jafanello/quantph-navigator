@@ -22,10 +22,10 @@
   "fulltext_chars": 184419,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -39,46 +39,53 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "high",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The paper shows that a magic state can be prepared in a small quantum LDPC code and then grown in place into a larger odd-degree lift of that code without lowering the fault distance. This lets a high-rate processor code create its own magic states, provided one of its quotients supports cultivation. The approach is demonstrated on the Gross code via a quotient of size [[48,8,4]], with simulated logical error rates and spacetime volumes.",
+    "summary": "The authors show that a magic state can be prepared in a small quantum error-correcting code and then grown in place into a larger odd-degree lift of that code without lowering the fault distance. They give a recipe for finding such quotient codes and check the protocol on the Gross code by full non-Clifford simulation. The result is an error rate and spacetime volume between surface-code cultivation at distances three and five.",
     "key_facts": {
-      "main_claim": "Growing a cultivated magic state along an odd-degree lift does not reduce fault distance, so a processor code whose quotient supports cultivation can prepare its own magic states.",
-      "method": "A fault-distance theorem for growth along a lift is proved, and cultivation in the Gross code via its quotient is checked by Clifford-proxy and full non-Clifford circuit simulation.",
-      "platform_or_code": "Gross code and its [[48,8,4]] quotient",
+      "main_claim": "Growing a magic state along an odd-degree lift does not reduce fault distance, so a processor code can prepare its own magic states whenever one of its quotients supports cultivation.",
+      "method": "A proof that growth along a lift preserves fault distance, combined with a quotient-based search for small codes that support cultivation, and simulation of the Gross-code protocol.",
+      "platform_or_code": "High-rate qLDPC codes: the Gross code, its [[48,8,4]] quotient, mitten codes and two-block codes",
       "headline_numbers": [
         {
-          "quantity": "Quotient code parameters used for cultivation",
-          "value": "[[48,8,4]]",
+          "quantity": "Fault distance of the [[48,8,4]] cultivation protocol",
+          "value": "4",
           "section": "Cultivation in the Gross code"
         },
         {
-          "quantity": "Logical error per delivered magic state, Gross-code cultivation (full non-Clifford circuit, Table 1)",
+          "quantity": "Logical error per delivered state, full non-Clifford circuit",
           "value": "1.1 (+1.3/-0.7) × 10^-6",
-          "section": "Lifts"
+          "section": "Table 1"
         },
         {
-          "quantity": "Logical error per delivered magic state, Gross-code cultivation (Clifford-proxy row, Table 1)",
+          "quantity": "Logical error per delivered state, Clifford proxy",
           "value": "7.6 (+5.0/-2.2) × 10^-7",
-          "section": "Lifts"
+          "section": "Table 1"
         },
         {
-          "quantity": "Expected spacetime volume per delivered state, Gross-code cultivation (Table 1)",
-          "value": "2.6 × 10^4",
-          "section": "Lifts"
+          "quantity": "Expected spacetime volume per delivered state (Clifford proxy)",
+          "value": "2.6 × 10^4 active qubits × gate steps",
+          "section": "Table 1"
+        },
+        {
+          "quantity": "Physical error rate used for cultivation",
+          "value": "10^-3",
+          "section": "Table 1"
         }
       ]
     },
     "keywords": [
       "magic state cultivation",
-      "quantum LDPC codes",
-      "lifts and quotients",
       "fault distance",
+      "quotient codes",
+      "lifted codes",
       "Gross code",
-      "high-rate processor codes"
+      "high-rate qLDPC",
+      "fold-transversal gate",
+      "Relay-BP decoding"
     ],
-    "builds_on": "Extends the surface-code cultivation protocols of Refs. [11, 12] to growth in place into high-rate processor codes, avoiding the separate magic-state factory and transfer step assumed in the architecture of Ref. [19]."
+    "builds_on": "The surface-code cultivation protocols of Refs. [11, 12], which can lose fault distance during growth; this work shows that growth along a lift keeps it, and applies the idea to high-rate processor codes rather than surface codes."
   },
   "references": [
     {

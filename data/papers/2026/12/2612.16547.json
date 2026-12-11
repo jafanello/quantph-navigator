@@ -28,10 +28,10 @@
   "fulltext_chars": 50485,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -52,14 +52,14 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors add layers of logical operators, which are strings of gates that wind around a periodic lattice, to a quantum annealing sweep. The sweep is trapped in a sector that local moves cannot leave, and these layers connect that sector to the optimum. Simulations show that the minimum gap then stays open as the system grows, with about 10^3 entangling gates per run, far fewer than QAOA needs.",
+    "summary": "The authors show that quantum annealing gets trapped when a conservation law splits feasible configurations into sectors that local moves cannot connect. They insert logical operators of the constraint, strings winding around the system, as a few gate layers in the sweep, which widens the minimum gap exponentially and raises the success probability. The approach is checked by numerical simulation on several optimisation problems and on simulated Rydberg-atom arrays.",
     "key_facts": {
-      "main_claim": "Inserting logical operators of a local constraint as gate layers into an annealing sweep enlarges the minimum gap exponentially in the loop length and raises the success probability.",
-      "method": "Numerical simulation with exact diagonalization, DMRG and tensor-network time evolution on frustrated Ising models, combinatorial problems and simulated Rydberg arrays, compared with annealing alone and QAOA.",
-      "platform_or_code": "Simulated Rydberg-atom arrays; triangular Ising model",
+      "main_claim": "Inserting logical operators of the constraint as gate layers into a quantum anneal enlarges the minimum gap by a factor exponential in the system's loop length, so that a few digital gates overcome the topological trap.",
+      "method": "Numerical exact diagonalisation, DMRG and state-vector or tensor-network time evolution of the annealing Hamiltonian with logical-string gate layers, compared against annealing alone, two-body catalysts and QAOA.",
+      "platform_or_code": "Simulated Rydberg-atom arrays on triangular lattices and combinatorial optimisation problems",
       "headline_numbers": [
         {
-          "quantity": "entangling gates per run for LOQA",
+          "quantity": "entangling gates per run for the logical-operator protocol",
           "value": "about 10^3",
           "section": "Abstract"
         },
@@ -69,27 +69,32 @@
           "section": "Abstract"
         },
         {
-          "quantity": "minimum-gap enhancement with band strings at loop length 12",
-          "value": "about 8 × 10^5 times larger",
-          "section": "Escape from the trap"
+          "quantity": "decay rate r of the minimum gap for annealing alone",
+          "value": "1.43",
+          "section": "Topological trap in quantum annealing"
         },
         {
-          "quantity": "success probability on a 24-atom Rydberg torus with LOQA",
+          "quantity": "success probability on a 24-atom torus with band-string layers",
           "value": "0.95",
           "section": "The trap in a Rydberg-atom array"
+        },
+        {
+          "quantity": "enlargement of the minimum gap with band strings at loop length 12",
+          "value": "about 8 x 10^5 times larger",
+          "section": "Escape from the trap"
         }
       ]
     },
     "keywords": [
-      "quantum annealing",
-      "topological trap",
       "logical operators",
-      "LOQA",
-      "frustrated Ising model",
-      "minimum gap",
-      "Rydberg arrays"
+      "topological trap",
+      "quantum annealing",
+      "triangular Ising antiferromagnet",
+      "Rydberg arrays",
+      "constraint graph",
+      "QAOA"
     ],
-    "builds_on": "Extends annealing schedules and catalysts that enlarge small gaps, such as non-stoquastic catalysts and the gap-adapted schedule; the logical strings are added as gate layers, which local remedies and two-body catalysts cannot provide."
+    "builds_on": "Extends the topological-trap analysis of the anneal and the remedies it considers (non-stoquastic and two-body catalysts, slowed schedules) by inserting logical strings of the constraint as gate layers, which connect the sectors in a single step."
   },
   "references": [
     {

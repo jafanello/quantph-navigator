@@ -26,18 +26,18 @@
   "fulltext_chars": 115275,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "experiment",
       "research_area": [
         "quantum-simulation",
-        "hardware-superconducting",
-        "open-systems"
+        "open-systems",
+        "hardware-superconducting"
       ],
       "application_area": [],
       "impact_field": []
@@ -47,55 +47,55 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors show that a three-mode non-reciprocal ring, with non-Hermitian coupling and loss programmed by mid-circuit resets of ancilla qubits, can be run on gate-based superconducting processors to braid eigenvalues around a third-order exceptional point. On the five-qubit IQM Spark and a 156-qubit IBM Heron chip, the measured three-cycle permutation appears for the target loop and the identity for a detuned control, while long circuits and short steps destroy the braid. The output is a discrete topological property read from shallow circuits, and the paper states it gives no computational advantage.",
+    "summary": "The authors use mid-circuit resets on superconducting processors to program non-reciprocal couplings and loss, so that a three-mode ring traces a non-Hermitian loop around a third-order exceptional point. They reconstruct the drift matrix from measured first moments and read out the cycle type of the eigenvalue braid, which is a three-cycle for the target loop and the identity for a detuned control. The braid survives on both devices at a suitable step size but is lost for short steps and long circuits.",
     "key_facts": {
-      "main_claim": "A reset-engineered non-reciprocal ring on superconducting processors reproduces the three-cycle monodromy of a third-order exceptional point, checked against a detuned control that returns the identity.",
-      "method": "Non-reciprocal couplings and loss are implemented by a collision-model circuit with mid-circuit ancilla resets; the spectrum is reconstructed from measured first moments and eigenvalues are tracked across feedback phases.",
-      "platform_or_code": "IQM Spark (Odra) five-qubit processor and IBM Heron processor ibm_aachen",
+      "main_claim": "The cycle class of the eigenvalue monodromy around a third-order exceptional point can be measured on gate-based superconducting processors using reset-engineered dissipation.",
+      "method": "A ring of three bosonic modes is encoded in qubits with a collision-model circuit and mid-circuit resets, the feedback phase is swept, and eigenvalues are tracked from the logarithm of the measured one-step map.",
+      "platform_or_code": "IQM Spark five-qubit processor Odra and IBM Heron 156-qubit processor ibm_aachen",
       "headline_numbers": [
         {
-          "quantity": "CZ gates per circuit on the five-qubit star",
+          "quantity": "CZ gates per circuit",
           "value": "32 CZ gates",
           "section": "Digital-dissipative circuit"
         },
         {
-          "quantity": "bootstrap frequency of the three-cycle for the target on Odra",
-          "value": "100%",
-          "section": "Three-cycle monodromy on IQM Spark"
+          "quantity": "qubits on the IQM processor",
+          "value": "five-qubit",
+          "section": "Abstract"
         },
         {
-          "quantity": "duration of the revised Odra circuit",
-          "value": "4.7 μs",
+          "quantity": "qubits on the IBM processor",
+          "value": "156-qubit",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "calibrated T2 of Odra",
+          "value": "4.4 µs",
           "section": "Compilation and step size"
         },
         {
-          "quantity": "CZ gates per circuit on the IBM heavy-hex patch",
-          "value": "31 CZ gates",
-          "section": "Multiplexed runs on IBM Heron"
+          "quantity": "duration of the reduced circuit on Odra",
+          "value": "4.7 µs",
+          "section": "Compilation and step size"
         },
         {
-          "quantity": "copies of the circuit in run 1 on IBM Heron",
-          "value": "14 copies",
-          "section": "Multiplexed runs on IBM Heron"
-        },
-        {
-          "quantity": "size of the IBM Heron processor",
-          "value": "156-qubit",
-          "section": "Abstract"
+          "quantity": "step size used for main runs",
+          "value": "dt=0.5",
+          "section": "Readout and noise-model predictions"
         }
       ]
     },
     "keywords": [
       "exceptional point",
       "eigenvalue braiding",
-      "monodromy",
+      "non-Hermitian",
       "mid-circuit reset",
-      "non-reciprocal coupling",
+      "monodromy",
+      "dynamical decoupling",
       "IQM Spark",
-      "ibm_aachen",
-      "point-gap topology"
+      "ibm_aachen"
     ],
-    "builds_on": "Extends the measured EP3 eigenvalue braiding of a single transmon with its resonator (Ref. [14]) and the post-selected block-encoding braid on ibm_marrakesh (Ref. [31]); here non-reciprocity and loss come from mid-circuit resets, and spectra are reconstructed from first moments rather than a fitted Hamiltonian."
+    "builds_on": "Extends the transmon eigenvalue-braiding experiment near an EP3 of Ref. [14] by programming non-reciprocity and loss through mid-circuit resets rather than using reciprocal couplings and natural resonator decay."
   },
   "references": [
     {

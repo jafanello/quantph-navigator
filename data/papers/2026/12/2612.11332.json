@@ -22,10 +22,10 @@
   "fulltext_chars": 40858,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -42,48 +42,48 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The paper prepares an n-qubit state consisting of a few prescribed amplitudes followed by a uniform tail, by applying Grover-type iterations in nested subspaces, with one phase-tuned iteration per step to hit each amplitude exactly. It gives an ancilla-free circuit for the required reflection with O(n^2) elementary gates per iteration and bounds the iteration count. Gate-level simulations up to ten qubits reproduce the target states, and the author does not claim an advantage over the best generic constructions.",
+    "summary": "The paper gives a deterministic, ancilla-free way to prepare an n-qubit state made of a few prescribed amplitudes followed by a uniform tail. It builds the state one basis index at a time with Grover-style iterations restricted to the subspace of unprocessed basis states, and each step is tuned to hit its target amplitude exactly. The total iteration count is bounded, and gate-level simulations up to ten qubits reproduce the targets to high precision, but the author does not claim an asymptotic advantage over generic constructions.",
     "key_facts": {
-      "main_claim": "A sequential Grover-type method prepares states with a few prescribed amplitudes and a uniform tail exactly, using at most K + (pi/4) N sqrt(ln(1/w)) iterations.",
-      "method": "Nested-subspace Grover iterations with an ancilla-free reflection circuit about the uniform suffix state, one phase-matched final iteration per step, verified by an exact gate-level state-vector simulation.",
-      "platform_or_code": "NumPy gate-level state-vector simulator; Qiskit circuit builder in the ancillary files",
+      "main_claim": "A sequential Grover-type method prepares states of the form a few prescribed amplitudes followed by a uniform tail, with an exact final amplitude at each step and no ancilla.",
+      "method": "Each index is amplified by standard Grover iterations in a nested subspace, with one phase-tuned final iteration per step, using an explicit circuit for the reflection about the uniform suffix state.",
+      "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "qubits in gate-level simulations",
-          "value": "up to n = 10",
+          "quantity": "gate count per iteration of the reflection about the suffix state",
+          "value": "O(n^2) elementary gates",
           "section": "Abstract"
         },
         {
-          "quantity": "reproduction error of prescribed states",
-          "value": "below 3e-12",
+          "quantity": "largest register in the gate-level simulations",
+          "value": "n = 10 qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "total iterations for the n = 10 example with eight prescribed amplitudes",
+          "quantity": "error of the reproduced states in the simulations",
+          "value": "below 3×10^-12",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "total number of iterations in the n = 10 example with eight prescribed amplitudes",
           "value": "35",
-          "section": "4 Numerical simulation"
+          "section": "Numerical simulation"
         },
         {
-          "quantity": "final state error for the n = 10 example",
-          "value": "4.5e-14",
-          "section": "4 Numerical simulation"
-        },
-        {
-          "quantity": "iterations for a random complex full state at n = 10",
-          "value": "1023",
-          "section": "4 Numerical simulation"
+          "quantity": "final error in the n = 10 example",
+          "value": "4.5×10^-14",
+          "section": "Numerical simulation"
         }
       ]
     },
     "keywords": [
-      "Grover iterations",
       "state preparation",
+      "Grover iteration",
+      "amplitude amplification",
       "nested Hilbert subspaces",
-      "phase-matched amplitude amplification",
-      "uniform suffix reflection",
-      "ancilla-free circuit"
+      "ancilla-free circuit",
+      "exact amplitude tuning"
     ],
-    "builds_on": "Extends the amplitude amplification of Grover and of Soklakov and Schack to a sequential, index-by-index construction; unlike their approximate and probabilistic routes, each step here lands exactly on its target amplitude."
+    "builds_on": "Extends Grover-based state preparation of Soklakov and Schack, which needs auxiliary qubits and a probabilistic stage; the present method is deterministic and ancilla-free, with each step amplified only to its prescribed amplitude."
   },
   "references": [
     {

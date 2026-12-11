@@ -26,10 +26,10 @@
   "fulltext_chars": 35735,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -44,56 +44,56 @@
     "confidence": {
       "regime": "low",
       "layer": "high",
-      "nature": "high"
+      "nature": "medium"
     },
-    "summary": "The authors train two reinforcement-learning agents that rewrite ZX-diagrams: one learns to extract a circuit from a diagram, and the other learns which rewrites to apply, with the extractor's output used as the training reward. Training combines supervised pretraining on PyZX reduction traces with PPO fine-tuning. On random Clifford and Clifford+T circuits, the learned optimizer reduces two-qubit and total gate counts more than PyZX on average, at the cost of fewer T-gate reductions.",
+    "summary": "The authors train two reinforcement-learning agents: an extractor that turns a ZX-diagram back into a circuit, and an optimizer that rewrites the diagram and is trained against the extractor's output. On random Clifford and Clifford+T circuits, the learned optimizer removes more two-qubit and total gates than the PyZX library. On non-Clifford circuits it removes fewer T gates than PyZX, as a trade-off.",
     "key_facts": {
-      "main_claim": "A learned optimizer trained jointly with a learned circuit extractor reduces two-qubit and total gate counts more than the PyZX reference on average, while giving up some T-gate reduction on Clifford+T circuits.",
-      "method": "Two reinforcement-learning agents act on ZX-diagrams, trained with PPO after supervised pretraining on PyZX trajectories, and combined with a multi-objective reward.",
-      "platform_or_code": "PyZX ZX-calculus framework (random circuit banks, no specific hardware)",
+      "main_claim": "A learned ZX-diagram optimizer, trained end to end with a learned extractor, reduces two-qubit and total gate counts more than PyZX on the tested Clifford circuits.",
+      "method": "Reinforcement learning (PPO) with a graph-based policy network, with supervised pretraining from PyZX trajectories and a tunable reward that weights T, two-qubit and total gate reductions.",
+      "platform_or_code": "ZX-calculus; PyZX library as the classical baseline",
       "headline_numbers": [
         {
-          "quantity": "mean two-qubit gate reduction, Clifford circuits (ours / PyZX)",
-          "value": "6.90 / 5.31",
-          "section": "III.2.1"
+          "quantity": "mean two-qubit gate reduction, learned method, Clifford circuits",
+          "value": "6.90",
+          "section": "III.2.1 Clifford circuits"
         },
         {
-          "quantity": "mean total gate reduction, Clifford circuits (ours / PyZX)",
-          "value": "8.76 / 6.81",
-          "section": "III.2.1"
+          "quantity": "mean total gate reduction, learned method, Clifford circuits",
+          "value": "8.76",
+          "section": "III.2.1 Clifford circuits"
         },
         {
-          "quantity": "extraction completion rate of the trained extractor",
+          "quantity": "mean two-qubit gate reduction, PyZX, Clifford circuits",
+          "value": "5.31",
+          "section": "III.2.1 Clifford circuits"
+        },
+        {
+          "quantity": "mean total gate reduction, PyZX, Clifford circuits",
+          "value": "6.81",
+          "section": "III.2.1 Clifford circuits"
+        },
+        {
+          "quantity": "extraction completion rate of the learned extractor",
           "value": "above 95%",
-          "section": "III.1"
+          "section": "III.1 Extraction"
         },
         {
-          "quantity": "two-qubit reduction improvement over PyZX under Obj. 3",
+          "quantity": "two-qubit gate reduction gain over PyZX under Obj. 3",
           "value": "59.99",
-          "section": "III.2.2"
-        },
-        {
-          "quantity": "total-gate reduction improvement over PyZX under Obj. 3",
-          "value": "30.57",
-          "section": "III.2.2"
-        },
-        {
-          "quantity": "T reductions sacrificed relative to PyZX under Obj. 3",
-          "value": "4.68",
-          "section": "III.2.2"
+          "section": "III.2.2 Non-Clifford circuits"
         }
       ]
     },
     "keywords": [
       "ZX-calculus",
       "circuit extraction",
-      "reinforcement learning",
+      "circuit optimization",
       "PPO",
       "graph neural network",
       "T-count",
       "PyZX"
     ],
-    "builds_on": "The PyZX full_reduce optimizer and extract_circuit routine, and earlier ZX-calculus learning approaches that either post-process diagrams or restrict rewrite rules to keep them extractable; here the extractor is learned and trained jointly with the optimizer."
+    "builds_on": "Builds on the PyZX full_reduce optimization and circuit extraction routines, which supply the expert trajectories and the baseline, and on earlier ZX-plus-machine-learning work (Refs. [25] and [28]); here the extractor is trained with the optimizer rather than limiting rewrites to keep the diagram extractable."
   },
   "references": [
     {

@@ -30,17 +30,18 @@
   "fulltext_chars": 213145,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
       "nature": "theory",
       "research_area": [
         "quantum-machine-learning",
-        "information-theory"
+        "information-theory",
+        "open-systems"
       ],
       "application_area": [],
       "impact_field": []
@@ -50,49 +51,39 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The paper proposes two training-free quantities, target-state alignment and the quadratic Holevo quantity, that bound how well a noisy quantum temporal processor with a linear readout can learn a target function or a family of targets. Both can be estimated on hardware with destructive SWAP tests and need little classical post-processing. Numerical checks on a five-qubit Heisenberg-model processor under amplitude damping, depolarising noise and finite shots agree with the derived bounds.",
+    "summary": "The authors define two training-free quantities that bound how well a noisy quantum temporal processor can learn a time-series target with a linear readout. Target-state alignment gives necessary and sufficient conditions for accurate, noise-robust estimation of one target, while the quadratic Holevo quantity bounds the number of orthogonal targets the processor can estimate jointly. Both can be measured with destructive SWAP tests, and simulations of a five-qubit Heisenberg model under noise check the bounds.",
     "key_facts": {
-      "main_claim": "Target-state alignment and the quadratic Holevo quantity, both measurable with destructive SWAP tests without training, bound the learning capacity of noisy quantum temporal processors.",
-      "method": "Analytical bounds relating the alignment and the Holevo quantity to the regression error, checked by density-matrix simulation of a five-qubit Heisenberg-model processor under circuit and shot noise.",
-      "platform_or_code": null,
+      "main_claim": "Target-state alignment and the quadratic Holevo quantity bound the learning capacity of noisy quantum temporal processors without model training.",
+      "method": "Analytical bounds on the bounded-norm linear regression error, checked by direct density-matrix simulation of a five-qubit Heisenberg reservoir under amplitude damping, depolarising noise and finite-shot readout.",
+      "platform_or_code": "Five-qubit Heisenberg model reservoir (simulated)",
       "headline_numbers": [
         {
-          "quantity": "Simulated Hamiltonian settings",
-          "value": "144 Hamiltonian settings",
-          "section": "II.0.3 Learning Capacity and linear regression norm"
-        },
-        {
-          "quantity": "Qubits in the simulated processor",
+          "quantity": "system size of the simulated processor",
           "value": "five qubits",
           "section": "II.0.3 Learning Capacity and linear regression norm"
         },
         {
-          "quantity": "Readout subsystem size",
-          "value": "three qubits",
+          "quantity": "Hamiltonian settings simulated",
+          "value": "144",
           "section": "II.0.3 Learning Capacity and linear regression norm"
         },
         {
-          "quantity": "Shots per observable in finite-shot readout",
+          "quantity": "shots per observable in finite-shot readout",
           "value": "16 shots",
-          "section": "II.0.3 Learning Capacity and linear regression norm"
-        },
-        {
-          "quantity": "Amplitude damping and depolarising probability",
-          "value": "0.1",
-          "section": "II.0.3 Learning Capacity and linear regression norm"
+          "section": "II Framework"
         }
       ]
     },
     "keywords": [
-      "quantum temporal processors",
+      "quantum temporal processor",
       "target-state alignment",
       "quadratic Holevo quantity",
-      "destructive SWAP test",
-      "linear regression readout",
       "learning capacity",
-      "quantum reservoir computing"
+      "SWAP test",
+      "reservoir computing",
+      "linear regression readout"
     ],
-    "builds_on": "Extends the quadratic Holevo quantity of ref. [12] to time-series learning; unlike the memory capacity, information processing capacity and resolvable expressive capacity measures, it needs neither classical post-processing nor model training."
+    "builds_on": "Extends the memory capacity, information processing capacity and resolvable expressive capacity measures, and the Holevo quantity of Ref. [12], to a training-free criterion based on target-state alignment that needs no classical post-processing."
   },
   "references": [
     {

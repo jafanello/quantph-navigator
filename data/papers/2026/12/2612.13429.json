@@ -25,13 +25,13 @@
   "fulltext_chars": 107730,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
-      "regime": "nisq",
-      "layer": "software",
+      "regime": "not-applicable",
+      "layer": "neither",
       "nature": "theory",
       "research_area": [
         "quantum-simulation",
@@ -41,20 +41,30 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "low",
+      "regime": "medium",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors analyse two-particle discrete-time quantum walks with on-site and nearest-neighbour interactions for bosons and fermions. Splitting the Floquet step into exchange and relative-parity sectors gives exact selection rules for which interaction channels each statistics can sense. Confinement is then separated into a bound-pair mechanism and a flat-band caging mechanism, and the rules are checked by direct propagation.",
+    "summary": "The authors split the Floquet step of a two-particle discrete-time quantum walk into exchange and relative-parity sectors, which fixes which interaction channels bosons and fermions can sense. The same decomposition separates two kinds of pair confinement, binding and caging, and the authors propose two null tests that distinguish them. The selection rules are checked by direct propagation of the walk.",
     "key_facts": {
-      "main_claim": "Exchange symmetry and relative-coordinate parity act as internal and spatial filters that fix which interaction channels identical particles can sense in two-particle quantum walks.",
-      "method": "The Floquet step is decomposed into exchange and relative-parity sectors, the selection rules are verified by direct propagation, and confinement is analysed through the Bloch spectra of the relative motion.",
+      "main_claim": "Exchange symmetry and relative-coordinate parity act as internal and spatial filters that determine which interaction channels act on identical particles in a two-particle walk.",
+      "method": "Analytic decomposition of the Floquet step into exchange and parity sectors, checked by numerical propagation and Bloch-spectrum analysis.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "agreement of the secular-equation bound-pair prediction with direct propagation",
-          "value": "10^{-3}",
+          "quantity": "agreement of the rank-two secular equation with direct propagation",
+          "value": "10^-3",
           "section": "Abstract"
+        },
+        {
+          "quantity": "bosonic response to the same-spin collision phase at theta = pi/6 and 5pi/12",
+          "value": "0.086 and 0.196",
+          "section": "III.3"
+        },
+        {
+          "quantity": "one-body entropy growth at theta_- = pi (Slater entropy coefficient)",
+          "value": "0.573 log2 t",
+          "section": "V.3"
         }
       ]
     },
@@ -62,11 +72,12 @@
       "discrete-time quantum walk",
       "two-particle interacting walk",
       "exchange symmetry",
-      "parity selection rule",
+      "selection rules",
       "bound pairs",
-      "flat-band caging"
+      "flat-band caging",
+      "Floquet spectrum"
     ],
-    "builds_on": "The interacting two-particle walk and same-spin collision phase of Ref. [57], extended from distinguishable walkers to identical bosons and fermions with exchange-symmetry restrictions."
+    "builds_on": "The local-interaction analysis of Ref. [57], which this work extends to the full U(4) collision and shows that its same-spin phase acts only on bosons."
   },
   "references": [
     {

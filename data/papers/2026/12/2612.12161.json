@@ -24,10 +24,10 @@
   "fulltext_chars": 68294,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "both",
@@ -44,24 +44,24 @@
       "layer": "medium",
       "nature": "medium"
     },
-    "summary": "The authors study a fault-tolerant quantum computer whose fast compute subsystem and dense memory subsystem run on different hardware, so each memory access is roughly a thousand times slower than a compute cycle. They propose a memory access scheduler that orders loads and stores to increase the computation done per access and the number of accesses issued concurrently. In simulation, the scheduler cuts the slowdown relative to an idealised machine from 13.4 times to 1.8 times.",
+    "summary": "The authors study fault-tolerant quantum computers whose compute subsystem uses superconducting hardware and whose memory uses neutral atoms with QLDPC codes. In such a disaggregated design, memory access latency makes the machine far slower than an idealised one. They propose the HINT memory access scheduler, which orders memory accesses to raise compute intensity and parallelism, and it recovers most of that performance gap in cycle-level simulation.",
     "key_facts": {
-      "main_claim": "A disaggregated fault-tolerant architecture is 13.4 times slower than an idealised machine under a greedy scheduler, and the HINT scheduler reduces this to 1.8 times.",
-      "method": "A compiler scheduler builds a compute set tree over pending instructions, coalesces disjoint nodes to raise memory-level parallelism, and picks the decision with the best combined compute-intensity and parallelism score, evaluated with a cycle-level simulator.",
-      "platform_or_code": "Disaggregated FTQC with a superconducting compute subsystem using surface codes and a neutral-atom memory subsystem using bivariate bicycle QLDPC codes",
+      "main_claim": "A disaggregated fault-tolerant quantum computer is 13.4x slower than an idealised one under the earliest-instruction-first scheduler, and the HINT scheduler reduces this slowdown to 1.8x.",
+      "method": "A cycle-level simulation, driven by binaries from the Quicksilver compiler, of a compute subsystem of surface codes and a memory subsystem of bivariate bicycle codes, comparing the HINT scheduler with the baseline and a lookahead variant.",
+      "platform_or_code": "Disaggregated FTQC: superconducting compute subsystem with surface codes and neutral-atom memory with bivariate bicycle QLDPC codes",
       "headline_numbers": [
         {
-          "quantity": "slowdown of disaggregated FTQC with the greedy EIF scheduler relative to ideal",
+          "quantity": "slowdown of disaggregated FTQC under earliest-instruction-first scheduling",
           "value": "13.4x",
           "section": "Abstract"
         },
         {
-          "quantity": "slowdown of disaggregated FTQC with the HINT scheduler relative to ideal",
+          "quantity": "slowdown of disaggregated FTQC with HINT scheduler",
           "value": "1.8x",
           "section": "Abstract"
         },
         {
-          "quantity": "share of the performance gap closed by HINT",
+          "quantity": "share of performance gap bridged by HINT",
           "value": "93.7%",
           "section": "Abstract"
         },
@@ -71,27 +71,26 @@
           "section": "Abstract"
         },
         {
-          "quantity": "compute intensity improvement of HINT over EIF",
-          "value": "7.4x",
-          "section": "I Introduction"
+          "quantity": "compute intensity of HINT, mean over benchmarks",
+          "value": "948.1",
+          "section": "VI-A"
         },
         {
-          "quantity": "memory-level parallelism improvement of HINT over EIF",
-          "value": "2.2x",
-          "section": "I Introduction"
+          "quantity": "memory-level parallelism of HINT, mean over benchmarks",
+          "value": "8.0",
+          "section": "VI-A"
         }
       ]
     },
     "keywords": [
+      "disaggregated fault-tolerant quantum computer",
       "memory access scheduling",
-      "disaggregated FTQC",
       "compute intensity",
       "memory-level parallelism",
-      "compute set tree",
-      "bivariate bicycle codes",
-      "EIF"
+      "QLDPC memory",
+      "bivariate bicycle codes"
     ],
-    "builds_on": "Extends the Earliest Instruction First greedy memory scheduler of qSIEVE, HetEC and LSQCA, which uses no lookahead and was studied for monolithic machines, by adding a lookahead scheduler that targets high-latency memory."
+    "builds_on": "Extends the Earliest Instruction First memory scheduler used in qSIEVE and HetEC, which were studied for monolithic FTQCs, by optimising compute intensity and memory-level parallelism for disaggregated hardware with high memory latency."
   },
   "references": [
     {

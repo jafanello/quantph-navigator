@@ -27,10 +27,10 @@
   "fulltext_chars": 125209,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -44,42 +44,42 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
-      "layer": "medium",
+      "regime": "low",
+      "layer": "low",
       "nature": "high"
     },
-    "summary": "The authors build a quantum memory in which the always-on long-range Ising coupling of a spin array protects stored information against coherent dynamics. The coupling's sector gaps and boundary confinement limit leakage, and a mirror active-pair error-detecting code, whose checks are conserved by the dynamics, flags residual local errors. For a 20-spin chain under local noise, the reported undetected logical error is more than 50 times lower than for an unencoded edge qubit, at the cost of about 5% discarded rounds.",
+    "summary": "The authors build a quantum memory that uses the always-on long-range Ising coupling between spins to suppress leakage out of the encoding and to hold excitations near the chain edges. They pair this with an error-detecting code whose checks are conserved by the same interaction, and they show that the placement of the code within the chain changes the leakage. For a 20-spin chain under local noise, the undetected logical error falls by more than 50 times relative to an unencoded edge qubit, at the cost of discarding about 5% of storage rounds.",
     "key_facts": {
-      "main_claim": "A Hamiltonian-aware memory built on an always-on long-range Ising interaction, with a mirror active-pair error-detecting code, reduces undetected logical error by more than 50-fold relative to an unencoded edge qubit.",
-      "method": "Analytic bounds on sector and spatial leakage, exact diagonalization and a storage-round error analysis under Markovian local Pauli and dephasing noise.",
-      "platform_or_code": "Always-on long-range Ising spin arrays; mirror active-pair [[N,1,2]] error-detecting code",
+      "main_claim": "An always-on long-range Ising interaction can help protect a heralded quantum memory when the code is designed around it, cutting undetected logical error by more than 50 times relative to an unencoded edge qubit for a 20-spin chain.",
+      "method": "Analytical results on the gaps and confinement produced by the Ising interaction, combined with a mirror active-pair code whose checks are conserved by the dynamics and are measured after storage.",
+      "platform_or_code": "Spin arrays with an always-on long-range Ising coupling; mirror active-pair error-detecting code",
       "headline_numbers": [
         {
-          "quantity": "Reduction in undetected logical error relative to an unencoded edge qubit",
+          "quantity": "spins in the storage chain",
+          "value": "20 spins",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in undetected logical error relative to an unencoded edge qubit",
           "value": "more than 50-fold",
           "section": "Abstract"
         },
         {
-          "quantity": "Fraction of storage rounds discarded",
+          "quantity": "storage rounds discarded",
           "value": "about 5%",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "Chain size for the reported reduction",
-          "value": "20 spins",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
       "confinement-stabilized memory",
-      "long-range Ising interaction",
+      "always-on Ising interaction",
       "mirror active-pair code",
       "heralded quantum memory",
       "spatial confinement",
-      "Hamiltonian-aware code design"
+      "Hamiltonian-aware encoding"
     ],
-    "builds_on": "Extends decoherence-free subspaces and Hamiltonian error suppression by using an always-on long-range Ising coupling as the protection mechanism, with the code checks taken from the Hamiltonian's conserved quantities instead of an idle-Hamiltonian design."
+    "builds_on": "Code design for an idle Hamiltonian and Hamiltonian-based error suppression; this work reverses that order by adapting the code and its placement to the native always-on long-range interaction."
   },
   "references": [
     {

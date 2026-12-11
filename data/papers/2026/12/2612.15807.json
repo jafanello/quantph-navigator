@@ -37,79 +37,66 @@
   "fulltext_chars": 91300,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "experiment",
       "research_area": [
         "quantum-machine-learning",
-        "hardware-superconducting",
-        "many-body-physics"
+        "hardware-superconducting"
       ],
       "application_area": [
         "machine-learning"
       ],
-      "impact_field": [
-        "computing-ai"
-      ]
+      "impact_field": []
     },
     "confidence": {
       "regime": "high",
-      "layer": "high",
+      "layer": "medium",
       "nature": "medium"
     },
-    "summary": "The authors use samples from a quantum annealer, programmed with a spin-glass problem on a 4096-qubit subgraph, as the latent prior of an image autoencoder. Because annealed quantum samples have no closed-form probability, the prior is matched by maximum mean discrepancy in two representations, with a learned Hamiltonian-informed map and an image-space discriminator. The generated images reach lower FID than a Bernoulli prior and are competitive with other one-step generative models.",
+    "summary": "The authors use measured samples from a 4096-qubit superconducting quantum annealer, run over a range of very short anneal times, as the latent prior of an image autoencoder. The annealer's samples are matched to the encoder distribution with a maximum mean discrepancy loss and passed through a Hamiltonian-informed transformation before decoding, and the images are generated in a single decoder pass. The model reaches lower FID than a uniform Bernoulli prior and is competitive with one-step generative models, and a correlation-capacity measure tracks how FID depends on annealing time.",
     "key_facts": {
-      "main_claim": "Samples from fast-annealed quantum spin-glass distributions can serve as a generative prior, giving lower FID than a Bernoulli-prior baseline and competitive results against state-of-the-art models on several image datasets.",
-      "method": "Annealing samples from a 4096-qubit subgraph are used as the prior of a binary autoencoder, trained with MMD prior matching, Hamiltonian-informed bridges and a projected discriminator.",
-      "platform_or_code": "Advantage2 superconducting quantum annealer, 4096-qubit subgraph",
+      "main_claim": "Samples from a fast-annealed spin-glass distribution on a 4096-qubit annealer give a generative prior that yields lower FID than a Bernoulli prior and competitive FID with one-step generative models.",
+      "method": "Spin-glass samples drawn from the annealer are matched to encoder latents by maximum mean discrepancy in spin and Hamiltonian-bridged spaces, then decoded and trained with an image-space projected discriminator.",
+      "platform_or_code": "Advantage2 superconducting quantum annealer, 4096-qubit working subgraph",
       "headline_numbers": [
         {
-          "quantity": "qubits in the programmed subgraph",
-          "value": "4096",
+          "quantity": "qubits in the programmed prior subgraph",
+          "value": "4096 qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "couplers in the programmed subgraph",
-          "value": "35,501",
-          "section": "I Introduction"
+          "quantity": "couplers in the programmed prior subgraph",
+          "value": "35,501 couplers",
+          "section": "Appendix S3"
         },
         {
-          "quantity": "anneal times used for the priors",
+          "quantity": "anneal time range of the prior",
           "value": "5 ns to 200 µs",
-          "section": "I Introduction"
+          "section": "I"
         },
         {
-          "quantity": "best FID, Bedrooms 64x64, one-step model",
-          "value": "3.25",
-          "section": "IV Results"
-        },
-        {
-          "quantity": "best FID, CelebA 64x64, one-step model",
+          "quantity": "best FID on CelebA at 64x64",
           "value": "2.49",
-          "section": "IV Results"
-        },
-        {
-          "quantity": "best FID, FFHQ 256x256, one-step model",
-          "value": "6.77",
-          "section": "IV Results"
+          "section": "IV (Table 1)"
         }
       ]
     },
     "keywords": [
       "quantum annealing prior",
+      "Born machine",
       "Hamiltonian-informed bridge",
       "maximum mean discrepancy",
-      "projected discriminator",
       "correlation capacity",
-      "Kibble-Zurek dynamics",
-      "Fréchet Inception Distance"
+      "projected discriminator",
+      "FID"
     ],
-    "builds_on": "Earlier quantum priors for generative models, which were small or treated annealers as Boltzmann samplers; this work uses fast-annealed, non-Boltzmann distributions at 4096 qubits and extends the binary autoencoder of reference [58]."
+    "builds_on": "Extends the Kibble-Zurek spin-glass sampling of Refs. [29, 30] to generative modelling; unlike the annealer-as-Boltzmann-sampler approaches of Refs. [27, 57, 2, 41, 20], the prior is non-Boltzmann and is matched by MMD rather than evaluated."
   },
   "references": [
     {

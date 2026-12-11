@@ -23,10 +23,10 @@
   "fulltext_chars": 52071,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -36,37 +36,39 @@
         "information-theory"
       ],
       "application_area": [],
-      "impact_field": []
+      "impact_field": [
+        "cybersecurity"
+      ]
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
+      "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors ask how much noise a BB84-type key distribution protocol can tolerate when the parties use only classical two-way post-processing, a question open for over two decades. They prove that repetition-code advantage distillation is optimal among all classical protocols for Pauli-channel qubit sources and for depolarized qudit sources, using a semidefinite-program converse with auxiliary variables. The exact thresholds this gives show regions where entanglement can be distilled but no classical protocol yields a key.",
+    "summary": "The authors prove that no classical two-way post-processing can turn BB84 measurement data into secret key once the bit-error rate exceeds 20%, even though the underlying state stays entangled up to 25%. The converse is exact for every Pauli-channel qubit source and for depolarized qudit sources in every dimension, and in those settings repetition-code advantage distillation is shown to be optimal among classical protocols. The work also identifies regions of bound secrecy, where entanglement is distillable but key is not distillable by classical means.",
     "key_facts": {
-      "main_claim": "For Pauli-channel qubit sources and depolarized qudit sources, classical post-processing cannot yield secret key beyond the advantage-distillation threshold, so the noise tolerance of BB84 under classical post-processing is exactly known.",
-      "method": "A converse based on an auxiliary variable that makes the two parties' symbols conditionally independent, with Eve's operators certifying zero key, solved as a semidefinite program and verified by an explicit construction.",
+      "main_claim": "For Pauli-channel qubit sources and depolarized qudit sources, no classical protocol gives key beyond the advantage-distillation threshold, so BB84's noise tolerance under classical post-processing is exactly 20%.",
+      "method": "Semidefinite-program-based converse built on an auxiliary-variable lemma, with a re-weighted auxiliary variable and subset-valued auxiliary variables for qudits.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "Bit-error rate up to which BB84 gives secret key with two-way classical post-processing",
+          "quantity": "BB84 bit-error rate up to which two-way classical post-processing gives key",
           "value": "20%",
           "section": "Abstract"
         },
         {
-          "quantity": "Bit-error rate up to which the underlying state stays entangled",
+          "quantity": "bit-error rate up to which the underlying BB84 state stays entangled",
           "value": "25%",
           "section": "Abstract"
         },
         {
-          "quantity": "Symmetric-noise classical key threshold for BB84",
-          "value": "1/5",
-          "section": "BB84 and the six-state protocol"
+          "quantity": "exact classical threshold for the depolarized qudit source, d=2",
+          "value": "27.6%",
+          "section": "Depolarized qudits"
         },
         {
-          "quantity": "Advantage-distillation thresholds for depolarized qudits in d = 2, 3 and 4",
-          "value": "27.6%, 43.3% and 53.4%",
+          "quantity": "exact classical threshold for the depolarized qudit source, d=3",
+          "value": "43.3%",
           "section": "Depolarized qudits"
         }
       ]
@@ -74,13 +76,13 @@
     "keywords": [
       "bound secrecy",
       "advantage distillation",
-      "BB84",
-      "six-state protocol",
-      "auxiliary variables",
+      "two-way classical post-processing",
+      "repetition code",
       "semidefinite program",
+      "BB84",
       "depolarized qudit"
     ],
-    "builds_on": "Extends the converse of Sun, Bhatti and Elkouss for the six-state protocol, which uses auxiliary variables tied to the depolarized qubit source, by re-weighting the auxiliary variable and allowing subset-valued auxiliary variables so the method covers BB84 and qudits."
+    "builds_on": "Extends the Sun, Bhatti and Elkouss converse for the six-state protocol; the re-weighted auxiliary variable and subset-valued auxiliary variables extend it to BB84 and to qudit sources."
   },
   "references": [
     {

@@ -24,13 +24,13 @@
   "fulltext_chars": 132249,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
-      "regime": "both",
-      "layer": "software",
+      "regime": "fault-tolerant",
+      "layer": "both",
       "nature": "experiment",
       "research_area": [
         "compilation-architecture",
@@ -40,53 +40,57 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "low",
+      "regime": "medium",
       "layer": "medium",
       "nature": "low"
     },
-    "summary": "The authors give an exact circuit for an N-qubit multi-controlled X gate that uses only neighbouring qubits on a line and no helper qubits, with at most 66(N-1) CNOTs and fewer T gates than the best existing schemes. The circuit is built from a phase-adjusted increment, and the correctness and resource bounds are formalised in Lean 4. The authors also run the conditional and Grover-type programs on four IBM processors, where fidelities exceed those of the baseline scheme.",
+    "summary": "The authors build an exact circuit for an N-qubit quantum conditional, a multi-controlled X gate, that uses only nearest-neighbour CNOTs on a line and needs no helper qubit. The construction is based on an increment whose phases cancel, and after compilation onto line, heavy-hex and grid layouts it needs fewer CNOTs and T gates than the best existing schemes. Correctness is formalised in Lean 4, and on four IBM processors the scheme reaches higher fidelity than prior schemes in small Grover, qubitization and table-lookup runs.",
     "key_facts": {
-      "main_claim": "An exact N-qubit conditional can be compiled onto a line of qubits with no helper qubits and at most 66(N-1) adjacent CNOTs, which is fewer than the best existing schemes for this layout.",
-      "method": "An increment circuit that may add phases is wrapped between phase operations, so that the phase errors cancel and the product equals the conditional.",
-      "platform_or_code": "IBM quantum processors with line, heavy-hex and square-grid connectivity",
+      "main_claim": "An exact N-qubit conditional can be built from at most 66(N-1) CNOTs, all between adjacent qubits on a line, with no helper qubit and fewer T gates than the state of the art.",
+      "method": "An increment up to phases, with phase cancellation, is realised by adjacent CNOTs and proved correct, then counted and compared with four existing schemes after compilation and run on IBM hardware.",
+      "platform_or_code": "IBM superconducting processors, with line, heavy-hex and square-grid layouts",
       "headline_numbers": [
         {
-          "quantity": "CNOT count of the exact N-qubit conditional",
+          "quantity": "CNOT count of the exact N-qubit conditional on a line, without helper qubits",
           "value": "at most 66(N-1) CNOTs",
           "section": "Abstract"
         },
         {
-          "quantity": "T gate count of the exact N-qubit conditional",
+          "quantity": "T-gate count of the exact N-qubit conditional",
           "value": "at most 36(N-1) T gates",
           "section": "Abstract"
         },
         {
-          "quantity": "CNOT reduction against the best of four existing schemes, geometric mean on a line",
-          "value": "2.6x",
+          "quantity": "CNOT count with one clean helper qubit, for n controls",
+          "value": "10n-12 CNOTs",
           "section": "Abstract"
         },
         {
-          "quantity": "CNOT count with one clean helper qubit",
-          "value": "10n-12 CNOTs for n controls",
+          "quantity": "geometric-mean CNOT reduction against the best quadratic scheme placed on a line by hand, 8 to 33 qubits",
+          "value": "1.8× fewer CNOTs",
           "section": "Abstract"
         },
         {
-          "quantity": "Grover's search fidelity on five qubits against the baseline",
+          "quantity": "geometric-mean CNOT reduction against the best of four existing schemes, on a line",
+          "value": "2.6×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "fidelity on IBM hardware for Grover's search on five qubits, this scheme against Huang and Palsberg",
           "value": "0.45 against 0.09",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "quantum conditional",
+      "quantum conditionals",
       "multi-controlled X gate",
-      "linear nearest-neighbour layout",
-      "CNOT count",
-      "T count",
-      "Grover search",
-      "Lean 4 formalisation"
+      "linear nearest-neighbor layout",
+      "Toffoli gate",
+      "increment circuit",
+      "Lean 4 formalization"
     ],
-    "builds_on": "Extends the helper-free constructions of Huang and Palsberg and the quadratic line schemes of Saeedi and Pedram; the new circuit uses an increment that may add phases so that every CNOT joins adjacent qubits."
+    "builds_on": "The helper-free scheme of Huang and Palsberg, which assumes unrestricted connectivity; this work gives a line-only circuit with fewer CNOTs and T gates."
   },
   "references": [
     {

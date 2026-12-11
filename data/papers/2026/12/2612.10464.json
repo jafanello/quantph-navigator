@@ -25,10 +25,10 @@
   "fulltext_chars": 40963,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -45,53 +45,53 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors present P241, a quasi-cyclic pair-partition quantum LDPC code that encodes 970 logical qubits in 2892 data qubits with weight-12 checks. They bound its distance between 32 and 96 and compare it, as a memory holding 970 logical qubits, with bivariate bicycle and surface codes. Under data noise it needs fewer data qubits and has a lower task failure probability than those codes, and with circuit-level noise and a relay-BP decoder it shows no observed failures.",
+    "summary": "The authors construct P241, a quasi-cyclic pair-partition qLDPC code that encodes 970 logical qubits in one block of 2892 data qubits, and prove a distance between 32 and 96. They compare it with surface and bivariate-bicycle codes as a quantum memory holding a fixed number of logical qubits, using depolarizing and circuit-level noise simulations with BP-based decoders. The main result is that a single high-rate block needs fewer physical qubits for the same task at the simulated noise points.",
     "key_facts": {
-      "main_claim": "A single explicit high-rate code block, P241 with parameters [[2892,970,d]] and 32 <= d <= 96, holds 970 logical qubits at lower physical cost and task failure probability than the compared bivariate bicycle and surface codes.",
-      "method": "Algebraic construction from circulant exponent matrices, distance bounds from symmetry-reduced exhaustive search and an explicit weight-96 logical operator, and Monte Carlo decoding under data and circuit-level noise.",
-      "platform_or_code": "P241 quasi-cyclic pair-partition qLDPC code",
+      "main_claim": "A single weight-12 quasi-cyclic CSS code block, P241, holds 970 logical qubits in 2892 data qubits with a verified distance bound, and needs fewer physical qubits than the compared codes for the same 970-logical-qubit memory task.",
+      "method": "The code is built from explicit circulant exponent matrices and its distance is bounded by a symmetry-reduced exhaustive search; memory performance is estimated by Monte Carlo decoding with BP-OSD, correlated matching and relay-BP.",
+      "platform_or_code": "Quasi-cyclic pair-partition qLDPC CSS code [[2892,970,d]] with weight-12 checks",
       "headline_numbers": [
         {
-          "quantity": "logical qubits encoded in one block",
-          "value": "970",
+          "quantity": "logical qubits held in one block",
+          "value": "970 logical qubits",
           "section": "Abstract"
         },
         {
           "quantity": "data qubits of the block",
-          "value": "2892",
+          "value": "2892 data qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "task failure probability under data depolarization at 6.5%",
+          "quantity": "task failure probability at p = 6.5% data depolarization",
           "value": "1.30%",
           "section": "Abstract"
         },
         {
-          "quantity": "physical qubits including measurement ancillas under circuit-level noise",
-          "value": "4820",
+          "quantity": "physical qubits with measurement ancillas under circuit-level noise",
+          "value": "4820 physical qubits",
           "section": "Abstract"
         },
         {
           "quantity": "distance lower bound",
-          "value": "d>=32",
+          "value": "d >= 32",
           "section": "Abstract"
         },
         {
           "quantity": "task failure upper bound with relay-BP at 95% confidence",
-          "value": "below 0.129%",
-          "section": "Abstract"
+          "value": "0.129%",
+          "section": "Section IV-B"
         }
       ]
     },
     "keywords": [
+      "qLDPC code",
       "pair-partition code",
-      "quasi-cyclic qLDPC",
+      "quasi-cyclic CSS code",
       "distance bound",
       "relay-BP decoder",
-      "logical memory",
-      "task failure probability"
+      "logical capacity"
     ],
-    "builds_on": "Extends the circulant pair-partition framework of Ref. [3] to an explicit [[2892,970,d]] instance and benchmarks it against the bivariate bicycle codes of Ref. [2] on the task of holding 970 logical qubits."
+    "builds_on": "The circulant pair-partition framework of Ref. [3] and the bivariate-bicycle codes of Ref. [2]; P241 is an explicit higher-capacity instance with a verified distance bound, where those works give few logical qubits per block or unverified distances."
   },
   "references": [
     {

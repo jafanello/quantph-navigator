@@ -23,10 +23,10 @@
   "fulltext_chars": 45729,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -39,47 +39,52 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
-      "layer": "high",
+      "regime": "high",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors introduce coherent-core simulation, a framework for classically simulating quantum dynamics in which only a chosen subsystem, the coherent core, keeps its full quantum evolution while the rest acts as an environment described by fields, stochastic trajectories or compressed states. Corrections from other subsystems are combined by an inclusion-exclusion expansion. On a chain of up to 100 qubits, with a free-fermion exact reference, a 28-qubit core with bath rank 32 reproduces a local perturbation response to about 1% relative error.",
+    "summary": "The authors introduce coherent-core simulation, a framework that keeps the full quantum dynamics only on a chosen subsystem and treats the rest of the system as an environment described by effective fields, stochastic trajectories or compressed states. The subsystem is picked after a change of representation, guided by the quantity to be computed. The method is illustrated on a qubit chain with a matrix-product-state environment, where a local perturbation's response is reproduced with small error for chains of up to 100 qubits.",
     "key_facts": {
-      "main_claim": "Retaining the quantum dynamics only within a coherent core, and treating the rest of the system as an environment, can reproduce a physical observable accurately at lower classical cost than the full state.",
-      "method": "A change of representation is used to pick the core, the bath is approximated by matrix-product states with bounded Schmidt rank, and results from different cores are combined by inclusion-exclusion.",
+      "main_claim": "Retaining the quantum dynamics only within a coherent core, with the rest of the system treated as an environment at lower cost, reproduces the physical quantity of interest.",
+      "method": "A subsystem is chosen after a change of representation, its environment is approximated by fields, stochastic histories or a compressed bath state, and corrections from different cores are combined by inclusion-exclusion.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "chain length in the largest benchmark",
+          "quantity": "chain length in the largest illustration",
           "value": "100 qubits",
           "section": "Illustration"
         },
         {
-          "quantity": "coherent core size for the 100-qubit benchmark",
+          "quantity": "coherent core size in that illustration",
           "value": "28 qubits",
           "section": "Illustration"
         },
         {
-          "quantity": "bath Schmidt rank for the 100-qubit benchmark",
-          "value": "χ=32",
+          "quantity": "bath Schmidt rank",
+          "value": "chi = 32",
           "section": "Illustration"
         },
         {
-          "quantity": "relative root-mean-square error at distance 25 sites",
+          "quantity": "relative root-mean-square error of the response",
           "value": "approximately 1%",
+          "section": "Illustration"
+        },
+        {
+          "quantity": "maximum absolute error over sampled times",
+          "value": "below 10^-3",
           "section": "Illustration"
         }
       ]
     },
     "keywords": [
       "coherent-core simulation",
+      "change of representation",
       "matrix-product state",
-      "bath Schmidt rank",
-      "influence functional",
-      "inclusion-exclusion correction",
-      "classical simulation of quantum dynamics"
+      "core-bath partition",
+      "stochastic bath histories",
+      "classical simulation of dynamics"
     ],
-    "builds_on": "Extends mean-field, dynamical mean-field and density-matrix embedding approaches, and observable-oriented tensor networks, by choosing the retained subsystem from the quantity of interest and by combining calculations on different cores through an inclusion-exclusion correction."
+    "builds_on": "Extends mean-field, embedding, influence-functional and Pauli-propagation methods by choosing the retained subsystem from the quantity of interest, which the appendix shows contains these methods as special cases."
   },
   "references": [
     {

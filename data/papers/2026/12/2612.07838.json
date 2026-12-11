@@ -23,10 +23,10 @@
   "fulltext_chars": 30030,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "hardware",
@@ -43,31 +43,26 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors analyse a resonator whose loss is partly offset by an amplifier loop attached to a port that is not used for readout. Using input-output theory and the quantum Fisher information, they derive the effective damping, a Cramér-Rao bound for a weak dispersive frequency shift, and a critical damping below which the compensation improves sensitivity. They find that the sensitivity can rise by more than an order of magnitude, with amplifier noise setting a floor.",
+    "summary": "The authors analyse a resonator whose intrinsic loss is partly offset by an amplifier loop attached to a dissipation port that is not used for readout. An input-output and quantum Fisher information analysis gives a Cramér-Rao bound on a dispersive frequency shift and a criterion for when narrowing the linewidth improves sensitivity rather than only reducing bandwidth. The sensitivity gain depends strongly on the amplifier noise, and is largest in the quantum-limited case.",
     "key_facts": {
-      "main_claim": "Compensating the loss at a non-readout port lowers the effective damping and improves frequency-shift sensitivity, provided the effective damping stays below a critical value set by the amplifier noise.",
-      "method": "Input-output theory of a cavity with a loss-compensation loop, combined with a quantum Fisher information analysis that gives a Cramér-Rao bound.",
-      "platform_or_code": "Resonator cavity with a phase-insensitive amplifier loop; microwave cavities named as the main example",
+      "main_claim": "Compensating the damping through a loop on a non-readout port improves the sensitivity to a dispersive shift once the effective damping falls below a critical value set by the loop noise.",
+      "method": "Input-output theory of the cavity with a loss-compensation loop, combined with quantum Fisher information and the Cramér-Rao bound for a weak dispersive signal.",
+      "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "maximum sensitivity enhancement |kappa_eff^crit / kappa_eff| in the quantum-limited case (n_a=0, n_b=0)",
+          "quantity": "sensitivity enhancement in the quantum-limited regime",
           "value": "exceeding 500",
-          "section": "Sensitivity Analysis"
+          "section": "III Sensitivity Analysis"
         },
         {
-          "quantity": "gain G at the maximum enhancement",
-          "value": "G≃24.68",
-          "section": "Sensitivity Analysis"
+          "quantity": "maximum enhancement at n_b = 20 and n_b = 100 (n_a = 5)",
+          "value": "150.82 and 72.84",
+          "section": "III Sensitivity Analysis"
         },
         {
-          "quantity": "maximum sensitivity enhancement for n_b=20 at n_a=5",
-          "value": "150.82",
-          "section": "Sensitivity Analysis"
-        },
-        {
-          "quantity": "maximum sensitivity enhancement for n_b=100 at n_a=5",
-          "value": "72.84",
-          "section": "Sensitivity Analysis"
+          "quantity": "gain at which the maximum enhancement occurs",
+          "value": "G = 24.68",
+          "section": "III Sensitivity Analysis"
         },
         {
           "quantity": "sensitivity increase in most cases",
@@ -77,14 +72,14 @@
       ]
     },
     "keywords": [
-      "loss-compensated cavity",
-      "gain-loss engineering",
+      "loss compensation",
+      "linewidth narrowing",
+      "dissipation port",
       "quantum Fisher information",
       "Cramér-Rao bound",
-      "dispersive frequency shift",
       "input-output theory"
     ],
-    "builds_on": "Extends gain-loss and exceptional-point sensors and the loss-compensated oscillator and regenerative receiver schemes of references [10, 15, 16]; it differs by compensating a port that is not used for readout, so the amplifier gain does not act on the read-out field, and by staying below the self-oscillation threshold."
+    "builds_on": "Gain-loss and exceptional-point sensors and amplifier-feedback loops, which place the gain on the readout channel; here the loop is closed on a separate dissipation port that is not read out."
   },
   "references": [
     {

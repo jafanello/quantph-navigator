@@ -28,12 +28,12 @@
   "fulltext_chars": 40865,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
-      "regime": "fault-tolerant",
+      "regime": "both",
       "layer": "both",
       "nature": "tooling-benchmark",
       "research_area": [
@@ -45,44 +45,44 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "high",
+      "regime": "medium",
       "layer": "medium",
       "nature": "medium"
     },
-    "summary": "Guppy FT is an open-source compiler pass that rewrites Guppy programs into logical gadgets of quantum error correction architectures written by experts, so that users without QEC background can encode their programs. The authors encode a mirrored HHL-inspired benchmark with a Steane-code architecture and run it on Quantinuum's Helios-1 device. Parallel state preparation and periodic QEC cycle insertion both improve the fraction of successful shots.",
+    "summary": "Guppy FT is an open-source framework that lets programmers without error-correction training compile Guppy programs into encoded form, using QEC architectures written by experts, with real-time features for cycle insertion and state preparation. The authors encode an HHL-inspired mirrored benchmark with a Steane code and run it on the Quantinuum Helios-1 trapped-ion computer. Parallel state preparation and extra QEC cycles both improve the success rate in those runs.",
     "key_facts": {
-      "main_claim": "An automated encoding framework lets Guppy programs run with QEC architectures, and on the Helios-1 device parallel state preparation and QEC cycle insertion both improve performance of an encoded benchmark.",
-      "method": "A compiler pass inserts an FT shim that implements logical gadgets, manages state factories and inserts QEC cycles; the encoded mirrored HHL circuit was run for 500 shots per configuration.",
-      "platform_or_code": "Quantinuum Helios-1 trapped-ion device; Steane code; Guppy FT framework",
+      "main_claim": "Guppy FT automatically encodes Guppy programs into fault-tolerant form using expert-developed QEC architectures, and on Helios-1 both parallel state preparation and QEC cycle insertion improve the results of a Steane-encoded benchmark.",
+      "method": "An encoding pass on the HUGR intermediate representation inserts an FT shim that handles logical gadgets, QEC cycle insertion, state factories and real-time qubit assignment; the benchmark is a mirrored HHL-inspired circuit run in shots on the device.",
+      "platform_or_code": "Quantinuum Helios-1 trapped-ion quantum computer; Steane code; Guppy and HUGR software framework",
       "headline_numbers": [
         {
-          "quantity": "physical qubits on the Helios device",
-          "value": "98",
+          "quantity": "physical qubits needed by the encoded HHL circuit",
+          "value": "47 physical qubits",
           "section": "4.2 QEC architecture settings"
         },
         {
-          "quantity": "physical qubits needed by the encoded HHL circuit",
-          "value": "47",
+          "quantity": "physical qubits on the Helios device",
+          "value": "98 physical qubits",
+          "section": "4.2 QEC architecture settings"
+        },
+        {
+          "quantity": "QEC cycles in the best-performing setting",
+          "value": "15 QEC cycles",
           "section": "4.2 QEC architecture settings"
         },
         {
           "quantity": "shots per configuration",
-          "value": "500",
+          "value": "500 shots",
           "section": "4.3 Results"
         },
         {
-          "quantity": "best fidelity of the encoded mirrored HHL experiment",
-          "value": "0.714 (+0.040/-0.043)",
+          "quantity": "best fidelity",
+          "value": "0.714 (+0.040, -0.043, 95% interval)",
           "section": "4.3 Results"
         },
         {
-          "quantity": "acceptance rate of the best setting",
-          "value": "0.908 (+0.022/-0.029)",
-          "section": "4.3 Results"
-        },
-        {
-          "quantity": "shot time change with parallel state preparation and no QEC cycles",
-          "value": "-24%",
+          "quantity": "acceptance rate of the best configuration",
+          "value": "0.908 (+0.022, -0.029, 95% interval)",
           "section": "4.3 Results"
         }
       ]
@@ -90,13 +90,13 @@
     "keywords": [
       "Guppy",
       "HUGR",
-      "Steane code",
+      "FT shim",
       "QEC cycle insertion",
-      "state factories",
+      "state factory",
       "mirrored benchmarking",
-      "Helios-1"
+      "Steane code"
     ],
-    "builds_on": "Extends the Steane-encoded HHL experiment of Ref. [11] and the Guppy language of Ref. [1] by automating the encoding for any Guppy program, with the QEC architecture supplied as a plug-in rather than written by hand."
+    "builds_on": "The Steane-encoded HHL experiment of Ref. [11] on Helios-1, whose encoding was hand-written by its authors; Guppy FT turns that into a reusable automatic encoding pass and adds parallel state factories."
   },
   "references": [
     {

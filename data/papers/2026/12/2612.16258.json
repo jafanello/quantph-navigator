@@ -22,10 +22,10 @@
   "fulltext_chars": 103523,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -42,37 +42,43 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The paper studies how many quantum queries are needed to decide whether an unknown graph contains a four-cycle, when each query reveals one adjacency bit. It proves a superlinear lower bound of order N^(19/18), which is the first such bound for this problem, and gives an algorithm with O(N^(5/4)) queries and no logarithmic factors. Both results are formalized in Lean 4.",
+    "summary": "The paper studies how many quantum queries are needed to decide whether a graph contains a four-cycle, given access to its adjacency matrix. It proves that bounded-error algorithms need on the order of N^(19/18) queries, even on bipartite graphs with at most one four-cycle, which is the first superlinear lower bound for this problem. It also gives an algorithm with O(N^(5/4)) queries, with no logarithmic factors, built from a dual adversary solution.",
     "key_facts": {
-      "main_claim": "Every bounded-error quantum algorithm for four-cycle detection in the adjacency-matrix model needs Omega(N^(19/18)) queries, and O(N^(5/4)) queries suffice.",
-      "method": "The lower bound compares algorithm computations on random graphs with and without a planted four-cycle, using a comparison map in the style of Cornelissen, Gilani and Zhou; the upper bound is a dual adversary solution from an extended learning graph whose weights depend on the neighbours found so far.",
+      "main_claim": "Four-cycle detection needs Omega(N^(19/18)) quantum queries for bounded error, and O(N^(5/4)) queries suffice without logarithmic factors.",
+      "method": "The lower bound compares algorithm computations on random bipartite graphs with and without a planted four-cycle, using the method of Cornelissen, Gilani and Zhou; the upper bound is a single extended learning graph whose weights give a dual adversary solution.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "query lower bound for four-cycle detection",
-          "value": "Omega(N^(19/18)) queries",
+          "quantity": "query lower bound for bounded-error four-cycle detection",
+          "value": "Omega(N^(19/18))",
           "section": "Abstract"
         },
         {
           "quantity": "query upper bound for four-cycle detection",
-          "value": "O(N^(5/4)) queries",
+          "value": "O(N^(5/4))",
           "section": "Abstract"
         },
         {
-          "quantity": "explicit upper bound constant",
-          "value": "1.7 x 10^5 N^(5/4) queries",
+          "quantity": "previous best lower bound",
+          "value": "Omega(N)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "explicit constant in the upper bound",
+          "value": "1.7·10^5 N^(5/4)",
           "section": "1 Introduction"
         }
       ]
     },
     "keywords": [
       "four-cycle detection",
-      "adjacency-matrix query model",
+      "adjacency-matrix model",
       "dual adversary bound",
       "extended learning graph",
+      "planted four-cycle",
       "Lean 4 formalization"
     ],
-    "builds_on": "Extends the triangle-finding lower-bound method of Cornelissen, Gilani and Zhou to the bipartite four-cycle, and removes the logarithmic factors from the O~(N^(5/4)) algorithm of Childs and Kothari."
+    "builds_on": "Applies to four-cycle detection the comparison method that Cornelissen, Gilani and Zhou developed for triangle finding, and removes the logarithmic factors from the Childs and Kothari four-cycle algorithm."
   },
   "references": [
     {

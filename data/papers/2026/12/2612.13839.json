@@ -23,10 +23,10 @@
   "fulltext_chars": 23341,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -41,46 +41,45 @@
     "confidence": {
       "regime": "high",
       "layer": "high",
-      "nature": "medium"
+      "nature": "high"
     },
-    "summary": "The authors present a compiler for single-qubit rotation synthesis over Clifford+T that uses small catalyst states to cut the expected number of T gates roughly in half compared with the previous mixed-fallback method. Two-T implementations of a pi/3 rotation and cancellations between repeated uses drive the savings, and the fits are based on random angles at several error tolerances. The paper also tightens the catalyst-free and catalytic lower bounds on expected T-count.",
+    "summary": "The authors improve the compilation of arbitrary single-qubit rotations into the Clifford+T gate set, which is a core cost in fault-tolerant algorithms. They add small reusable catalyst states that implement extra rotations cheaply, cancel gates between repeated uses, and optimise the classical branching of the fallback compiler. The expected T-count falls to roughly half that of the previous best mixed-fallback compiler, and the authors also tighten lower bounds on the cost of such synthesis.",
     "key_facts": {
-      "main_claim": "With three catalyst qubits, the expected T-count of single-qubit rotation synthesis drops to about half that of the previous mixed-fallback benchmark, and the two-T implementation of pi/3 is optimal for any finite pure catalyst bank.",
-      "method": "A catalytic pi/3 circuit and irrational-angle catalytic rotations are added to the mixed-fallback compiler, with classical branch probabilities optimised by a linear program, and the cost is fitted on 2,048 random angles.",
-      "platform_or_code": "Clifford+T gate set for fault-tolerant rotation synthesis",
+      "main_claim": "Reusable catalyst states and improved classical compilation lower the expected T-count of single-qubit rotation synthesis to about half of the previous best mixed-fallback result.",
+      "method": "Catalytic two-T implementation of a pi/3 rotation combined with irrational-angle rotations and gate cancellations, plus a linear-programming optimisation of the fallback compiler, evaluated on 2,048 random angles at nine precisions.",
+      "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "Mean expected T-count with three catalysts",
+          "quantity": "mean T-count with three catalysts",
           "value": "0.290 log2(1/epsilon) + 0.28",
           "section": "Abstract"
         },
         {
-          "quantity": "Mean expected T-count with one catalyst",
+          "quantity": "mean T-count with one catalyst",
           "value": "0.327 log2(1/epsilon) + 0.05",
           "section": "Abstract"
         },
         {
-          "quantity": "Previous state-of-the-art mixed-fallback mean T-count",
+          "quantity": "previous state-of-the-art mean T-count",
           "value": "0.53 log2(1/epsilon) + 4.86",
           "section": "Abstract"
         },
         {
-          "quantity": "Improved catalyst-free worst-case lower-bound coefficient",
-          "value": "0.39322",
+          "quantity": "catalyst-free worst-case expected T-count lower bound coefficient",
+          "value": "1/[2 log2(1+sqrt(2))] = 0.39322",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "rotation synthesis",
-      "Clifford+T",
+      "Clifford+T synthesis",
+      "T-count",
       "catalyst states",
       "mixed fallback",
-      "T-count",
-      "phase kickback",
-      "lower bounds"
+      "pi/3 rotation",
+      "phase kickback"
     ],
-    "builds_on": "Extends the mixed-fallback rotation synthesis of Kliuchnikov et al. (Ref. [12]) with catalytic rotations, and improves the worst-target lower bound of Beverland et al. (Ref. [2]) from 1/6 to 0.39322."
+    "builds_on": "The mixed-fallback rotation synthesis of Kliuchnikov et al., extended with the catalytic pi/3 phase construction of Ref. [1], which the authors halve from four to two T gates, and with optimised classical branching."
   },
   "references": [
     {

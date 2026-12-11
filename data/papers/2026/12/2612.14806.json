@@ -23,13 +23,13 @@
   "fulltext_chars": 127271,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
-      "layer": "software",
+      "layer": "neither",
       "nature": "theory",
       "research_area": [
         "sensing-metrology",
@@ -43,22 +43,29 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors treat the propagation of probes between the nodes of a sensor network as a metrological resource rather than as noise. A cyclic routing protocol, with a classical control that picks the starting node at random, symmetrises the sensing responses so that the information about the network-average parameter becomes accessible. Under unitary propagation this information grows exponentially with the number of sensors, and under dissipation or diffusion it can still exceed the entanglement-based quadratic benchmark for finite networks.",
+    "summary": "The authors treat the propagation of probes between sensors in a network, usually regarded as a loss, as a metrological resource for distributed quantum sensing. A cyclic routing protocol, in which one probe visits every sensor in turn and the sensing and propagation steps are interleaved, lets the accessible information grow exponentially with the number of sensors under unitary propagation. Under dissipation it still beats the entanglement-based benchmark for a finite number of sensors, and under diffusion it keeps a polynomial advantage.",
     "key_facts": {
-      "main_claim": "Cyclic causal routing makes the propagation-enhanced information of a cyclic sensor network fully accessible, giving exponential scaling with sensor number under unitary propagation and surpassing the quadratic entanglement benchmark for finite sensor numbers under noisy propagation.",
-      "method": "Analytical derivation of the partial quantum Fisher information for cyclic networks using nuisance-parameter projection and network symmetrisation, checked against Gaussian-state calculations for dissipative and diffusive links.",
+      "main_claim": "Cyclic causal routing makes the information that network dynamics generate accessible, giving exponential scaling with sensor number under unitary propagation and beating the quadratic entanglement benchmark under noisy propagation.",
+      "method": "Analytical derivation with the symmetric logarithmic derivative metric for quantum Fisher information, symmetrisation over routes, and numerical evaluation of Gaussian-input examples.",
       "platform_or_code": null,
-      "headline_numbers": []
+      "headline_numbers": [
+        {
+          "quantity": "mean normalised partial QFI at relative depth variation 1.5 (M = 20)",
+          "value": "0.2462",
+          "section": "Imperfect network topologies"
+        }
+      ]
     },
     "keywords": [
-      "cyclic causal routing",
       "distributed quantum sensing",
-      "accessible quantum Fisher information",
-      "nuisance parameters",
-      "random-displacement diffusion",
-      "pure attenuation"
+      "cyclic causal routing",
+      "network dynamics",
+      "quantum Fisher information",
+      "bidirectional causal routing",
+      "pure attenuation",
+      "random-displacement diffusion"
     ],
-    "builds_on": "Extends entanglement-based distributed quantum sensing with star-type networks, where links are only treated as ideal or lossy, and generalises the bidirectional causal routing of Ref. 38 to arbitrary cyclic routes."
+    "builds_on": "Extends the entanglement-based distributed quantum sensing benchmark with star-type networks; it reduces to bidirectional causal routing (BCR) [38] for the first-order case, and treats propagation as a resource where prior work treated it as noise."
   },
   "references": [
     {

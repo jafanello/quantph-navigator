@@ -24,16 +24,17 @@
   "fulltext_chars": 86088,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
       "nature": "theory",
       "research_area": [
-        "complexity"
+        "complexity",
+        "quantum-algorithms"
       ],
       "application_area": [],
       "impact_field": []
@@ -43,38 +44,33 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The paper shows that constant-depth quantum circuits can solve, for every prime p, a relation problem that constant-depth classical circuits with mod-p gates cannot solve with reasonable success probability. The classical hardness is derived from the Razborov-Smolensky lower bound for the remainder modulo 6, and the solutions can be checked by the classical circuit class itself. A second result uses polynomial-approximation methods and fault-tolerance techniques to separate noisy, two-dimensional local constant-depth quantum circuits from AC0[2].",
+    "summary": "The authors show that constant-depth quantum circuits without error correction can solve a relation problem that constant-depth classical circuits with mod-p counting gates provably cannot solve. The classical hardness rests on the Razborov-Smolensky lower bound, and the solutions can be checked by the classical circuits, which widens the gap between finding and verifying. A second result extends the separation to noisy, geometrically local quantum circuits using known fault-tolerance techniques.",
     "key_facts": {
-      "main_claim": "For each prime p, a relation problem exists that constant-depth quantum circuits solve with probability at least 99/100, while AC0[p] circuits cannot solve it with probability at least 2/3, and its solutions are verifiable in AC0[p].",
-      "method": "A constant-depth quantum circuit with a heralding step, built on a randomly shifted GHZ-like state and amplified by parallel repetition, is compared with the Razborov-Smolensky polynomial-approximation lower bound for MOD6.",
+      "main_claim": "A constant-depth quantum circuit solves a relation problem that AC0[p] circuits cannot solve, and the solutions can be verified in AC0[p].",
+      "method": "A heralded remainder-modulo-6 construction, with the quantum advice state replaced by a randomly shifted state, is combined with a Razborov-Smolensky reduction; a second result applies the polynomial-approximation method and a fault-tolerance lift.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "success probability of the constant-depth quantum circuit on the relation problem",
-          "value": "99/100",
+          "quantity": "success probability of the QNC0 circuit on the relation problem",
+          "value": "at least 99/100",
           "section": "Abstract"
         },
         {
-          "quantity": "success probability below which AC0[p] circuits fail on the relation problem",
-          "value": "2/3",
+          "quantity": "success probability below which AC0[p] circuits fail to solve the relation problem",
+          "value": "at least 2/3",
           "section": "Abstract"
-        },
-        {
-          "quantity": "success probability of the classical AC0[2] bound in the noisy 2D-local separation",
-          "value": "9/10",
-          "section": "1 Introduction"
         }
       ]
     },
     "keywords": [
       "QNC0 circuits",
       "AC0[p] circuits",
-      "Razborov-Smolensky bound",
       "relation problems",
-      "verifiable separation",
-      "noisy 2D-local circuits"
+      "Razborov-Smolensky lower bound",
+      "fault-tolerant noisy circuits",
+      "unconditional quantum advantage"
     ],
-    "builds_on": "Extends the QNC0 versus AC0 separation of Bene Watts, Kothari, Schaeffer and Tal from the switching-lemma method to AC0[p], using the Razborov-Smolensky lower bound for MOD6 instead of random restrictions."
+    "builds_on": "Extends the QNC0 versus AC0 separation of Bene Watts, Kothari, Schaeffer and Tal from AC0 to AC0[p], which also allows MOD_p gates, and uses the Razborov-Smolensky lower bound for MOD_6 instead of random-restriction methods."
   },
   "references": [
     {

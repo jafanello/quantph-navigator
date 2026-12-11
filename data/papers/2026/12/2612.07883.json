@@ -26,18 +26,17 @@
   "fulltext_chars": 60102,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "not-applicable",
-      "layer": "neither",
+      "layer": "hardware",
       "nature": "theory",
       "research_area": [
-        "sensing-metrology",
-        "open-systems",
-        "quantum-optics-amo"
+        "quantum-optics-amo",
+        "sensing-metrology"
       ],
       "application_area": [],
       "impact_field": []
@@ -47,39 +46,48 @@
       "layer": "low",
       "nature": "high"
     },
-    "summary": "The authors propose tuning the measurement basis of the photons emitted by N inverted two-level emitters decaying into one cavity mode, using a local-oscillator phase that is updated from earlier measurement outcomes. A classical co-processor tracks the conditional state so the feedback needs no extra measurement on the atoms. Simulations show that the spin squeezing amount and direction of the conditional states can be steered, with squeezing growing with atom number under adaptive feedback while the density-matrix squeezing does not.",
+    "summary": "The authors show that the local-oscillator phase used in measuring the photons emitted by N inverted two-level emitters decaying into one cavity mode steers the conditional entanglement and spin squeezing of the emitters. Adaptive feedback on that phase, computed in real time by a classical co-processor, gives more squeezing than fixed or periodic phase choices and allows the squeezing direction to be set. The results come from numerical trajectory simulations, and the squeezing seen on single trajectories does not appear in the averaged density matrix.",
     "key_facts": {
-      "main_claim": "Adaptively choosing the photon measurement basis steers the amount and direction of conditional spin squeezing in superradiant decay, without post-selection.",
-      "method": "Quantum-trajectory simulation of weak homodyne-type detection with Kraus operators, with adaptive local-oscillator phase feedback computed on a classical copy of the state.",
-      "platform_or_code": "Proposed cavity-QED setup with strontium atoms",
+      "main_claim": "Controlling only the measurement basis of the emitted photon field steers the conditional entanglement and spin squeezing of N inverted emitters, and adaptive phase feedback enhances the squeezing.",
+      "method": "Numerical quantum-trajectory simulations with Kraus operators for a photon measurement displaced by a local oscillator, with feedback on the local-oscillator phase from a classical copy of the conditional state.",
+      "platform_or_code": "Cavity QED with an atomic ensemble; a strontium intercombination-line setup is considered for implementation",
       "headline_numbers": [
         {
-          "quantity": "Maximum density-matrix spin squeezing near theta = pi/2, independent of N",
-          "value": "approximately 1.17 dB",
+          "quantity": "number of emitters in the non-adaptive trajectory simulations",
+          "value": "N=50",
+          "section": "Non-adaptive protocols"
+        },
+        {
+          "quantity": "effective exponent p in the squeezing scaling with N over 10 to 100 emitters",
+          "value": "p=0.54",
           "section": "Adaptive squeezing optimization"
         },
         {
-          "quantity": "Detection efficiency above which finite spin squeezing remains for N = 50",
-          "value": "50%",
-          "section": "Experimental considerations"
+          "quantity": "peak density-matrix spin squeezing for tilt near pi/2, independent of N",
+          "value": "1.17 dB",
+          "section": "Adaptive squeezing optimization"
         },
         {
-          "quantity": "Cavity decay rate in the strontium example",
-          "value": "2pi x 4 MHz",
-          "section": "Experimental considerations"
+          "quantity": "detection efficiency at which squeezing first appears",
+          "value": "η=0.55",
+          "section": "Appendix D Detection inefficiencies"
+        },
+        {
+          "quantity": "peak ensemble squeezing without spontaneous emission",
+          "value": "8.3 dB",
+          "section": "Appendix E Feedback timing and spontaneous emission"
         }
       ]
     },
     "keywords": [
       "superradiant decay",
-      "photon measurement basis",
       "spin squeezing",
-      "Kraus operators",
-      "homodyne unraveling",
+      "quantum trajectories",
       "adaptive feedback",
-      "classical co-processor"
+      "local oscillator phase",
+      "classical co-processing"
     ],
-    "builds_on": "The Dicke superradiance trajectory studies cited as Refs. [52, 4, 64] and the standard homodyne unravelings; the paper differs by choosing the local-oscillator phase adaptively from the measurement record."
+    "builds_on": "Extends the quantum-trajectory unravelings of Dicke superradiance in Refs. [52, 4] by controlling the photon measurement basis with a local oscillator and adapting its phase by feedback."
   },
   "references": [
     {

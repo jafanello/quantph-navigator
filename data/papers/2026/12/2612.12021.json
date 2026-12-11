@@ -27,73 +27,60 @@
   "fulltext_chars": 74559,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
       "nature": "theory",
       "research_area": [
-        "quantum-machine-learning",
         "classical-simulation",
-        "molecular-chemical-physics"
+        "quantum-machine-learning"
       ],
       "application_area": [
         "chemistry"
       ],
-      "impact_field": [
-        "materials-industry"
-      ]
+      "impact_field": []
     },
     "confidence": {
-      "regime": "high",
+      "regime": "medium",
       "layer": "medium",
-      "nature": "medium"
+      "nature": "low"
     },
-    "summary": "The authors use two AI search methods, an LLM-guided program search (CORDEL) and symbolic regression (SyNOF), to learn expressions for the two-body density matrix as functions of natural-orbital occupations for small molecules. Both searches recover the known PNOF5 functional for the main test systems. An unconstrained search finds a new expression that satisfies the trace condition and nearly satisfies positivity, but it is less accurate than PNOF5.",
+    "summary": "The authors search for expressions that describe the correlation part of the two-particle reduced density matrix in natural-orbital functional theory, using two AI-driven methods: an LLM-guided program search (CORDEL) and symbolic regression (SyNOF). Both methods score candidates against reference data from small molecules along a bond-length scan, with trace and positivity conditions included in the score. On H2, (H2)2, LiH and Li2 both searches return the known PNOF5 expressions, while a search without pairing restrictions gives a new form that is less accurate.",
     "key_facts": {
-      "main_claim": "Two independent AI search protocols recover the PNOF5 cumulant expressions for the tested molecules, and an unconstrained search finds a different expression that is less accurate.",
-      "method": "The three JKL cumulant channels are fitted as functions of natural-orbital occupations against FCI or DOCI reference data, with trace and positivity penalties added to the loss.",
-      "platform_or_code": "CORDEL and SyNOF (PySR backend) with FCI and DOCI reference data.",
+      "main_claim": "Both LLM-guided program search and symbolic regression, with physical constraints built into the score, recover the PNOF5 cumulant expressions for H2, (H2)2, LiH and Li2 from reference data.",
+      "method": "Each search fits the Coulomb, exchange and time-inversion cumulant channels, as functions of natural-orbital occupations, to FCI or DOCI reference data over a bond-length scan.",
+      "platform_or_code": "CORDEL and SyNOF (PySR backend) search frameworks",
       "headline_numbers": [
         {
-          "quantity": "grid points of the bond-length scan for each molecule",
-          "value": "100 points",
+          "quantity": "candidates scored per search campaign",
+          "value": "1,000 candidates",
+          "section": "III.2 CORDEL"
+        },
+        {
+          "quantity": "bond-length scan (grid of geometries)",
+          "value": "0.5 Å to 5.0 Å, 100 points",
           "section": "III.1 Reference data"
         },
         {
-          "quantity": "LiH energy error at 0.5 Å with the restricted ansatz",
-          "value": "17.7 mHa",
+          "quantity": "largest LiH energy error from the reconstructed expressions",
+          "value": "17.7 mHa at 0.5 Å",
           "section": "V Conclusions"
-        },
-        {
-          "quantity": "cost of the independent-pair restriction",
-          "value": "0.37 mHa",
-          "section": "V Conclusions"
-        },
-        {
-          "quantity": "maximum N2 energy contribution of the Gamma_abcd non-JKL term",
-          "value": "171 mEh",
-          "section": "VII.4 Exact non-JKL energy contributions"
-        },
-        {
-          "quantity": "largest deviation of subspace occupation sums from one electron pair",
-          "value": "6×10^-3",
-          "section": "III.1 Reference data"
         }
       ]
     },
     "keywords": [
-      "reduced density matrix functional theory",
       "natural orbital functionals",
+      "reduced density matrix functional theory",
+      "symbolic regression",
+      "LLM-guided program search",
       "PNOF5",
-      "CORDEL",
-      "SyNOF",
-      "symbolic regression"
+      "N-representability"
     ],
-    "builds_on": "Extends the PNOF5 natural orbital functional of Piris and the JK-type reconstructions of the 2-RDM by learning the occupation-dependent channels with AI search instead of fixing them by hand."
+    "builds_on": "Extends the PNOF5 natural orbital functional of Piris and earlier JK-only functionals by learning its correlation functions automatically, with physical conditions in the search objective rather than fixed by hand."
   },
   "references": [
     {

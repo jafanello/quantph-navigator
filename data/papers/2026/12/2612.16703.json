@@ -27,10 +27,10 @@
   "fulltext_chars": 31257,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
@@ -38,7 +38,7 @@
       "research_area": [
         "complexity",
         "hardware-trapped-ions",
-        "quantum-machine-learning"
+        "information-theory"
       ],
       "application_area": [
         "machine-learning"
@@ -52,53 +52,48 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors store the team membership of people in a long story as relative phases in a few qubits of a trapped-ion processor, and a frozen language model turns the measured answer into text. They derive an upper bound on the accuracy that any classical memory of the same size can reach on this relational recall task, and report single-shot accuracy above that bound for 64 and 128 people. The quantum register grows only logarithmically with the number of people, so the gap widens for longer histories.",
+    "summary": "The authors store relations among up to 128 people in a register of log2 n qubits, writing each person's team as a phase, and read out the relation chosen by a later query on a trapped-ion processor. They derive an upper bound on the accuracy of any classical memory of the same size, and the hardware readout exceeds it at 64 and 128 people. Frozen language models then turn the measured outcome into natural-language answers.",
     "key_facts": {
-      "main_claim": "A register of log2(n) qubits answers relational queries about stored facts more accurately than any classical memory of the same size, demonstrated on the Quantinuum H2 trapped-ion processor for 64 and 128 people.",
-      "method": "Team bits are encoded as signs of a uniform superposition over person labels, the query selects the measurement basis after storage, and an Ising-model union bound with a graph-extremality argument gives the classical limit.",
-      "platform_or_code": "Quantinuum H2-2 trapped-ion processor; frozen language models Qwen2.5, gpt-oss-20b and DeepSeek-LLM-7B",
+      "main_claim": "A register of log2 n qubits answers relational queries about n people more accurately than any classical memory of the same size, at n = 64 and 128 on the H2 trapped-ion processor.",
+      "method": "Team relations are encoded as phases in a Hadamard-prepared register, a query-dependent basis rotation is applied before measurement, and the outcome is passed to a frozen language model; the classical limit comes from an Ising-model bound.",
+      "platform_or_code": "Quantinuum H2 trapped-ion processor",
       "headline_numbers": [
         {
-          "quantity": "single-shot accuracy for 64 people stored",
+          "quantity": "single-shot accuracy, 64 people",
           "value": "0.965",
           "section": "Abstract"
         },
         {
-          "quantity": "single-shot accuracy for 128 people stored",
+          "quantity": "single-shot accuracy, 128 people",
           "value": "0.882",
           "section": "Abstract"
         },
         {
-          "quantity": "upper bound on accuracy of any classical memory at n=128",
+          "quantity": "upper bound on any classical memory accuracy, 128 people",
           "value": "0.799",
-          "section": "Classical limit"
+          "section": "III Classical limit"
         },
         {
-          "quantity": "context stored in 12 qubits",
-          "value": "over 100,000 tokens",
+          "quantity": "qubits used for context of over 100,000 tokens",
+          "value": "12 qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "single-shot success probability at n=256 on hardware",
-          "value": "0.758",
-          "section": "Hardware protocol"
-        },
-        {
-          "quantity": "classical bits needed for exact answers with 12 qubits",
-          "value": "at least 90 classical bits",
-          "section": "V.1 Scaling"
+          "quantity": "native two-qubit error reported for H2-2",
+          "value": "0.083%",
+          "section": "IV Hardware"
         }
       ]
     },
     "keywords": [
       "quantum memory",
-      "relational queries",
-      "Hidden Matching",
-      "trapped-ion processor",
-      "Ising model bound",
-      "long-context language models"
+      "long-context language models",
+      "hidden matching",
+      "classical memory bound",
+      "Ising model",
+      "trapped-ion processor"
     ],
-    "builds_on": "Extends the Hidden Matching quantum-memory separation (refs 6, 19, 10) by placing it inside a working language-model pipeline with an explicit classical bound, unlike the photonic Hidden Matching run of ref 32."
+    "builds_on": "The Hidden Matching separation between quantum and classical memory, previously shown in photonic and trapped-ion experiments; here the separation is placed inside a language-model pipeline and given an explicit classical bound at the sizes run."
   },
   "references": [
     {

@@ -25,18 +25,18 @@
   "fulltext_chars": 48719,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "hardware",
       "nature": "experiment",
       "research_area": [
         "control-characterisation",
-        "hardware-spins",
-        "sensing-metrology"
+        "sensing-metrology",
+        "hardware-spins"
       ],
       "application_area": [],
       "impact_field": []
@@ -46,50 +46,54 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors measure how standard and composite microwave pulses perform in an ensemble nitrogen-vacancy magnetometer, using streamlined and extended randomized benchmarking over short, intermediate and long sequences relative to the coherence time. Composite pulses give larger measured signal contrast, but they do not consistently reduce gate error or purity loss, and the standard pulses fare better for short and intermediate sequences. Simulations with state-preparation, readout, miscalibration and stochastic errors indicate that the longer composite pulse duration offsets its robustness to selected control errors.",
+    "summary": "The authors compare standard and composite microwave pulses in an ensemble nitrogen-vacancy magnetometer, using streamlined and extended randomized benchmarking across sequences shorter than, comparable to and longer than the sensor coherence time. Composite pulses give larger measured contrast but do not consistently lower control error or purity loss; standard pulses do better at short and intermediate lengths, and the two converge for long sequences. Simulations suggest that the longer composite pulse duration can offset its robustness to selected control errors.",
     "key_facts": {
-      "main_claim": "Composite microwave pulses are not universally better for ensemble NV sensors; their advantage depends on sequence duration relative to the coherence time T2.",
-      "method": "Streamlined and extended randomized benchmarking on an ensemble NV magnetometer, fitted with True-Q, compared with simulations including SPAM errors, miscalibration and stochastic noise.",
-      "platform_or_code": "Ensemble NV-centre magnetometer (SBQuantum Quantum Demonstrator); True-Q software for analysis",
+      "main_claim": "Composite pulses are not universally better for ensemble NV sensors; their advantage depends on sequence duration relative to the coherence time.",
+      "method": "Streamlined and extended randomized benchmarking of both pulse implementations, analysed with True-Q, compared with simulations of SPAM, miscalibration and stochastic errors.",
+      "platform_or_code": "SBQuantum Quantum Demonstrator, ensemble NV magnetometer",
       "headline_numbers": [
         {
-          "quantity": "Standard pi/2 pulse duration",
-          "value": "54 ns",
+          "quantity": "sensor coherence time T2",
+          "value": "11 µs",
           "section": "III Randomized Benchmarking of MW control"
         },
         {
-          "quantity": "Composite pi/2 pulse duration",
+          "quantity": "composite pi/2 pulse duration",
           "value": "174 ns",
           "section": "III Randomized Benchmarking of MW control"
         },
         {
-          "quantity": "Spin-echo coherence time T2",
-          "value": "approximately 11 us",
+          "quantity": "standard pi/2 pulse duration",
+          "value": "54 ns",
           "section": "III Randomized Benchmarking of MW control"
         },
         {
-          "quantity": "Maximum applicable Rabi frequency",
-          "value": "approximately 3 MHz",
-          "section": "II Experimental Setup"
+          "quantity": "random circuits per sequence length",
+          "value": "60 circuits",
+          "section": "IV Experimental Results"
         },
         {
-          "quantity": "SRB process infidelity e_F, standard pulse, intermediate regime",
-          "value": "3.9e-2 (fit uncertainty 9.5e-3)",
+          "quantity": "shots per measurement",
+          "value": "5000 shots",
           "section": "IV Experimental Results"
+        },
+        {
+          "quantity": "maximum Rabi frequency",
+          "value": "approximately 3 MHz",
+          "section": "II Experimental Setup"
         }
       ]
     },
     "keywords": [
-      "nitrogen-vacancy ensemble",
+      "ensemble NV magnetometer",
       "randomized benchmarking",
       "streamlined RB",
       "extended RB",
       "unitarity",
-      "composite pulses",
-      "ZXZXZ Clifford decomposition",
-      "SPAM errors"
+      "composite pulse",
+      "ZXZXZ decomposition"
     ],
-    "builds_on": "Extends the authors' earlier standard randomized-benchmarking study of the same composite pulse and ZXZXZ framework (Ref. 8) by applying streamlined and extended RB over sequence durations shorter than, comparable to and longer than T2."
+    "builds_on": "The authors' earlier standard-RB study of the same composite pulse and ZXZXZ framework; here streamlined and extended RB are applied across three sequence-duration regimes."
   },
   "references": [
     {

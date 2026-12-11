@@ -23,75 +23,72 @@
   "fulltext_chars": 35362,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
       "nature": "experiment",
       "research_area": [
-        "information-theory"
+        "other"
       ],
       "application_area": [],
-      "impact_field": [
-        "computing-ai",
-        "cybersecurity"
-      ]
+      "impact_field": []
     },
     "confidence": {
       "regime": "high",
       "layer": "low",
       "nature": "medium"
     },
-    "summary": "The author builds a wide pseudorandom bit generator from two Galois LFSRs whose outputs are combined by reversed-index XOR, with sparse random clock perturbations taken from a hardware quantum random-bit source. Outputs of 10^9 bits are tested with the NIST suite. Randomised clocking of both registers passes all criteria, while the deterministic version fails some of them, and the paper states that this does not imply full entropy or cryptographic security.",
+    "summary": "The author builds a pseudorandom bit generator from two Galois shift registers whose outputs are XORed in reversed index order, optionally with clock steps chosen by a quantum random-bit source. Using 10^9-bit streams and the NIST statistical test suite, the deterministic version fails several tests, while sparse random clock perturbations remove the remaining failures in the tested runs. The work claims only improved finite-sample statistics, not cryptographic security or full-rate entropy.",
     "key_facts": {
-      "main_claim": "Reversed-output XOR pairing of two Galois LFSRs, with sparse random clock perturbations, gives wide parallel pseudorandom words that pass the NIST STS tests more often than direct serial readout.",
-      "method": "Simulated generators in Python driven by random bits from a hardware QRNG on an FPGA; six one-billion-bit files per configuration were analysed with the NIST Statistical Test Suite.",
-      "platform_or_code": "Galois LFSR pairs (107/109-stage and 809/811-stage) on FPGA with a QRNG",
+      "main_claim": "Reversed-index XOR pairing of two Galois LFSRs, with output words clocked by sparse random decisions, passes the NIST STS suite in every tested run for both the short and the long configuration.",
+      "method": "Simulation of 10^9-bit output streams from two LFSR pairs under three clocking modes, with clock decisions drawn from an FPGA-based quantum random-bit generator, evaluated with the NIST STS suite over six runs per configuration.",
+      "platform_or_code": "Fomu FPGA (Lattice iCE40UP5K) quantum random-bit generator; Galois LFSR pairs",
       "headline_numbers": [
         {
-          "quantity": "Output word width, short generator",
+          "quantity": "output word width, short pair",
           "value": "104 bits",
           "section": "Abstract"
         },
         {
-          "quantity": "Output word width, long generator",
+          "quantity": "output word width, long pair",
           "value": "800 bits",
           "section": "Abstract"
         },
         {
-          "quantity": "NIST criteria failed, direct readout of 109-stage LFSR",
+          "quantity": "failed NIST STS criteria, deterministic reversed-XOR pairs (short and long)",
+          "value": "25/180 and 12/180",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "failed NIST STS criteria, random acceleration of one register (short and long)",
+          "value": "1/180 and 5/180",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "failed NIST STS criteria, single 109-stage direct-readout control",
           "value": "156/180",
           "section": "7.1 Direct parallel readout of single LFSRs"
         },
         {
-          "quantity": "NIST criteria failed, deterministic reversed-XOR pairing, short generator",
-          "value": "25/180",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "NIST criteria failed, deterministic reversed-XOR pairing, long generator",
-          "value": "12/180",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "NIST criteria failed, one register randomly accelerated, short generator",
-          "value": "1/180",
-          "section": "Abstract"
+          "quantity": "bits per output file",
+          "value": "10^9 bits",
+          "section": "6.2 Generator configurations and sample preparation"
         }
       ]
     },
     "keywords": [
-      "pseudorandom number generator",
       "Galois LFSR",
-      "reversed XOR pairing",
-      "irregular clocking",
+      "reversed-index XOR pairing",
+      "stochastic clock perturbation",
       "NIST STS",
-      "quantum random number generator"
+      "quantum random number generator",
+      "pseudorandom number generation"
     ],
-    "builds_on": "Extends the clock-controlled LFSR generators (alternating-step and shrinking) of refs. [4, 5] by using a parallel reversed-index output network driven by a few external random clock decisions, with explicit entropy bounds."
+    "builds_on": "The clock-controlled LFSR constructions, such as alternating-step and shrinking generators, that the paper cites as prior art; this work adds a parallel reversed-index output network driven by sparse physical clock decisions."
   },
   "references": [
     {

@@ -25,10 +25,10 @@
   "fulltext_chars": 38992,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -43,28 +43,18 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
-      "layer": "high",
+      "regime": "high",
+      "layer": "medium",
       "nature": "medium"
     },
-    "summary": "The authors treat the choice of measured Pauli observables in a hybrid quantum neural network as a search problem with an explicit shot-count and measurement-setting cost. A deep Q-network adds or removes observables and stops, while the circuit and classifier stay fixed. On image classification tasks the selected readouts need fewer shot executions than random search for a modest loss of accuracy.",
+    "summary": "The authors treat the choice of measured observables in a hybrid quantum neural network as a search problem, using a deep Q-network that adds or removes Pauli observables and is rewarded for accuracy and penalised for measurement cost. The search is run on simulated eight-qubit networks for image classification, with exact expectations for training and finite-shot evaluation for validation. The selected readouts need about a third fewer shot executions than random search while keeping most of its accuracy.",
     "key_facts": {
-      "main_claim": "Readout selection is an explicit accuracy-cost design variable for hybrid quantum neural networks, and DQN-selected readouts reduce shot executions by 33.3% relative to random search.",
-      "method": "A deep Q-network chooses ADD, REMOVE and STOP actions over single-qubit Pauli observables and ring-neighbour correlations, with candidates trained on exact expectation values and ranked by finite-shot validation accuracy penalised by a normalised cost.",
-      "platform_or_code": null,
+      "main_claim": "Readout selection is a separate accuracy-cost design variable for hybrid quantum neural networks; a reinforcement-learning search finds lower-cost readouts than random search, at a modest accuracy loss.",
+      "method": "A deep Q-network builds the measured Pauli-observable subset through add, remove and stop actions, scoring each candidate by finite-shot validation accuracy minus a cost term based on observable count, qubit-wise-commuting settings and shots, while the network architecture is held fixed.",
+      "platform_or_code": "Simulated eight-qubit, depth-three hybrid quantum neural network with a ring-entangled variational circuit; FakeSherbrooke noise model for one study",
       "headline_numbers": [
         {
-          "quantity": "accuracy range across fixed readouts on Fashion-MNIST",
-          "value": "49.53 percentage points",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "accuracy range across fixed readouts on Ants&Bees",
-          "value": "28.54 points",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "reduction in shot executions of DQN-selected readouts versus random search",
+          "quantity": "reduction in measurement settings and shot executions versus random search",
           "value": "33.3%",
           "section": "Abstract"
         },
@@ -74,27 +64,38 @@
           "section": "Abstract"
         },
         {
-          "quantity": "random-search accuracy retained on Fashion-MNIST",
+          "quantity": "accuracy range across fixed readouts, Fashion-MNIST",
+          "value": "49.53 percentage points",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "accuracy range across fixed readouts, Ants&Bees",
+          "value": "28.54 points",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "retained random-search accuracy, Fashion-MNIST",
           "value": "97.0%",
           "section": "Abstract"
         },
         {
-          "quantity": "random-search accuracy retained on Ants&Bees",
+          "quantity": "retained random-search accuracy, Ants&Bees",
           "value": "96.0%",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "readout selection",
-      "hybrid quantum neural network",
       "deep Q-network",
-      "qubit-wise commuting grouping",
+      "readout selection",
       "Pauli observables",
-      "measurement cost",
-      "shot budget"
+      "qubit-wise commuting grouping",
+      "finite-shot estimation",
+      "hybrid quantum neural network",
+      "Fashion-MNIST",
+      "Ants&Bees"
     ],
-    "builds_on": "Extends quantum architecture search, which fixes the measurement interface, and the learned-observable work of Chen et al. by optimising the measured Pauli subset of an otherwise fixed HQNN under a finite-shot cost objective."
+    "builds_on": "Extends quantum architecture search such as QuantumNAS, which searches gates and qubit mappings with the measurement fixed; here only the measured observable subset is searched, under a shot-cost objective."
   },
   "references": [
     {

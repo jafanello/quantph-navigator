@@ -28,16 +28,17 @@
   "fulltext_chars": 201004,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
       "nature": "theory",
       "research_area": [
         "classical-simulation",
+        "control-characterisation",
         "many-body-physics"
       ],
       "application_area": [],
@@ -48,44 +49,38 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors give a classical algorithm that computes averaged four-point out-of-time-ordered correlators in locally-scrambled circuits, by mapping the dynamics onto a classical process on a reduced local space. They use it to show that quantum echo data from such circuits can already be used to learn two-qubit gate parameters without quantum hardware. The method is exact for several cases, including dual-unitary circuits, and is offered as a forward model for verifying near-term quantum experiments.",
+    "summary": "The authors give a classical algorithm that simulates averaged out-of-time-ordered correlators in circuits built from locally scrambled two-qubit gates, by sampling a classical diffusion of operator weight. They argue that the four-point correlators it reproduces are enough for the gate-learning task of recent quantum echo experiments, and they extend the approach to higher-order echoes. The method is exact in several cases, and the authors present it as a forward model for Hamiltonian learning and for verification on quantum-HPC testbeds.",
     "key_facts": {
-      "main_claim": "Averaged four-point OTOCs in locally-scrambled circuits, which are efficiently simulable classically, suffice for the gate-learning task demonstrated in recent quantum echo experiments.",
-      "method": "A classical sampling algorithm that simulates the dynamics of locally-scrambled higher-order OTOCs in a subspace where operators diffuse classically.",
+      "main_claim": "Averaged four-point OTOCs in locally scrambled circuits, which are classically simulable, suffice for the gate-learning task demonstrated in recent quantum echo experiments.",
+      "method": "Operator weight in locally scrambled circuits is mapped to a classical diffusion process whose transfer matrices are sampled, and higher-order echoes are handled by projecting onto commuting subalgebras.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "cost of simulating the averaged two-point OTOC to precision epsilon",
-          "value": "O(M/epsilon^2), with M the number of gates",
+          "quantity": "sampling cost of the averaged 2-OTOC",
+          "value": "O(M/ε^2) for M gates and precision ε",
           "section": "I Introduction"
         },
         {
-          "quantity": "size of the qubit grid simulated for average OTOCs",
-          "value": "24x24 qubits",
+          "quantity": "lattice size and number of samples in the 2-OTOC simulation",
+          "value": "24x24 qubit grid, 10000 samples",
           "section": "III.2 Exact simulation algorithm for 2-OTOCs"
         },
         {
-          "quantity": "number of samples used in the grid simulations",
-          "value": "10000 samples",
+          "quantity": "effective local dimension per site in the 2-OTOC simulation",
+          "value": "2 (reduced from 16)",
           "section": "III.2 Exact simulation algorithm for 2-OTOCs"
-        },
-        {
-          "quantity": "system size and depth of the one-dimensional fit",
-          "value": "n=t=48",
-          "section": "III.1 Classical diffusion of Pauli Weight and the OTOC"
         }
       ]
     },
     "keywords": [
       "out-of-time-ordered correlator",
-      "locally-scrambled circuits",
+      "locally scrambled circuits",
       "quantum echoes",
       "Hamiltonian learning",
       "classical simulation",
-      "one-local scrambling",
-      "dual-unitary circuits"
+      "operator spreading"
     ],
-    "builds_on": "Extends the quantum echo experiment of Ref. [13] and the transfer-matrix methods of Refs. [51, 52]; the classical sampler here is exact for averaged four-point echoes and handles general two-qubit gates, where the prior approach used a sign-problem-prone replica method."
+    "builds_on": "Builds on the quantum echo experiments of Ref. [13], which used a four-point OTOC to learn a Hamiltonian parameter; here the same task is shown to be achievable with averaged OTOCs that a classical algorithm can simulate."
   },
   "references": [
     {

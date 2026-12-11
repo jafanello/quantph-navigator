@@ -26,10 +26,10 @@
   "fulltext_chars": 31811,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
@@ -41,49 +41,47 @@
       "application_area": [
         "machine-learning"
       ],
-      "impact_field": [
-        "navigation-sensing"
-      ]
+      "impact_field": []
     },
     "confidence": {
       "regime": "high",
       "layer": "medium",
       "nature": "medium"
     },
-    "summary": "The authors encode the 2x2 structure tensor of an image patch into the Schmidt probabilities of a two-qubit state, so that corner-like patches are scored by a small variational classifier without loading pixels onto the quantum device. Among five 25-parameter two-qubit models on synthetic corner patches, the proposed classifier gives the highest mean F1, and a frozen version runs on two superconducting processors with probabilities close to noiseless simulation. Classical logistic regression and an MLP reach similar F1 with higher average precision, so no quantum advantage is established.",
+    "summary": "A two-qubit hybrid classifier scores image corners from a classically computed 2x2 structure tensor, encoding it as Schmidt amplitudes rather than loading pixels. Among five 25-parameter two-qubit models it had the highest mean F1 on held-out patches, and its frozen version ran on two superconducting processors with the same classifications as noiseless simulation.",
     "key_facts": {
-      "main_claim": "A two-qubit classifier whose input is the Schmidt-encoded normalised gradient spectrum of an image patch gives the highest mean F1 among five parameter-matched two-qubit models and runs on superconducting hardware.",
-      "method": "Classical computation of the structure tensor, encoding of its normalised eigenvalues as Schmidt amplitudes, data re-uploading of total energy and directional balance, training by statevector simulation, then inference on two Quafu processors.",
-      "platform_or_code": "Quafu superconducting processors (Baihua and Shenglian); two-qubit Schmidt-state classifier",
+      "main_claim": "A two-qubit classifier that encodes a local structure tensor as a Schmidt state scores corners competitively and gives the same patch classifications on two superconducting processors as in noiseless simulation.",
+      "method": "The structure tensor is computed classically, its normalised spectrum is prepared as a two-qubit Schmidt state, and data re-uploading layers are trained by statevector simulation, then evaluated on hardware after readout correction.",
+      "platform_or_code": "Quafu superconducting processors (Baihua and Shenglian)",
       "headline_numbers": [
         {
-          "quantity": "held-out patches in the main evaluation",
-          "value": "15,000 patches",
+          "quantity": "held-out patches in the evaluation",
+          "value": "15,000",
           "section": "Abstract"
         },
         {
-          "quantity": "CZ gates in the compiled inference circuit",
-          "value": "two CZ gates at depth six",
-          "section": "Abstract"
+          "quantity": "trainable parameters per model",
+          "value": "25",
+          "section": "3.1 Energy-aware Schmidt-QPP"
         },
         {
-          "quantity": "mean absolute probability error on hardware",
-          "value": "about 0.011",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "mean F1 of Schmidt-QPP on held-out patches",
+          "quantity": "mean F1 of Schmidt-QPP on held-out corner patches",
           "value": "0.9134",
           "section": "4.1 Corner learning and quantum-model comparisons"
         },
         {
-          "quantity": "mean absolute difference from ideal corner probability on Baihua",
-          "value": "0.01185",
+          "quantity": "full-image spatial F1 under Gaussian noise for Schmidt-QPP",
+          "value": "0.134",
+          "section": "4.2 Energy retention and noise-aware training"
+        },
+        {
+          "quantity": "mean absolute difference from ideal corner probability on hardware",
+          "value": "0.01185 on Baihua, 0.01089 on Shenglian",
           "section": "5 Two-Qubit Inference on Hardware"
         },
         {
-          "quantity": "mean absolute difference from ideal corner probability on Shenglian",
-          "value": "0.01089",
+          "quantity": "two-qubit gates and circuit depth of the inference circuit on hardware",
+          "value": "two CZ gates at depth six",
           "section": "5 Two-Qubit Inference on Hardware"
         }
       ]
@@ -91,13 +89,12 @@
     "keywords": [
       "structure tensor",
       "Schmidt encoding",
-      "concurrence",
       "data re-uploading",
-      "Harris corner response",
-      "Quafu",
-      "corner detection"
+      "corner detection",
+      "positive-semidefinite descriptors",
+      "Quafu superconducting processors"
     ],
-    "builds_on": "Extends classical Harris and FAST corner detectors and data re-uploading quantum classifiers; differs by placing only the classically computed 2x2 structure tensor, not pixels, into a two-qubit register."
+    "builds_on": "Extends the Harris corner response and the data re-uploading architecture; the difference is that the two-qubit input is the normalised spectrum of a 2x2 structure tensor prepared as a Schmidt state, not pixel data."
   },
   "references": [
     {

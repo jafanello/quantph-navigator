@@ -23,52 +23,51 @@
   "fulltext_chars": 12195,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
-      "nature": "tooling-benchmark",
+      "nature": "theory",
       "research_area": [
-        "cryptography"
+        "cryptography",
+        "open-systems"
       ],
       "application_area": [],
-      "impact_field": []
+      "impact_field": [
+        "cybersecurity"
+      ]
     },
     "confidence": {
       "regime": "high",
       "layer": "medium",
-      "nature": "low"
+      "nature": "medium"
     },
-    "summary": "The author models sequential quantum secret sharing with a single qudit passed through the participants, with independent depolarizing noise at each stage. Monte Carlo simulation with a fixed seed estimates the dit error rate as a function of qudit dimension, participant count and noise, and also gives a simplified intercept-resend detection rate. Error rates grow with more participants and more noise, and the paper states that the study is a performance evaluation, not a security proof.",
+    "summary": "The authors model sequential quantum secret sharing with a single qudit as a chain of independent depolarizing stages, and estimate how the dit error rate grows with the number of participants and the per-stage noise. They also simulate a simplified intercept-resend attack based on mutually unbiased bases, using Monte Carlo sampling. The work is a performance evaluation of the protocol model and does not claim a composable security proof.",
     "key_facts": {
-      "main_claim": "Under independent depolarizing noise, the dit error rate of sequential single-qudit secret sharing increases with participant count and per-stage noise, and the simplified intercept-resend model predicts high detection with 100 checked rounds.",
-      "method": "Analytic depolarizing-channel model checked by Monte Carlo simulation with a fixed random seed.",
+      "main_claim": "The dit error rate rises with the number of participants and with per-stage depolarizing noise, and under a simplified intercept-resend model a disturbance is detected with high probability when 100 rounds are checked.",
+      "method": "Analytic depolarizing-channel model of the sequential chain, checked by Monte Carlo sampling with a fixed seed and 200,000 trials per operating point.",
       "platform_or_code": null,
       "headline_numbers": [
         {
           "quantity": "Monte Carlo trials per operating point",
           "value": "200,000",
-          "section": "IV Simulation Methodology"
-        },
-        {
-          "quantity": "Simulated dit error rate for d=3 at N=9 and p=1%",
-          "value": "6.3325%",
-          "section": "V-D Representative numerical results"
+          "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "sequential quantum secret sharing",
+      "quantum secret sharing",
       "single qudit",
       "mutually unbiased bases",
       "depolarizing noise",
-      "intercept-resend model",
-      "dit error rate"
+      "dit error rate",
+      "intercept-resend",
+      "Monte Carlo simulation"
     ],
-    "builds_on": "Extends the sequential single-qudit protocol of Tavakoli et al. by adding a noise model and a Monte Carlo performance evaluation, without a new protocol or security proof."
+    "builds_on": "The sequential single-qudit secret sharing protocol of Tavakoli et al.; this work adds a depolarizing-noise performance model and a simplified intercept-resend test and does not propose a new protocol."
   },
   "references": [
     {

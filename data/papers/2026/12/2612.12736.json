@@ -25,10 +25,10 @@
   "fulltext_chars": 145358,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -41,47 +41,48 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "high",
-      "nature": "low"
+      "layer": "medium",
+      "nature": "medium"
     },
-    "summary": "The authors present nested local optimisation, a search method that finds low-cost orders for contracting tensor networks by rebuilding windows of up to hundreds of nodes at once instead of solving small windows exactly. They benchmark it against local optimisation and simulated annealing on 20 PEPS and random-circuit networks, and package it as a single-core solver, NestOpt. The method reaches lower and more consistent costs than the alternatives in many cases, and the authors argue that some results may be close to optimal.",
+    "summary": "The authors present nested local optimization, a method for finding low-cost contraction trees for exact tensor-network contraction. Each update rebuilds a window of up to about a hundred leaves with a randomized builder and refines it with local optimization on smaller windows. On 20 square and cubic PEPS and random-circuit networks it finds lower-cost trees more consistently than local optimization or simulated annealing alone.",
     "key_facts": {
-      "main_claim": "Nested local optimisation of contraction trees, with a randomized builder and an inner local-optimisation solver, finds lower-cost and more consistent contraction trees than local optimisation or simulated annealing alone on most of the 20 benchmark networks.",
-      "method": "Each outer update selects a window of up to N frontier nodes, rebuilds a candidate subtree with a random builder, refines it with inner local optimisation, and accepts it under a randomized rule, benchmarked over 96 runs per configuration.",
-      "platform_or_code": null,
+      "main_claim": "Nested local optimization finds low-cost contraction trees more consistently than local optimization or simulated annealing alone, and on four networks its solver NestOpt reaches target costs more often than the tested Cotengra and Google baselines.",
+      "method": "Each outer update selects a window of up to N frontier nodes, builds a candidate tree for it with a randomized builder, refines the candidate with an inner local optimizer, and accepts it under a randomized test.",
+      "platform_or_code": "NestOpt single-core solver; square and cubic PEPS lattices and Sycamore-53 and Zuchongzhi-83 circuit networks",
       "headline_numbers": [
         {
-          "quantity": "networks in the benchmark",
-          "value": "20",
+          "quantity": "benchmark networks",
+          "value": "20 networks",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "networks on which NestOpt is compared with baselines",
+          "value": "four networks",
           "section": "Abstract"
         },
         {
           "quantity": "independent runs per configuration",
-          "value": "96",
+          "value": "96 runs",
           "section": "5 Numerical Experiments"
         },
         {
-          "quantity": "square PEPS size in the reference sweep",
-          "value": "24×24",
-          "section": "3.2.1 Local optimization"
-        },
-        {
-          "quantity": "PEPS bond dimension in the window study",
-          "value": "χ=4",
-          "section": "4.3 Effect of window sizes on full-tree optimization"
+          "quantity": "outer window size in the window-size study",
+          "value": "N=100",
+          "section": "4.3"
         }
       ]
     },
     "keywords": [
       "contraction tree",
       "nested local optimization",
-      "NestOpt",
       "simulated annealing",
+      "tensor network",
       "PEPS",
       "Sycamore-53",
-      "Zuchongzhi-83"
+      "Zuchongzhi-83",
+      "slicing"
     ],
-    "builds_on": "Extends the local optimisation of Refs. [21, 22] and the simulated-annealing rotation scheme of Google's TNCO [31]; here the window is rebuilt by a randomized builder and an inner solver instead of being solved exactly, so windows of hundreds of leaves can be changed in one update."
+    "builds_on": "Local optimization of contraction trees with exact subset solvers [21, 22] and simulated annealing [30]; NLO replaces the exact window solve with a randomized builder plus inner local optimization on windows of up to about 100 leaves."
   },
   "references": [
     {

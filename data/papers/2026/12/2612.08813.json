@@ -25,10 +25,10 @@
   "fulltext_chars": 44959,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -41,63 +41,58 @@
         "optimisation"
       ],
       "impact_field": [
-        "logistics",
-        "other"
+        "other",
+        "navigation-sensing"
       ]
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "low",
       "layer": "medium",
-      "nature": "high"
+      "nature": "medium"
     },
-    "summary": "The authors define a pre-specified benchmark of twelve screening-programme optimisation candidates and check which ones classical solvers can already solve to certified optimality on seeded synthetic instances. Four of the five benchmarked problems are solved to proven optimality at national scale, while mobile-unit routing stays open because its lower bounds are weak. A QUBO formulation of per-exam lesion matching is also compared with classical matching rules, and its embedding size is compared with annealer clique ceilings.",
+    "summary": "The authors set out a pre-specified benchmark of quantum-optimization candidates for a breast-cancer screening service, at the scale of national operations and of a single exam. Using seeded synthetic instances and classical solvers only, four of the five benchmarked operational problems were solved to certified optimality, while mobile-unit routing stays open because its lower bounds are weak. For per-exam lesion matching, a QUBO formulation departed from a simple linear assignment in only a few patient-sides, and three classical solvers returned identical matches.",
     "key_facts": {
-      "main_claim": "Four of five benchmarked screening-operations candidates are classically certified at national scale, while mobile-unit routing remains open because of its lower bound, and the per-exam QUBO goes beyond a linear assignment in only 7 of 200 patient-sides.",
-      "method": "A seeded instance generator and pre-specified certification rule are used with CP-SAT for the five formulations and with OR-Tools and LKH-3 as routing baselines; the per-exam QUBO is solved with simulated annealing and simulated quantum annealing on CPU.",
-      "platform_or_code": "Classical solvers: OR-Tools CP-SAT, LKH-3, D-Wave Ocean (neal, dimod) and OpenJij; reference clique ceilings for Pegasus P16 and Advantage2 (Zephyr) annealer topologies",
+      "main_claim": "Four of five screening-operations candidates are classically certified at national scale, while mobile-unit routing remains open because its best valid lower bounds are weak.",
+      "method": "A pre-specified benchmark with seeded synthetic instances, solved classically with CP-SAT, OR-Tools and LKH-3, plus QUBO formulations of cross-view lesion matching solved by three CPU solvers.",
+      "platform_or_code": "CP-SAT, OR-Tools, LKH-3 and simulated annealing solvers; clique-embedding ceilings of the Pegasus P16 and Advantage2 (Zephyr) topologies",
       "headline_numbers": [
         {
-          "quantity": "Binary variables of radiologist rostering at national scale",
+          "quantity": "binary variables in radiologist rostering at national scale",
           "value": "3,864",
-          "section": "3.1 Candidates and outcomes"
+          "section": "Abstract"
         },
         {
-          "quantity": "CP-SAT wall-clock to proven optimality for radiologist rostering at national scale",
-          "value": "0.28-0.41 s",
-          "section": "3.2 Certified optima at national scale"
-        },
-        {
-          "quantity": "Worst proven optimality gap for screening-site location at national scale",
+          "quantity": "worst proven optimality gap for screening-site location",
           "value": "0.16%",
-          "section": "3.2 Certified optima at national scale"
+          "section": "Abstract"
         },
         {
-          "quantity": "Gap of best feasible routes to best valid lower bound for mobile-unit routing at national scale",
-          "value": "95.8-96.8%",
-          "section": "3.8 Mobile-unit routing: the open candidate"
+          "quantity": "gap between best routes and best valid lower bound for mobile-unit routing",
+          "value": "72.7–96.8%",
+          "section": "Abstract"
         },
         {
-          "quantity": "Factor by which the national radiologist rostering instance exceeds the Pegasus P16 clique ceiling",
-          "value": "21.5x",
-          "section": "3.3 Embedding gap to current annealers"
+          "quantity": "national instance size relative to annealer clique-embedding ceiling",
+          "value": "21.5 to 20,881 times",
+          "section": "Abstract"
         },
         {
-          "quantity": "Patient-sides where the cross-view QUBO went beyond a linear assignment (main cohort)",
+          "quantity": "patient-sides where the QUBO went beyond a linear assignment",
           "value": "7 of 200",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
+      "quantum optimization readiness",
+      "QUBO",
       "CP-SAT",
-      "QUBO formulation",
-      "periodic vehicle routing",
-      "clique embedding ceiling",
-      "cross-view lesion matching",
-      "simulated quantum annealing",
-      "LKH-3"
+      "embedding gap",
+      "mobile-unit routing lower bound",
+      "healthcare operations",
+      "breast cancer screening"
     ],
-    "builds_on": "The quantum-advantage framework of Lanes et al. (the IBM/Pasqal framework), whose call for certified classical baselines is applied here to screening operations; the per-exam QUBO follows earlier quantum computer-vision graph-matching formulations on annealers."
+    "builds_on": "Extends the QUBO formulations of graph matching and permutation synchronisation on annealers ([1, 2]) to mammography, and applies the classical-baseline and benchmark criteria of the Lanes et al. IBM/Pasqal framework ([3]) with the decision rule fixed in advance."
   },
   "references": [
     {

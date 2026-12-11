@@ -28,18 +28,17 @@
   "fulltext_chars": 116633,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
       "nature": "theory",
       "research_area": [
         "quantum-simulation",
-        "open-systems",
-        "quantum-algorithms"
+        "open-systems"
       ],
       "application_area": [],
       "impact_field": []
@@ -47,36 +46,51 @@
     "confidence": {
       "regime": "low",
       "layer": "medium",
-      "nature": "high"
+      "nature": "medium"
     },
-    "summary": "The authors build a gate-based circuit for simulating non-Markovian open quantum dynamics, combining auxiliary pseudomodes with a collision-model embedding in which ancilla qubits are reset and reused at each time step. They separate the errors from the bosonic truncation, the collision-model embedding and Trotterization, using ideal circuit simulation. The main finding is that the truncation of bosonic modes into qubits can dominate the error, and that one extra qubit per mode reduces it below 10^-4 in the regimes studied.",
+    "summary": "The authors build a gate-based circuit that simulates a spin-boson system coupled to a non-Markovian environment. The environment is represented by coupled pseudomodes and a collision-model embedding, and ancilla qubits are reset and reused at each time step. Noiseless simulations up to six pseudomodes show that the finite-dimensional encoding of the bosonic modes can cause an error larger than the circuit's own algorithmic errors, while the Trotter error stays bounded in amplitude but accumulates over long times.",
     "key_facts": {
-      "main_claim": "An exact bath correlation function does not guarantee an accurate qubit simulation, because the finite encoding of bosonic modes adds a truncation error that can exceed the circuit's algorithmic error.",
-      "method": "Ideal circuit simulations of a spin-boson model using coupled-Lindblad pseudomodes, an ancilla-reset collision model and Trotterization, with errors resolved separately.",
+      "main_claim": "A gate-based simulation framework reproduces non-Markovian spin-boson dynamics, and the qubit encoding of the bosonic modes can dominate the total simulation error, more than the Trotter and embedding errors.",
+      "method": "Coupled-Lindblad pseudomodes are combined with the Ding-Li-Lin collision-model embedding, with ancilla reset at every step; the generator is Pauli-decomposed with an analytical block-structure method and the circuits are run on an ideal simulator.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "truncation error with two qubits per mode",
-          "value": "below 10^-4",
+          "quantity": "number of pseudomodes in the validated spin-boson simulations",
+          "value": "six pseudomodes",
           "section": "Abstract"
         },
         {
-          "quantity": "pseudomodes in the validated spin-boson simulation",
-          "value": "up to six",
+          "quantity": "truncation error after encoding each mode in two qubits",
+          "value": "below 10^{-4}",
           "section": "Abstract"
+        },
+        {
+          "quantity": "total error across N=1 to 6 pseudomodes at T=1.0",
+          "value": "3.50 to 11.3 x 10^{-3}",
+          "section": "VI Conclusion"
+        },
+        {
+          "quantity": "Pauli-term count at second truncation order for N=2 and N=3",
+          "value": "831 and 3583",
+          "section": "VI Conclusion"
+        },
+        {
+          "quantity": "pseudomode count reached in classical scaling analysis",
+          "value": "N=8",
+          "section": "VI Conclusion"
         }
       ]
     },
     "keywords": [
-      "pseudomodes",
+      "non-Markovian dynamics",
+      "coupled Lindblad pseudomodes",
       "collision model",
       "ancilla reset",
-      "Trotterization",
       "spin-boson model",
-      "Fock-space truncation",
-      "non-Markovian dynamics"
+      "Trotterization",
+      "Fock-space truncation"
     ],
-    "builds_on": "Extends the coupled Lindblad pseudomode theory of Huang, Park, Chan and Lin with the Ding-Li-Lin collision-model embedding, using mid-circuit qubit reset so that ancilla count does not grow with time steps, and quantifies the error sources that those works do not treat."
+    "builds_on": "The coupled Lindblad pseudomode theory of HPCL (ref 3) and the Ding-Li-Lin collision-model embedding (ref 4), combined here with mid-circuit ancilla reset and a separate analysis of the Fock-space truncation error, which those works do not treat."
   },
   "references": [
     {

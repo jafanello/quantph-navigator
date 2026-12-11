@@ -29,10 +29,10 @@
   "fulltext_chars": 62521,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "both",
@@ -49,20 +49,15 @@
       "layer": "medium",
       "nature": "medium"
     },
-    "summary": "The authors build a controller and decoder system that runs logical non-Clifford circuits under error correction, with decoding done either on a CPU server or inside the controller. They run iterative phase estimation on a distance-3 surface code, using pre-generated measurement data in place of live qubits, with heralded state preparation and feed-forward of decoded outcomes. Closed-loop latencies are a few microseconds with the server decoder and a few hundred nanoseconds with the embedded decoder.",
+    "summary": "The authors run a logical iterative phase-estimation circuit on a distance-3 surface code, with a controller that performs heralded state injection, decoding and feed-forward in real time. The logical outcomes come from pre-generated measurement records, so no physical qubits are used. Closed-loop latency is below 3.2 microseconds for 90 percent of shots with an external minimum-weight matching decoder, and an embedded lookup-table decoder reduces the average latency to about 350 to 560 ns.",
     "key_facts": {
-      "main_claim": "An integrated controller-decoder system executes a logical non-Clifford circuit in real time, with closed-loop feed-forward latency of a few microseconds using the server decoder and 236 ns using the embedded decoder.",
-      "method": "Logical iterative phase estimation is run on a controller with a pulse processing unit and a CPU MWPM decoding server, streaming pre-simulated measurement samples in place of a live processor.",
-      "platform_or_code": "Quantum Machines OPX1000 controller with NVIDIA GH200 decoding server; distance-3 rotated surface code",
+      "main_claim": "An integrated controller-decoder system executes non-Clifford logical circuits with decoding-dependent feed-forward and heralded abort-and-retry state preparation in real time.",
+      "method": "Logical iterative phase estimation run on a controller with pre-simulated measurement records, using an external CPU matching decoder and an embedded lookup-table decoder selected per shot.",
+      "platform_or_code": "Quantum Machines OPX1000 controller; distance-3 rotated surface code; NVIDIA GH200 decoding server",
       "headline_numbers": [
         {
-          "quantity": "closed-loop latency for 90% of shots",
-          "value": "below 3.2 μs",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "closed-loop latency for 75% of shots",
-          "value": "2.84 μs",
+          "quantity": "closed-loop feed-forward latency for 90% of shots",
+          "value": "below 3.2 us",
           "section": "Abstract"
         },
         {
@@ -81,23 +76,23 @@
           "section": "Abstract"
         },
         {
-          "quantity": "code distance of the surface code",
-          "value": "3",
-          "section": "Abstract"
+          "quantity": "logical error per subcircuit at physical error rate 0.1%",
+          "value": "(0.080 ± 0.017)%",
+          "section": "Logical Estimation Accuracy"
         }
       ]
     },
     "keywords": [
-      "controller-decoder orchestration",
       "real-time decoding",
-      "decoding-dependent feed-forward",
-      "magic-state injection",
+      "controller-decoder orchestration",
       "iterative quantum phase estimation",
+      "abort-and-retry injection",
+      "decoding-dependent feed-forward",
       "MWPM decoder",
       "lookup-table decoder",
-      "OPX1000"
+      "qubitless setup"
     ],
-    "builds_on": "Extends the controller-embedded decoder of Ref. [33] (550 ns feed-forward) by choosing in real time between an embedded decoder and a server decoder, applied to heralded non-Clifford logic."
+    "builds_on": "The controller-embedded decoder of Ref. [33] (550 ns feed-forward), extended here by choosing in real time between an embedded decoder and an external accelerator-based decoder."
   },
   "references": [
     {

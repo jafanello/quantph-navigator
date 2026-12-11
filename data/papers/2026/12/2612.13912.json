@@ -25,64 +25,74 @@
   "fulltext_chars": 24413,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
       "nature": "theory",
       "research_area": [
-        "quantum-algorithms",
-        "compilation-architecture"
+        "communication-networks",
+        "quantum-simulation"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
       "regime": "medium",
-      "layer": "low",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "Symmetric junctions of identical spin chains joined to a hub let an excitation, launched from any end, spread to W states among distant qubits. Local phase gates applied between revival periods overcome the limit of four ends reachable in one period. The minimum number of periods matches the query count of exact Grover search, and Hahn junctions reach that minimum for any number of arms.",
+    "summary": "The paper studies how a single excitation injected at one end of a symmetric spin-chain junction can be shared among all the distant endpoints, so that each endpoint can serve as an input. It shows that one revival period cannot give balanced sharing for more than four ends, and that phase gates placed between periods reach the minimum number of periods, which matches the optimal query count of exact Grover search. Hahn-polynomial junctions attain this bound with fixed couplings.",
     "key_facts": {
-      "main_claim": "Hahn junctions of spin chains with phase gates between revival periods prepare balanced W states from any end in the minimum number of periods, which equals the optimal exact Grover query count.",
-      "method": "Fractional revival is analysed through two effective Jacobi chains with Hahn polynomial solutions, a per-period bound on angular progress in Fubini-Study distance, and a geometric construction of the phase gates.",
-      "platform_or_code": "XX spin-chain junctions with a common hub (Hahn junctions)",
+      "main_claim": "W states can be prepared among distant qubits that serve interchangeably as inputs and outputs, and Hahn junctions reach the optimal number of revival periods when phase gates are placed between periods.",
+      "method": "Analytic spectral and block-diagonalisation analysis of an XX spin junction under fractional-revival conditions, with numerical checks of static disorder and phase-gate errors.",
+      "platform_or_code": "XX spin-chain junction (Hahn junction); superconducting processors as the proposed target",
       "headline_numbers": [
         {
-          "quantity": "preparation time for a W3 state on a junction with two-site arms",
-          "value": "50 ns",
-          "section": "Durations and robustness"
-        },
-        {
-          "quantity": "maximum coupling strength",
-          "value": "10 MHz",
-          "section": "Durations and robustness"
-        },
-        {
-          "quantity": "mean fidelity for W3 preparation under static disorder",
+          "quantity": "Average fidelity of W3 preparation under static disorder",
           "value": "0.977",
           "section": "Durations and robustness"
         },
         {
-          "quantity": "mean fidelity for two-period W9 preparation under static disorder",
+          "quantity": "Average fidelity of two-period W9 preparation under static disorder",
           "value": "0.970",
+          "section": "Durations and robustness"
+        },
+        {
+          "quantity": "Preparation time of W3 at the largest coupling",
+          "value": "about 50 ns",
+          "section": "Durations and robustness"
+        },
+        {
+          "quantity": "Two-period W9 preparation time",
+          "value": "about 100 ns",
+          "section": "Durations and robustness"
+        },
+        {
+          "quantity": "Mean infidelity from a phase-gate error of 0.1 rad (W9)",
+          "value": "2.4×10^-3",
+          "section": "Durations and robustness"
+        },
+        {
+          "quantity": "Largest physical coupling divided by 2π",
+          "value": "10 MHz",
           "section": "Durations and robustness"
         }
       ]
     },
     "keywords": [
       "fractional revival",
-      "Hahn junction",
       "W state",
-      "Grover search",
+      "spin junction",
+      "Hahn polynomials",
       "phase gates",
-      "revival period lower bound",
-      "Jacobi matrix"
+      "Grover search",
+      "perfect state transfer"
     ],
-    "builds_on": "Extends the branched-chain W-state construction of D'Amico, Lovett and Spiller, which requires a designated input site, to any end serving as input, and goes beyond their one-period limit by using phase gates between periods."
+    "builds_on": "Extends the branched-chain W-state generation of D'Amico, Lovett and Spiller to inputs that can also be outputs, using phase gates between revival periods."
   },
   "references": [
     {

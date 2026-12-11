@@ -24,17 +24,17 @@
   "fulltext_chars": 28518,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
       "nature": "tooling-benchmark",
       "research_area": [
-        "quantum-machine-learning",
-        "quantum-algorithms"
+        "quantum-algorithms",
+        "quantum-machine-learning"
       ],
       "application_area": [
         "optimisation"
@@ -44,55 +44,56 @@
     "confidence": {
       "regime": "medium",
       "layer": "high",
-      "nature": "low"
+      "nature": "medium"
     },
-    "summary": "The authors test whether the depth-1 Equivariant Quantum Circuit used for quantum reinforcement learning on the travelling salesman problem beats a simple probabilistic nearest-neighbour baseline. Across uniform random instances, TSPLIB instances and a small set of adversarial instances, the circuit is competitive only under a strict time budget, and its tours look like greedy nearest-neighbour tours. Increasing the circuit depth to three does not change this picture.",
+    "summary": "The authors test whether the Equivariant Quantum Circuit for the travelling salesman problem does more than nearest-neighbour greedy search. In simulation, they compare depth-1 and deeper versions of the circuit with a probabilistic nearest-neighbour sampler under matched time or sample budgets, on random, TSPLIB and handcrafted adversarial instances. The circuit is competitive only under a strict time budget, and its tours are not statistically distinguishable from the sampler on the adversarial set.",
     "key_facts": {
-      "main_claim": "The Equivariant Quantum Circuit for TSP does not show a robust advantage over a probabilistic nearest-neighbour baseline and largely behaves like a nearest-neighbour greedy heuristic.",
-      "method": "Empirical comparison of depth-1 to depth-3 circuits against a probabilistic nearest-neighbour baseline under time-restricted and sampling-restricted budgets, using paired statistical tests on uniform, TSPLIB and adversarial instances.",
-      "platform_or_code": null,
+      "main_claim": "The Equivariant Quantum Circuit for the TSP does not show a robust advantage over a probabilistic nearest-neighbour baseline, and its tours behave like nearest-neighbour greedy heuristics at depths 1 to 3.",
+      "method": "Simulated depth-1 to depth-3 circuits and a probabilistic nearest-neighbour baseline under time-restricted and sample-restricted budgets, compared optimality gaps on uniform, TSPLIB and adversarial instances with paired t-tests.",
+      "platform_or_code": "Equivariant Quantum Circuit for the travelling salesman problem, simulated",
       "headline_numbers": [
         {
-          "quantity": "Largest TSP instance size tested on TSPLIB and uniform instances",
+          "quantity": "largest uniform TSP instance size",
           "value": "350 nodes",
           "section": "Abstract"
         },
         {
-          "quantity": "Mean optimality gap, EQC depth 1 versus time-restricted PNN on TSPLIB",
-          "value": "1.191 versus 1.221",
-          "section": "4.2"
-        },
-        {
-          "quantity": "Mean optimality gap, PNN with 500 samples on TSPLIB",
-          "value": "1.135",
-          "section": "4.2"
-        },
-        {
-          "quantity": "Paired t-test p-value, EQC versus time-restricted PNN on TSPLIB",
-          "value": "p=0.0342",
-          "section": "4.2"
-        },
-        {
-          "quantity": "Uniform random instances per size",
+          "quantity": "uniform random instances per size",
           "value": "1000",
-          "section": "4.1"
+          "section": "3.2 Experimental Setup"
         },
         {
-          "quantity": "Adversarial instances tested",
-          "value": "10 instances, sizes 10 to 14 nodes",
-          "section": "4.3"
+          "quantity": "symmetric TSPLIB instances",
+          "value": "52",
+          "section": "3.2 Experimental Setup"
+        },
+        {
+          "quantity": "mean optimality gap, EQC depth 1 versus time-restricted PNN on TSPLIB",
+          "value": "1.191 versus 1.221",
+          "section": "4.2 Symmetric TSPLIB Instances with sizes at most 350 nodes"
+        },
+        {
+          "quantity": "paired t-test p-value, EQC versus time-restricted PNN on TSPLIB",
+          "value": "0.0342",
+          "section": "4.2 Symmetric TSPLIB Instances with sizes at most 350 nodes"
+        },
+        {
+          "quantity": "mean optimality gap, PNN with 500 samples on TSPLIB",
+          "value": "1.135",
+          "section": "4.2 Symmetric TSPLIB Instances with sizes at most 350 nodes"
         }
       ]
     },
     "keywords": [
       "equivariant quantum circuit",
       "travelling salesman problem",
-      "probabilistic nearest neighbour",
+      "probabilistic nearest neighbor",
       "quantum reinforcement learning",
       "optimality gap",
-      "adversarial TSP instances"
+      "TSPLIB",
+      "greedy heuristic"
     ],
-    "builds_on": "The Equivariant Quantum Circuit of Skolik et al. and the size-invariant grid search of Teo et al.; here the circuit is tested against a probabilistic nearest-neighbour baseline under matched time and sampling budgets."
+    "builds_on": "Tests the depth-1 EQC of Skolik et al. (2023) and the size-invariant grid search of Teo et al. (2025) against a classical probabilistic nearest-neighbour sampler, rather than against trained reinforcement-learning models."
   },
   "references": [
     {

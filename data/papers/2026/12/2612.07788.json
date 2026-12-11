@@ -25,71 +25,71 @@
   "fulltext_chars": 23000,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
-      "nature": "application",
+      "nature": "theory",
       "research_area": [
-        "quantum-machine-learning",
-        "quantum-algorithms"
+        "quantum-machine-learning"
       ],
       "application_area": [
         "machine-learning"
       ],
-      "impact_field": []
+      "impact_field": [
+        "finance"
+      ]
     },
     "confidence": {
       "regime": "medium",
       "layer": "high",
       "nature": "medium"
     },
-    "summary": "The authors ask whether quantum support vector machines can be a practical choice for highly imbalanced classification. A genetic algorithm (NSGA-II) searches for compact quantum feature maps under fixed qubit and depth budgets, with the kernel matrices computed by GPU-accelerated state-vector simulation. On a credit-card fraud dataset the resulting QSVM reaches an F1 score close to strong classical baselines at the default decision threshold.",
+    "summary": "The authors ask whether quantum support vector machines can be a practical choice for highly imbalanced classification, using a credit-card fraud data set. A genetic search (NSGA-II) looks for compact quantum feature maps under fixed qubit and depth budgets, and the kernel matrices are computed by GPU state-vector simulation. At the default threshold the resulting QSVM reaches an F1 score within about 0.01 of the strongest classical baselines.",
     "key_facts": {
-      "main_claim": "A QSVM whose feature map is found by a multi-objective genetic search reaches an F1 within about one hundredth of strong classical baselines on an imbalanced financial dataset at the default threshold.",
-      "method": "NSGA-II searches gate-based feature maps under a penalty-adjusted fitness, and the resulting quantum kernel Gram matrices are computed by GPU state-vector simulation and passed to an SVM.",
-      "platform_or_code": "Classically simulated quantum feature maps (state-vector simulation with CuPy on an NVIDIA A100); no quantum hardware.",
+      "main_claim": "A QSVM whose feature map is found by NSGA-II search reaches an F1 within about one hundredth of strong classical baselines on an imbalanced financial data set.",
+      "method": "A multi-objective genetic search over fixed-depth feature-map circuits with an imbalance-aware fitness, followed by pre-computed Gram matrices from a GPU state-vector simulation used as the SVM kernel.",
+      "platform_or_code": "Custom GPU state-vector simulation (CuPy on NVIDIA A100) with DEAP NSGA-II",
       "headline_numbers": [
         {
-          "quantity": "Test-set F1 of QSVM with genetic search at threshold 0.50",
+          "quantity": "F1 of QSVM + Genetic Search at the 0.50 threshold on the test set",
           "value": "0.857",
           "section": "IV-A Aggregate Metrics"
+        },
+        {
+          "quantity": "Precision of QSVM + Genetic Search at the 0.50 threshold",
+          "value": "0.887",
+          "section": "IV-A Aggregate Metrics"
+        },
+        {
+          "quantity": "Recall of QSVM + Genetic Search at the 0.50 threshold",
+          "value": "0.828",
+          "section": "IV-A Aggregate Metrics"
+        },
+        {
+          "quantity": "Training subset class counts after resampling (negative:positive)",
+          "value": "21000:600",
+          "section": "III-B Data Partitioning and Resampling"
         },
         {
           "quantity": "QSVM training time",
           "value": "3.0 s",
           "section": "IV-D Runtime Comparison"
-        },
-        {
-          "quantity": "QSVM inference time per sample",
-          "value": "57 µs",
-          "section": "IV-D Runtime Comparison"
-        },
-        {
-          "quantity": "Genetic search cost per generation",
-          "value": "150 s",
-          "section": "IV-D Runtime Comparison"
-        },
-        {
-          "quantity": "Undersampled and oversampled training class sizes",
-          "value": "21,000 : 600 (negative : positive)",
-          "section": "I Introduction"
         }
       ]
     },
     "keywords": [
-      "QSVM",
-      "NSGA-II",
+      "quantum support vector machine",
       "feature-map search",
+      "NSGA-II",
       "imbalanced classification",
-      "quantum kernel",
-      "credit-card fraud dataset",
-      "GPU Gram matrix"
+      "Gram matrix",
+      "credit card fraud"
     ],
-    "builds_on": "Extends the prior automatic feature-map design of Ref. [17] by changing the search space and objectives, adding a precision-recall penalty and an imbalance-aware fitness, at a larger data scale."
+    "builds_on": "Extends the automatic feature-map design of ref. [17] with a modified search space and a precision-recall penalty in the fitness, applied to imbalanced data at larger scale."
   },
   "references": [
     {

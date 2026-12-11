@@ -27,10 +27,10 @@
   "fulltext_chars": 148532,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -40,33 +40,30 @@
         "communication-networks"
       ],
       "application_area": [],
-      "impact_field": []
+      "impact_field": [
+        "cybersecurity"
+      ]
     },
     "confidence": {
       "regime": "high",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors propose a twin-field QKD protocol in which both users send Gaussian-modulated coherent states to an untrusted relay that announces single-click patterns. Security is proven asymptotically and at finite size, using an entanglement-based equivalence, Fock-space dimension reduction and a semidefinite program over measured moments. Simulations indicate that secret-key rates can exceed the repeaterless bound at distances beyond 300 km, subject to excess noise and a large number of pulses.",
+    "summary": "The authors extend twin-field quantum key distribution, in which two users send light to an untrusted middle node, from discrete-variable encoding to Gaussian-modulated coherent states. Security is proven asymptotically and for finite keys from measured statistics, using a semidefinite program with a certified bound that replaces a photon-number cutoff. Simulations on a fibre channel model show key rates above the repeaterless bound beyond about 300 km, with the advantage lost at high excess noise.",
     "key_facts": {
-      "main_claim": "The twin-field square-root loss advantage persists with Gaussian-modulated coherent states, and simulated secret-key rates exceed the repeaterless bound beyond 300 km.",
-      "method": "Only single-click events are kept, a public shift merges the two users' phase sectors into one key string, and security is bounded by a semidefinite program over measured moments, with dimension reduction and Frank-Wolfe optimisation.",
+      "main_claim": "The twin-field advantage persists with Gaussian-modulated coherent states, giving secret-key rates above the repeaterless bound over long distances.",
+      "method": "Entanglement-based equivalence, dimension reduction and semidefinite programming applied to moments measured from the protocol, followed by numerical simulation of a fibre link.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "distance at which secret-key rate exceeds the repeaterless bound",
-          "value": "beyond 300 km",
+          "quantity": "distance beyond which key rates exceed the repeaterless bound",
+          "value": "300 km",
           "section": "Abstract"
         },
         {
-          "quantity": "number of phase sectors",
+          "quantity": "phase sectors used for the key map",
           "value": "m=16",
           "section": "Protocol"
-        },
-        {
-          "quantity": "detector efficiency",
-          "value": "0.7",
-          "section": "Simulations"
         },
         {
           "quantity": "fibre loss",
@@ -74,13 +71,13 @@
           "section": "Simulations"
         },
         {
-          "quantity": "dark-count probability per pulse",
-          "value": "10^-8",
+          "quantity": "asymptotic key rate relative to the PLOB bound at 300 km, zero excess noise",
+          "value": "1.31 times the bound",
           "section": "Simulations"
         },
         {
-          "quantity": "reconciliation efficiency",
-          "value": "0.95",
+          "quantity": "finite-size key rate relative to the PLOB bound at 375 km, N=10^17 pulses",
+          "value": "1.87 times the bound",
           "section": "Simulations"
         }
       ]
@@ -88,13 +85,13 @@
     "keywords": [
       "twin-field QKD",
       "Gaussian-modulated coherent states",
-      "continuous-variable QKD",
       "untrusted relay",
-      "composable security",
       "semidefinite programming",
-      "dimension reduction"
+      "dimension reduction",
+      "composable security",
+      "PLOB bound"
     ],
-    "builds_on": "Extends discrete-variable twin-field QKD to Gaussian-modulated coherent states, borrowing the security approach of discrete-modulated CV-QKD; unlike the concurrent CV-TF-QKD works noted by the authors, it keeps only single-click events and makes no channel assumptions."
+    "builds_on": "The discrete-variable twin-field QKD schemes cited as [9] and later work; differs by using Gaussian-modulated coherent states with single-click post-selection and m-sector key symbols, with no channel model assumed."
   },
   "references": [
     {

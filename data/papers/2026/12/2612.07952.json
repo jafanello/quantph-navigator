@@ -25,10 +25,10 @@
   "fulltext_chars": 115080,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -45,34 +45,39 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The paper gives a way to carry out the pretty good measurement for states drawn from the orbit of a compact Lie group, which is sample-optimal but hard to implement in general. The measurement is replaced by a sequence of weak filter measurements on a gate-based quantum computer, followed by classical post-processing of the recorded group elements. Applied to pure fermionic Gaussian state tomography and to Keyl's mixed-state measurement, the construction gives circuits whose depth is polynomial in the problem size.",
+    "summary": "The authors give a circuit construction that simulates the pretty good measurement for states drawn from the orbit of a compact Lie group, using a sequence of weak filter measurements followed by classical post-processing. The number of filter layers scales polynomially in the relevant parameters, which makes the measurement efficient. Two applications follow: efficient implementations of Keyl's measurement for mixed-state tomography and of sample-optimal pure fermionic Gaussian state tomography.",
     "key_facts": {
-      "main_claim": "The pretty good measurement for a uniform coherent-state orbit can be simulated by a short sequence of weak measurements with classical post-processing, giving the first efficient implementations of Keyl's measurement and of pure fermionic Gaussian state tomography.",
-      "method": "Analytical construction of a filter POVM implemented with ancillae, amplitude amplification and inverse QFT, followed by a classical KAK decomposition of the recorded group elements, with a representation-theoretic bound on the number of rounds.",
+      "main_claim": "The pretty good measurement for coherent group orbits can be simulated with a short sequence of weak measurements and classical post-processing, with depth polynomial in the problem size.",
+      "method": "Each filter is implemented with an ancilla-assisted circuit and one step of oblivious amplitude amplification, and the group elements it reveals are combined classically through a KAK decomposition; the number of layers is bounded using representation theory of semisimple Lie algebras.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "Number of layers for PGM on pure fermionic Gaussian states with t copies of n modes, t of order n^2",
-          "value": "O(n^5)",
-          "section": "4. Efficient tomography of pure fermionic Gaussian states"
+          "quantity": "Sample complexity of fermionic Gaussian state tomography",
+          "value": "O((n^2+log(1/δ))/ε^2)",
+          "section": "Section 4"
         },
         {
-          "quantity": "Dimension of the irrep for the partition (d-1, d-2, ..., 1, 0) of t copies",
-          "value": "2^t",
-          "section": "5. Efficient implementation of Keyl's measurement"
+          "quantity": "Number of layers for pure fermionic Gaussian tomography",
+          "value": "O(n^5)",
+          "section": "Section 4"
+        },
+        {
+          "quantity": "Copies needed for sample-optimal fermionic Gaussian tomography",
+          "value": "t ∈ O(n^2)",
+          "section": "Section 4"
         }
       ]
     },
     "keywords": [
       "pretty good measurement",
+      "coherent group orbits",
       "weak measurements",
       "Keyl measurement",
       "fermionic Gaussian states",
-      "generalised coherent states",
-      "compact Lie group",
-      "tomography"
+      "state tomography",
+      "KAK decomposition"
     ],
-    "builds_on": "Extends the sample-optimal Keyl tomography protocol of Refs. [31, 32] and the sample-optimal fermionic Gaussian tomography of Ref. [21] by giving efficient implementations of the pretty good measurement step, which those works left open; it also discretises the weak-measurement picture of Refs. [15, 16, 17] for gate-based circuits."
+    "builds_on": "Extends the sample-optimal fermionic Gaussian tomography of Ref. [21] and the Keyl measurement, whose pretty good measurement step was not known to be efficient, by giving an efficient circuit implementation of that step."
   },
   "references": [
     {

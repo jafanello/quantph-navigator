@@ -29,10 +29,10 @@
   "fulltext_chars": 90538,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "both",
@@ -45,58 +45,59 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "high",
+      "regime": "medium",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The paper introduces Banana codes, a family of distance-3 non-CSS quantum codes that encode two logical qubits per five-qubit unit on a heavy-hexagonal lattice, giving a rate of 2/5. Local decoding guarantees are derived, and the code is cut into a planar form at a small cost in rate. Two flag-based syndrome-extraction circuits are designed for different connectivity regimes, and memory simulations show logical error rates near those of the distance-3 surface code with fewer physical qubits.",
+    "summary": "Banana codes are a family of distance-3 quantum error-correcting codes built from five-qubit unit cells on a heavy-hexagonal lattice. They reach an encoding rate of 40 percent with weight-5 stabilizers, and the codes can be cut into planar patches. Two syndrome-extraction circuits are simulated under circuit-level noise and give logical error rates close to those of the distance-3 surface code while using about three to four times fewer physical qubits.",
     "key_facts": {
-      "main_claim": "Banana codes are a family of [[5l,2l,3]] codes with weight-5 stabilizers whose encoding rate nearly saturates the known upper bound and exceeds the bound for weight-5 distance-3 CSS codes.",
-      "method": "The codes are built within the coherent parity-check framework from a circuit-level encoder, and their local distance and syndrome-extraction circuits are analysed and benchmarked with circuit-level memory simulations using the Tesseract decoder.",
-      "platform_or_code": "Banana codes on a heavy-hexagonal lattice, with flag-based syndrome extraction for superconducting, trapped-ion and neutral-atom platforms",
+      "main_claim": "A family of distance-3 non-CSS codes with rate 2/5 and weight-5 stabilizers, built on a heavy-hexagonal lattice, admits fault-tolerant syndrome extraction at higher net rate than the surface code.",
+      "method": "The codes are constructed with the coherent parity-check encoder framework, two flag-based syndrome-extraction circuits are designed, and their memory performance is simulated with Stim and decoded with Tesseract under circuit-level noise.",
+      "platform_or_code": "Banana codes [[5l,2l,3]] on a heavy-hexagonal lattice",
       "headline_numbers": [
         {
-          "quantity": "encoding rate of Banana codes with weight-5 stabilizers",
+          "quantity": "code parameters",
+          "value": "[[5ℓ,2ℓ,3]] with ℓ≥3",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "encoding rate with weight-5 stabilizers",
           "value": "40%",
           "section": "Abstract"
         },
         {
-          "quantity": "asymptotic upper bound on encoding rate for weight-5 stabilizers",
+          "quantity": "asymptotic upper bound on encoding rate for this weight",
           "value": "≈42.9%",
           "section": "Abstract"
         },
         {
-          "quantity": "net rate of the first (planar) syndrome-extraction circuit",
+          "quantity": "net rate of the planar syndrome-extraction circuit",
           "value": "2/11",
           "section": "Abstract"
         },
         {
-          "quantity": "net rate of the second (thickness-2) syndrome-extraction circuit",
+          "quantity": "net rate of the thickness-2 syndrome-extraction circuit",
           "value": "1/4",
           "section": "Abstract"
         },
         {
-          "quantity": "net rate improvement relative to the distance-3 surface code (first circuit)",
-          "value": "3.1×",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "net rate improvement relative to the distance-3 surface code (second circuit)",
-          "value": "4.3×",
+          "quantity": "net-rate improvement over the surface code",
+          "value": "3.1× and 4.3×",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "Banana codes",
-      "coherent parity-check",
-      "heavy-hexagonal lattice",
+      "banana codes",
+      "non-CSS codes",
+      "heavy-hex lattice",
+      "coherent parity-check encoder",
       "flag-bridge syndrome extraction",
       "mutual flagging",
-      "net rate",
-      "local distance"
+      "local distance",
+      "net rate"
     ],
-    "builds_on": "The distance-3 surface code (Surface-17) is the baseline, and the vine codes and directional tile codes of Refs. [28, 19] are the planar high-rate codes that Banana codes are compared against; Banana codes reach a higher rate at weight-5 stabilizers while keeping planar low-degree connectivity."
+    "builds_on": "Uses the coherent parity-check framework of Ref. [33] and extends the block-like local codes of Refs. [30, 13, 29] to a higher rate at weight 5, while keeping planar connectivity."
   },
   "references": [
     {

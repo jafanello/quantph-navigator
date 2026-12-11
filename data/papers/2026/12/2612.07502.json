@@ -26,10 +26,10 @@
   "fulltext_chars": 44134,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
@@ -38,9 +38,7 @@
         "quantum-algorithms",
         "information-theory"
       ],
-      "application_area": [
-        "finance"
-      ],
+      "application_area": [],
       "impact_field": [
         "finance"
       ]
@@ -50,11 +48,11 @@
       "layer": "medium",
       "nature": "medium"
     },
-    "summary": "The authors fit discrete-time quantum walk price distributions, with a general coin and initial state, to 612 American call option price curves on 49 stocks and benchmark them against a classical Gaussian random walk. For times to expiration above 200 days the quantum walk fits better in most cases, while at shorter times it gives no clear gain. The entanglement entropy of the fitted walks rises with expiry, which the authors connect to the better fit.",
+    "summary": "The authors fit a discrete-time quantum walk model, with a general coin and initial state, to 612 American call option price curves on 49 S&P 500 stocks with expiries from 1 to 920 days. Compared with a classical Gaussian random walk, the quantum walk fits better for expiries above 200 days in most cases, while at shorter expiries it gives no clear gain. The authors also report that the entanglement entropy of the walk grows with expiry, which they link to the better fit.",
     "key_facts": {
-      "main_claim": "Discrete-time quantum walks model long-dated option price curves better than a classical random walk, outperforming it in 67.72% of cases with times to expiration of at least 200 days.",
-      "method": "Quantum walk distributions are fitted to empirical call prices by minimising the mean squared error over the coin and initial-state parameters, with a classical random walk as the comparison model.",
-      "platform_or_code": null,
+      "main_claim": "For times to expiration above 200 days, the quantum walk model fits option pricing curves better than its classical random-walk counterpart in 67.72% of cases.",
+      "method": "Each option price curve is fitted by minimising the mean squared error between market mid prices and the risk-neutral price computed from a quantum walk distribution, using steepest-ascent hill climbing.",
+      "platform_or_code": "discrete-time quantum walk model, run as a classical numerical model",
       "headline_numbers": [
         {
           "quantity": "option pricing curves analysed",
@@ -67,26 +65,36 @@
           "section": "Abstract"
         },
         {
-          "quantity": "times to expiration analysed",
+          "quantity": "times to expiration range",
           "value": "1 to 920 days",
           "section": "Abstract"
         },
         {
-          "quantity": "share of cases where quantum walk outperforms classical model for times to expiration exceeding 200 days",
+          "quantity": "share of cases with T >= 200 days where the quantum walk is better",
           "value": "67.72%",
           "section": "Abstract"
+        },
+        {
+          "quantity": "median relative MSE reduction for T >= 200 days",
+          "value": "31.74%",
+          "section": "4 Results"
+        },
+        {
+          "quantity": "share of cases with T >= 700 days where the quantum walk has the lowest MSE",
+          "value": "90.48%",
+          "section": "4 Results"
         }
       ]
     },
     "keywords": [
-      "discrete-time quantum walk",
+      "quantum walks",
       "option pricing",
       "entropy of entanglement",
-      "mean squared error fit",
-      "Wilcoxon signed-rank test",
-      "S&P 500 American call options"
+      "Black-Scholes benchmark",
+      "risk-neutral density",
+      "S&P 500 options"
     ],
-    "builds_on": "The quantum walk option pricing model of Refs. [39, 40], which used one Hadamard coin and a single symmetric initial state without a detailed data analysis; this paper uses a more general coin and initial-state parameterization and fits it to real market data."
+    "builds_on": "Refs. [39, 40], which used one Hadamard-coin parameterisation with a single symmetric initial state and no data fit; this work uses the general coin and initial-state parameterisation and fits real market option data."
   },
   "references": [
     {

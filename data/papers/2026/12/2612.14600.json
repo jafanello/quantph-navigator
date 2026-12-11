@@ -23,18 +23,18 @@
   "fulltext_chars": 158030,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "experiment",
       "research_area": [
         "control-characterisation",
-        "hardware-superconducting",
-        "classical-simulation"
+        "error-mitigation",
+        "hardware-superconducting"
       ],
       "application_area": [],
       "impact_field": []
@@ -44,48 +44,48 @@
       "layer": "medium",
       "nature": "medium"
     },
-    "summary": "The authors learn the full noise channel of three layers of CZ gates on a 16-qubit subgraph of an IBM Heron processor from untwirled tomographic data. The model is a locally purified density operator whose tensor network follows the device's heavy-hex connectivity, with its dimensions chosen on held-out data and compared against eight restricted noise models. Single-qubit coherent errors account for most of the predictable structure, and most correlations are local errors that the gates propagate.",
+    "summary": "The authors learn the full noise channel of three layers of CZ gates on a 16-qubit subgraph of an IBM Heron processor from untwirled tomographic data. They use a tensor network whose connectivity follows the device's heavy-hex graph, and select its dimensions on held-out data. Coherent single-qubit errors dominate the predictable structure, while most correlations are local errors propagated by the gates, and readout errors must be calibrated in the same session.",
     "key_facts": {
-      "main_claim": "Single-qubit coherent errors dominate the predictable structure of untwirled circuits, the correlations that matter are confined to the qubits joined by each gate, and part of what readout calibration attributes to measurement acts before the gates.",
-      "method": "Maximum-likelihood training of a locally purified density operator on the hardware graph, using untwirled tomographic shots with a product readout model and held-out model selection.",
-      "platform_or_code": "IBM Heron r2 processor (heavy-hex connectivity), 16-qubit subgraph",
+      "main_claim": "Single-qubit coherent errors account for most of the predictable structure of untwirled CZ layers, although they make up a minority of the infidelity, and most correlations are local errors that the gates propagate.",
+      "method": "A locally purified density operator with heavy-hex connectivity, trained by maximum likelihood on untwirled shot data from random tomographic settings, with the ideal CZ layer applied classically and measured readout matrices fixed.",
+      "platform_or_code": "IBM Heron r2 processor (ibm_basquecountry), 16-qubit heavy-hex subgraph",
       "headline_numbers": [
         {
-          "quantity": "qubits in the characterised subgraph",
-          "value": "16",
+          "quantity": "qubits in the learned subgraph",
+          "value": "16 qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "CZ layers characterised",
-          "value": "three",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "share of the improvement over the ideal circuit recovered by the local-error model",
-          "value": "more than 90%",
-          "section": "Abstract"
+          "quantity": "untwirled tomographic shots per layer",
+          "value": "10^6 shots per layer",
+          "section": "III.2"
         },
         {
           "quantity": "tomographic settings per layer",
-          "value": "1000",
-          "section": "Sec. III.2"
+          "value": "1000 settings per layer",
+          "section": "III.2"
         },
         {
-          "quantity": "shots per layer",
-          "value": "10^6",
-          "section": "Sec. III.2"
+          "quantity": "restricted noise models compared with the LPDO",
+          "value": "eight models",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "share of LPDO improvement recovered by the local-error model",
+          "value": "more than 90%",
+          "section": "Abstract"
         }
       ]
     },
     "keywords": [
       "locally purified density operator",
-      "untwirled tomography",
-      "heavy-hex lattice",
-      "coherent errors",
-      "readout calibration",
-      "noise learning"
+      "noise learning",
+      "untwirled CZ layers",
+      "heavy-hex connectivity",
+      "IBM Heron",
+      "readout calibration"
     ],
-    "builds_on": "The LPDO noise learning of Mangini et al. and Torlai et al., which used chains, here extended to the heavy-hex graph of the hardware and applied to untwirled data and compared with restricted noise models, unlike the twirled square-lattice work of Fernandez et al."
+    "builds_on": "Extends the LPDO channel learning of Torlai et al. and Mangini et al., which used chain connectivity and simulated or twirled data, to the heavy-hex graph of a real device with untwirled data, and compares against restricted models including the sparse Pauli-Lindblad model of Ref. [4]."
   },
   "references": [
     {

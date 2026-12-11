@@ -26,17 +26,17 @@
   "fulltext_chars": 89859,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "fault-tolerant",
-      "layer": "software",
+      "layer": "both",
       "nature": "theory",
       "research_area": [
-        "cryptography",
         "quantum-algorithms",
+        "cryptography",
         "resource-estimation"
       ],
       "application_area": [
@@ -48,48 +48,51 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "low",
-      "nature": "high"
+      "layer": "medium",
+      "nature": "medium"
     },
-    "summary": "The authors split the recovery of an elliptic-curve private key with Shor's algorithm across a fleet of primed quantum computers, linked either by a quantum network or by classical networking, so that the post-key step reduces to one windowed group operation. They estimate that at most 13 quantumly networked or 37 classically networked machines would bring recovery time for secp256k1 down to about 21 seconds on a fast superconducting architecture. The authors argue this raises the success probability of on-spend attacks on Bitcoin and makes them feasible against Ethereum.",
+    "summary": "The authors split Shor's discrete-logarithm computation into a pre-key phase that can run in advance and a post-key phase that depends on the target public key. Distributing the post-key work over a fleet of primed machines, linked either classically or by a quantum network, reduces recovery of a secp256k1 private key to one windowed group operation per machine. The estimated recovery time is about 21 seconds on a fast-clock superconducting architecture.",
     "key_facts": {
-      "main_claim": "Distributing the post-key phase of Shor's discrete-log algorithm across a fleet of primed quantum computers reduces post-key latency to a single windowed point addition, giving about 21 seconds for secp256k1 on a fast-clock superconducting architecture.",
-      "method": "Pre-key priming with Ekera's single-run or multi-run tradeoffs, using either classical post-processing with lattice reduction or a quantum-network entangling step (tree of point subtractions) before priming, with costs estimated from the windowed point-addition circuit.",
-      "platform_or_code": "Shor's algorithm for the elliptic-curve discrete logarithm on secp256k1; fast-clock superconducting architecture cost model",
+      "main_claim": "Distributing the post-key phase of Shor's algorithm across a fleet of primed quantum computers reduces private-key recovery for secp256k1 to a single windowed group operation.",
+      "method": "Ekerå's single-run and multi-run tradeoffs are parallelised across classically networked machines with lattice post-processing, or across quantumly networked machines after a cloning step before priming; costs are given in Toffoli counts.",
+      "platform_or_code": "Fast-clock superconducting architecture; secp256k1 elliptic curve group",
       "headline_numbers": [
         {
-          "quantity": "quantumly networked machines sufficient for private-key recovery",
-          "value": "at most 13",
+          "quantity": "Quantumly networked machines sufficient for private-key recovery",
+          "value": "at most 13 machines",
           "section": "Abstract"
         },
         {
-          "quantity": "classically networked machines sufficient for private-key recovery",
-          "value": "at most 37",
+          "quantity": "Classically networked machines sufficient for private-key recovery",
+          "value": "at most 37 machines",
           "section": "Abstract"
         },
         {
-          "quantity": "private-key recovery time on a fast-clock superconducting architecture",
+          "quantity": "Private-key recovery time on a fast-clock superconducting architecture",
           "value": "~21 seconds",
           "section": "Abstract"
         },
         {
-          "quantity": "success probability of on-spend attacks in Bitcoin",
-          "value": "from ~61% to ~96%",
+          "quantity": "On-spend attack success probability in Bitcoin, before and after",
+          "value": "~61% to ~96%",
           "section": "Abstract"
+        },
+        {
+          "quantity": "Logical qubits of the point-addition circuit used",
+          "value": "1457 logical qubits",
+          "section": "I.2"
         }
       ]
     },
     "keywords": [
       "Shor's algorithm",
-      "discrete logarithm",
-      "secp256k1",
+      "elliptic curve discrete logarithm",
       "windowed point addition",
       "cloned priming",
       "on-spend attack",
-      "Ekera tradeoffs",
-      "lattice post-processing"
+      "secp256k1"
     ],
-    "builds_on": "Extends the single-machine ECDLP circuits and Ekera's multi-run tradeoffs (with lattice post-processing) by splitting the post-key work across a fleet of machines, which Babbush et al. and Häner et al. do not do."
+    "builds_on": "Ekerå's multi-run tradeoffs with lattice post-processing and the ECDLP circuit of Babbush et al.; extended here to a single post-key windowed operation per machine across a fleet, with a quantum-networked variant."
   },
   "references": [
     {

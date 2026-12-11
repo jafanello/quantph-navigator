@@ -23,12 +23,12 @@
   "fulltext_chars": 132365,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
-      "regime": "fault-tolerant",
+      "regime": "both",
       "layer": "software",
       "nature": "theory",
       "research_area": [
@@ -43,22 +43,23 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors extend a randomized protocol for simulating density-matrix dynamics by adding auxiliary gates, which lets the sampling weights be tuned. The resulting signed ensemble matches the Taylor expansion of the ideal evolution to higher order, using circuits without ancilla qubits or controlled operations. The analysis gives bounds on gate complexity and sampling cost that do not depend on the number of Hamiltonian terms.",
+    "summary": "The paper proposes a protocol for estimating the time evolution of density matrices on a quantum computer, using randomly sampled circuits with signed weights. Auxiliary gates give freedom to tune those weights, which controls the sampling overhead caused by the sign problem. The authors prove bounds on gate complexity and sample count in terms of target bias and statistical error.",
     "key_facts": {
-      "main_claim": "A signed-ensemble sampling protocol with auxiliary gates achieves higher-order density-matrix simulation with bounded signed-sampling overhead and gate complexity that is polylogarithmic in the inverse bias tolerance.",
-      "method": "Sampling weights are obtained by rational interpolation of the moment matching conditions, with interpolation nodes chosen to bound the sign problem.",
+      "main_claim": "Adding auxiliary gates to the qSHIFT sampling scheme gives higher-order density-matrix simulation with bounded signed-sampling overhead, using only the qDRIFT gate set without ancillas or controlled operations.",
+      "method": "Signed weights over randomly sampled block-structured gate sequences are chosen by rational interpolation of moment functions, and the interpolation nodes are placed to minimise the bound on the inverse average sign.",
       "platform_or_code": null,
       "headline_numbers": []
     },
     "keywords": [
       "qSHIFT+",
-      "signed ensemble",
+      "signed ensembles",
       "sign problem",
+      "auxiliary gates",
       "density-matrix dynamics",
-      "rational interpolation",
-      "early fault-tolerant simulation"
+      "qDRIFT gate set",
+      "early fault-tolerant"
     ],
-    "builds_on": "The qSHIFT protocol [8] and its single-round signed-ensemble construction, which it extends by adding auxiliary gates to control the sampling weights while keeping the same matching order."
+    "builds_on": "The single-round qSHIFT protocol of Ref. [8], which is extended with auxiliary gates to control the sampling overhead while keeping the same matching order."
   },
   "references": [
     {

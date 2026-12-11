@@ -25,68 +25,75 @@
   "fulltext_chars": 72295,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
-      "layer": "neither",
+      "layer": "software",
       "nature": "theory",
       "research_area": [
+        "quantum-machine-learning",
         "many-body-physics",
-        "quantum-machine-learning"
+        "classical-simulation"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
-      "layer": "low",
+      "regime": "high",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors train a generative model on local measurement data from ground states of several spin-chain and spin-lattice Hamiltonian families, using a variational autoencoder that maps variable-size measurement sets to a fixed-size latent state and a conditional flow model that generates that latent from the Hamiltonian and lattice description alone. The pretrained representation reconstructs and generates local observables with lower error than the compared baselines, and it transfers to unseen Hamiltonian families with few samples. Linear probes on the latent also recover nonlinear and nonlocal properties and locate phase boundaries without phase labels.",
+    "summary": "The authors train a generative model, QuMUSE, that learns compact representations of quantum many-body ground states from local measurement data. A variational autoencoder maps variable-size measurement sets to a fixed-size latent state, and a conditional flow model generates that latent from Hamiltonian and lattice descriptions alone. Pretrained on five one- and two-dimensional spin model families up to 100 qubits, it gives lower reconstruction and generation errors than the compared baselines, and its representations support linear prediction of nonlocal properties and unsupervised detection of phase boundaries.",
     "key_facts": {
-      "main_claim": "One jointly pretrained latent representation of many-body ground states, built from local measurements, gives lower observable-reconstruction and conditional-generation error than the compared baselines.",
-      "method": "A query-conditioned variational autoencoder trained on local measurement data, plus a conditional latent flow-matching model with a decoder-aware loss.",
+      "main_claim": "One pretrained latent representation of ground states, learned from local observables, gives the lowest overall observable reconstruction and conditional generation errors among the compared baselines and supports prediction of nonlocal properties and phase boundaries.",
+      "method": "A query-conditioned variational autoencoder combined with a conditional latent flow model trained by flow matching, with an added decoder-aware reconstruction loss.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "maximum system size in joint pretraining",
+          "quantity": "system size of the pretrained Hamiltonian families",
           "value": "up to 100 qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "reduction in overall RMSE of conditional generation versus QuaDiM",
+          "quantity": "overall RMSE of observable reconstruction",
+          "value": "10.800 ± 12.259 (×10^-3)",
+          "section": "Section 4.1"
+        },
+        {
+          "quantity": "overall RMSE of conditional generation",
+          "value": "17.623 ± 21.793 (×10^-3)",
+          "section": "Section 4.1"
+        },
+        {
+          "quantity": "reduction in overall generation RMSE relative to QuaDiM",
           "value": "81.3%",
-          "section": "4.1 Observable Reconstruction and Conditional Generation"
+          "section": "Section 4.1"
         },
         {
-          "quantity": "overall observable reconstruction RMSE of the proposed model",
-          "value": "10.800 ± 12.259 (units of 10^-3)",
-          "section": "4.1 Observable Reconstruction and Conditional Generation"
+          "quantity": "states used for few-shot transfer",
+          "value": "6",
+          "section": "Section 4.2"
         },
         {
-          "quantity": "training and test states in the joint split",
-          "value": "1,200 training states and 300 test states",
-          "section": "B.3 Optimization and Data Splits"
-        },
-        {
-          "quantity": "target states used for few-shot transfer",
-          "value": "6 randomly sampled states",
-          "section": "4.2 Few-Shot Transfer Learning to Unseen Hamiltonian Families"
+          "quantity": "latent tensor shape",
+          "value": "32 × 16",
+          "section": "Appendix B.2"
         }
       ]
     },
     "keywords": [
-      "measurement-native representation",
+      "ground-state representation",
       "variational autoencoder",
-      "conditional latent flow",
-      "flow matching",
-      "local Pauli observables",
-      "phase boundary witness"
+      "conditional flow matching",
+      "measurement-native representation",
+      "phase boundary witness",
+      "neural quantum states",
+      "classical shadows"
     ],
-    "builds_on": "Extends the per-setting baselines GQNQ (Zhu et al., 2022), LLM4QPE (Tang et al., 2024a) and QuaDiM (Tang et al., 2025) by learning one shared latent representation across Hamiltonian families, lattice geometries and system sizes."
+    "builds_on": "Extends the property-learning of LLM4QPE (Tang et al., 2024a) and the conditional diffusion of QuaDiM (Tang et al., 2025) by a shared fixed-size latent that is generated from physical conditions and decoded to observables, instead of modelling measurement records directly."
   },
   "references": [
     {

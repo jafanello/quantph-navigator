@@ -27,10 +27,10 @@
   "fulltext_chars": 164498,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -45,36 +45,31 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "high",
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors define a benchmark for block-encodings of matrix functions, namely the smallest normalization that a single circuit can achieve uniformly over a class of matrices, and build circuits that reach it. They apply this to fractional-time evolution and to polynomials on a convex numerical range, where the normalization falls from an exponential in the degree to a constant multiple of the polynomial maximum. The constructions use QSVT inversion and contour quadrature, and a matching query lower bound is given for the polynomial case.",
+    "summary": "The paper introduces block-encodings of matrix functions whose normalization equals the smallest constant that works for the whole class of admissible inputs, instead of a generic and possibly exponentially larger bound. Using the numerical range of the input, it gives such circuits for fractional-time (Caputo) dynamics and for degree-d polynomials, where the normalization for a polynomial case drops from 3^d to at most 4. The authors also prove matching lower bounds showing that the resulting query scalings are tight.",
     "key_facts": {
-      "main_claim": "Norm-tight output block-encodings reach the class-optimal normalization for fractional dynamics and for degree-d polynomials, with the polynomial normalization reduced from 3^d to at most 4.",
-      "method": "Block-encodings built from numerical-range promises using Cauchy contour integrals and Laplace-transform (LCHS) representations, with one QSVT linear-system inversion for polynomials.",
+      "main_claim": "Choosing the block-encoding normalization from the numerical range of the input gives much smaller overhead for fractional dynamics and a constant normalization of 4 for degree-d polynomials, with matching query lower bounds.",
+      "method": "Analytic constructions that combine contour integrals, linear combinations of Hamiltonian simulations and a single QSVT inversion, with proofs and numerical checks against high-precision references.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "normalization for degree-d polynomial, full-disk versus proposed construction",
-          "value": "3^d to 4",
+          "quantity": "normalization of the degree-d polynomial block-encoding, from the full-disk value",
+          "value": "3^d to at most 4",
           "section": "Abstract"
         },
         {
-          "quantity": "lower bound on success probability of the polynomial construction",
-          "value": "1/16",
-          "section": "Non-Hermitian polynomials on convex numerical ranges"
-        },
-        {
-          "quantity": "normalization for defective Chebyshev example at d=8, disk maximum versus proposed",
-          "value": "51 841 vs. 4 414",
-          "section": "Non-Hermitian polynomials on convex numerical ranges"
+          "quantity": "query complexity of the polynomial block-encoding",
+          "value": "O(alpha_A d^2 log(1/epsilon_BE) / D)",
+          "section": "Theorem 3"
         }
       ]
     },
     "keywords": [
       "block-encoding",
-      "norm-tight",
+      "norm-tight output block-encoding",
       "numerical range",
       "QSVT",
       "LCHS",
@@ -82,7 +77,7 @@
       "Mittag-Leffler propagator",
       "Crouzeix theorem"
     ],
-    "builds_on": "Extends the full-disk GQSP normalization and the contour-quadrature circuits of Refs. [22, 23] and the Faber-series constructions of Low and Su, replacing the disk-based scale with one set by the numerical range of the operator."
+    "builds_on": "Extends the Taylor LCU, QSVT and LCHS block-encodings of Refs. [7], [4] and [12-14] by choosing the output normalization from the numerical range of the input rather than from the oracle norm bound, which removes the exponential Taylor normalization."
   },
   "references": [
     {

@@ -25,73 +25,58 @@
   "fulltext_chars": 37664,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "both",
       "layer": "software",
       "nature": "theory",
       "research_area": [
-        "quantum-algorithms",
-        "error-mitigation"
+        "error-mitigation",
+        "quantum-algorithms"
       ],
-      "application_area": [
-        "chemistry",
-        "materials"
-      ],
-      "impact_field": [
-        "drug-design"
-      ]
+      "application_area": [],
+      "impact_field": []
     },
     "confidence": {
       "regime": "medium",
-      "layer": "high",
-      "nature": "low"
+      "layer": "medium",
+      "nature": "high"
     },
-    "summary": "The authors propose echo-mediated estimation, which obtains moments of an observable from the return probability of a Loschmidt-echo circuit with a small perturbation, rather than measuring the moments directly. Analytic error propagation shows a lower statistical error than direct measurement for some observables, and rescaling against the unperturbed echo removes part of the noise-induced bias without a noise model. Numerical examples on a Kitaev spin model and a spin-discrimination problem illustrate the approach.",
+    "summary": "The authors propose echo-mediated estimation, which obtains functions of observable moments from the Loschmidt-echo return probability under a small-angle perturbation instead of measuring the observable directly. Analytical bounds for Gaussian, Laplace and dichotomic observables show a 12-50% reduction in statistical error at equal shot count, and the same echo signal, calibrated at zero perturbation, removes most noise-induced bias without a noise model. Numerical checks on spin models, including a Kitaev-material example, support the claim.",
     "key_facts": {
-      "main_claim": "Echo-mediated estimation reduces the statistical error of some observable-moment estimates relative to the standard quantum limit and suppresses the dominant noise-induced bias without noise characterization.",
-      "method": "Analytic error propagation from the Loschmidt-echo return probability for dichotomic, Gaussian and Laplace distributed observables, with a bias correction that rescales the echo signal to unity at zero perturbation, checked by numerical simulation.",
+      "main_claim": "Echo-mediated estimation reduces statistical error relative to direct measurement at the same shot budget and suppresses noise-induced estimation bias without noise characterization.",
+      "method": "The observable moment is inferred from the echo circuit U-dagger V_delta U, with V_delta = exp(-i delta A), and the signal is rescaled by its value at delta = 0.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "Reduction of statistical error relative to the standard quantum limit",
+          "quantity": "reduction of statistical error relative to the standard quantum limit",
           "value": "12-50%",
           "section": "Abstract"
         },
         {
-          "quantity": "Equivalent shot reduction for the same accuracy",
+          "quantity": "shot reduction for the same accuracy as direct measurement",
           "value": "1.3-4x",
           "section": "Abstract"
         },
         {
-          "quantity": "Qubit count of the Kitaev honeycomb model in the histogram",
-          "value": "16 qubits",
-          "section": "II.2"
-        },
-        {
-          "quantity": "Measurement shots in the Kitaev histogram",
-          "value": "M=1,000",
-          "section": "II.2"
-        },
-        {
-          "quantity": "Maximum shot saving for Gaussian observables",
-          "value": "up to 23%",
-          "section": "II.2"
+          "quantity": "size of the spin model in the Gaussian-observable example",
+          "value": "16-qubit",
+          "section": "II.2 Gaussian and peaked observables"
         }
       ]
     },
     "keywords": [
-      "Loschmidt echo",
       "echo-mediated estimation",
+      "Loschmidt echo",
       "direct-measurement estimation",
       "shot noise",
       "noise-induced bias",
       "Kitaev honeycomb model"
     ],
-    "builds_on": "Direct-measurement estimation of observable moments in the eigenbasis, which the paper replaces with indirect Loschmidt-echo estimation; the bias treatment follows the error-mitigation analysis the paper cites as Ref. [13]."
+    "builds_on": "Direct-measurement estimation of observable moments, which the paper uses as its baseline; echo-mediated estimation replaces the direct measurement of moments with an interference signal from the perturbed echo circuit."
   },
   "references": [
     {

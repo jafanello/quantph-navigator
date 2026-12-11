@@ -25,17 +25,17 @@
   "fulltext_chars": 53573,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "theory",
       "research_area": [
-        "control-characterisation",
         "open-systems",
+        "control-characterisation",
         "hardware-spins"
       ],
       "application_area": [],
@@ -44,40 +44,45 @@
     "confidence": {
       "regime": "low",
       "layer": "medium",
-      "nature": "high"
+      "nature": "medium"
     },
-    "summary": "The authors propose ways to realise topological mode transfer, a state-swapping protocol that circles exceptional points, in nitrogen-vacancy centres modelled as a three-level Lindblad system. They combine analytic transitionless-driving pulses with numerical optimal control that trades final-state error against adiabatic tracking. The optimised pulses keep the infidelity below 0.01 over a range of drive-amplitude scalings.",
+    "summary": "The authors study how to swap or retain eigenstates of a driven, decohering three-level system by encircling isolated exceptional points, for the ground-state spin triplet of a nitrogen-vacancy centre in diamond. They design the microwave pulses in two ways: numerical optimal control with a constraint that tracks instantaneous eigenstates, and analytic transitionless-driving pulses. The optimised protocols reach high fidelity and are robust to scaling errors in the drive amplitude.",
     "key_facts": {
-      "main_claim": "Isolated exceptional points in an NV-centre Lindbladian allow topological mode transfer, and designed pulses make it high-fidelity and robust to amplitude variation.",
-      "method": "Analytic shortcut-to-adiabaticity controls from the transitionless-driving method, and CRAB-like quantum optimal control with CMA-ES over a Fourier expansion of pulse corrections.",
-      "platform_or_code": "Nitrogen-vacancy centre in diamond, ground-state spin triplet driven by two microwave fields",
+      "main_claim": "Pulses found by optimal control and by analytic shortcut-to-adiabaticity give high-fidelity topological mode transfer in a driven NV-centre Lindbladian system.",
+      "method": "Lindblad master-equation simulations of the NV ground triplet, with a CRAB-like optimal control search by CMA-ES over Fourier coefficients and transitionless-driving pulses for loops around isolated exceptional points.",
+      "platform_or_code": "nitrogen-vacancy centre in diamond",
       "headline_numbers": [
         {
-          "quantity": "infidelity of the optimised TMT pulse under Rabi-frequency scaling",
-          "value": "below 0.01",
-          "section": "3.2 QOC Results"
+          "quantity": "initial loop duration",
+          "value": "T=4.6τ",
+          "section": "3.1 QOC optimization method"
         },
         {
-          "quantity": "initial CMT fidelity of the reference cycle",
+          "quantity": "initial CMT fidelity of the reference loop",
           "value": "above 90%",
           "section": "3.1 QOC optimization method"
         },
         {
-          "quantity": "loop duration of the initial cycle",
-          "value": "T=4.6τ",
-          "section": "3.1 QOC optimization method"
+          "quantity": "optimisation weight chosen",
+          "value": "η=0.3",
+          "section": "3.2 QOC Results"
+        },
+        {
+          "quantity": "infidelity of the adiabatic-QOC pulse under Rabi-frequency scaling",
+          "value": "below 0.01",
+          "section": "3.2 QOC Results"
         }
       ]
     },
     "keywords": [
       "topological mode transfer",
       "exceptional points",
+      "Lindbladian",
       "transitionless driving",
-      "CRAB",
-      "CMA-ES",
-      "Lindbladian"
+      "CRAB optimal control",
+      "NV centre"
     ],
-    "builds_on": "Extends the chiral mode transfer proposal for NV centres of Ref. [31] and the Hermitian QOC methods of Ref. [33] to non-Hermitian Lindbladian dynamics with general TMT behaviour."
+    "builds_on": "The chiral mode transfer proposal for NV centres of ref. [31], extended to general topological mode transfer, and the Hermitian CRAB optimal-control method of ref. [33], extended to non-Hermitian dynamics with an eigenstate-tracking cost."
   },
   "references": [
     {

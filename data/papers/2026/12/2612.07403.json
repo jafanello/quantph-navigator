@@ -23,10 +23,10 @@
   "fulltext_chars": 43355,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -42,56 +42,51 @@
     "confidence": {
       "regime": "medium",
       "layer": "high",
-      "nature": "high"
+      "nature": "medium"
     },
-    "summary": "The authors derive a linear circuit update for shift-invert imaginary-time evolution, which prepares eigenstates near a chosen energy with a variational circuit. The update is the first Gauss-Newton step of an existing nonlinear fit and comes with proofs about how the objective decreases. Simulations of random-field Heisenberg chains show that the linear update converges in more runs than the nonlinear fit, and that shift-invert converges in more runs than folding.",
+    "summary": "The authors derive a linear circuit update for an inverse-free shift-invert imaginary-time method that prepares eigenstates near a chosen energy. The update equals the first Gauss-Newton step of the earlier nonlinear fit and is shown to lower the harmonic Rayleigh quotient along the exact flow. Simulations on spin chains show the linear update converges in more runs than the nonlinear fit and than folding.",
     "key_facts": {
-      "main_claim": "A linear update equal to the first Gauss-Newton step of the inverse-free shift-invert fit converges in more simulated runs than the nonlinear fit, and shift-invert converges in more runs than folding on 12-spin chains.",
-      "method": "A weighted McLachlan variational update is solved as a linear least-squares problem using measured matrix elements of the shifted Hamiltonian and its square, benchmarked on simulated Heisenberg chains.",
-      "platform_or_code": "Variational quantum circuits, simulated (no specific hardware platform)",
+      "main_claim": "A linear circuit update equal to the first Gauss-Newton step of the shift-invert fit lowers the signed harmonic Rayleigh quotient, and the shift-invert flow converges in more runs than folding on disordered spin chains.",
+      "method": "A weighted McLachlan-type least-squares update built from matrix elements of the shifted Hamiltonian and its square, benchmarked by numerical simulation of Heisenberg chains.",
+      "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "runs converged, linear update, eight-spin chains",
-          "value": "12 of 12",
-          "section": "VI"
+          "quantity": "Runs reaching the energy-variance threshold, linear update, eight-spin Heisenberg",
+          "value": "12 of 12 runs",
+          "section": "Abstract"
         },
         {
-          "quantity": "runs converged, nonlinear fit, eight-spin chains",
-          "value": "9 of 12",
-          "section": "VI"
+          "quantity": "Runs reaching the energy-variance threshold, nonlinear fit, eight-spin Heisenberg",
+          "value": "9 runs",
+          "section": "Abstract"
         },
         {
-          "quantity": "runs converged, shift-invert, 12-spin disordered chains",
-          "value": "15 of 18",
-          "section": "VI"
+          "quantity": "Runs reaching the threshold, shift-invert, 12-spin disordered chains",
+          "value": "15 of 18 runs",
+          "section": "Abstract"
         },
         {
-          "quantity": "runs converged, folding, 12-spin disordered chains",
-          "value": "7 of 18",
-          "section": "VI"
+          "quantity": "Runs reaching the threshold, folding, 12-spin disordered chains",
+          "value": "7 runs",
+          "section": "Abstract"
         },
         {
-          "quantity": "median ratio of shift-invert to folded measurement circuit counts",
+          "quantity": "Median ratio of shift-invert to folded measurement circuit counts",
           "value": "about nine",
-          "section": "VI"
-        },
-        {
-          "quantity": "median Euler steps for folding at 14 spins",
-          "value": "150 million",
-          "section": "IV"
+          "section": "Abstract"
         }
       ]
     },
     "keywords": [
       "shift-invert",
       "imaginary-time evolution",
-      "McLachlan variational principle",
-      "harmonic Rayleigh quotient",
-      "Gauss-Newton",
       "excited-state preparation",
-      "folded spectrum"
+      "Gauss-Newton step",
+      "harmonic Rayleigh quotient",
+      "folded spectrum",
+      "Heisenberg chain"
     ],
-    "builds_on": "The inverse-free shift-invert fit of Millar et al., which uses a nonlinear least-squares step; this paper shows its update is a linear McLachlan step and compares it with folding and with the dynamic VITE layer schedule of Chen and Wong."
+    "builds_on": "Extends the inverse-free shift-invert fit of Millar et al. by showing its update is the first Gauss-Newton step of the nonlinear least-squares fit, and compares it with folded-spectrum imaginary-time evolution."
   },
   "references": [
     {

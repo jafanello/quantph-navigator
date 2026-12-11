@@ -28,10 +28,10 @@
   "fulltext_chars": 199596,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -40,9 +40,7 @@
         "quantum-algorithms",
         "complexity"
       ],
-      "application_area": [
-        "optimisation"
-      ],
+      "application_area": [],
       "impact_field": []
     },
     "confidence": {
@@ -50,20 +48,15 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The paper constructs families of oracle optimisation problems on which a p-layer standard QAOA circuit with fixed angles finds optimal solutions with high probability. Quantum algorithms making fewer than p evaluation queries, and classical randomised adaptive algorithms making subexponentially many queries, succeed only with exponentially small probability. The construction hides linear constraints across p parity-encoded blocks, and the mixer schedule satisfies one block per layer, which gives strict query hierarchies for QAOA and for bounded-error quantum polynomial-time search.",
+    "summary": "The authors construct families of oracle optimisation problems for which a p-layer QAOA with fixed, instance-independent angles finds an optimal solution with high probability, while any algorithm using fewer than p oracle queries succeeds only with exponentially small probability. The lower bound extends to randomised adaptive classical algorithms and to QAOA with angles tuned for each instance. The results give strict query-complexity hierarchies over depth for QAOA and for the class FBQP.",
     "key_facts": {
-      "main_claim": "For every fixed depth p there is an oracle optimisation ensemble on which a p-layer standard QAOA finds an optimal solution with probability tending to one, while fewer-query quantum and classical algorithms fail.",
-      "method": "Construction of hidden linear-constraint objectives with parity-encoded blocks and an instance-independent angle schedule, with query lower bounds and a diagonalisation argument for the oracle separations.",
+      "main_claim": "For every fixed depth p there is an oracle ensemble that a p-layer standard QAOA solves with probability tending to one, while every quantum algorithm with fewer than p queries fails.",
+      "method": "Oracle objectives built from hidden linear parity constraints on blocks of bits, with a lower-bound argument over quantum and classical query algorithms.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "success probability of p-layer QAOA on each instance",
-          "value": "1-2^{-Omega(N)}",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "evaluation queries allowed to randomised adaptive classical algorithms",
-          "value": "2^{o(N)}",
+          "quantity": "Success probability of a p-layer QAOA on every instance of the ensemble",
+          "value": "1-2^{-Ω(N)}",
           "section": "Abstract"
         }
       ]
@@ -72,11 +65,11 @@
       "QAOA",
       "query complexity",
       "oracle separation",
-      "critical depth",
-      "parity-encoded constraints",
-      "FBQP"
+      "FBQP",
+      "quantum-classical separation",
+      "transverse-field mixer"
     ],
-    "builds_on": "Akshay et al. defined critical QAOA depth empirically; this work instead gives a sharp query-complexity hierarchy on constructed oracle objectives, where p-layer QAOA succeeds and fewer quantum queries fail."
+    "builds_on": "Extends the QAOA of Farhi, Goldstone and Gutmann and the depth-1 results of Montanaro and Zhou from asymptotic and fixed-instance behaviour to a query-complexity hierarchy in the oracle model."
   },
   "references": [
     {

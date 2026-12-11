@@ -32,10 +32,10 @@
   "fulltext_chars": 117729,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "hardware",
@@ -52,43 +52,44 @@
       "layer": "high",
       "nature": "medium"
     },
-    "summary": "The authors estimate how microwave self-heating in an integrated boron-doped diamond antenna shifts the resonance of nitrogen-vacancy spins and degrades coherent single-qubit operations. A one-node thermal model is constrained by published Ramsey data, and new Rabi measurements show a change in the driven-spin response that recovers with waiting time. The model predicts that an error target of 10^-3 % per operation is met without waiting, while 10^-4 % needs up to about 0.1 microseconds, an extrapolation the authors say requires experimental validation.",
+    "summary": "The authors estimate how microwave heating in a boron-doped diamond antenna shifts the resonance frequency of nitrogen-vacancy spins and degrades single-qubit control. A one-node thermal model is fitted to published Ramsey shifts, and exact spin propagation turns the resulting detuning into gate infidelity as a function of pulse length and waiting time. The model predicts that a 10^-3 % error target needs no waiting, while a 10^-4 % target needs up to about 0.1 μs for longer pulses, but these values rely on extrapolation and need experimental checks.",
     "key_facts": {
-      "main_claim": "Microwave self-heating of the boron-doped diamond circuit produces time-dependent NV resonance shifts whose gate-infidelity impact depends on drive conditions and waiting time.",
-      "method": "A one-node thermal model fitted to a published 25-condition Ramsey dataset feeds an exact time-ordered spin propagation, and new Rabi measurements are used as a complementary diagnostic.",
-      "platform_or_code": "Boron-doped diamond microwave antenna with nitrogen-vacancy centres",
+      "main_claim": "Microwave self-heating of a boron-doped diamond antenna produces time-dependent NV resonance shifts and gate errors; the model predicts that a 10^-3 % error target is met without additional waiting, while a 10^-4 % target needs up to about 0.1 μs of waiting for longer pulses.",
+      "method": "A one-node thermal model whose effective conductance is fitted to 25 published Ramsey frequency shifts, combined with measured antenna-input power and exact time-ordered spin propagation to compute reference-relative average gate infidelity; new Rabi measurements serve as a qualitative diagnostic.",
+      "platform_or_code": "boron-doped diamond microwave antenna for nitrogen-vacancy centres in diamond",
       "headline_numbers": [
         {
-          "quantity": "error target met without additional waiting",
-          "value": "10^-3 %",
+          "quantity": "illustrative gate-infidelity target met without additional waiting",
+          "value": "10^-3 % per operation",
           "section": "Abstract"
         },
         {
-          "quantity": "waiting time needed for the stricter error target",
-          "value": "up to approximately 0.1 μs",
+          "quantity": "waiting time needed to meet the stricter gate-infidelity target for longer pulses",
+          "value": "approximately 0.1 μs",
           "section": "Abstract"
         },
         {
-          "quantity": "maximum predicted reference-relative infidelity for the BDD model",
-          "value": "6.92×10^-4 %",
-          "section": "III.4 Conditional comparison of BDD and Au control circuits"
+          "quantity": "published Ramsey heating conditions used to constrain the thermal model",
+          "value": "25 heating conditions",
+          "section": "Abstract"
         },
         {
-          "quantity": "measured accepted-power fraction at 3.05 GHz",
-          "value": "0.776",
-          "section": "II.3.1 Microwave loading and thermal-response calibration"
+          "quantity": "duration range of the published Ramsey calibration",
+          "value": "2–10 μs",
+          "section": "Abstract"
         }
       ]
     },
     "keywords": [
+      "nitrogen-vacancy centre",
       "boron-doped diamond",
-      "NV centre",
       "microwave self-heating",
-      "Ramsey frequency shift",
+      "Ramsey interferometry",
+      "Rabi oscillation",
       "gate infidelity",
       "one-node thermal model"
     ],
-    "builds_on": "Extends the BDD1 Ω-loop Ramsey calibration of Ohkuma et al. by adding a time-ordered gate-error calculation and new Rabi data, with extrapolation to sub-microsecond pulses."
+    "builds_on": "The published BDD1 Ω-loop antenna Ramsey dataset of Ohkuma et al., used here as the calibration of a one-node thermal model; the present work extends that microsecond-scale calibration to sub-microsecond pulses."
   },
   "references": [
     {

@@ -25,10 +25,10 @@
   "fulltext_chars": 37942,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
@@ -43,55 +43,50 @@
     "confidence": {
       "regime": "medium",
       "layer": "medium",
-      "nature": "high"
+      "nature": "medium"
     },
-    "summary": "The paper presents a runtime operating system for neutral-atom quantum processors. Instead of compiling a fixed atom-movement schedule offline, it admits programs as capacity frees up and places and routes atoms during execution, using a dynamic-programming placement heuristic and deferring moves for conditional gates until measurement outcomes arrive. In simulation on a 23-circuit online workload, it shortens makespan and turnaround relative to the ZAC and MultiQ baselines and runs dynamic circuits that those baselines cannot.",
+    "summary": "The paper proposes an operating system for zoned neutral-atom quantum processors that places and routes atoms at run time rather than compiling a fixed schedule offline. Programs are admitted as machine space frees up, and conditional gates are scheduled only after their measurement outcomes arrive. In simulation on a 23-circuit workload with online arrivals, it shortens makespan and turnaround relative to the ZAC and MultiQ compilers and runs dynamic circuits that those baselines cannot.",
     "key_facts": {
-      "main_claim": "A runtime operating system for neutral-atom QPUs shortens makespan and turnaround for continuous streams of programs and executes dynamic circuits that offline baselines cannot run correctly.",
-      "method": "Programs are compiled into layered circuits, then admitted, composed into stages, and placed and routed at run time, evaluated in a discrete-event simulation against ZAC and MultiQ.",
-      "platform_or_code": "Zoned neutral-atom QPU (simulated, ZAC-format architecture)",
+      "main_claim": "A run-time operating system for neutral-atom processors reduces makespan by 1.5-2.1 times and mean turnaround by 1.6-1.9 times relative to previous work, in simulation.",
+      "method": "A compiler produces layered circuits, and a C++ runtime composes stages from admitted programs and places and routes atoms with a dynamic-programming heuristic, evaluated in a discrete-event simulator.",
+      "platform_or_code": "Zoned neutral-atom quantum processing unit (simulated, ZAC-style architecture)",
       "headline_numbers": [
         {
-          "quantity": "makespan reduction relative to previous work",
-          "value": "1.5–2.1 times",
+          "quantity": "reduction in makespan relative to previous work",
+          "value": "1.5-2.1 ×",
           "section": "Abstract"
         },
         {
-          "quantity": "turnaround reduction relative to previous work",
-          "value": "1.6–1.9 times",
+          "quantity": "reduction in turnaround relative to previous work",
+          "value": "1.6-1.9 times",
           "section": "Abstract"
         },
         {
-          "quantity": "classical processing time reduction relative to offline frameworks",
-          "value": "3.6–9.2 times",
+          "quantity": "reduction in total classical processing time",
+          "value": "3.6-9.2 ×",
           "section": "Abstract"
-        },
-        {
-          "quantity": "static benchmark workload",
-          "value": "23 circuits with 11–98 qubits",
-          "section": "V-A Methodology"
-        },
-        {
-          "quantity": "dynamic-circuit jobs executed correctly",
-          "value": "79 jobs from 13 families",
-          "section": "V-D Dynamic Circuits"
         },
         {
           "quantity": "mean fidelity under load",
           "value": "0.47",
           "section": "V-B Online, Continuous Operation"
+        },
+        {
+          "quantity": "dynamic-circuit jobs run correctly",
+          "value": "79 jobs from 13 dynamic-circuit families",
+          "section": "Introduction"
         }
       ]
     },
     "keywords": [
-      "runtime operating system",
-      "multiprogramming",
       "neutral atom",
+      "run-time scheduling",
+      "multiprogramming",
       "dynamic circuits",
-      "atom movement routing",
+      "atom movement",
       "dynamic programming placement"
     ],
-    "builds_on": "Extends offline zoned compilers such as ZAC and the batched multiprogramming compiler MultiQ by moving placement and routing to run time, so that programs can join while others execute and conditional branches are planned after measurement."
+    "builds_on": "Extends the ZAC placement and routing compiler and the MultiQ multiprogramming compiler, which fix schedules offline or in batches; here placement and routing happen at run time, per arriving program."
   },
   "references": [
     {

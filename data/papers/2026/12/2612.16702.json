@@ -26,10 +26,10 @@
   "fulltext_chars": 158607,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -40,6 +40,7 @@
       ],
       "application_area": [],
       "impact_field": [
+        "cybersecurity",
         "telecommunications"
       ]
     },
@@ -48,31 +49,26 @@
       "layer": "low",
       "nature": "high"
     },
-    "summary": "The authors add a second public sifting step to high-dimensional quantum key distribution, so that the key dimension is chosen after detection rather than fixed before transmission. Their finite-key analysis shows that this removes part of the errors and lets the high-dimensional scheme reach farther than the standard qubit protocol under realistic noise. For a four-dimensional system the paper reports 70% more net key from the same data.",
+    "summary": "The authors add a second public sifting step to high-dimensional quantum key distribution, in which the sender announces a random subset of outcomes that contains her symbol and the receiver keeps the round only if his outcome lies in it. This lets the key dimension be chosen after the measurement, which removes part of the errors and, in their finite-key decoy-state model, lets high-dimensional QKD reach farther than qubit-based QKD. For realistic parameters of modern 4D-QKD systems they report 70% more net key from the same data.",
     "key_facts": {
-      "main_claim": "Choosing the key dimension after measurement through a second sifting step lets high-dimensional QKD outperform qubit-based QKD at longer distances and can be added to deployed decoy-state systems.",
-      "method": "Analytic derivation of gains, error rates and finite-key security bounds for decoy-state BB84-like protocols with a second sifting step, supported by numerical loss and noise models and projections from reported four-core fibre data.",
-      "platform_or_code": "High-dimensional QKD with D modes (4D and 16D systems, including multicore-fibre 4D-QKD)",
+      "main_claim": "A second sifting step decouples the key dimension from the number of physical modes, so high-dimensional QKD can reach longer distances than qubit-based QKD.",
+      "method": "Analytic derivation of the retention law and phase-error bounds, combined with decoy-state and composable finite-key security calculations and numerical key-rate models.",
+      "platform_or_code": "High-dimensional QKD with D optical modes, illustrated with a four-dimensional multicore-fibre system",
       "headline_numbers": [
         {
-          "quantity": "increase in net key from second sifting in modern 4D-QKD systems",
-          "value": "70%",
+          "quantity": "net key gain from second sifting for modern 4D-QKD systems",
+          "value": "70% more net key",
           "section": "Abstract"
         },
         {
-          "quantity": "maximum distance of 4D system with second sifting at 5% optical error",
-          "value": "179.8 km, 11% farther than 2D-BB84",
+          "quantity": "maximum distance with 5% optical error, best strategy",
+          "value": "179.8 km",
           "section": "Practical decoy-state QKD"
         },
         {
-          "quantity": "tolerable QBER of 16-dimensional system with second sifting",
-          "value": "63.1%",
-          "section": "The second-sifting strategy"
-        },
-        {
-          "quantity": "maximal tolerable optical error for D=4",
-          "value": "2.7%",
-          "section": "Tolerable optical error"
+          "quantity": "QBER at which key vanishes with second sifting, 16-dimensional system",
+          "value": "63%",
+          "section": "Secret-key rate"
         },
         {
           "quantity": "maximal tolerable optical error for D=16",
@@ -80,7 +76,7 @@
           "section": "Tolerable optical error"
         },
         {
-          "quantity": "net key at 150 km for strategy 4 to 2 relative to no second sifting",
+          "quantity": "finite-key net key ratio at 150 km, strategy 4 to 2",
           "value": "1.7 times as much key",
           "section": "Practical decoy-state QKD"
         }
@@ -90,11 +86,11 @@
       "second sifting",
       "high-dimensional QKD",
       "decoy-state BB84",
+      "finite-key security",
       "key dimension",
-      "composable finite-key security",
-      "one-way key extraction"
+      "optical error"
     ],
-    "builds_on": "Extends standard high-dimensional BB84 with decoy states, where the key dimension equals the number of modes, and applies to the four-core fibre 4D-QKD experiment of dos Santos et al."
+    "builds_on": "The dimensionality trade-off of HD-QKD, in which the key dimension equals the number of modes, as measured in the four-dimensional protocol experiment of dos Santos et al.; here the key dimension is chosen after the measurement."
   },
   "references": [
     {

@@ -26,17 +26,17 @@
   "fulltext_chars": 73455,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "fault-tolerant",
-      "layer": "both",
+      "layer": "hardware",
       "nature": "experiment",
       "research_area": [
         "error-correction",
-        "hardware-superconducting"
+        "compilation-architecture"
       ],
       "application_area": [],
       "impact_field": []
@@ -46,11 +46,11 @@
       "layer": "medium",
       "nature": "medium"
     },
-    "summary": "The authors propose IcePack, a superconducting architecture that runs at 4 K and compresses surface-code error syndromes before they are sent to the room-temperature decoder. It combines spatial and temporal clustering of syndromes with Rice-Golomb encoding, so the transmitted data shrinks while the original syndromes can be recovered exactly. Key circuit components were fabricated and tested, and the compression is compared with prior sparse-representation schemes.",
+    "summary": "The authors propose IcePack, a superconducting (single flux quantum) circuit stage placed at 4 K that losslessly compresses surface-code syndrome data before it is sent to room-temperature decoders. The compression combines spatial clustering, temporal prediction of measurement errors and Rice-Golomb encoding. Simulations report a 300-fold reduction in upstream data volume and an 11-fold cut in per-qubit thermal load, and fabricated prototype components were tested experimentally.",
     "key_facts": {
-      "main_claim": "IcePack reduces upstream syndrome data 300x relative to uncompressed digital readout, losslessly, and cuts per-qubit upstream thermal load 11x.",
-      "method": "Spatial clustering of syndromes into pattern opcodes, temporal prediction of measurement errors and Rice-Golomb coding, implemented in streaming single-flux-quantum logic with passive-transmission-line memory.",
-      "platform_or_code": "Surface codes with superconducting single-flux-quantum digital electronics at 4 K",
+      "main_claim": "A streaming superconducting 4 K compression architecture reduces the upstream syndrome data volume by a factor of 300 relative to digital readout without compression, without loss of decoding accuracy.",
+      "method": "Spatial pattern clustering and temporal prediction of isolated syndromes, followed by Rice-Golomb coding, evaluated by Stim-based simulation and by SFQ hardware modelling, with fabricated delay-line memory prototypes.",
+      "platform_or_code": "Surface code; superconducting SFQ electronics at 4 K (MITLL SFQ5ee process)",
       "headline_numbers": [
         {
           "quantity": "reduction in upstream data volume over digital readout without compression",
@@ -58,7 +58,7 @@
           "section": "Abstract"
         },
         {
-          "quantity": "reduction in upstream data volume relative to emerging compression techniques",
+          "quantity": "reduction in upstream data volume relative to recent compression methods",
           "value": "2.4-4x",
           "section": "Abstract"
         },
@@ -73,26 +73,27 @@
           "section": "Abstract"
         },
         {
-          "quantity": "delay-line storage tested operating speed",
-          "value": "33 GHz",
-          "section": "VI-B Hardware Resource & Thermal Load"
+          "quantity": "JJs per ancilla qubit",
+          "value": "3-14 JJs",
+          "section": "I Introduction"
         },
         {
-          "quantity": "Josephson junctions per ancilla qubit",
-          "value": "3-14",
-          "section": "I Introduction"
+          "quantity": "operating frequency of fabricated delay-line memory",
+          "value": "33 GHz",
+          "section": "VI-B"
         }
       ]
     },
     "keywords": [
       "syndrome compression",
+      "SFQ superconducting electronics",
       "delay-line memory",
       "Rice-Golomb encoding",
-      "single flux quantum",
+      "cryogenic decoding",
       "measurement error prediction",
-      "4 K cryogenic decoding"
+      "surface code"
     ],
-    "builds_on": "Extends the sparse-representation syndrome compression of AFS (reference [11]), which removes only zero syndromes, by also compressing nonzero syndromes through spatial and temporal clustering and by giving a superconducting implementation."
+    "builds_on": "Extends the syndrome-compression scheme AFS, which removes only zero syndromes and gives no superconducting realization, by also compressing nonzero syndromes and by giving a full 4 K hardware design."
   },
   "references": [
     {

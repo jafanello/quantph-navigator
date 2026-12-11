@@ -23,18 +23,18 @@
   "fulltext_chars": 173806,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "theory",
       "research_area": [
+        "hardware-other",
         "control-characterisation",
-        "hardware-neutral-atoms",
-        "hardware-other"
+        "hardware-neutral-atoms"
       ],
       "application_area": [],
       "impact_field": []
@@ -44,44 +44,49 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors propose using a single Rydberg atom as a fast, motion-tolerant mediator of entanglement between polar molecules, which hold long-lived qubits but entangle slowly. Using quantum optimal control with a derivative-based robustness method, they design pulses for four gates, including a three-qubit CZZ gate. Simulations for NaCs molecules and Cs atoms give gate durations near one microsecond and infidelities of a few times 10^-3, limited mainly by Rydberg decay.",
+    "summary": "The authors show that a single Rydberg atom can mediate fast entangling gates between polar molecular qubits and between a molecule and an atom. Using quantum optimal control, they design pulses that remain accurate despite the thermal motion of the particles, which is the main limitation of earlier experiments. Simulations for NaCs molecules and Cs atoms give gate times near one microsecond and infidelities of a few times 10^-3, limited mainly by Rydberg decay, while a three-qubit CZZ gate remains sensitive to motion.",
     "key_facts": {
-      "main_claim": "A single Rydberg atom can mediate fast, motion-robust entangling gates between polar molecular qubits, with gate times of about one microsecond.",
-      "method": "Quantum optimal control (GRAPE-based, with a derivative method extended to high perturbative orders) applied to a Hamiltonian including motion, Rydberg decay and Förster-defect fluctuations, checked by Monte Carlo simulation.",
-      "platform_or_code": "NaCs polar molecules and Cs Rydberg atoms",
+      "main_claim": "A single Rydberg atom can mediate fast, motion-robust entangling gates between polar molecular qubits, with gate durations of about one microsecond and infidelities of a few 10^-3 in simulation.",
+      "method": "Quantum optimal control with a gradient-based derivative method extended to high perturbative orders, followed by Monte Carlo simulations that include motion, Rydberg decay and Förster-defect fluctuations.",
+      "platform_or_code": "Hybrid NaCs molecule and Cs Rydberg atom arrays",
       "headline_numbers": [
         {
-          "quantity": "gate duration",
+          "quantity": "Interaction strength of the atom-molecule exchange relative to direct molecule-molecule interaction",
+          "value": "about three orders of magnitude",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Gate duration of most protocols",
           "value": "one microsecond",
           "section": "Abstract"
         },
         {
-          "quantity": "gate infidelity",
-          "value": "a few 10^-3",
+          "quantity": "Infidelity of most protocols",
+          "value": "a few $10^{-3}$",
           "section": "Abstract"
         },
         {
-          "quantity": "motional error reduction",
+          "quantity": "Reduction of motional errors by the robust pulses",
           "value": "up to two orders of magnitude",
           "section": "Abstract"
         },
         {
-          "quantity": "infidelity of robust protocols",
-          "value": "1-F ≤ 4×10^-3",
+          "quantity": "Infidelity of the molecule-atom and molecule-atom-molecule protocols",
+          "value": "1-F <= 4x10^-3 in about one microsecond",
           "section": "I Introduction"
         }
       ]
     },
     "keywords": [
-      "Rydberg-mediated gate",
       "polar molecules",
-      "optimal control",
+      "Rydberg atom mediated gate",
+      "quantum optimal control",
       "GRAPE",
-      "motional robustness",
-      "CZZ gate",
-      "molecule-atom exchange"
+      "motion-robust pulses",
+      "molecule-atom CZ gate",
+      "spin exchange"
     ],
-    "builds_on": "Extends the molecule-atom spin exchange of the experiment of Ref. [87] and the adiabatic molecule-atom CZ protocol of Ref. [111], with faster pulses that are robust to atomic motion."
+    "builds_on": "The molecule-atom spin exchange experiment of Ref. [87], which was limited by relative atom-molecule motion; here motion-robust optimal-control pulses extend it to CZ and CZZ gates."
   },
   "references": [
     {

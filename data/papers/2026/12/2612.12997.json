@@ -22,16 +22,17 @@
   "fulltext_chars": 37765,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "experiment",
       "research_area": [
         "quantum-algorithms",
+        "quantum-simulation",
         "hardware-superconducting"
       ],
       "application_area": [
@@ -41,39 +42,39 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
+      "layer": "high",
       "nature": "medium"
     },
-    "summary": "The authors embed sample-based quantum diagonalization in an iterative loop in which reduced density matrices from the reconstructed state drive molecular orbital rotations, and the sampling circuit is rebuilt at every cycle. They run the method on an IBM Heron processor for N2 at four bond lengths in a ten-electron, eight-orbital active space. Self-consistent optimisation lowers the energy by 35 to 69 mHa relative to fixed-orbital SQD and keeps the mean deviation from CASCI and DMRG below 1 mHa.",
+    "summary": "The authors extend sample-based quantum diagonalization so that the molecular orbitals are updated between rounds: the reduced density matrices from the sampled state drive an orbital rotation, and the sampling circuit and classical subspace are rebuilt in the new basis. Run on an IBM superconducting processor for N2 with an AS(10e,8o) active space, the loop lowers the energy by about 35 to 69 mHa. With enough samples per batch, the energies stay within a fraction of a millihartree of CASCI and DMRG references at most geometries.",
     "key_facts": {
-      "main_claim": "Coupling SQD with orbital optimisation driven by the SQD reduced density matrices lowers the N2 ground-state energy by tens of mHa relative to fixed-orbital SQD, while the energies stay close to CASCI and DMRG references.",
-      "method": "Each macro-cycle samples a CCSD-initialised LUCJ circuit on hardware, reconstructs the state by SQD, forms one- and two-particle reduced density matrices, and applies a diagonal-Hessian-preconditioned orbital rotation, with CCSD amplitudes recomputed in the new orbital basis.",
-      "platform_or_code": "IBM Heron r3 processor ibm_aachen, with Qiskit, the Qiskit SQD add-on, ffsim and PySCF",
+      "main_claim": "Iterating orbital optimisation with sample-based quantum diagonalization lowers the N2 ground-state energy by about 35 to 69 mHa and tracks CASCI and DMRG references closely.",
+      "method": "A LUCJ circuit initialised from CCSD amplitudes is sampled on the quantum processor, the samples are configuration-recovered and diagonalised classically, and orbital rotations from the reconstructed reduced density matrices update the basis over up to 25 macro-cycles.",
+      "platform_or_code": "IBM Heron r3 superconducting processor (ibm_aachen); Qiskit SQD add-on; LUCJ ansatz",
       "headline_numbers": [
         {
-          "quantity": "Energy reductions relative to fixed-orbital SQD at four bond lengths",
-          "value": "approximately 65, 69, 44, and 35 mHa",
-          "section": "3.1 Influence of the orbital-optimization step size on SC-SQD convergence"
+          "quantity": "Total energy reduction over the self-consistent procedure",
+          "value": "approximately 35 to 69 mHa",
+          "section": "3.2 Self-consistent convergence and sampled-subspace characteristics"
         },
         {
-          "quantity": "Maximum deviation from CASCI at 1.10 Å with 500 samples per batch",
-          "value": "approximately 2.2×10^-3 mHa",
-          "section": "3.3 Benchmarking SC-SQD against classical reference methods"
-        },
-        {
-          "quantity": "Qubits used for the active-space Hamiltonian",
+          "quantity": "Qubits used for the AS(10e,8o) active-space Hamiltonian",
           "value": "16 logical qubits",
           "section": "2.2 Computational Details"
         },
         {
-          "quantity": "Quantum measurement shots per macro-cycle",
+          "quantity": "Measurement shots per SC-SQD macro-cycle",
           "value": "50,000",
           "section": "2.2 Computational Details"
         },
         {
-          "quantity": "Maximum number of SC-SQD macro-cycles",
-          "value": "25",
-          "section": "2.2 Computational Details"
+          "quantity": "Maximum deviation from CASCI at 1.1 Å with 500 samples per batch",
+          "value": "approximately 2.2×10^-3 mHa",
+          "section": "3.3 Benchmarking SC-SQD against classical reference methods"
+        },
+        {
+          "quantity": "Isolated SC-SQD deviation from CASCI at 0.9 Å",
+          "value": "0.316 mHa",
+          "section": "3.3 Benchmarking SC-SQD against classical reference methods"
         }
       ]
     },
@@ -81,11 +82,12 @@
       "sample-based quantum diagonalization",
       "orbital optimization",
       "LUCJ ansatz",
+      "N2 molecule",
+      "AS(10e,8o) active space",
       "reduced density matrices",
-      "natural orbital occupations",
-      "N2 AS(10e,8o)"
+      "self-consistent field"
     ],
-    "builds_on": "Conventional SQD and QSCI, which keep a fixed orbital basis; this work adds self-consistent orbital rotations and refreshes the CCSD-initialised sampling circuit at each macro-cycle."
+    "builds_on": "Extends sample-based quantum diagonalization, which keeps a fixed orbital basis, with a CASSCF-style orbital-rotation loop coupled to repeated quantum sampling."
   },
   "references": [
     {

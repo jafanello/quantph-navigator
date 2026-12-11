@@ -24,72 +24,75 @@
   "fulltext_chars": 62870,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "hardware",
       "nature": "theory",
       "research_area": [
-        "cryptography"
+        "cryptography",
+        "hardware-photonics"
       ],
       "application_area": [],
-      "impact_field": []
+      "impact_field": [
+        "cybersecurity"
+      ]
     },
     "confidence": {
       "regime": "high",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "External intensity modulators used to make decoy states can imprint the intensity setting on the temporal shape of each emitted pulse. This makes signal and decoy states with the same photon number distinguishable, which breaks a standard assumption of decoy-state key estimation. Simulations of Sagnac and Mach-Zehnder modulators show that the certified key rate can fall to zero unless the electrical drive window is wide enough relative to the optical pulse.",
+    "summary": "The paper examines decoy-state quantum key distribution, in which weak pulses are intensity-modulated so that the eavesdropper cannot tell signal and decoy states apart. The authors show that an external modulator can imprint the intensity setting on the temporal shape of each pulse, so that signal and decoy states with the same photon number become distinguishable. Using a Sagnac modulator as the example, they find that this can substantially reduce the certified key rate, and that the size of the effect depends on the ratio of electrical to optical pulse durations.",
     "key_facts": {
-      "main_claim": "External intensity modulation creates a photon-number-dependent temporal side-channel in decoy-state QKD, even with independent and identically distributed pulses, and it can substantially reduce the certified secret-key rate.",
-      "method": "Analytical trace distances between temporal modes of signal and decoy pulses for Sagnac and Mach-Zehnder modulator models, inserted into key-rate lower bounds for asymptotic weak-plus-vacuum BB84.",
-      "platform_or_code": "Sagnac and Mach-Zehnder intensity modulators in decoy-state QKD, modelled without hardware data",
+      "main_claim": "External intensity modulation creates a hidden intra-pulse side-channel in decoy-state QKD, even for independent and identically distributed pulses, which can substantially reduce the certified secret-key rate.",
+      "method": "The normalised temporal modes of signal and decoy pulses are compared through a photon-number-dependent trace distance, which is inserted into the standard decoy-state key-rate bound and evaluated numerically for a Sagnac modulator with ideal and bandwidth-limited drives.",
+      "platform_or_code": "Sagnac intensity modulator; decoy-state BB84 with weak coherent pulses",
       "headline_numbers": [
         {
-          "quantity": "single-photon trace distance for the operating point of Roberts et al. with an ideal rectangular drive",
-          "value": "5.94×10^-2",
-          "section": "Impact of the hidden side-channel in intensity modulation on the key rate"
+          "quantity": "Critical pulse-width ratio R_pw at which the key-rate bound vanishes, ideal rectangular drive",
+          "value": "3.35",
+          "section": "Modeling optical and electrical pulses"
         },
         {
-          "quantity": "single-photon trace distance at which the secure key rate vanishes at zero fiber length",
+          "quantity": "Single-photon trace distance at R_pw = 2.08, ideal rectangular drive",
+          "value": "5.94×10^-2",
+          "section": "Modeling optical and electrical pulses"
+        },
+        {
+          "quantity": "Maximum distance with a positive key-rate bound at R_pw = 6.00, ideal rectangular drive",
+          "value": "131.5 km",
+          "section": "Modeling optical and electrical pulses"
+        },
+        {
+          "quantity": "Critical pulse-width ratio R_pw at which the key-rate bound vanishes, bandwidth-limited drive",
+          "value": "4.52",
+          "section": "Bandwidth limitation"
+        },
+        {
+          "quantity": "Maximum distance with a positive key-rate bound at R_pw = 6, bandwidth-limited drive",
+          "value": "38.4 km",
+          "section": "Bandwidth limitation"
+        },
+        {
+          "quantity": "Single-photon trace distance threshold for a zero-length positive key-rate bound",
           "value": "4.5×10^-3",
           "section": "Impact of the hidden side-channel in intensity modulation on the key rate"
-        },
-        {
-          "quantity": "critical electrical-to-optical pulse-width ratio for an ideal rectangular drive",
-          "value": "3.35",
-          "section": "Modeling optical and electrical pulses."
-        },
-        {
-          "quantity": "maximum distance with a positive key rate at pulse-width ratio 6 for an ideal rectangular drive",
-          "value": "131.5 km",
-          "section": "Modeling optical and electrical pulses."
-        },
-        {
-          "quantity": "critical pulse-width ratio with bandwidth-limited rectangular drives",
-          "value": "4.52",
-          "section": "Bandwidth limitation."
-        },
-        {
-          "quantity": "maximum distance at pulse-width ratio 6 with bandwidth-limited rectangular drives",
-          "value": "38.4 km",
-          "section": "Bandwidth limitation."
         }
       ]
     },
     "keywords": [
       "decoy-state QKD",
       "intra-pulse side-channel",
+      "temporal mode mismatch",
       "Sagnac intensity modulator",
-      "temporal mode",
       "trace distance",
-      "key-rate lower bound"
+      "certified secret-key rate"
     ],
-    "builds_on": "Extends the leaky-source framework of Tamaki et al. [25] and the patterning-suppressed Sagnac modulator of Roberts et al. [21]; here the setting leaks through the temporal mode of every signal photon rather than through a separate leaked light mode."
+    "builds_on": "Uses the leaky-source key-rate framework of Tamaki et al. and the Sagnac modulator of Roberts et al., but the leakage here sits in the temporal mode of the signal photons themselves rather than in separately injected light, so the distinguishability depends on photon number."
   },
   "references": [
     {

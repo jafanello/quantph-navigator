@@ -28,16 +28,17 @@
   "fulltext_chars": 71595,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "experiment",
       "research_area": [
-        "quantum-machine-learning"
+        "quantum-machine-learning",
+        "hardware-superconducting"
       ],
       "application_area": [
         "machine-learning"
@@ -45,54 +46,58 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "high",
+      "regime": "medium",
       "layer": "medium",
-      "nature": "medium"
+      "nature": "low"
     },
-    "summary": "The authors build a diffusion-model denoiser whose only trained part is a classical ridge readout, fed by features from a fixed quantum reservoir. The reservoir is simulated quantum annealing, a D-Wave annealer, or simulated digital circuits, and it is tested on reconstructing quantum states and generating Fashion-MNIST and BloodMNIST images. Reservoir features improve on a classical ridge baseline for most quantum-state families, but they do not improve image quality over ridge.",
+    "summary": "The authors use a fixed quantum reservoir, either a D-Wave annealer or simulated digital circuits, to extract features from a noisy input and diffusion time step. Only a classical ridge readout is trained, and the denoiser is used both to reconstruct quantum states and to generate Fashion-MNIST and BloodMNIST images in latent space. The digital full-Pauli reservoir gives the highest mean fidelity in most state benchmarks, while the D-Wave features give smaller gains over the classical baseline and do not improve image quality.",
     "key_facts": {
-      "main_claim": "Features from a fixed quantum reservoir, including one run on a D-Wave annealer, can be used in a time-conditioned diffusion denoiser for quantum-state reconstruction and latent image generation with only a classical linear readout trained.",
-      "method": "The reservoir receives the noisy input and diffusion time, and its features (Ising spin means and correlations from annealing samples, or Pauli expectations from a simulated digital circuit) are concatenated with the input and fed to a ridge regression readout.",
-      "platform_or_code": "D-Wave Advantage_system4 quantum annealer (Pegasus topology), with simulated quantum annealing and simulated digital circuits",
+      "main_claim": "Quantum reservoir features can be added to a time-conditioned diffusion denoiser, and features from a D-Wave annealer can be used for state reconstruction and latent image generation, with gains that depend on the target family.",
+      "method": "Features are measured from simulated quantum annealing, a D-Wave Advantage_system4 processor, and simulated digital circuits, then combined with the noisy input and time embedding in a ridge regression readout that predicts the clean representation.",
+      "platform_or_code": "D-Wave Advantage_system4 quantum annealer; simulated digital gate-based reservoirs",
       "headline_numbers": [
         {
-          "quantity": "Mean reconstruction fidelity, correlated coherent errors, digital full-Pauli readout",
+          "quantity": "mean fidelity, correlated coherent errors, digital full-Pauli readout",
           "value": "0.8292",
-          "section": "III.1 Quantum-state reconstruction"
+          "section": "III.1.1 Pure states"
         },
         {
-          "quantity": "Mean reconstruction fidelity, correlated coherent errors, classical ridge",
-          "value": "0.7860",
-          "section": "III.1 Quantum-state reconstruction"
-        },
-        {
-          "quantity": "Mean reconstruction fidelity, TFIM ground states, digital full-Pauli readout",
+          "quantity": "mean fidelity, TFIM ground states, digital full-Pauli readout",
           "value": "0.9673",
-          "section": "III.1 Quantum-state reconstruction"
+          "section": "III.1.1 Pure states"
         },
         {
-          "quantity": "Mean reconstruction fidelity, thermal mixed states, digital full-Pauli readout",
+          "quantity": "mean fidelity, mixed thermal states, digital full-Pauli readout",
           "value": "0.9537",
-          "section": "III.1 Quantum-state reconstruction"
+          "section": "III.1.1 Pure states"
         },
         {
-          "quantity": "Physical qubits per copy of the 17-spin reservoir on the D-Wave processor",
+          "quantity": "mean fidelity, three-qubit TFIM paramagnetic regime, D-Wave QPU",
+          "value": "0.99793",
+          "section": "III.1.1 Pure states"
+        },
+        {
+          "quantity": "physical qubits per reservoir on the D-Wave processor, two-qubit state families",
           "value": "51 physical qubits",
           "section": "II.2.1 Analog implementation"
+        },
+        {
+          "quantity": "data qubits in the digital reservoir, two-qubit state families",
+          "value": "9 data qubits",
+          "section": "II.2.2 Digital implementation"
         }
       ]
     },
     "keywords": [
       "quantum reservoir computing",
       "diffusion model",
-      "quantum annealing",
-      "D-Wave",
       "quantum-state reconstruction",
-      "Pauli representation",
+      "quantum annealing features",
+      "Pauli readout",
       "Fashion-MNIST",
       "BloodMNIST"
     ],
-    "builds_on": "Extends the annealer-based feature extraction for classification of Ref. [19] and the quantum-reservoir approaches of Refs. [7, 12] to time-conditioned denoising inside a diffusion model, applied to the quantum-state ensembles of Ref. [27]."
+    "builds_on": "Extends the annealer-based feature extraction for classification of Ref. [19] and established quantum-reservoir approaches to time-conditioned diffusion denoising, with a classical ridge readout in place of trained parameterized circuits."
   },
   "references": [
     {

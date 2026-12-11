@@ -23,10 +23,10 @@
   "fulltext_chars": 84358,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "hardware",
@@ -40,47 +40,52 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
+      "layer": "low",
       "nature": "high"
     },
-    "summary": "The authors derive a causal two-state filter that keeps the control response of a gravitational-wave interferometer unchanged when its optical tuning is switched. Combined with early selection of inspiral sources, the scheme is estimated to give 59–79% more expected frequency information than optimized static schedules in a historical LIGO model, at nearly unchanged detection yield. Timing, loss and latency margins are reported, and a prototype is proposed as the next test.",
+    "summary": "The paper studies how switching the optical response of a gravitational-wave interferometer during an inspiral also changes its feedback sensor. It derives a causal two-state filter that keeps the reference sensor response unchanged after the switch, and combines it with selecting sources early enough to act on them. In a historical LIGO model this gives 59–79% more expected frequency information than optimized static schedules at equal detection yield, with the benefit depending on timing, loss and latency.",
     "key_facts": {
-      "main_claim": "Event-triggered optical tuning with a matched control sensor yields more expected frequency information than optimized static schedules at equal detection yield, provided timing, loss and latency stay within stated margins.",
-      "method": "A two-state additive filter that matches the reference sensor response is derived for a tuned signal-recycling cavity model, and population-level detection and information yields are computed analytically and checked numerically.",
-      "platform_or_code": "Historical LIGO Livingston parameter model (signal-recycled interferometer)",
+      "main_claim": "Event-triggered optical tuning with a matched control filter gives more expected frequency information than optimized static schedules at nearly unchanged detection yield, in a historical LIGO model.",
+      "method": "Derivation of an additive causal filter that reproduces the reference sensor dynamics for a tuned cavity model, followed by a renewal and population Fisher-information calculation of an observing policy with timing, loss and latency.",
+      "platform_or_code": "Historical LIGO Livingston signal-recycled interferometer model",
       "headline_numbers": [
         {
-          "quantity": "Expected frequency information gain over optimized static schedules",
+          "quantity": "expected frequency information gain over optimized static schedules",
           "value": "59–79%",
           "section": "Abstract"
         },
         {
-          "quantity": "Information ratio relative to optimized static schedule at 56 Hz cutoff",
+          "quantity": "relative displacement-trajectory error at 16,384 Hz, unmatched to matched",
+          "value": "6.95% to 0.605%",
+          "section": "Physical model and control test"
+        },
+        {
+          "quantity": "local shape-precision factor for a 3-kHz damped signal",
+          "value": "1.995",
+          "section": "Physical model and control test"
+        },
+        {
+          "quantity": "accepted early triggers as a fraction of idle detections, at 56 Hz",
+          "value": "7.86%",
+          "section": "Net benefit against static operation"
+        },
+        {
+          "quantity": "information yield relative to static envelope, at 56 Hz",
           "value": "1.594",
-          "section": "Net benefit against static operation."
-        },
-        {
-          "quantity": "Information ratio relative to optimized static schedule at 100 Hz cutoff",
-          "value": "1.789",
-          "section": "Net benefit against static operation."
-        },
-        {
-          "quantity": "Relative displacement-trajectory error with matched filter at 16,384 Hz",
-          "value": "0.605%",
-          "section": "Physical model and control test."
+          "section": "Net benefit against static operation"
         }
       ]
     },
     "keywords": [
       "event-triggered tuning",
-      "matched control sensor",
       "signal recycling",
-      "squeezed light",
-      "gravitational-wave detector",
-      "causal matching filter",
-      "early-warning trigger"
+      "matched sensor filter",
+      "causal filter",
+      "early inspiral detection",
+      "Fisher information",
+      "gravitational-wave detector"
     ],
-    "builds_on": "Extends the general model-matching framework of Ref. [10] and the optical filtering work of Refs. [4-7] to an optical realization with an observing policy, compared against optimized static schedules rather than fixed tuning."
+    "builds_on": "The historical LIGO Livingston model of Ref. [13] and dynamically tuned interferometers studied in Ref. [3]; here the tuning is triggered by early source detection and the feedback sensor is kept matched."
   },
   "references": [
     {

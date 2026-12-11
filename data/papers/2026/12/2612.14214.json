@@ -26,10 +26,10 @@
   "fulltext_chars": 52210,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -42,18 +42,23 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
+      "layer": "low",
       "nature": "high"
     },
-    "summary": "The authors extend a multiplexed quantum repeater protocol so that it tolerates multi-photon noise, using a polarisation-encoded entanglement swap and a ball-chain method for matching heralded time bins. They combine this with free-space balloon backbone channels that need only one nesting level. Numerical estimates for a 10,000 km distance give a sub-hertz distribution rate with fidelity above 90 percent.",
+    "summary": "The authors extend a multiplexed time-measurement quantum repeater so that it can be chained over several elementary links. They swap entanglement with a polarization encoding that filters out multi-photon noise, and place the scheme on a semi-hierarchical architecture with free-space balloon backbone channels. Numerical estimates give sub-hertz entanglement distribution over 10,000 km with fidelity above 90 percent.",
     "key_facts": {
-      "main_claim": "The proposed architecture gives a sub-hertz entanglement distribution rate over 10,000 km with a fidelity exceeding 90%, using only three elementary links.",
-      "method": "Analytical derivation of swapping probabilities, fidelities and pairing numbers, evaluated with numerical simulations that use device parameters from earlier experiments.",
-      "platform_or_code": "Eu3+:Y2SiO5 quantum memories with SPDC photon sources and balloon-based free-space channels",
+      "main_claim": "Polarization-encoded entanglement swapping combined with balloon-based backbone channels gives sub-hertz entanglement distribution over 10,000 km with fidelity exceeding 90%, in the paper's numerical model.",
+      "method": "Analytical derivation of success probabilities and fidelities, with numerical simulations using channel efficiencies from an earlier balloon-channel model and quantum memory parameters.",
+      "platform_or_code": "Eu3+:Y2SiO5 quantum memories with SPDC photon sources and superconducting nanowire detectors, as assumed in the calculations",
       "headline_numbers": [
         {
-          "quantity": "entanglement distribution rate",
+          "quantity": "entanglement distribution rate over global distance",
           "value": "sub-hertz",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "fidelity of distributed entanglement",
+          "value": "exceeding 90%",
           "section": "Abstract"
         },
         {
@@ -62,22 +67,31 @@
           "section": "Abstract"
         },
         {
-          "quantity": "fidelity",
-          "value": "exceeding 90%",
-          "section": "Abstract"
+          "quantity": "global distribution distance with one system clock period",
+          "value": "20000 km",
+          "section": "IV Implementing MQR-TM using balloon-based backbone channels"
+        },
+        {
+          "quantity": "system clock period for 20000 km distribution",
+          "value": "67 ms",
+          "section": "IV Implementing MQR-TM using balloon-based backbone channels"
+        },
+        {
+          "quantity": "channel efficiency at 10,000 km",
+          "value": "-21 dB",
+          "section": "Appendix A.1 Balloon-based quantum channel"
         }
       ]
     },
     "keywords": [
-      "multiplexed quantum repeater",
-      "MQR-TM",
+      "quantum repeater",
+      "multiplexed time measurements",
+      "polarization-encoded entanglement swapping",
       "time-polarization conversion",
       "ball-chain method",
-      "polarization-encoded entanglement swapping",
-      "probabilistic photon sources",
-      "stratospheric balloon channel"
+      "balloon-based free-space channel"
     ],
-    "builds_on": "Extends the authors' earlier MQR-TM protocol, which lacked noise-filtering entanglement swapping, by adding polarisation-encoded swapping and a semihierarchical balloon-based backbone."
+    "builds_on": "The MQR-TM time-measurement protocol of Ref. [62] by the same group; this work adds polarization-encoded swapping to remove multi-photon noise and uses a balloon backbone with nesting level one instead of the deeper nesting of the H4QR proposal of Ref. [29]."
   },
   "references": [
     {

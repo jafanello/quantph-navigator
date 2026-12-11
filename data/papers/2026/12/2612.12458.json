@@ -23,10 +23,10 @@
   "fulltext_chars": 115294,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -40,50 +40,51 @@
     "confidence": {
       "regime": "high",
       "layer": "high",
-      "nature": "high"
+      "nature": "medium"
     },
-    "summary": "The authors treat design of quantum LDPC codes as an adversarial game. An adversary step finds the lowest-weight undetectable errors of the current code, and an optimizer edits the code so that as many of them as possible become detectable. Candidate codes are ranked with a truncated weight enumerator instead of a costly Monte Carlo estimate of the logical error rate. Applied to hypergraph product and bivariate bicycle families, the search raises code distance and lowers logical error rates in far less time than earlier searches.",
+    "summary": "The authors propose an adversarial loop for improving quantum LDPC codes: an adversary finds the lowest-weight errors that the current code cannot detect, and an optimiser edits the code so that as many of those errors as possible become detectable. Candidate codes are scored with a truncated weight enumerator instead of a costly Monte Carlo estimate of the logical error rate. Applied to hypergraph product and bivariate bicycle codes, the search raises code distance and lowers logical error rates, and in one example a 625-qubit code's distance rises from 6 to 9 in 3.7 seconds.",
     "key_facts": {
-      "main_claim": "An adversarial game framework that uses low-weight undetectable errors to guide code modifications increases code distance and reduces logical error rates for hypergraph product and bivariate bicycle codes.",
-      "method": "Iterative identification of minimum-weight undetectable errors, prioritisation of Tanner-graph or polynomial modifications by how many of those errors they make detectable, and ranking of candidates by a truncated weight enumerator cost.",
-      "platform_or_code": "Symmetric hypergraph product (HGP) codes and bivariate bicycle (BB) codes",
+      "main_claim": "An adversarial game between undetectable-error search and code modification improves qLDPC code distance and logical error rate for hypergraph product and bivariate bicycle codes.",
+      "method": "Tanner-graph edge swaps (hypergraph product) and polynomial monomial replacements (bivariate bicycle), prioritised by detection counts, screened for new low-weight codewords and ranked by a truncated weight-enumerator score within a beam search.",
+      "platform_or_code": "Hypergraph product codes and bivariate bicycle codes",
       "headline_numbers": [
         {
-          "quantity": "block length of optimised HGP codes",
-          "value": "up to 2500 qubits",
+          "quantity": "Block length of the largest optimised HGP codes",
+          "value": "2500 qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "block length of optimised BB codes",
+          "quantity": "Block length of the largest optimised BB codes",
           "value": "800 qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "code distance increase for initial [[625,25,6]] HGP code, and runtime",
-          "value": "from 6 to 9 in 3.7 seconds",
+          "quantity": "Code distance of the [[625,25,6]] HGP code after optimisation",
+          "value": "9 (from 6)",
           "section": "I Introduction"
         },
         {
-          "quantity": "runtime of earlier logical-error-rate-based searches to reach distance 8",
-          "value": "approximately 40 - 49 hours",
+          "quantity": "Runtime to raise the distance of the [[625,25,6]] HGP code",
+          "value": "3.7 seconds",
           "section": "I Introduction"
         },
         {
-          "quantity": "code distance increase for [[1600,64,6]] HGP code, and runtime",
-          "value": "from 6 to 12 in 34 seconds",
+          "quantity": "Runtime of previous random walk and simulated annealing searches to reach distance 8",
+          "value": "approximately 40-49 hours",
           "section": "I Introduction"
         }
       ]
     },
     "keywords": [
-      "adversarial game",
-      "minimum-weight undetectable errors",
+      "qLDPC codes",
       "hypergraph product codes",
       "bivariate bicycle codes",
-      "truncated weight enumerator",
-      "Tanner graph edge swap"
+      "weight enumerator",
+      "adversarial game",
+      "code distance optimisation",
+      "undetectable errors"
     ],
-    "builds_on": "Extends the Tanner-graph edge-swapping search of Freire et al. for HGP codes and the BP+OSD distance estimation of Bravyi et al. for BB codes, replacing the logical-error-rate cost with a truncated weight enumerator; differs from the multi-objective Nash-equilibrium game of Ref. [22] by seeking adversarial improvement rather than equilibria."
+    "builds_on": "Extends the Tanner-graph edge-swapping search for HGP codes of Freire et al. and the BP+OSD distance estimation of Bravyi et al., replacing the logical-error-rate cost with a truncated weight-enumerator cost."
   },
   "references": [
     {

@@ -23,53 +23,65 @@
   "fulltext_chars": 549948,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
       "nature": "theory",
       "research_area": [
         "compilation-architecture",
-        "other"
+        "mathematical-physics"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "high",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "This PhD thesis studies graphical languages for quantum circuits and asks which algebraic rules suffice to derive every valid equivalence between two circuits. It gives a minimal complete set of ten rules for unitary circuits, shows that any complete set must contain rules involving arbitrarily many qubits, and extends completeness to circuits with qubit initialization, release and discard. It also introduces controlled PROPs, which bring the rule set down to five, and term rewriting systems for certifying a restricted class of equivalences.",
+    "summary": "This PhD thesis studies quantum circuits as a graphical language and asks which algebraic rules (axioms) suffice to derive every valid equivalence between them. It gives a smaller complete set of axioms, shows that some axioms must act on arbitrarily many qubits, and introduces a formalism that treats control as a constructor. It also lays groundwork for checking circuit equivalences with term rewriting in a proof assistant.",
     "key_facts": {
-      "main_claim": "A minimal complete axiomatization of unitary quantum circuits with ten axioms exists, and an impossibility result requires some axioms to involve arbitrarily many qubits; controlled PROPs reduce the axiomatization to five axioms.",
-      "method": "Completeness is proved through intermediate results on subclasses, normal forms and a new controlled-PROP formalism; term rewriting systems for a restricted class of equivalences are shown to terminate and be confluent.",
+      "main_claim": "A minimal complete axiomatization of unitary quantum circuits with ten axioms exists, and any complete axiomatization must contain axioms involving arbitrarily many qubits.",
+      "method": "Algebraic completeness proofs in the PROP and controlled-PROP formalisms, plus term rewriting systems for diagrammatic equivalences.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "axioms in the minimal complete axiomatization of unitary quantum circuits",
+          "quantity": "axioms in the minimal complete axiomatization",
           "value": "10 axioms",
           "section": "Abstract"
         },
         {
-          "quantity": "axioms in the axiomatization obtained with controlled PROPs",
+          "quantity": "axioms in the controlled-PROP axiomatization",
           "value": "5 axioms",
           "section": "Abstract"
+        },
+        {
+          "quantity": "axioms in the earlier complete axiomatization of unitary circuits",
+          "value": "19 axioms",
+          "section": "Chapitre 3 : Axiomatisation minimale"
+        },
+        {
+          "quantity": "maximum qubits per axiom in the ancillable and controllable extensions",
+          "value": "3 qubits",
+          "section": "Chapitre 4 : Extensions"
         }
       ]
     },
     "keywords": [
-      "complete axiomatization",
-      "graphical language",
+      "quantum circuits",
+      "axiomatization",
+      "completeness",
+      "minimality",
       "PROP",
       "controlled PROP",
       "term rewriting",
-      "unitary quantum circuits"
+      "Isabelle/HOL"
     ],
-    "builds_on": "Extends the complete axiomatization of unitary quantum circuits with 19 axioms via an encoding into the LOv-calcul, giving a minimal set of ten axioms and a more compact five-axiom version."
+    "builds_on": "Extends the complete axiomatization of unitary quantum circuits obtained via an encoding into optical circuits, reducing its 19 axioms to 10 with simpler interpretations and removing the axiom with arbitrarily many qubits in some extensions."
   },
   "references": [
     {

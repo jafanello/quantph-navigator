@@ -29,10 +29,10 @@
   "fulltext_chars": 49391,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
@@ -46,52 +46,52 @@
     },
     "confidence": {
       "regime": "medium",
-      "layer": "medium",
+      "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors design laser pulse sequences that map the parity of a motional mode of a trapped ion onto the qubit state in a single shot, using the resonant sideband and its exact matrix elements rather than dispersive shifts. They demonstrate the population-only version on one motional mode of a single ytterbium ion, and the measured parity contrast matches a simulation that includes the independently measured motional heating rate. The work also gives a quantum speed limit for such mappings and notes applications to spin-oscillator gates.",
+    "summary": "The authors design a single-shot readout that maps the parity of a bosonic oscillator onto a qubit, using phase-modulated resonant sideband pulses that are robust to pulse-area errors and bounded by a derived minimum duration. They demonstrate the population-only version on one motional mode of a single trapped ytterbium ion, and the measured parity contrast agrees with simulations that use the independently measured heating rate and no fitted parameters. The same pulse family can also serve as a gate that swaps a spin with the oscillator parity bit, and it extends to joint-parity measurements of several modes.",
     "key_facts": {
-      "main_claim": "A resonant-sideband pulse sequence performs a single-shot parity readout of a trapped-ion motional mode, and the measured parity response agrees with simulation using the measured heating rate.",
-      "method": "Composite pulses of phase-modulated red-sideband segments are numerically optimised for robustness to pulse-area error, then tested on prepared Fock states of one radial mode of a single trapped ion.",
-      "platform_or_code": "Single 171Yb+ ion, radial motional mode of a trapped-ion oscillator",
+      "main_claim": "Driving the resonant first sideband with phase-modulated composite pulses maps oscillator parity onto a qubit in a single shot, and the population-only mapping works on a trapped-ion motional mode.",
+      "method": "Numerical optimisation of segment phases and areas for population-only and phase-preserving pulse sequences, followed by an experimental test on Fock states of one trapped-ion mode.",
+      "platform_or_code": "single 171Yb+ ion, radial motional mode, Gold quantum computing system at the Duke Quantum Center",
       "headline_numbers": [
         {
-          "quantity": "Heating rate of the motional mode",
+          "quantity": "motional mode frequency",
+          "value": "2.4 MHz",
+          "section": "III.1 Experimental demonstration"
+        },
+        {
+          "quantity": "mode Lamb-Dicke parameter",
+          "value": "0.12",
+          "section": "III.1 Experimental demonstration"
+        },
+        {
+          "quantity": "heating rate",
           "value": "83 ± 7 quanta/s",
-          "section": "III.1"
+          "section": "III.1 Experimental demonstration"
         },
         {
-          "quantity": "Lamb-Dicke parameter",
-          "value": "η = 0.12",
-          "section": "III.1"
+          "quantity": "total duration of the six-segment population-only sequence",
+          "value": "144 µs",
+          "section": "III.1.2 Measured parity response"
         },
         {
-          "quantity": "Population infidelity of the six-segment experimental sequence",
-          "value": "3 × 10^-4",
-          "section": "III.1.2"
-        },
-        {
-          "quantity": "Total duration of the experimental parity sequence",
-          "value": "5.9 t_π = 144 μs",
-          "section": "III.1.2"
-        },
-        {
-          "quantity": "Quantum speed limit lower bound at M = 5",
-          "value": "4.7 t_π = 114 μs",
-          "section": "VI"
+          "quantity": "population infidelity of the six-segment sequence",
+          "value": "3×10^-4",
+          "section": "III.1.2 Measured parity response"
         }
       ]
     },
     "keywords": [
       "parity measurement",
       "bosonic mode",
-      "trapped ion",
-      "resonant sideband",
+      "resolved sideband",
+      "composite pulses",
       "quantum speed limit",
-      "SNAP gate",
-      "iSWAP†"
+      "motional heating",
+      "trapped ion"
     ],
-    "builds_on": "Dispersive and spin-dependent-force parity readout of trapped ions, which need detuned drives or an auxiliary mode; this work drives the resonant first sideband with exact matrix elements and no auxiliary mode."
+    "builds_on": "Dispersive trapped-ion parity readout and the two-mode spin-dependent beam-splitter scheme of refs. [16, 21], which need a second spectrally resolvable mode; here the resonant first sideband is driven with its exact matrix elements, without the Lamb-Dicke approximation."
   },
   "references": [
     {

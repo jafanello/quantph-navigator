@@ -30,64 +30,60 @@
   "fulltext_chars": 60165,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "experiment",
       "research_area": [
         "quantum-simulation",
-        "hardware-superconducting",
-        "open-systems"
+        "open-systems",
+        "hardware-superconducting"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "high",
+      "regime": "medium",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors simulate vibrationally assisted electron transfer coupled to a 60-mode finite-temperature bosonic bath on an IBM superconducting processor. They introduce a generalised bath transformation that exactly maps the bath onto a tree geometry matched to the device connectivity, which reduces truncation error relative to a chain mapping. Hardware results with error mitigation reproduce tensor-network reference dynamics, including vibrational-resonance effects on tunnelling and relaxation.",
+    "summary": "The authors simulate vibrationally assisted electron transfer coupled to a 60-mode finite-temperature bosonic bath on an IBM superconducting processor. They map the bath onto a branched tree geometry instead of the usual chain, which keeps the occupation of each truncated mode low and reduces truncation error. Hardware results agree with tensor-network references and show how a resonant vibration changes damping, frequency renormalisation and relaxation.",
     "key_facts": {
-      "main_claim": "An exact tree-geometry bath mapping reduces single-qubit-per-mode truncation error by up to a factor of five relative to a chain mapping for a 60-mode bath, and hardware runs reproduce the reference electron-transfer dynamics.",
-      "method": "A generalised bath transformation maps the Gaussian bath onto a tree, the tree is laid out on the device by mixed-integer programming, and first-order Trotter circuits are run with zero-noise extrapolation and other error mitigation, then compared with tree-tensor-network references.",
-      "platform_or_code": "IBM superconducting processor ibm_boston; pyTTN tensor-network reference",
+      "main_claim": "An exact tree-shaped mapping of a Gaussian bath reduces truncation error relative to the chain mapping in digital simulation of open-system electron transfer on a superconducting processor.",
+      "method": "A generalised bath transformation maps the star-shaped bath to a tree, each bath mode is truncated to one qubit, first-order Trotter circuits are run on hardware with error mitigation, and a mixed-integer programme selects the qubit layout.",
+      "platform_or_code": "IBM superconducting quantum processor ibm_boston",
       "headline_numbers": [
         {
-          "quantity": "bath modes simulated on the superconducting processor",
+          "quantity": "bath modes simulated",
           "value": "60 modes",
           "section": "Abstract"
         },
         {
-          "quantity": "reduction of mean sigma_z error relative to chain representation",
+          "quantity": "reduction in time-averaged sigma_z error of tree relative to chain",
           "value": "up to a factor of five",
           "section": "Bath Geometry and Truncation"
         },
         {
-          "quantity": "circuit depth of tree geometry relative to chain",
-          "value": "1.5 times deeper",
-          "section": "Bath Geometry and Truncation"
-        },
-        {
           "quantity": "mean sigma_z error of chain representation",
-          "value": "up to 0.2 (compared to a range of 2)",
+          "value": "up to 0.2 (range of 2)",
           "section": "Bath Geometry and Truncation"
         }
       ]
     },
     "keywords": [
       "generalised bath transformation",
-      "tree-geometry bath",
+      "tree geometry bath",
       "spin-boson model",
-      "electron transfer",
+      "digital quantum simulation",
       "thermofield doubles",
+      "qubit layout mixed-integer programming",
       "zero-noise extrapolation"
     ],
-    "builds_on": "Chain and star-to-chain bath mappings used in earlier digital bosonic simulations, including the sequential reaction-coordinate mapping of Ref. [18]; this work generalises them to exact transformations between arbitrary tree geometries chosen to match device connectivity."
+    "builds_on": "Chain and star-to-chain bath mappings used for digital simulation of bosonic environments; this work generalises them to exact transformations between arbitrary tree geometries that match device connectivity."
   },
   "references": [
     {

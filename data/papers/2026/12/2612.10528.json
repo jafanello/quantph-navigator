@@ -37,10 +37,10 @@
   "fulltext_chars": null,
   "truncated": null,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -55,33 +55,38 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "low",
-      "layer": "medium",
+      "regime": "medium",
+      "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors benchmark eight classical eigensolver backends for the projected-Hamiltonian step of sample-based quantum diagonalization on twelve molecular systems. At fixed subspace size, wall time varies by two to four orders of magnitude, while converged energies mostly agree. They also introduce torch-sci, a PyTorch GPU selected-configuration-interaction solver, which is the fastest backend at most subspaces.",
+    "summary": "The authors benchmark eight eigensolver backends that diagonalize the electronic Hamiltonian projected onto a sampled determinant subspace, as used in sample-based quantum diagonalization. They test twelve molecular systems at matched subspace sizes, with subspaces built from circuit samples or from a synthetic expansion around the Hartree-Fock reference. Wall time varies by orders of magnitude while converged energies mostly agree, and the new GPU solver torch-sci is the fastest backend at most subspace sizes.",
     "key_facts": {
-      "main_claim": "Wall time for diagonalizing the projected Hamiltonian in sample-based quantum diagonalization varies by orders of magnitude across eigensolvers, and the new torch-sci GPU solver is the fastest at most subspaces.",
-      "method": "Benchmark of eight eigensolver backends on subspaces built either from measured quantum-circuit samples or from a synthetic expansion around the Hartree-Fock reference, with assembled and matrix-free Hamiltonian construction compared.",
-      "platform_or_code": "torch-sci, a PyTorch-based GPU SCI solver, and the fulqrum library",
+      "main_claim": "For a fixed projected subspace, the choice of eigensolver changes the wall time by two to four orders of magnitude, while converged ground-state energies agree to numerical noise for most backends.",
+      "method": "Eight backends, including a GPU selected basis diagonalization code, are timed on twelve molecular systems under two subspace-generation routes, and a new PyTorch-based GPU solver is added to the comparison.",
+      "platform_or_code": "sample-based quantum diagonalization and selected configuration-interaction workflows, with the torch-sci GPU solver",
       "headline_numbers": [
         {
-          "quantity": "number of molecular systems benchmarked",
-          "value": "twelve",
+          "quantity": "molecular systems benchmarked",
+          "value": "12",
           "section": "Abstract"
         },
         {
-          "quantity": "number of spatial orbitals of the molecular systems",
-          "value": "16 to 40",
+          "quantity": "spatial orbitals per system",
+          "value": "16 to 40 spatial orbitals",
           "section": "Abstract"
         },
         {
-          "quantity": "variation of wall time at fixed subspace",
+          "quantity": "backends compared",
+          "value": "8",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "wall-time variation at fixed subspace",
           "value": "two to four orders of magnitude",
           "section": "Abstract"
         },
         {
-          "quantity": "median factor of variation in peak host memory",
+          "quantity": "median factor in peak host memory",
           "value": "about three",
           "section": "Abstract"
         }
@@ -90,13 +95,13 @@
     "keywords": [
       "sample-based quantum diagonalization",
       "selected configuration interaction",
-      "eigensolver benchmark",
-      "torch-sci",
-      "selected basis diagonalization",
+      "Slater-Condon matvec",
       "Davidson iteration",
-      "matrix-free Slater-Condon"
+      "torch-sci",
+      "GPU eigensolver",
+      "projected Hamiltonian"
     ],
-    "builds_on": "The SQD and SCI workflows, with the recent GPU selected basis diagonalization implementation included as one of the eight compared backends."
+    "builds_on": null
   },
   "references": []
 }

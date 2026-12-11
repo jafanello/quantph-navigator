@@ -28,51 +28,55 @@
   "fulltext_chars": 123614,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
-      "nature": "application",
+      "nature": "theory",
       "research_area": [
-        "classical-simulation",
-        "resource-estimation"
+        "classical-simulation"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
       "regime": "high",
-      "layer": "low",
-      "nature": "low"
+      "layer": "medium",
+      "nature": "high"
     },
-    "summary": "The authors encode audio and video data as matrix product states, a tensor-network format borrowed from quantum many-body physics, and run everything on classical computers. They show that encoding the short-time Fourier transform of audio gives lower entanglement than direct waveform encoding, and then test denoising, audio retrieval, audio and video shift identification on public datasets. The methods are compared with classical baselines, which often do better, and the paper also estimates gate counts for loading such compressed states onto a quantum device.",
+    "summary": "The authors encode audio and video data as matrix product states, a tensor-network compression that runs entirely on classical computers. For audio, the short-time Fourier transform gives a more compact encoding than raw amplitudes, and the encoding supports denoising, retrieval and shift identification. For video, the compressed representation recovers spatiotemporal shifts with less stored memory than a dense Fourier baseline, and the authors argue it also reduces the cost of loading such data onto a quantum computer.",
     "key_facts": {
-      "main_claim": "Matrix product state encodings of the short-time Fourier transform of audio, and of video, have low entanglement and support several processing tasks with compressed representations.",
-      "method": "Entanglement entropy of MPS encodings measured across dataset sizes and encodings, followed by MPS and MPO implementations of spectral gate denoising, retrieval and shift identification on classical audio and video datasets.",
+      "main_claim": "Matrix product state encodings of the short-time Fourier transform of audio, and of video, support several processing tasks while the data stays compressed.",
+      "method": "Entanglement entropy of MPS encodings is measured on speech, music and environmental-sound data, and tensor-network tasks are compared numerically with classical baselines on video pairs from UCF101.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "bond dimension giving at least 95% task accuracy for audio shift identification",
-          "value": "chi=8 up to N=2^20",
-          "section": "5 Implications for data-loading"
+          "quantity": "CNOT count, MPS preparation for the audio shift-identification experiment",
+          "value": "at most 2,000 cnots",
+          "section": "Implications for data-loading"
         },
         {
-          "quantity": "CNOT count for MPS preparation of the audio shift-identification state",
-          "value": "at most 2,000 CNOTs",
-          "section": "5 Implications for data-loading"
-        },
-        {
-          "quantity": "CNOT count for generic exact amplitude preparation (audio comparison)",
+          "quantity": "CNOT count, generic exact preparation for the same audio case",
           "value": "approximately 10^6",
-          "section": "5 Implications for data-loading"
+          "section": "Implications for data-loading"
         },
         {
-          "quantity": "CNOT count for MPS preparation of the 64^3 video representation",
-          "value": "at most 7,992 CNOTs",
-          "section": "5 Implications for data-loading"
+          "quantity": "CNOT count, MPS preparation for the 64^3 video representation",
+          "value": "at most 7,992 cnots",
+          "section": "Implications for data-loading"
+        },
+        {
+          "quantity": "bond dimension giving at least 95% audio shift-identification accuracy",
+          "value": "chi=8",
+          "section": "Implications for data-loading"
+        },
+        {
+          "quantity": "input size for the audio shift-identification accuracy",
+          "value": "N=2^20",
+          "section": "Implications for data-loading"
         }
       ]
     },
@@ -81,11 +85,11 @@
       "tensor trains",
       "short-time Fourier transform",
       "spectral gate denoising",
-      "spatiotemporal shift identification",
-      "entanglement entropy",
+      "cross-correlation shift identification",
+      "multimedia data",
       "data loading"
     ],
-    "builds_on": "Extends the tensor-network encodings of classical images and the quantum audio encodings QRDA and FRQA to STFT-based audio and to video, and tests them on downstream tasks rather than only on loading cost."
+    "builds_on": "Extends the Fourier-spectrum and MPS encoding analysis of classical image data (Ref. 61) to audio and video, and compares against classical dimensionality reduction and wavelet methods rather than against quantum algorithms."
   },
   "references": [
     {

@@ -22,10 +22,10 @@
   "fulltext_chars": 36598,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -42,39 +42,39 @@
       "layer": "high",
       "nature": "medium"
     },
-    "summary": "The author extends the detector error model, used to decode Clifford circuits, to Clifford+T circuits whose rotations commute. The extended model is built from stabilizer operations only, so detector and logical outcomes can be sampled efficiently and Clifford corrections can be found. An open-source implementation, xtim, is reported to sample magic-state circuits faster than existing Clifford+T simulators.",
+    "summary": "The authors extend the detector error model, a standard way of describing how errors show up in measurements, from Clifford circuits to circuits with T gates. For circuits whose rotations commute, the decoding problem can be written with stabilizer operations only, so measurement statistics can be sampled quickly. The open-source tool xtim implements this and is faster than other Clifford+T simulators on magic state preparation circuits.",
     "key_facts": {
-      "main_claim": "For Clifford+T circuits with commuting rotations, the detector error model can be generalised so that detector and logical observable statistics are reproduced using only Pauli stabilizer operations.",
-      "method": "Errors are pushed through the circuit to a Pauli times a product of pi/4 rotations, the stabilizer state of the Clifford part is mapped to a product state, and the model is sampled with linear algebra over F2.",
-      "platform_or_code": "xtim open-source implementation; magic state preparation protocols including the Steane code and code switching circuits",
+      "main_claim": "For Clifford+T circuits with commuting rotations, the detector error model extends to a Clifford-only model that reproduces the detector and observable statistics, and it can be sampled efficiently.",
+      "method": "Pauli errors are pushed through the T gates, where they become Clifford errors acting on a product stabilizer state, and the resulting model is sampled with stabilizer methods.",
+      "platform_or_code": "Steane code and magic state preparation protocols (cultivation, code switching, CCZ); implemented in the xtim package",
       "headline_numbers": [
         {
-          "quantity": "circuit-level noise strength",
-          "value": "p = 10^-3",
-          "section": "4.2 Performance"
-        },
-        {
           "quantity": "speed-up over other simulators without postselection",
-          "value": "between 2 and 70",
+          "value": "factor between 2 and 70",
           "section": "4.2 Performance"
         },
         {
           "quantity": "speed-up over other simulators with postselection",
-          "value": "between 1.6 and 9",
+          "value": "factor between 1.6 and 9",
+          "section": "4.2 Performance"
+        },
+        {
+          "quantity": "model build time",
+          "value": "under a millisecond to a few seconds",
           "section": "4.2 Performance"
         }
       ]
     },
     "keywords": [
       "extended detector error model",
-      "Clifford+T circuits",
       "magic state preparation",
-      "commuting Pauli rotations",
+      "T gates",
       "stabilizer sampling",
       "xtim",
-      "circuit-level decoding"
+      "stim",
+      "decoding"
     ],
-    "builds_on": "Extends stim's detector error model for Clifford circuits to Clifford+T circuits with commuting rotations, and benchmarks against the Clifft, tsim, SymFT and Merlin simulators rather than using a surrogate Pauli error model."
+    "builds_on": "The stim detector error model for Clifford circuits, extended to T-gate circuits in place of the surrogate Pauli noise models used in earlier decoding work and compared against the Clifford+T simulators Clifft, tsim, SymFT and Merlin."
   },
   "references": [
     {

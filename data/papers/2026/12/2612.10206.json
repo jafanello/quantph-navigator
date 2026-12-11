@@ -25,10 +25,10 @@
   "fulltext_chars": 66021,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -47,33 +47,38 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors propose two ways to store and encode the non-zero blocks of block-sparse matrices in a dictionary, so that the encoding exploits block structure instead of individual entries. They prove a subnormalization bound for the diagonal-block case and check the encodings numerically on Hamiltonians arising from the wave equation for acoustic pressure and Laplace's tidal equation. The resulting block-encodings are intended as input models for Hamiltonian simulation of PDE-derived problems.",
+    "summary": "The authors propose two dictionary-based constructions that block-encode matrices whose non-zero blocks are sorted into keys, either by subnormalization or by the block encoding itself. For diagonal blocks, the subnormalization is the sum over keys of the common spectral norm, and the bound is proved. The encodings are checked numerically with Qiskit for Hamiltonians derived from the acoustic wave equation and Laplace's tidal equation after Schrodingerization.",
     "key_facts": {
-      "main_claim": "Two dictionary-based block-encoding protocols give a subnormalization equal to the sum over keys of the common spectral norm of the blocks in each key, for block-sparse matrices with diagonal non-zero blocks.",
-      "method": "Non-zero blocks are grouped into dictionary keys by subnormalization or by block encoding, then encoded with state-preparation and index oracles whose size and depth are analysed; the encodings are verified numerically on Schrödingerized PDE Hamiltonians.",
-      "platform_or_code": "Qiskit (circuit implementation and simulation)",
+      "main_claim": "For block-sparse matrices with diagonal non-zero blocks, the dictionary-based block-encoding reaches a subnormalization equal to the sum over keys of the common spectral norms, with closed-form size and depth bounds for both protocols.",
+      "method": "Two dictionary data structures are built with index oracles, state preparation and a controlled diagonal-block encoding; the subnormalization and cost are derived analytically and the encodings are verified numerically.",
+      "platform_or_code": "Qiskit",
       "headline_numbers": [
         {
-          "quantity": "number of dictionary keys s0, first protocol",
+          "quantity": "number of keys s0 for the first protocol (w = 3 index qubits)",
           "value": "8",
           "section": "V Application and Numerical Test"
         },
         {
-          "quantity": "number of dictionary keys s0, second protocol",
+          "quantity": "number of keys s0 for the second protocol (w = 5 index qubits)",
           "value": "24",
           "section": "V Application and Numerical Test"
+        },
+        {
+          "quantity": "size of the H1 and H2 blocks in the wave-equation example of Fig. 1",
+          "value": "8 x 8",
+          "section": "I Introduction"
         }
       ]
     },
     "keywords": [
       "block-encoding",
+      "block-sparse matrices",
       "dictionary data structure",
-      "block-sparse matrix",
-      "Schrödingerization",
-      "sparse Boolean memory",
-      "generalized quantum signal processing"
+      "Schrodingerization",
+      "subnormalization",
+      "Laplace tidal equation"
     ],
-    "builds_on": "The dictionary-based encoding of sparse matrices of Ref. [29], extended from element-wise to block-level keys that exploit the diagonal-block structure of Schrödingerized Hamiltonians."
+    "builds_on": "Extends the dictionary-based block-encoding of sparse matrices in Ref. [29] to block-sparse matrices, classifying the non-zero blocks by subnormalization or by their encoding rather than element by element."
   },
   "references": [
     {

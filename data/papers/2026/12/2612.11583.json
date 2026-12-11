@@ -22,16 +22,17 @@
   "fulltext_chars": 103723,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
-      "regime": "nisq",
+      "regime": "fault-tolerant",
       "layer": "software",
       "nature": "theory",
       "research_area": [
-        "compilation-architecture"
+        "compilation-architecture",
+        "complexity"
       ],
       "application_area": [],
       "impact_field": []
@@ -41,34 +42,38 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The paper gives a synthesis method for Clifford operators that produces CNOT circuits with all-to-all connectivity and no ancilla qubits. It reduces the problem to register additions, each of which is implemented in near-optimal depth, and a randomized algorithm builds the circuit in expected polynomial time. The leading constant of the worst-case depth is thereby fixed, and a heuristic variant gives shallower circuits for sampled operators on 16 to 4096 qubits.",
+    "summary": "A proof shows that every n-qubit Clifford operator can be built as a CNOT-layer circuit of depth about 4n/log2 n when qubits are all-to-all connected and no ancillas are used, which fixes the leading constant of a bound that was previously known only up to a constant factor. The construction reduces the problem to register additions that add parities of one half of the qubits to the other half, and a randomized algorithm finds the circuits. A heuristic variant gives shallower circuits than an earlier construction for uniformly random Clifford operators on 16 to 4096 qubits.",
     "key_facts": {
-      "main_claim": "Every n-qubit Clifford operator can be synthesized in CNOT depth (4+o(1))n/log2 n with all-to-all connectivity and no auxiliary qubits, which matches a known lower bound.",
-      "method": "Canonical-form decomposition of the Clifford operator into triangular CNOT and CZ circuits, recursive splitting into register additions, and a staged synthesis of each register addition.",
+      "main_claim": "Every n-qubit Clifford operator can be synthesized in CNOT depth (4+o(1))n/log2 n with all-to-all connectivity and no auxiliary qubits, matching a known lower bound.",
+      "method": "The Clifford operator is decomposed by a canonical form into triangular CNOT and CZ circuits, which are split recursively into register additions synthesized with an asymptotically depth-optimal staged construction.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "worst-case CNOT depth of n-qubit Clifford operators",
+          "quantity": "worst-case CNOT-layer depth of n-qubit Clifford circuits",
           "value": "(4+o(1))n/log2 n",
           "section": "Abstract"
         },
         {
-          "quantity": "reduction of average depth by the heuristic at 4096 qubits",
+          "quantity": "reduction in average depth at 4096 qubits for the heuristic",
           "value": "64%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "qubit range of the comparison with the earlier construction",
+          "value": "16 to 4096 qubits",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "Clifford circuits",
-      "CNOT depth",
+      "Clifford circuit synthesis",
+      "worst-case depth",
       "register addition",
       "canonical form",
-      "circuit synthesis",
-      "heuristic synthesis",
-      "maximum matching"
+      "CNOT circuits",
+      "maximum matching heuristic"
     ],
-    "builds_on": "Extends the Θ(n/log n) depth result of Ref. [36] and the lower bound of Ref. [39] by determining the leading constant, and improves on the construction of Maslov and Zindorf for uniformly sampled Clifford operators in its heuristic variant."
+    "builds_on": "The Theta(n/log n) depth bound of Ref. [36] and the lower bound of Ref. [39]; this work attains the leading constant of Ref. [39] with a register-addition synthesis in place of the two-sequence construction of Ref. [36]."
   },
   "references": [
     {

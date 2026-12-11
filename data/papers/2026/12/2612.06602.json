@@ -23,10 +23,10 @@
   "fulltext_chars": 35539,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -43,53 +43,54 @@
       "layer": "high",
       "nature": "medium"
     },
-    "summary": "The authors build TEKO, a benchmark of Clifford+T circuits whose T-count optimum is known by construction, and show that current optimizers leave large gaps on it. They then add a exact commutation test for whole blocks of Clifford-framed phase polynomials, based on Pauli commutation don't-cares, and use it in a global T-optimization flow. The flow closes the gaps on the benchmark and lowers T-count and lattice-surgery volume on arithmetic and Hamiltonian-simulation circuits.",
+    "summary": "The authors build TEKO, a benchmark of Clifford+T circuits whose optimal T-counts are known by construction, and show that existing optimizers leave large gaps on it. They introduce Pauli commutation don't-cares, an exact test for when two blocks of Pauli rotations commute, and use it in a global optimizer. The optimizer reaches the known optima on TEKO and lowers T-count and lattice-surgery volume on standard arithmetic circuits.",
     "key_facts": {
-      "main_claim": "Existing T-count optimizers leave substantial optimality gaps, and an exact block-commutation criterion based on Pauli commutation don't-cares enables a global optimization that reaches the certified optima on the TEKO benchmark.",
-      "method": "Known-optimum benchmark built by seed, hide and recover identity insertion; a swap test derived from Walsh-Hadamard coefficients of the blocks, combined with a hypergraph-guided block reordering and phase-polynomial resynthesis.",
-      "platform_or_code": null,
+      "main_claim": "An exact block-commutation criterion based on Pauli commutation don't-cares lets a global T-optimization flow reach the certified optimum on all TEKO instances and reduce T-count on standard circuits.",
+      "method": "Seed-hide-recover construction of benchmarks with known optima, combined with a hypergraph-guided search over legal block swaps and phase-polynomial resynthesis.",
+      "platform_or_code": "Clifford+T circuits; Python implementation of the global T optimization (GTO) flow",
       "headline_numbers": [
         {
-          "quantity": "Number of TEKO benchmark inputs closed to optimality",
+          "quantity": "TEKO inputs on which the optimum is reached",
           "value": "72",
-          "section": "Comparison on TEKO"
+          "section": "VI-A Comparison on TEKO"
         },
         {
-          "quantity": "Reduction in total T-count relative to the inputs",
+          "quantity": "total T-count reduction relative to the inputs",
           "value": "52%",
-          "section": "Introduction"
+          "section": "I Introduction"
         },
         {
-          "quantity": "Reduction in total lattice-surgery volume relative to the inputs",
+          "quantity": "total lattice-surgery volume reduction relative to the inputs",
           "value": "39%",
-          "section": "Introduction"
+          "section": "I Introduction"
         },
         {
-          "quantity": "Removal of remaining rotations after same-axis merging on multi-step Trotter circuits",
-          "value": "10%–35%",
-          "section": "Introduction"
+          "quantity": "remaining rotations removed on multi-step Trotter circuits",
+          "value": "10%-35%",
+          "section": "I Introduction"
         },
         {
-          "quantity": "Geometric mean optimality gap of FastTODD on TEKO",
+          "quantity": "geometric mean optimality gap of FastTODD on TEKO",
           "value": "30.1",
-          "section": "Limitations of existing optimizers"
+          "section": "IV-B Limitations of existing optimizers"
         },
         {
-          "quantity": "Geometric mean optimality gap of MCRC on TEKO",
+          "quantity": "geometric mean optimality gap of MCRC on TEKO",
           "value": "35.4",
-          "section": "Limitations of existing optimizers"
+          "section": "IV-B Limitations of existing optimizers"
         }
       ]
     },
     "keywords": [
       "T-count optimization",
-      "Clifford-framed phase polynomials",
       "Pauli commutation don't-cares",
-      "block commutation",
+      "Clifford-framed phase polynomials",
       "TEKO benchmark",
-      "lattice surgery volume"
+      "block commutation",
+      "lattice surgery",
+      "phase polynomial resynthesis"
     ],
-    "builds_on": "Extends the multiproduct commutation relations and the MCR compiler of Mori et al., which swap only four-rotation patterns, with a complete swap criterion for arbitrary Clifford-framed blocks."
+    "builds_on": "Extends the multiproduct commutation relations of the MCR Compiler (MCRC), which only swap blocks matching four-rotation patterns, to a complete criterion for arbitrary blocks, and combines it with FastTODD-style phase-polynomial resynthesis."
   },
   "references": [
     {

@@ -22,10 +22,10 @@
   "fulltext_chars": 26707,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -34,7 +34,9 @@
         "quantum-machine-learning",
         "compilation-architecture"
       ],
-      "application_area": [],
+      "application_area": [
+        "machine-learning"
+      ],
       "impact_field": []
     },
     "confidence": {
@@ -42,53 +44,43 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "A classical multilayer perceptron is trained on many synthetic classification tasks to build small quantum data-encoding circuits one step at a time, choosing a feature, an encoding block, a placement and rotation weights. The learned policy is scored against random construction and several controls, all in ideal statevector simulation on four qubits. It lowers the evaluation binary cross-entropy, including with a single proposal, and the gain holds on a larger set of shifted tasks.",
+    "summary": "A small classical neural network is trained to choose which encoding blocks to insert, where to place them, and with which rotation weights, when building a four-qubit data-encoding circuit for a classifier. On synthetic classification tasks, its proposals lower the binary cross-entropy relative to random circuit construction, and the gain partly carries over to shifted tasks. All results come from ideal statevector simulation.",
     "key_facts": {
-      "main_claim": "A policy trained across classification tasks proposes quantum encoding circuits with lower evaluation binary cross-entropy than random construction, the untrained policy and a permuted-descriptor control.",
-      "method": "A multilayer perceptron samples each insertion from descriptors of unused features and a summary of the partial circuit, and proposals are ranked by validation loss and scored on held-out samples.",
+      "main_claim": "A learned construction policy builds data-encoding circuits that reduce classification loss relative to random construction, including with a single proposal, on synthetic tasks.",
+      "method": "A multilayer perceptron is trained over synthetic tasks to sample insertions step by step, with a calibrated quantum readout and comparisons against random, untrained and permuted-descriptor controls.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "BCE reduction relative to random construction, 16 tasks with signal, 16 proposals",
+          "quantity": "BCE reduction relative to random construction, 16 tasks with signal",
           "value": "0.0246",
           "section": "Abstract"
         },
         {
-          "quantity": "BCE reduction relative to random construction, single proposal",
+          "quantity": "BCE reduction with a single proposal",
           "value": "0.0193",
           "section": "Abstract"
         },
         {
-          "quantity": "BCE reduction relative to random construction on shifted tasks, single proposal",
+          "quantity": "BCE reduction on sixty shifted tasks, one proposal",
           "value": "0.0309",
           "section": "Abstract"
         },
         {
           "quantity": "qubits used by both methods",
-          "value": "four",
+          "value": "four qubits",
           "section": "Abstract"
-        },
-        {
-          "quantity": "logical operation budget per circuit",
-          "value": "16",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "trainable parameters of the policy model",
-          "value": "21,483",
-          "section": "3.3 Factored Decisions"
         }
       ]
     },
     "keywords": [
-      "learned circuit construction",
       "data encoding circuits",
-      "Q-FLAIR",
+      "learned circuit construction",
       "binary cross-entropy",
+      "calibrated readout",
       "statevector simulation",
-      "feature insertion policy"
+      "Q-FLAIR"
     ],
-    "builds_on": "Extends Q-FLAIR, which selects insertions by analytic reconstruction separately for each dataset, by training one construction policy across classification tasks and reusing it on new tasks."
+    "builds_on": "Extends the Q-FLAIR analytic-reconstruction search of ref. [3], which is run separately for each dataset; here a construction policy is trained across tasks and reused on new ones."
   },
   "references": [
     {

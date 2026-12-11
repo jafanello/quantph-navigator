@@ -26,13 +26,13 @@
   "fulltext_chars": 25726,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
-      "layer": "both",
+      "layer": "software",
       "nature": "theory",
       "research_area": [
         "open-systems",
@@ -43,15 +43,15 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "low",
       "layer": "low",
-      "nature": "high"
+      "nature": "medium"
     },
-    "summary": "The authors extend the bath-engineering technique to bosonic environments at finite temperature. The bath is replaced by an ensemble of random noise realisations whose average reproduces the influence functional, and each realisation is a non-Hermitian evolution that can run with one ancilla and postselection. Transfer tensors extend the short-time results to long times. Applied to a superconducting flux qubit, the method reproduces measured dephasing and relaxation and is benchmarked against the HEOM.",
+    "summary": "The authors present a bath-engineering technique for open quantum dynamics of a bosonic bath at finite temperature. Random real noise realisations are chosen so that their average reproduces the Feynman-Vernon influence functional, and each realisation is a non-Hermitian evolution implemented with one ancillary qubit and postselection. Applied to a superconducting flux qubit, the simulated dephasing and energy relaxation match the measured data, and the resource cost is compared with the hierarchical equations of motion.",
     "key_facts": {
-      "main_claim": "A finite-temperature bath-engineering technique reproduces the open-system dynamics of a superconducting flux qubit using ensembles of random noise realisations.",
-      "method": "Ensemble average over correlated random-noise Hamiltonians, each embedded in a unitary with one ancilla and postselection, with transfer tensors for long-time propagation.",
-      "platform_or_code": "Superconducting flux qubit",
+      "main_claim": "A finite-temperature bath-engineering technique reproduces the non-Markovian dephasing and energy relaxation of a superconducting flux qubit, and needs fewer auxiliary resources than the hierarchical equations of motion when many bath exponentials are required.",
+      "method": "Ensemble average over correlated random-noise trajectories, each a non-Hermitian Hamiltonian embedded in a unitary with one ancilla and postselection, with transfer tensors extending short-time dynamics to longer times.",
+      "platform_or_code": "superconducting flux qubit",
       "headline_numbers": [
         {
           "quantity": "energy-relaxation time at the optimal bias",
@@ -64,21 +64,26 @@
           "section": "IV Numerical results"
         },
         {
-          "quantity": "R^2 of the echo dephasing fit with Delta noise included",
-          "value": "0.965",
+          "quantity": "relative strength of Δ noise",
+          "value": "r_Δ = 0.22",
           "section": "IV Numerical results"
+        },
+        {
+          "quantity": "number of noise realisations in the correlation-function check",
+          "value": "n_p = 3×10^4",
+          "section": "II BET Method"
         }
       ]
     },
     "keywords": [
       "bath-engineering technique",
-      "non-Markovian dynamics",
       "transfer tensors",
-      "Kraus dilation",
-      "flux qubit dephasing",
-      "HEOM"
+      "finite temperature",
+      "non-Markovian dynamics",
+      "flux noise",
+      "Kraus dilation postselection"
     ],
-    "builds_on": "Extends the high-temperature bath-engineering technique used with trapped ions and NMR to finite temperatures by using two correlated real noises, and benchmarks against HEOM."
+    "builds_on": "The bath-engineering technique used for high-temperature simulations with trapped ions and NMR, extended to finite temperature by constructing two correlated real noises that reproduce the complex bath correlation function; it also uses the transfer-tensor method of ref. [17]."
   },
   "references": [
     {

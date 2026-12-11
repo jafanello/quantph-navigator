@@ -27,17 +27,17 @@
   "fulltext_chars": 146733,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
       "nature": "tooling-benchmark",
       "research_area": [
-        "quantum-machine-learning",
-        "control-characterisation"
+        "control-characterisation",
+        "quantum-machine-learning"
       ],
       "application_area": [],
       "impact_field": []
@@ -47,49 +47,48 @@
       "layer": "low",
       "nature": "medium"
     },
-    "summary": "The authors build a simulated single-qubit system-identification benchmark and ask AI agents to predict outcome probabilities with 90% intervals. The agents' own intervals miss far more often than claimed, and standard conformal calibration fixes the average but hides large gaps between groups and fails under shift. Only labelled data from the shifted condition restores coverage, at the cost of wider intervals.",
+    "summary": "The authors build a simulated single-qubit system-identification benchmark and ask whether the 90% intervals that fitting agents report are reliable. Least-squares and language-model agents miss far more often than they claim, mainly because the fitted model class omits real effects. Split conformal calibration restores average coverage but hides large gaps between card families and fails under shift, and only recalibration with labelled data from the shifted condition brings coverage back.",
     "key_facts": {
-      "main_claim": "Agents' self-reported 90% intervals under-cover on a simulated qubit task, and conformal calibration restores average coverage but not coverage by subgroup or under shift.",
-      "method": "A re-implemented single-qubit benchmark with six card families; least-squares and language-model agents are evaluated with split conformal methods and several extensions, in-distribution and under four shifts.",
-      "platform_or_code": "QLB-mini, a simulated single-qubit system-identification task",
+      "main_claim": "Agents' own 90% intervals under-cover on a single-qubit system-identification task, and marginal conformal calibration hides group gaps and does not hold under shift.",
+      "method": "Least-squares and language-model agents fit noisy simulated counts on the re-implemented QLB-mini benchmark, and their intervals are compared with split conformal and several extensions across in-distribution and shifted test conditions.",
+      "platform_or_code": "QLB-mini, a simulated single-qubit system-identification benchmark re-implemented in the style of Quantum Lab Bench",
       "headline_numbers": [
         {
-          "quantity": "per-query coverage of the agent's own 90% intervals, in-distribution",
+          "quantity": "in-distribution coverage of the least-squares agent's own 90% intervals",
           "value": "0.569",
           "section": "Abstract"
         },
         {
-          "quantity": "per-query coverage of the agent's own 90% intervals, harder card family",
+          "quantity": "coverage of the own intervals on the harder card family",
           "value": "0.163",
           "section": "Abstract"
         },
         {
-          "quantity": "per-query coverage after split conformal calibration, in-distribution",
+          "quantity": "in-distribution coverage after pooled split conformal calibration",
           "value": "0.894",
           "section": "Abstract"
         },
         {
-          "quantity": "per-query coverage after split conformal calibration, one card family",
+          "quantity": "coverage on one card family after pooled split conformal calibration",
           "value": "0.756",
           "section": "Abstract"
         },
         {
-          "quantity": "own-interval coverage of language-model agents, in-distribution",
-          "value": "0.28 to 0.71",
+          "quantity": "coverage under one of the four shifts after split conformal calibration",
+          "value": "0.529",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
       "conformal prediction",
-      "split conformal",
+      "coverage under shift",
       "system identification",
       "QLB-mini",
-      "coverage under shift",
-      "adaptive conformal inference",
-      "language-model agents"
+      "language-model agents",
+      "model misspecification"
     ],
-    "builds_on": "Extends Quantum Lab Bench (Malinowski), which scores only point predictions, by adding interval coverage on a re-implemented single-qubit task and testing conformal methods under shift."
+    "builds_on": "Extends the point-prediction scoring of Quantum Lab Bench (Malinowski 2026) by scoring the calibration of reported intervals, using split conformal prediction and its extensions under distribution shift."
   },
   "references": [
     {

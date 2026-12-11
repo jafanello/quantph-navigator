@@ -26,18 +26,18 @@
   "fulltext_chars": 152455,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "both",
       "nature": "theory",
       "research_area": [
         "error-correction",
-        "compilation-architecture",
-        "resource-estimation"
+        "resource-estimation",
+        "compilation-architecture"
       ],
       "application_area": [],
       "impact_field": []
@@ -47,14 +47,14 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "Bivariate bicycle codes are searched for check weights from 6 to 14, where heavier checks can encode more logical qubits per data qubit. Several codes beat published codes in logical qubits and distance at the same data-qubit count, but circuit-level simulations show that the extra two-qubit gates per check raise the logical error rate. A neutral-atom layout estimate bounds the number of atom moves per syndrome round by a linear function of the check weight.",
+    "summary": "The authors ask whether bivariate bicycle codes with heavier stabilizer checks can store more logical qubits per physical qubit than surface-code patches. They search for codes with check weights from 6 to 14, verify their distances exactly, and simulate seven 120-data-qubit codes under a circuit-level noise model. The weight-8 code gives the largest estimated reduction in data-qubit overhead, although the cost of measuring heavier checks grows with weight.",
     "key_facts": {
-      "main_claim": "At fixed check weight, several bivariate bicycle codes encode more logical qubits and reach larger distances than known codes while using no more data qubits, and check weight can be treated as a design resource for quantum memories.",
-      "method": "An algebraic search over Laurent-polynomial bivariate bicycle constructions, with exact distance verification using translation symmetry, followed by circuit-level memory simulations and movement-only transport timing on a neutral-atom strip.",
+      "main_claim": "At fixed check weight, several higher-weight bivariate bicycle codes encode more logical qubits with larger distances than previously known codes, using no more data qubits.",
+      "method": "An algebraic search over two-block group-algebra codes, exact distance verification using translation symmetry, circuit-level simulation with a decoder, and movement-only transport estimates on a neutral-atom strip.",
       "platform_or_code": "Bivariate bicycle qLDPC codes; neutral-atom arrays for the layout and transport estimates",
       "headline_numbers": [
         {
-          "quantity": "rate-distance score kd^2/n of the weight-14 [[360,64,30]] code",
+          "quantity": "rate-distance score kd^2/n of the weight-14 code",
           "value": "160",
           "section": "Abstract"
         },
@@ -69,27 +69,26 @@
           "section": "Abstract"
         },
         {
-          "quantity": "rotated surface-code data qubits needed to match the weight-8 [[120,18,12]] code",
-          "value": "about 4,000 to 5,000 data qubits",
+          "quantity": "data qubits of rotated surface-code patches for comparable normalized logical error rate",
+          "value": "about 4,000 to 5,000",
           "section": "Abstract"
         },
         {
-          "quantity": "moves and transport time for the [[120,18,12]] code with two crossed AODs",
-          "value": "22 moves, 11.62 ms",
-          "section": "IV.1 Transport costs on a neutral-atom strip"
+          "quantity": "data qubits per simulated code",
+          "value": "120",
+          "section": "Abstract"
         }
       ]
     },
     "keywords": [
       "bivariate bicycle codes",
-      "check weight",
+      "higher-weight stabilizers",
       "qLDPC codes",
-      "rate-distance score",
-      "circuit-level simulation",
-      "neutral-atom strip layout",
-      "collective atom transport"
+      "circuit-level noise",
+      "neutral-atom transport",
+      "surface-code equivalence"
     ],
-    "builds_on": "The weight-6 bivariate bicycle construction of Ref. [7], extended to check weights 6 to 14 by allowing more terms in the defining Laurent polynomials."
+    "builds_on": "Extends the weight-6 bivariate bicycle construction of Ref. [7] to check weights 6 to 14 by allowing more terms in the defining Laurent polynomials, and assesses the resulting trade-off with measurement cost."
   },
   "references": [
     {

@@ -24,10 +24,10 @@
   "fulltext_chars": 102300,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "both",
       "layer": "software",
@@ -37,63 +37,58 @@
         "quantum-simulation"
       ],
       "application_area": [
-        "chemistry",
-        "materials"
+        "chemistry"
       ],
       "impact_field": []
     },
     "confidence": {
       "regime": "low",
       "layer": "medium",
-      "nature": "high"
+      "nature": "medium"
     },
-    "summary": "The authors propose STAIR, a rule for choosing how many overlap eigenvectors to keep in noisy quantum Krylov subspace diagonalization. It tests the energy contributed by each direction against a jackknife noise estimate obtained from measurement batches, so no extra measurements or noise model are needed. On over 4,800 simulated molecules it reaches chemical accuracy more often and gives far fewer large errors than the existing thresholding rules, and it also holds up on published 57-qubit IBM processor data.",
+    "summary": "The paper proposes STAIR, a rule for choosing how many Krylov directions to keep in quantum Krylov subspace diagonalization when the measured matrices are noisy. Each direction's energy contribution and coupling are tested against noise estimated by a jackknife over measurement batches, rather than against overlap noise or energy changes alone. On over 4,800 simulated molecules it reaches chemical accuracy more often than the best existing rule and produces large errors far less often.",
     "key_facts": {
-      "main_claim": "STAIR gives a higher rate of chemical accuracy and far fewer catastrophic and false low energies than the best existing thresholding method for QKSD ground-state energies.",
-      "method": "Measured overlap and Hamiltonian matrices are split into batches, jackknife errors are computed, and the retained rank is chosen by statistical tests on each direction's energy contrast and on each energy drop.",
-      "platform_or_code": "Classical simulation with PySCF and OpenFermion; reanalysis of published data from a 57-qubit IBM quantum processor.",
+      "main_claim": "Testing the energy of each retained direction against its own measured noise removes most false low energies and large errors in noisy quantum Krylov subspace diagonalization.",
+      "method": "Thresholding of the overlap eigenvectors, with the retained rank chosen by jackknife-based statistical tests, benchmarked on simulated molecules and on published data from a 57-qubit IBM processor.",
+      "platform_or_code": "Quantum Krylov subspace diagonalization, using published data from a 57-qubit IBM quantum processor",
       "headline_numbers": [
         {
-          "quantity": "rate of chemical accuracy with STAIR, against 73% for the best existing method",
+          "quantity": "rate of reaching chemical accuracy, STAIR",
           "value": "88%",
           "section": "Abstract"
         },
         {
-          "quantity": "reduction of the rate of catastrophic errors (above 160 mHa) compared with the best existing method",
+          "quantity": "rate of reaching chemical accuracy, best existing method",
+          "value": "73%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction of catastrophic errors above 160 mHa",
           "value": "165-fold",
           "section": "Abstract"
         },
         {
-          "quantity": "number of benchmark molecules",
-          "value": "over 4,800 molecules",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "share of calculations with false low energies using STAIR",
+          "quantity": "calculations with false low energies, STAIR",
           "value": "1% of calculations",
           "section": "Abstract"
         },
         {
-          "quantity": "number of noisy QKSD calculations in the benchmark",
-          "value": "57,402",
-          "section": "I Introduction"
-        },
-        {
-          "quantity": "qubits of the IBM processor whose published data are reanalysed",
-          "value": "57-qubit",
+          "quantity": "molecules in the benchmark",
+          "value": "over 4,800 molecules",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "QKSD",
-      "STAIR",
-      "jackknife error bars",
+      "quantum Krylov subspace diagonalization",
       "thresholding",
-      "GEVP",
-      "false low energies"
+      "STAIR",
+      "jackknife error",
+      "ill-conditioned overlap matrix",
+      "false low energies",
+      "ground-state energy"
     ],
-    "builds_on": "Extends the overlap-bound cutoff and AutoThresholding of Epperly, Lin and Nakatsukasa by testing each direction's energy against its own measured noise, which those rules do not do."
+    "builds_on": "The overlap-bound cutoff of Ref. [31] and AutoThresholding of Epperly, Lin and Nakatsukasa [30]; STAIR also tests the energy drop against its own noise, which these rules do not."
   },
   "references": [
     {

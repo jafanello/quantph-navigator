@@ -22,16 +22,17 @@
   "fulltext_chars": 22990,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
-      "layer": "software",
+      "layer": "neither",
       "nature": "theory",
       "research_area": [
         "error-correction",
+        "information-theory",
         "mathematical-physics"
       ],
       "application_area": [],
@@ -42,33 +43,38 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The paper proves that any m Hermitian matrices of size n share a rank-two subspace on which all their compressions are scalar, provided n is at least m+2, and shows this bound is sharp. Applied to a quantum channel, the condition is that the span of pairwise products of Kraus operators has dimension at most n-1, which guarantees an exactly recoverable encoded qubit. The argument varies a candidate two-frame and uses a quaternionic structure of Pauli-generated directions to show every positive minimum can be lowered, and the main theorem is checked in Lean.",
+    "summary": "The paper asks how many independent noise constraints a quantum system can carry while still allowing one encoded qubit to be recovered exactly. It proves that m Hermitian matrices of size n have a common rank-two subspace on which their compressions are scalar whenever n is at least m+2, and that this bound is sharp. The proof varies a candidate code along a quaternionic direction to show that any positive minimum can be lowered, and the result is checked in Lean.",
     "key_facts": {
-      "main_claim": "Any m Hermitian matrices of size n have a common rank-two projection on which their compressions are scalar whenever n is at least m+2, and this threshold is sharp.",
-      "method": "Minimise the squared traceless parts of the compressions over orthonormal two-frames, then show that any positive minimum admits a descent direction built from Pauli-generated unitary variations.",
+      "main_claim": "Any m Hermitian matrices of size n with n >= m+2 have a common two-dimensional subspace on which their compressions are scalar, and this dimension condition is sharp.",
+      "method": "A loss function measuring the traceless part of the compressions is minimised over orthonormal two-frames, and a second-order variation with quaternionic directions shows that any positive stationary value admits a descent direction.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "matrix size at which three Hermitian matrices admit a rank-two scalar compression",
-          "value": "five levels",
+          "quantity": "matrix size for a guaranteed common rank-two scalar compression",
+          "value": "n >= m+2",
           "section": "Abstract"
         },
         {
-          "quantity": "levels in the example with two Kraus operators that defeats a qubit code",
-          "value": "four levels",
-          "section": "An example with just two noise operators"
+          "quantity": "rank-two condition of Zhang's variational bound for an operator system of dimension D",
+          "value": "n >= 2D-1",
+          "section": "Quantum graphs and earlier bounds"
+        },
+        {
+          "quantity": "rank-two threshold obtained in this paper for an operator system of dimension D",
+          "value": "n >= D+1",
+          "section": "Quantum graphs and earlier bounds"
         }
       ]
     },
     "keywords": [
       "scalar compression",
-      "Knill-Laflamme condition",
+      "quantum error correction",
       "operator system",
       "quantum anticlique",
-      "lower quantum Turán number",
+      "quantum Turan number",
       "Lean formalization"
     ],
-    "builds_on": "Extends Zhang's variational bound, which needs n at least 2D-1 for a rank-two scalar compression of an operator system of dimension D, to the sharper threshold n at least D+1; it also proves the k=1 case of Weaver's conjecture on the lower quantum Turán number."
+    "builds_on": "Zhang's variational bound (rank-two condition n >= 2D-1) and Weaver's quantum Turan conjecture; this paper reaches the sharp threshold n >= D+1 by a quaternionic descent argument, and proves the k=1 case."
   },
   "references": [
     {

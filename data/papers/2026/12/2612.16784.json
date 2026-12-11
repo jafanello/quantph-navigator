@@ -26,16 +26,17 @@
   "fulltext_chars": 96634,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
       "nature": "theory",
       "research_area": [
         "quantum-machine-learning",
+        "classical-simulation",
         "hardware-photonics"
       ],
       "application_area": [
@@ -48,33 +49,39 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors extend the training of bosonic Born machines from binary patterns to integer-valued photon counts by writing the maximum mean discrepancy loss in terms of characteristic functions. For Boson Sampling and displaced Gaussian Boson Sampling these functions can be estimated on a classical computer, so the quantum device is needed only to draw samples from the trained model. Tests on synthetic and real datasets with models of up to 1,024 modes suggest that keeping non-binary outcomes can reduce the number of modes needed for good training performance.",
+    "summary": "The authors train bosonic generative models, Boson Sampling and displaced Gaussian Boson Sampling Born machines, on integer-valued photon-count data instead of only binary outcomes. The loss is written in the spectral form of the maximum mean discrepancy, so training needs only classical estimates of phase-shifter expectation values, and the quantum device is used only to sample from the trained model. Experiments on synthetic and real-world datasets, with models of up to 1,024 modes, indicate that keeping non-binary outcomes can reduce the number of modes needed.",
     "key_facts": {
-      "main_claim": "Classical training of bosonic Born machines now works for integer-valued photon-count outcomes, and retaining non-binary outcomes can reduce the number of modes required without compromising training performance.",
-      "method": "The maximum mean discrepancy is expressed in spectral form over a chosen outcome group and kernel, and the resulting characteristic functions are estimated classically as phase-shifter expectation values.",
-      "platform_or_code": "Photonic bosonic models: Boson Sampling and displaced Gaussian Boson Sampling with photon-number-resolving detection",
+      "main_claim": "Bosonic Born machines can be trained on non-binary photon-count data with a spectral MMD loss whose gradients are classically estimable for Boson Sampling and displaced Gaussian Boson Sampling, even when outputs collide.",
+      "method": "Spectral representation of the squared maximum mean discrepancy in terms of characteristic functions, estimated by sampling frequencies and evaluating phase-shifter expectation values classically (randomized permanent estimation for Boson Sampling, closed form for Gaussian models).",
+      "platform_or_code": "photonic bosonic models (Boson Sampling and displaced Gaussian Boson Sampling) measured with photon-number-resolving detectors",
       "headline_numbers": [
         {
-          "quantity": "number of modes in the trained model",
-          "value": "up to 1,024 modes",
+          "quantity": "number of modes in the largest trained model",
+          "value": "1,024 modes",
           "section": "Abstract"
         },
         {
-          "quantity": "number of model parameters",
+          "quantity": "number of parameters in the largest trained model",
           "value": "6,297,600 parameters",
           "section": "Abstract"
+        },
+        {
+          "quantity": "modes needed by the non-binary model compared with the binary model on gene sequences",
+          "value": "half as many modes",
+          "section": "I Introduction"
         }
       ]
     },
     "keywords": [
-      "bosonic Born machine",
+      "Born machine",
+      "Boson Sampling",
+      "Gaussian Boson Sampling",
       "maximum mean discrepancy",
       "characteristic function",
-      "Gaussian Boson Sampling",
       "photon-number-resolving detection",
-      "phase-shifter expectation value"
+      "classical training"
     ],
-    "builds_on": "Extends the binary-outcome, parity-based MMD training of Ref. [15] and the binary bosonic models of Refs. [23-25] to integer-valued photon counts."
+    "builds_on": "Extends the binary-outcome MMD training of IQP and parity-based bosonic Born machines (refs. 15, 25) to integer-valued photon counts by using a group-based spectral formulation instead of coarse-graining the counts."
   },
   "references": [
     {

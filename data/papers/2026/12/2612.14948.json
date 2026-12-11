@@ -25,17 +25,17 @@
   "fulltext_chars": 83761,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
       "nature": "theory",
       "research_area": [
-        "information-theory",
-        "mathematical-physics"
+        "mathematical-physics",
+        "information-theory"
       ],
       "application_area": [],
       "impact_field": []
@@ -45,26 +45,31 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors derive lower bounds on the product of variances of two possibly non-Hermitian operators when the unitary inserted between the centred operators is limited to a prescribed family. The bounds use the polar decomposition of the overlap matrix and an operator-norm estimate of the deviation from an optimal unitary, and they are exact when that matrix has rank one. The analysis is then extended to a single control setting chosen before the state is known, including calibration error, with worked four-level and qutrit examples.",
+    "summary": "The paper derives lower bounds on the product of variances of two possibly non-Hermitian operators when the unitary inserted in the overlap must come from a restricted family. The bounds are built from the polar decomposition and the operator norm of the deviation from an optimal unitary, and they are exact for rank-one matrices. The authors also treat a single fixed control setting under calibration offsets and obtain exact minimax values for a depolarized qutrit family.",
     "key_facts": {
-      "main_claim": "Restricting the inserted unitary still leaves a positive lower bound on the squared overlap, which equals the unrestricted maximum when the overlap matrix has rank at most one.",
-      "method": "Polar decomposition of the overlap matrix combined with an operator-norm bound on the deviation from an optimal unitary, followed by minimax optimization over preparation classes and calibration offsets.",
+      "main_claim": "Restricting the inserted unitary lowers the maximal squared overlap by a quantifiable amount, bounded below using the operator norm of the deviation from an optimal unitary.",
+      "method": "Analytical derivation from the polar decomposition and the Hilbert-Schmidt Cauchy-Schwarz inequality, with worked examples and a minimax analysis under calibration error.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "variance product of the rank-two example",
+          "quantity": "variance product in the rank-two example",
           "value": "5/8",
-          "section": "II.1"
+          "section": "II.1 An example with a mixed state and a matrix of rank two"
         },
         {
-          "quantity": "maximal squared overlap of the rank-two example",
+          "quantity": "unrestricted maximal squared overlap in the rank-two example",
           "value": "9/16",
-          "section": "II.1"
+          "section": "II.1 An example with a mixed state and a matrix of rank two"
         },
         {
-          "quantity": "lower bound of Eq. (36) at h = 1.4 and gamma = 0.2",
-          "value": "0.0576",
-          "section": "II.1"
+          "quantity": "circuits in the conditional interferometric readout",
+          "value": "at most 13",
+          "section": "III.2 A conditional readout task"
+        },
+        {
+          "quantity": "robust value for a single control setting in the four-level example",
+          "value": "1/2",
+          "section": "III.3 A four-level example with strict minimax inequalities"
         }
       ]
     },
@@ -74,9 +79,9 @@
       "polar decomposition",
       "restricted unitary control",
       "minimax calibration error",
-      "uncertainty relations"
+      "depolarized qutrit"
     ],
-    "builds_on": "Extends the Cauchy-Schwarz variance-product bounds for non-Hermitian operators of Refs. [19, 20, 21] by inserting a restricted unitary between the centred operators and bounding the overlap from below."
+    "builds_on": "Extends the Cauchy-Schwarz variance-product bounds for non-Hermitian operators of Refs. [19, 20, 21] by inserting a restricted unitary between the centred operators and optimising over a prescribed family rather than the full unitary group."
   },
   "references": [
     {

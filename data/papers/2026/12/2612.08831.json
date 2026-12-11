@@ -24,10 +24,10 @@
   "fulltext_chars": 53130,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "both",
@@ -43,57 +43,54 @@
       ]
     },
     "confidence": {
-      "regime": "low",
+      "regime": "medium",
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors run a two-stage quantum phase estimation protocol for quantum physically unclonable functions on cloud-accessible trapped-ion and superconducting processors, and compare the hardware results with noiseless simulations of the same circuits. On the trapped-ion device the two phase-estimation outcomes stay strongly correlated and the acceptance rate is well above a random guess, although noise lowers it. On the superconducting device the acceptance falls to the guessing level, so the protocol can only be tested there in a limited way.",
+    "summary": "The authors implement a phase-estimation physically unclonable function, a quantum device-authentication protocol, as a two-stage quantum phase estimation circuit. They run it on cloud trapped-ion and superconducting processors and compare the results with noiseless simulations. On a trapped-ion device with all-to-all connectivity, acceptance stays above the analytic bound and far above guessing for larger registers. The superconducting and some trapped-ion runs are at the guessing level or uninformative, so only completeness, not unforgeability, is tested.",
     "key_facts": {
-      "main_claim": "On a trapped-ion processor the two phase-estimation outcomes of the QPUF remain strongly correlated and the acceptance rate stays above the analytic lower bound, while on a superconducting processor the acceptance equals the guessing level.",
-      "method": "The phase-estimation QPUF of Ghosh et al. is implemented as a two-stage quantum phase estimation circuit, run on IonQ Forte-1 and Rigetti Cepheus-1-108Q through AWS Braket, and compared with noiseless simulation.",
-      "platform_or_code": "IonQ Forte-1 trapped-ion processor and Rigetti Cepheus-1-108Q superconducting processor via AWS Braket",
+      "main_claim": "On IonQ Forte-1 the two-stage phase-estimation QPUF gives acceptance above the analytic lower bound and the uniform guess for larger registers, while the Rigetti runs are at the guessing level.",
+      "method": "The secret unitary is compiled into native gates and the two-stage QPE circuit is run on Amazon Braket devices, with each hardware run compared with a noiseless simulation of the same circuit.",
+      "platform_or_code": "IonQ Forte-1 and Rigetti Cepheus-1-108Q, accessed through Amazon Braket",
       "headline_numbers": [
         {
-          "quantity": "Maximum number of precision qubits with clear coincidence clusters on the trapped-ion processor",
-          "value": "up to ten precision qubits",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "Acceptance rate at tolerance Delta=2 on IonQ Forte-1 for d=4 precision qubits (hardware)",
+          "quantity": "Acceptance rate at tolerance Delta=2 on IonQ Forte-1, d=4 (hardware)",
           "value": "0.810",
           "section": "V.2 One target qubit on IonQ Forte-1 (correct circuit)"
         },
         {
-          "quantity": "Acceptance rate at tolerance Delta=2 on IonQ Forte-1 for d=10 precision qubits (hardware, 200 shots)",
+          "quantity": "Acceptance rate at Delta=2 on IonQ Forte-1, d=10 (hardware, 200 shots)",
           "value": "0.595",
           "section": "V.2 One target qubit on IonQ Forte-1 (correct circuit)"
         },
         {
-          "quantity": "Analytic lower bound on the verification rate of an ideal device",
-          "value": "0.27",
-          "section": "II.2 PE-QPUF authentication"
-        },
-        {
-          "quantity": "Acceptance rate at Delta=2 on Rigetti Cepheus-1-108Q for d=3 (hardware)",
-          "value": "0.619",
-          "section": "V.4 Rigetti Cepheus-1-108Q (correct circuit)"
-        },
-        {
-          "quantity": "Acceptance rate at Delta=2 on Rigetti Cepheus-1-108Q for d=5 with one target qubit (hardware)",
+          "quantity": "Acceptance rate at Delta=2 on Rigetti Cepheus-1-108Q, d=5, n_t=1",
           "value": "0.164",
           "section": "V.4 Rigetti Cepheus-1-108Q (correct circuit)"
+        },
+        {
+          "quantity": "Median two-qubit fidelity of IonQ Forte",
+          "value": "99.6%",
+          "section": "IV.1 Devices in Braket"
+        },
+        {
+          "quantity": "Analytic lower bound on verification rate at Delta=2",
+          "value": "0.27",
+          "section": "II.2 PE-QPUF authentication"
         }
       ]
     },
     "keywords": [
-      "quantum physically unclonable function",
-      "phase-estimation QPUF",
-      "coincidence clusters",
+      "physically unclonable function",
+      "quantum PUF",
+      "phase estimation",
       "acceptance rate",
       "bit-order error",
-      "zero-noise extrapolation"
+      "Haar-random unitary",
+      "cloud quantum processors",
+      "GHZ benchmark"
     ],
-    "builds_on": "The phase-estimation QPUF of Ghosh et al. (Phys. Rev. Research 6, 043306 (2024)), whose security analysis assumes noiseless devices; this work runs it on noisy cloud processors and tests completeness rather than unforgeability."
+    "builds_on": "Implements the phase-estimation QPUF of Ghosh et al., which was analysed for noiseless devices; this work runs it on cloud hardware and measures how noise affects its acceptance."
   },
   "references": [
     {

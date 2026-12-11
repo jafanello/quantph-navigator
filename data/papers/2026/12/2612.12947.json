@@ -23,10 +23,10 @@
   "fulltext_chars": 37395,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
@@ -47,48 +47,49 @@
       "layer": "medium",
       "nature": "medium"
     },
-    "summary": "The author compares three sample sources for sample-based quantum diagonalization at equal numbers of circuit executions, counting rejected shots: probabilistic imaginary-time evolution, a coupled-cluster-initialised LUCJ circuit, and Krylov sampling. Exact-simulation benchmarks on Hubbard rings and small molecules, with a 12-qubit IBM hardware test, find PITE ahead of LUCJ only for stretched N2 and marginally for H2O at equilibrium. The advantage never holds against Krylov sampling and disappears once two-qubit gates are counted.",
+    "summary": "The author compares three ways of drawing electronic configurations for sample-based quantum diagonalization, counting every circuit execution including rejected shots. The comparison covers simulated molecules and Hubbard rings, plus a 12-qubit test on two IBM Heron processors. Probabilistic imaginary-time evolution needs fewer executions than a coupled-cluster-initialised sampler for some stretched N2 geometries, but never beats Krylov sampling, and the advantage reverses once two-qubit gates are counted.",
     "key_facts": {
-      "main_claim": "PITE needs fewer circuit executions than the coupled-cluster-initialised LUCJ sampler for stretched N2 but not elsewhere, never beats Krylov sampling, and loses once two-qubit gates are counted.",
-      "method": "An equal-shot protocol with separate selection and evaluation sample sets, bootstrap confidence intervals and exact simulation of the samplers, followed by two-qubit gate counts on a heavy-hex device model and two IBM Heron hardware runs.",
-      "platform_or_code": "qiskit-addon-sqd and ffsim for simulation; IBM Heron processors ibm_fez and ibm_kingston for the 12-qubit hardware test",
+      "main_claim": "PITE needs fewer circuit executions than a coupled-cluster-initialised LUCJ sampler for some stretched N2 geometries and never beats SKQD, but counting two-qubit gates reverses the comparison with LUCJ.",
+      "method": "Equal-shot simulation of several sampler families with bootstrap confidence intervals and a decision rule fixed in advance, then gate counts after transpilation to a heavy-hex device model and runs on two IBM processors.",
+      "platform_or_code": "IBM Heron superconducting processors; sample-based quantum diagonalization with qiskit-addon-sqd",
       "headline_numbers": [
         {
-          "quantity": "LUCJ/PITE ratio of executions to reach 1.6 mHa for N2 at 2.00 Å",
+          "quantity": "LUCJ/PITE execution ratio to reach 1.6 mHa, stretched N2 at 2.00 Angstrom",
           "value": "4.25 (95% CI 3.47-5.57)",
           "section": "Abstract"
         },
         {
-          "quantity": "Cost penalty of PITE relative to LUCJ, executions times two-qubit gates, on the molecules",
-          "value": "10-68 times",
+          "quantity": "PITE cost relative to LUCJ, executions times two-qubit gates, molecules",
+          "value": "10-68 times more",
           "section": "Abstract"
         },
         {
-          "quantity": "Median relative deviation of predicted distinct strings from measured",
-          "value": "1.3%",
-          "section": "III.3 Mechanism"
+          "quantity": "qubits in the Hubbard rings and in the N2 active space",
+          "value": "20 and 28 qubits (Hubbard); 32 qubits (N2)",
+          "section": "Abstract"
         },
         {
-          "quantity": "Qubits in the hardware test Hubbard ring",
-          "value": "12",
-          "section": "II.6 Hardware"
-        },
-        {
-          "quantity": "PITE ancilla acceptance on the hardware runs",
-          "value": "49.5% and 49.9%",
+          "quantity": "PITE ancilla acceptance on the IBM hardware runs",
+          "value": "49.5% and 49.9% of shots",
           "section": "III.5 Hardware"
+        },
+        {
+          "quantity": "two-qubit gates in the ancilla-coupled PITE step for molecules",
+          "value": "117 000-141 000",
+          "section": "III.4 Gate cost"
         }
       ]
     },
     "keywords": [
-      "probabilistic imaginary-time evolution",
       "sample-based quantum diagonalization",
-      "LUCJ sampler",
-      "Krylov sampling",
-      "cosine filter",
-      "heavy-hex gate count"
+      "probabilistic imaginary-time evolution",
+      "LUCJ",
+      "SKQD",
+      "two-qubit gate count",
+      "Fermi-Hubbard ring",
+      "heavy-hex device model"
     ],
-    "builds_on": "Compares PITE, the first-order imaginary-time filter of Refs. [7, 13], with the coupled-cluster-initialised LUCJ sampler and sample-based Krylov diagonalization, at equal circuit executions rather than at equal circuit cost."
+    "builds_on": "Extends the LUCJ and sample-based Krylov sampling used in sample-based quantum diagonalization by testing PITE as a sampler under equal circuit executions and under two-qubit gate cost."
   },
   "references": [
     {

@@ -24,49 +24,50 @@
   "fulltext_chars": 79575,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
-      "layer": "both",
-      "nature": "theory",
+      "layer": "hardware",
+      "nature": "experiment",
       "research_area": [
         "error-correction",
-        "hardware-superconducting"
+        "hardware-superconducting",
+        "open-systems"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "high",
+      "regime": "medium",
       "layer": "medium",
       "nature": "low"
     },
-    "summary": "The authors treat the detection events of a running error-correcting code as readings from a sensor array and fit where, when and how strongly a correlated burst hit the chip. A classifier separates such bursts from single-qubit faults. Applied to public Google data, the analysis finds that extended bursts are far rarer on the Willow processors than on 2022 hardware, and that a few faulty qubits account for most single-qubit faults.",
+    "summary": "The authors show that the error-detection measurements of a running quantum error-correction code can locate and classify correlated error bursts on the chip, much as a seismometer network locates an earthquake. They apply this to public syndrome data from two Google processor generations, finding that bursts are far rarer on the newer chips and that four qubits cause most single-qubit faults on one chip. A rare class of events in a distance-29 repetition code, about one per hour, is attributed to impacts that shift qubit frequencies.",
     "key_facts": {
-      "main_claim": "Syndromes from a running error-correcting code can locate and classify correlated error bursts on the chip without added sensors.",
-      "method": "A likelihood inversion of detection events fits position, onset, strength and footprint of each burst, validated by simulation and by injection into real data.",
-      "platform_or_code": "Google Willow and 2022 Sycamore-generation processors; surface codes and distance-29 repetition code",
+      "main_claim": "Syndromes from a running error-correction code can locate and classify correlated error events on the chip, and they show that extended bursts are much rarer on Willow than on the 2022 processors.",
+      "method": "A composite-likelihood inversion of the detection events locates each event, a classifier with an empirical null separates impacts from single-qubit faults, and the rates are computed from public Google detection-event data.",
+      "platform_or_code": "Google Sycamore-generation (2022) and Willow superconducting processors; repetition and surface codes",
       "headline_numbers": [
         {
-          "quantity": "ratio of extended-burst rate, Willow distance-29 code vs 2022 codes",
-          "value": "about 210 times rarer per cycle",
+          "quantity": "rate ratio of extended error bursts per cycle, 2022 codes vs Willow distance-29 repetition code",
+          "value": "about 210 times",
           "section": "Abstract"
         },
         {
-          "quantity": "ratio of bursts at a common threshold, 105-qubit Willow chip vs 2022 codes",
-          "value": "at least 45 times rarer",
+          "quantity": "rate ratio of bursts on 2022 codes vs 105-qubit Willow chip",
+          "value": "at least 45 times",
           "section": "Abstract"
         },
         {
-          "quantity": "share of single-qubit faults caused by four outlier qubits",
+          "quantity": "share of single-qubit faults caused by four outlier qubits on the 105-qubit chip",
           "value": "78%",
           "section": "Abstract"
         },
         {
-          "quantity": "rate of correlated events in the distance-29 code",
+          "quantity": "frequency of correlated events in the distance-29 code",
           "value": "about one per hour",
           "section": "Abstract"
         },
@@ -74,19 +75,24 @@
           "quantity": "decay time of the correlated events",
           "value": "about a millisecond",
           "section": "Abstract"
+        },
+        {
+          "quantity": "location accuracy in circuit-level simulation",
+          "value": "about one qubit spacing",
+          "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "chip seismology",
+      "quantum chip seismology",
       "correlated errors",
       "cosmic-ray impacts",
-      "detection events",
-      "measurement error",
-      "repetition code",
-      "frequency-shift burst"
+      "syndromes",
+      "event localization",
+      "Willow",
+      "measurement errors"
     ],
-    "builds_on": "Earlier detection of impact bursts with monitor qubits (Ref. 15) and resonator arrays (Ref. 17); here the running code's own syndromes replace the added sensors."
+    "builds_on": "Earlier correlated-error studies that used dedicated monitor qubits (Ref. [15]), on-chip resonator arrays (Ref. [17]) or external particle detectors; here the running code's own syndromes act as the sensor array, with no added hardware."
   },
   "references": [
     {

@@ -25,10 +25,10 @@
   "fulltext_chars": 58876,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -45,39 +45,43 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "A neural network is trained to score quantum resource states for postselection, using decoding outcomes from complete detector records as labels but only the partial record available before each resource is consumed as input. Applied to surface-code resources, the score lowers logical error rates of stitched memories, approaching the performance of ideal resources at moderate rates. The gain depends on how much of the detector record is visible at selection time.",
+    "summary": "The authors train a neural network to rank surface-code resource states before they are consumed, using only the detector record available at selection time, with labels taken from decoding the complete record. For spacetime resource blocks, the learned postselector gives larger logical error suppression than a string-splitting heuristic at equal acceptance. For single-round Bell pairs the gain does not grow with code distance and only partly carries over to a teleportation-based memory.",
     "key_facts": {
-      "main_claim": "Postselecting resource states with a neural network that sees only the partial detector record substantially lowers logical error rates, and for d-round resources the gain grows with code distance.",
-      "method": "A residual CNN, with attention and FiLM conditioning for spacetime resources, is trained on decoder-success labels from complete records and used to rank resources at a fixed acceptance rate.",
-      "platform_or_code": "Surface codes and measurement-based quantum computation cluster-state resources",
+      "main_claim": "A neural postselector trained on complete-record decoding outcomes can rank resource states using only the partial detector record, and it suppresses logical errors more than a string-splitting heuristic for d-round spacetime resources.",
+      "method": "A residual convolutional network, with attention and noise-rate conditioning for spacetime resources, is trained on simulated detector records labelled by the outcome of a reference decoder, then used to select resources before teleportation or stitching.",
+      "platform_or_code": "Surface codes and three-dimensional cluster-state resources for measurement-based quantum computation, decoded with minimum-weight perfect matching",
       "headline_numbers": [
         {
-          "quantity": "neural postselection gain at 50% acceptance, d=5 to d=9",
-          "value": "approximately 11 at d=5 to 27 at d=9",
-          "section": "III Gains from d-Round Resource-State Preparation"
+          "quantity": "neural postselection logical-error suppression factor, d=5, acceptance 50%",
+          "value": "approximately 11",
+          "section": "III"
         },
         {
-          "quantity": "string-splitting gain at 20% acceptance, d=9",
-          "value": "about 12",
-          "section": "III Gains from d-Round Resource-State Preparation"
+          "quantity": "neural postselection logical-error suppression factor, d=9, acceptance 50%",
+          "value": "27",
+          "section": "III"
         },
         {
-          "quantity": "gain of d-round isolated Bell pairs at 50% acceptance, d=5, 7, 9",
-          "value": "approximately 27 to 36 and 41",
-          "section": "IV Gains from Single-Round State Preparation"
+          "quantity": "string-splitting logical-error suppression factor, d=5 to d=9, acceptance 50%",
+          "value": "9 to 13",
+          "section": "III"
+        },
+        {
+          "quantity": "neural postselection logical-error suppression factor, d=9, acceptance 20%",
+          "value": "about 41",
+          "section": "III"
         }
       ]
     },
     "keywords": [
       "neural postselection",
+      "detector error model",
       "partial free-energy difference",
-      "detector record",
-      "resource-state postselection",
-      "FiLM conditioning",
-      "open temporal boundary",
-      "MBQC cluster states"
+      "string splitting",
+      "teleportation-based memory",
+      "measurement-based quantum computation"
     ],
-    "builds_on": "The string-splitting partial-gap heuristic of Staples et al. [50]; the neural postselector replaces that heuristic with a learned score trained on decoding outcomes."
+    "builds_on": "The partial-gap heuristic of Staples et al. for online resource postselection; this work replaces it with a neural postselector trained on decoding outcomes from complete detector records."
   },
   "references": [
     {

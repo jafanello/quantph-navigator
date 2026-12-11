@@ -26,14 +26,14 @@
   "fulltext_chars": 42667,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
-      "nature": "application",
+      "nature": "tooling-benchmark",
       "research_area": [
         "quantum-machine-learning",
         "resource-estimation"
@@ -48,56 +48,56 @@
     "confidence": {
       "regime": "medium",
       "layer": "medium",
-      "nature": "medium"
+      "nature": "low"
     },
-    "summary": "The authors compare small variational quantum classification heads with matched classical models on three breast-imaging tasks, with every quantum model run as an exact classical simulation. They also count the transpiled circuit depth needed to amplitude-encode mammograms at several image sizes and extrapolate it to clinical resolutions. The quantum heads are roughly level with classical ones, while the encoding depth at clinical resolutions lies far beyond near-term executable depth.",
+    "summary": "Variational quantum classifier heads were compared with matched classical heads on breast-imaging tasks, using exact classical statevector simulation rather than quantum hardware. The quantum heads reached parity with classical baselines but did not beat them, and a 50-parameter classical control outperformed a published quantum convolutional network. Transpiled circuit depth for amplitude-encoded mammograms grows roughly linearly with pixel count and lies far beyond near-term executable depth at clinical resolutions.",
     "key_facts": {
-      "main_claim": "A hybrid quantum head matches a ResNet50 head on quadratic weighted kappa but trails it on macro-AUROC, and amplitude encoding of mammograms needs depth far beyond a near-term ceiling.",
-      "method": "Paired comparisons of variational quantum and parameter-matched classical heads, evaluated by exact statevector simulation, plus a least-squares depth law fitted to transpilations of amplitude-encoding circuits at five image sizes.",
-      "platform_or_code": "Qiskit (transpilation to the IBM FakeKyiv backend model) and PennyLane default.qubit (statevector simulation)",
+      "main_claim": "Variational quantum heads match but do not beat matched classical heads on mammography tasks, and amplitude encoding of mammogram pixels needs circuit depth far beyond near-term limits.",
+      "method": "Paired comparisons of quantum and classical heads on three breast-imaging datasets, evaluated by exact statevector simulation, plus a least-squares fit of transpiled depth against image pixel count.",
+      "platform_or_code": "PennyLane default.qubit statevector simulator; IBM FakeKyiv backend model used only as a transpilation target",
       "headline_numbers": [
         {
-          "quantity": "Quadratic weighted kappa difference, hybrid quantum head minus ResNet50 head",
-          "value": "+0.015",
+          "quantity": "Transpiled depth growth per pixel for amplitude-encoded circuits",
+          "value": "about 8.3 per pixel",
           "section": "Abstract"
         },
         {
-          "quantity": "Macro-AUROC difference, hybrid quantum head minus ResNet50 head",
-          "value": "-0.016",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "Paired AUROC difference, variational fusion head minus classical head",
-          "value": "-0.0063 [-0.0132, +0.0006]",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "Transpiled depth growth per pixel",
-          "value": "about 8.3",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "Required depth at clinical resolutions relative to an executable depth of 10^4",
+          "quantity": "Required depth beyond executable depth of 10^4 at mammographic resolutions",
           "value": "136 to 5,655 times",
           "section": "Abstract"
         },
         {
-          "quantity": "Seeds in the multimodal fusion comparison",
-          "value": "20 paired seeds",
+          "quantity": "Quadratic weighted kappa difference, hybrid quantum minus ResNet50 head",
+          "value": "+0.015",
           "section": "Abstract"
+        },
+        {
+          "quantity": "Macro-AUROC difference, hybrid quantum minus ResNet50 head",
+          "value": "-0.016",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Paired AUROC difference, variational fusion minus classical head, 95% CI",
+          "value": "-0.0063 [-0.0132, +0.0006]",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Balanced accuracy difference, 50-parameter classical control minus quantum network at N = 20",
+          "value": "+0.034524",
+          "section": "Arm R: matched-budget replication"
         }
       ]
     },
     "keywords": [
       "amplitude encoding",
-      "variational quantum head",
+      "variational quantum classifier",
       "mammography",
       "BI-RADS",
-      "matched classical baseline",
-      "transpiled depth",
-      "BreastMNIST"
+      "transpiled circuit depth",
+      "matched classical baselines",
+      "healthcare"
     ],
-    "builds_on": "The quantum convolutional network of Anthony et al. (ref. [12]), re-implemented at 57 parameters and compared with classical controls at a matched budget, including a 50-parameter pooled linear model that the original did not use."
+    "builds_on": "Re-implements the quantum convolutional network of Anthony et al. [12] and adds a 50-parameter classical control and a depth-versus-resolution analysis that the published work does not include."
   },
   "references": [
     {

@@ -25,68 +25,74 @@
   "fulltext_chars": 156914,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
       "nature": "theory",
       "research_area": [
-        "control-characterisation",
-        "information-theory"
+        "control-characterisation"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "low",
-      "layer": "medium",
+      "regime": "medium",
+      "layer": "high",
       "nature": "medium"
     },
-    "summary": "The authors reconstruct quantum states from measurement data by maximising the log-likelihood with second-order trust-region and L-BFGS methods that work on the unit sphere of matrix factors, using parallel transport and geodesic retraction. The method reaches full-rank tomography on 11 and 13 qubits, and the paper adds Tikhonov regularisation for incomplete measurements together with error bars on the reconstructed components.",
+    "summary": "The authors develop second-order Riemannian optimisation methods that find the maximum-likelihood estimate of a quantum state from measurement data. The methods work on the unit sphere of Cholesky factors, so every iterate is a valid state without a projection step. The paper reports full-rank reconstructions on 11 and 13 qubits, and adds Tikhonov regularisation for incomplete data together with error estimates for the reconstructed components.",
     "key_facts": {
-      "main_claim": "Riemannian second-order trust-region methods on the Cholesky sphere solve maximum-likelihood state tomography much faster than existing solvers.",
-      "method": "Riemannian trust-region and L-BFGS optimisation over the unit sphere of Cholesky factors, with parallel transport and exponential-map retraction, benchmarked against L-BFGS and projected gradient on sampled Pauli and tetrahedral data.",
+      "main_claim": "Trust-region methods on the Cholesky sphere reach full-rank maximum-likelihood state tomography on 11 qubits within minutes and on 13 qubits in a few hours.",
+      "method": "Second-order trust-region and L-BFGS methods use parallel transport and geodesic retraction on the unit Frobenius sphere of matrix factors, with Tikhonov regularisation for incomplete measurements.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "qubits for full-rank state tomography within minutes",
+          "quantity": "Qubits in full-rank tomography, minutes",
           "value": "11 qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "qubits for full-rank state tomography in a few hours",
+          "quantity": "Qubits in full-rank tomography, hours",
           "value": "13 qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "identified parameters for 13-qubit reconstruction",
-          "value": "67 million parameters",
+          "quantity": "Parameters identified in the 13-qubit case",
+          "value": "67 million",
           "section": "Abstract"
         },
         {
-          "quantity": "speed-up over reference L-BFGS for 11 qubits with sampled data",
-          "value": "sixfold acceleration",
+          "quantity": "Speed-up over reference L-BFGS for 11 qubits, sampled data",
+          "value": "sixfold",
           "section": "I. Introduction"
         },
         {
-          "quantity": "speed-up over projected gradient method for 11 qubits with sampled data",
-          "value": "31-fold speed-up",
+          "quantity": "Speed-up over projected gradient method for 11 qubits, sampled data",
+          "value": "31-fold",
           "section": "I. Introduction"
+        },
+        {
+          "quantity": "Runtime increase per additional qubit",
+          "value": "factor of about five",
+          "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "maximum-likelihood estimation",
-      "Riemannian trust region",
-      "Cholesky sphere",
+      "quantum state tomography",
+      "maximum likelihood",
+      "Riemannian optimisation",
+      "trust region",
       "L-BFGS",
       "Tikhonov regularisation",
-      "uncertainty estimation"
+      "Cholesky sphere",
+      "parallel transport"
     ],
-    "builds_on": "Extends the factorised L-BFGS likelihood approach of Aditi and Becker by using Riemannian second-order trust-region methods on the sphere of matrix factors instead of a Lagrange multiplier for the trace constraint."
+    "builds_on": "The factorised L-BFGS maximum-likelihood method of Aditi and Becker (Ref. [3]), extended here to second-order trust-region methods on the Riemannian sphere of Cholesky factors."
   },
   "references": [
     {

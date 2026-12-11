@@ -29,10 +29,10 @@
   "fulltext_chars": null,
   "truncated": null,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -49,19 +49,19 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors compare the standard quantum Fourier transform with an equivalent circuit that uses twice as many gates, under a static perturbation plus dissipation after each gate. They average the dissipation over random Kraus maps, find that it acts on average as global depolarising noise, and evaluate the coherent error contribution to second order. The longer circuit is the better choice only below a noise strength that grows linearly with the number of qubits, and the acceptable noise window narrows with system size.",
+    "summary": "The authors compare the standard quantum Fourier transform with an equivalent circuit that uses twice as many gates, under a static random perturbation and dissipation applied after each gate. They find that dissipation acts on average as a global depolarising channel. The longer circuit is preferable only below a dissipation strength that grows linearly with the number of qubits.",
     "key_facts": {
-      "main_claim": "The inverse-QFT-based circuit is preferable below a dissipation strength that grows linearly with the number of qubits n, and at fixed target fidelity the acceptable window of noise parameters closes as n^-4.",
-      "method": "Analytical averaging of dissipative channels over random Kraus maps and a second-order evaluation of the coherent contribution from a static random-matrix perturbation.",
+      "main_claim": "The inverse-QFT-appended circuit is preferable to the plain QFT below a dissipation strength that grows linearly with the number of qubits n.",
+      "method": "Averaging over random-matrix static perturbations and random Kraus maps, with the coherent contribution evaluated exactly to second order.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "gate count of the equivalent circuit relative to the standard QFT",
-          "value": "twice as many gates",
+          "quantity": "growth of the infidelity of the plain QFT under static perturbation",
+          "value": "cube of the number of qubits n",
           "section": "Abstract"
         },
         {
-          "quantity": "scaling of the acceptable noise window at fixed target fidelity",
+          "quantity": "scaling of the acceptable window of noise parameters at fixed target fidelity",
           "value": "n^-4",
           "section": "Abstract"
         }
@@ -69,14 +69,14 @@
     },
     "keywords": [
       "quantum Fourier transform",
-      "inverse QFT",
+      "iQFT",
       "dissipation",
       "random Kraus maps",
+      "random-matrix perturbation",
       "depolarising channel",
-      "static perturbation",
-      "random-matrix perturbation"
+      "error accumulation"
     ],
-    "builds_on": "Builds on the Prosen and Žnidarič result that an equivalent circuit with twice as many gates restores quadratic error growth under a static perturbation; this paper asks when that construction still pays off once dissipation is included."
+    "builds_on": "Extends the Prosen and Znidaric result that an inverse-QFT-appended circuit restores quadratic error growth under static perturbations, by adding dissipation acting after each gate."
   },
   "references": []
 }

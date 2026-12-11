@@ -23,10 +23,10 @@
   "fulltext_chars": 27020,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
@@ -39,33 +39,33 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
+      "layer": "high",
       "nature": "medium"
     },
-    "summary": "The author derives closed-form expressions for the density matrix of a partially coherent electron beam, modelling source size and focal spread as Gaussian random variables. Fitting these expressions to the mixed-state probes that iterative ptychography already reconstructs yields the aberrations, source shape and focal spread without extra measurements. The fit is tested on Monte Carlo simulations and on four published electron ptychography datasets, with physically plausible values reported.",
+    "summary": "The author derives analytic expressions for the density operator of a partially coherent electron beam, modelling source-size and focal-spread fluctuations as Gaussian random variables. A least-squares fit of this model to the reciprocal-space density matrix of reconstructed probe modes from electron ptychography returns the aberrations, source shape and focal spread. The method is checked on Monte Carlo simulations and on four previously published reconstructions.",
     "key_facts": {
-      "main_claim": "Fitting the reciprocal-space density matrix of reconstructed ptychographic probe modes to an analytical partial-coherence model recovers source shape, focal spread and aberrations of an electron microscope.",
-      "method": "Analytical density-matrix model with Gaussian spatial and defocus fluctuations, fitted by nonlinear least squares to density-matrix slices computed from reconstructed probe modes.",
-      "platform_or_code": "Electron microscopes (STEM and SEM) with iterative electron ptychography; PyPty and PtychoShelves reconstruction codes",
+      "main_claim": "Fitting a partial-coherence density-matrix model to ptychographically reconstructed probe modes recovers the aberration phase, source shape and focal spread of an electron microscope beam.",
+      "method": "Analytic model with Gaussian defocus and in-plane displacement fluctuations, fitted by nonlinear least squares to off-diagonal density-matrix slices of the reconstructed probe modes.",
+      "platform_or_code": "Electron microscopes (STEM and SEM); PyPty and PtychoShelves reconstruction codes",
       "headline_numbers": [
         {
-          "quantity": "Probe modes needed to capture 95% of the spectrum in the most incoherent simulated case",
+          "quantity": "modes needed to capture 95% of the spectrum in the most incoherent simulated case",
           "value": "27 modes",
           "section": "Simulation"
         },
         {
-          "quantity": "Probe modes needed under a 75% criterion in the most incoherent simulated case",
-          "value": "12 modes",
+          "quantity": "relative error of fitted defocus",
+          "value": "8%",
           "section": "Simulation"
         },
         {
-          "quantity": "Maximum defocus fitting error in simulated benchmarks",
-          "value": "0.8 nm (8% relative error)",
-          "section": "Simulation"
-        },
-        {
-          "quantity": "Focal spread of the gold nanoparticle dataset",
+          "quantity": "focal spread of the gold nanoparticle dataset",
           "value": "approximately 61 nm",
+          "section": "Experimental data"
+        },
+        {
+          "quantity": "source width of the gold nanoparticle dataset",
+          "value": "approximately 0.3 nm",
           "section": "Experimental data"
         }
       ]
@@ -73,12 +73,12 @@
     "keywords": [
       "electron ptychography",
       "partial coherence",
+      "mixed-state reconstruction",
       "density matrix",
       "focal spread",
-      "aberration characterisation",
-      "electron beam characterisation"
+      "beam characterisation"
     ],
-    "builds_on": "The mixed-state formalism of Thibault and Menzel, extended by a parametric analytical model that separates spatial and temporal incoherence and fits it directly to the reconstructed density matrix, rather than only compensating for incoherence."
+    "builds_on": "The mixed-state probe formalism of Thibault and Menzel (X-ray ptychography), extended with an analytic fit of spatial and temporal coherence envelopes instead of a dedicated coherence measurement."
   },
   "references": [
     {

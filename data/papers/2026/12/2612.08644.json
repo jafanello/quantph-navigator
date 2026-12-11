@@ -25,61 +25,52 @@
   "fulltext_chars": 32785,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "tooling-benchmark",
       "research_area": [
         "resource-estimation",
-        "quantum-machine-learning"
+        "control-characterisation",
+        "hardware-superconducting"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
-      "nature": "low"
+      "layer": "low",
+      "nature": "medium"
     },
-    "summary": "The authors propose a framework that recommends how many measurement shots to run for a given circuit on a given noisy backend, so that a user-set fidelity target is reached. It matches the circuit to similar records in an offline shot-fidelity database, uses a few pilot runs to compare convergence curves, and fits a convergence model with a confidence bound. On simulated IBM noise snapshots it reaches the target more often than uniform allocation at the same budget and with fewer shots, and the recommendations also hold on a real IBM device.",
+    "summary": "The authors propose a framework that recommends how many measurement shots a circuit needs on a given backend to reach a user-set fidelity target. It looks up behaviourally similar circuits in an offline database of shot-fidelity curves, fits a convergence model to them after a short pilot simulation, and returns a budget with a confidence bound. On 327 test circuits it reaches the target with 23% fewer shots than a uniform baseline, and a run on a real IBM device confirms that the recommendations carry over to hardware.",
     "key_facts": {
-      "main_claim": "A pre-execution shot recommender that predicts fidelity against shot count reaches the fidelity target more often than uniform allocation at equal budget and needs fewer shots on average.",
-      "method": "Density-based clustering routes each circuit to a regression path that matches pilot progressive-fidelity curves to database records, then fits a parametric convergence model with a confidence-bounded rule, with a GNN fallback for outliers.",
-      "platform_or_code": "IBM Quantum superconducting backends (ibm_marrakesh, ibm_pittsburgh) with noise snapshots",
+      "main_claim": "A circuit- and backend-specific shot budget, predicted before execution, reaches a target fidelity with fewer shots than a fixed uniform shot count.",
+      "method": "Density-based clustering routes each query to a regression path that matches pilot progressive-fidelity curves against a database and fits a parametric convergence model, with a GNN fallback for outlier circuits.",
+      "platform_or_code": "IBM Quantum superconducting backends (ibm_marrakesh, ibm_pittsburgh noise snapshots; live run on ibm_marrakesh)",
       "headline_numbers": [
         {
-          "quantity": "fidelity attainment rate of 271 regression-path circuits, framework versus uniform allocation at equal budget",
-          "value": "80.4% to 93.0%",
+          "quantity": "test circuits",
+          "value": "327 test circuits",
           "section": "Abstract"
         },
         {
-          "quantity": "shots saved at target fidelity versus uniform baseline",
+          "quantity": "fidelity attainment rate on circuits served by the main path",
+          "value": "from 80.4% to 93.0%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "shot savings at the fidelity target over all circuits",
           "value": "23% fewer shots (790 on average)",
           "section": "Abstract"
         },
         {
-          "quantity": "test circuits in the evaluation",
-          "value": "327",
+          "quantity": "gap between measured hardware fidelity and simulation",
+          "value": "within 0.0033",
           "section": "Abstract"
-        },
-        {
-          "quantity": "gap between measured hardware fidelity and simulated fidelity",
-          "value": "0.0033",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "shot-fidelity records in the benchmark database",
-          "value": "3,274",
-          "section": "I Introduction"
-        },
-        {
-          "quantity": "circuits run on the real device with repetitions",
-          "value": "40 circuits x 30 repetitions",
-          "section": "VI-D Experiment 3: Real-Hardware Validation"
         }
       ]
     },
@@ -89,10 +80,10 @@
       "Hellinger fidelity",
       "progressive fidelity",
       "HDBSCAN clustering",
-      "GNN fallback",
-      "IBM Quantum noise snapshots"
+      "IBM Quantum",
+      "noise-aware optimisation"
     ],
-    "builds_on": "Extends the closed-form shot count of Kulkarni and Mandal and the online stopping rule of Bisicchia et al.; here the budget is predicted before execution from the shot-fidelity behaviour of similar circuits under similar noise, together with a predicted fidelity and a confidence bound."
+    "builds_on": "Extends the online stopping rule of Bisicchia et al. and the closed-form shot count of Kulkarni and Mandal; here the budget is predicted before execution from the shot-fidelity behaviour of similar circuits under similar noise, with a predicted fidelity and a confidence bound."
   },
   "references": [
     {

@@ -24,10 +24,10 @@
   "fulltext_chars": 69933,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "hardware",
@@ -40,47 +40,53 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
-      "layer": "high",
+      "regime": "low",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The paper builds a three-dimensional model of moving a neutral atom between optical tweezer traps, including the anharmonic trap flanks and acousto-optic lensing. It solves the time-dependent Schrödinger equation in a basis of Hagedorn wave packets and checks the result against a grid solution in the atom's frame. Optimized moves in this model reach infidelities below 10^-4 in roughly nine to thirteen times less time than the harmonic shortcut to adiabaticity needs to hold that level.",
+    "summary": "The author models how a neutral atom is carried between optical tweezer traps in three dimensions, including the lensing introduced by the moving deflector. The state is expanded in Hagedorn wave packets that move with a variational Gaussian following the atom, and designs optimised in this model are checked against a grid solution of the full Schrodinger equation. The optimised moves reach infidelity below 10^-4 in substantially shorter times than the harmonic shortcut needs.",
     "key_facts": {
-      "main_claim": "A Hagedorn wave-packet model of 3D tweezer transport with lensing gives move designs with infidelity below 10^-4 that are much shorter than the harmonic shortcut to adiabaticity needs.",
-      "method": "The time-dependent Schrödinger equation is solved in a Galerkin basis of Hagedorn wave packets built on a variational Gaussian, and designs are optimized in that model and checked on a frame-transformed grid.",
-      "platform_or_code": "Neutral-atom optical tweezer transport (39K atom in a moving tweezer)",
+      "main_claim": "A Hagedorn-basis model of three-dimensional tweezer transport with lensing yields fast atom moves with infidelity below 10^-4 that are 8.6 to 12.9 times shorter than the harmonic shortcut needs to stay below that level.",
+      "method": "The time-dependent Schrodinger equation is solved in a truncated Hagedorn wave-packet basis built on a variational Gaussian, the designs are optimised in that model, and they are checked in a frame-transformed grid solution.",
+      "platform_or_code": "Neutral-atom processor with optical tweezers and acousto-optic deflector; 39K benchmark of Cicali et al.",
       "headline_numbers": [
         {
-          "quantity": "Basis functions resolving infidelities below threshold",
+          "quantity": "Hagedorn basis functions resolving infidelity",
           "value": "about two hundred",
           "section": "Abstract"
         },
         {
-          "quantity": "Infidelity level reached by the designs",
+          "quantity": "infidelity reached by the optimised moves",
           "value": "below 10^-4",
           "section": "Abstract"
         },
         {
-          "quantity": "Move duration ratio versus harmonic shortcut to adiabaticity",
-          "value": "8.6 to 12.9 times shorter",
+          "quantity": "move duration ratio, harmonic shortcut over optimised design",
+          "value": "8.6 to 12.9 times",
           "section": "Abstract"
         },
         {
-          "quantity": "Compute time reduction versus laboratory-frame grid",
-          "value": "four orders of magnitude",
-          "section": "Abstract"
+          "quantity": "transport distance",
+          "value": "7 um",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "lensed optimised move duration",
+          "value": "104 us",
+          "section": "I Introduction"
         }
       ]
     },
     "keywords": [
       "Hagedorn wave packets",
-      "optical tweezer transport",
-      "shortcuts to adiabaticity",
+      "neutral-atom tweezer transport",
       "acousto-optic lensing",
+      "shortcuts to adiabaticity",
       "variational Gaussian",
-      "frame PDE"
+      "frame PDE",
+      "optimal control of atom moves"
     ],
-    "builds_on": "Extends the harmonic shortcut to adiabaticity of Cicali et al. for the same 1D handoff benchmark, replacing the harmonic expansion with a Hagedorn model that keeps the anharmonic remainder and adds three dimensions and lensing."
+    "builds_on": "The harmonic shortcut to adiabaticity for the one-dimensional handoff of Cicali et al.; this work extends the benchmark to three dimensions and lensing using a variational Gaussian and a Hagedorn expansion instead of the harmonic model."
   },
   "references": [
     {

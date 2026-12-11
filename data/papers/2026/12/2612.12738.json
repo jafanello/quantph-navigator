@@ -27,10 +27,10 @@
   "fulltext_chars": 64058,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "hardware",
@@ -43,51 +43,56 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
-      "nature": "high"
+      "layer": "low",
+      "nature": "medium"
     },
-    "summary": "A multihead neural network is trained to design surface acoustic wave resonator layouts that reproduce a target admittance spectrum. Many distinct layouts give the same response, so the network is supervised on the periodic gap phase rather than on the exact gap, and it returns several valid alternatives per target. On 2000 simulated targets it finds valid designs for 96.7 percent of them, ahead of the mixture-density and gradient-boosted baselines.",
+    "summary": "The authors design surface acoustic wave resonator layouts by training a neural network that returns several complete layouts for one target admittance spectrum. Gap-phase recurrence and reflector saturation decide which geometric labels are supervised and which are left free, and candidates are checked against a calibrated coupling-of-modes model. On 2000 test targets the network solves 96.7% of them, ahead of two baseline inverse models.",
     "key_facts": {
-      "main_claim": "A physics-informed multihead network finds valid inverse designs for SAW resonators on 96.7% of 2000 coupling-of-modes test targets, above the comparison models.",
-      "method": "A neural network is trained with a winner-take-all response loss and a periodic gap-phase loss, and its candidate layouts are checked with a calibrated coupling-of-modes model after fabrication projection.",
-      "platform_or_code": "Surface acoustic wave resonator on 128-degree YX LiNbO3",
+      "main_claim": "A physics-informed multihead network returns valid inverse designs for most target admittance spectra, because the gap labels are used only modulo the half-wavelength recurrence.",
+      "method": "A multihead neural network is trained on spectra from a calibrated coupling-of-modes model, with a winner-take-all response loss and a periodic gap loss, and its twenty candidate layouts are projected to fabricable dimensions and verified against the forward model.",
+      "platform_or_code": "one-port SAW resonator on 128° YX LiNbO3 with Al electrodes, described by a coupling-of-modes model",
       "headline_numbers": [
         {
-          "quantity": "Mean target success of the multihead network",
+          "quantity": "mean target success of the multihead network",
           "value": "96.7%",
           "section": "Abstract"
         },
         {
-          "quantity": "Target success of the mixture-density network",
+          "quantity": "target success of the mixture-density network",
           "value": "69.0%",
           "section": "Abstract"
         },
         {
-          "quantity": "Target success of phase-aware gradient-boosted regression",
+          "quantity": "target success of phase-aware gradient-boosted regression with half-wavelength enumeration",
           "value": "36.7%",
           "section": "Abstract"
         },
         {
-          "quantity": "Targets with valid designs on at least two gap branches",
+          "quantity": "targets with valid designs on at least two gap branches",
           "value": "93.8%",
           "section": "Abstract"
         },
         {
-          "quantity": "Number of independent COM test targets",
+          "quantity": "number of independent COM targets in the test set",
           "value": "2000",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "candidate layouts returned in one network evaluation",
+          "value": "twenty",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "surface acoustic wave resonator",
       "inverse design",
-      "physics-informed learning",
+      "surface acoustic wave resonator",
       "multihead neural network",
-      "coupling-of-modes model",
-      "gap-phase recurrence"
+      "gap-phase recurrence",
+      "reflector saturation",
+      "coupling-of-modes model"
     ],
-    "builds_on": "Conventional inverse models that regress every geometry coordinate onto its generating label, including the mixture-density network used as a comparison; here only the round-trip gap phase is supervised periodically and complete layouts are predicted."
+    "builds_on": "Conventional inverse models that regress every geometry onto its generating label, and mixture-density networks that return several designs; here only the gap phase modulo a half wavelength is supervised, so alternative layouts are not penalised."
   },
   "references": [
     {

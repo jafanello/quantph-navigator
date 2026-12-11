@@ -25,10 +25,10 @@
   "fulltext_chars": 151696,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
@@ -38,29 +38,31 @@
         "complexity"
       ],
       "application_area": [],
-      "impact_field": []
+      "impact_field": [
+        "cybersecurity"
+      ]
     },
     "confidence": {
-      "regime": "low",
-      "layer": "medium",
+      "regime": "high",
+      "layer": "high",
       "nature": "high"
     },
-    "summary": "The paper introduces product pseudorandom unitaries and unitary functions, whose outputs are tensor products of single-qubit unitaries and therefore carry no entanglement. It shows these primitives follow from quantum-computable pseudorandom generators, that they yield symmetric encryption and message authentication schemes with product-state ciphertexts and tags, and that they can exist in an oracle world where quantum-computable pseudorandom generators with negligible error do not. The results are theoretical and include candidate constructions with cryptanalysis.",
+    "summary": "The paper asks whether quantum cryptography is possible without entanglement and without one-way functions. It defines product pseudorandom unitaries and functions, whose outputs are tensor products of single-qubit unitaries, and shows they follow from quantum-computable pseudorandom generators. It also gives an oracle separation from those generators and constructions of encryption and authentication schemes with product-state ciphertexts and tags.",
     "key_facts": {
-      "main_claim": "Quantum cryptographic primitives such as symmetric encryption and MACs can be built from tensor products of single-qubit unitaries, so their ciphertexts and tags are unentangled and the constructions do not need one-way functions.",
-      "method": "Definitions, reductions from quantum-computable pseudorandom generators, an oracle separation proved with a barrier lemma on products of unitaries, and cryptanalysis of candidate constructions.",
+      "main_claim": "Entanglement-free quantum cryptographic primitives, product pseudorandom unitary functions, exist if quantum-computable pseudorandom generators exist, and they can exist relative to an oracle where those generators do not.",
+      "method": "Formal definitions and reductions, a unitary oracle separation with a barrier lemma, and candidate constructions analysed by adapting known cryptanalysis.",
       "platform_or_code": null,
       "headline_numbers": []
     },
     "keywords": [
       "product pseudorandom unitaries",
-      "pseudorandom unitary functions",
       "entanglement-free cryptography",
       "Microcrypt",
+      "quantum-computable PRGs",
       "oracle separation",
-      "quantum-computable PRG"
+      "pseudorandom unitary expanders"
     ],
-    "builds_on": "Extends pseudorandom unitaries and pseudorandom function-like state generators of the Microcrypt line, restricting the unitaries to tensor products of single-qubit gates so that the resulting primitives need no entanglement."
+    "builds_on": "Extends the pseudorandom unitaries and pseudorandom state generators of reference [32] and the quantum-computable PRG results of [3] and [12], restricting unitaries to tensor products of single-qubit gates so that no entanglement is needed."
   },
   "references": [
     {

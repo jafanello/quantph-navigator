@@ -23,14 +23,14 @@
   "fulltext_chars": 106663,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
-      "nature": "theory",
+      "nature": "experiment",
       "research_area": [
         "cryptography"
       ],
@@ -41,32 +41,32 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
+      "layer": "high",
       "nature": "low"
     },
-    "summary": "The work argues that migration to post-quantum signatures should be measured by how far classical trust anchors are removed, not by how many new anchors are adopted. It tests this with a pilot census of 30 public trust anchors and with timing data from past classical transitions. The main finding is that firmware roots are the most exposed to an early quantum computer, while new roots spread far faster than old ones are retired.",
+    "summary": "The paper argues that the move to post-quantum signatures should be measured by how fast classical trust anchors are removed, not by how fast new ones are adopted. It tests this with a census of 30 public trust anchors coded against an exposure model, together with published data on past classical transitions. Firmware roots that cannot be updated are found to remain exposed the longest.",
     "key_facts": {
-      "main_claim": "Post-quantum signature migration should be measured by removal of classical trust anchors, and boot-level firmware roots are the most exposed classical anchors.",
-      "method": "An exposure model applied to a pilot census of 30 public trust anchors, with migration times taken from completed classical transitions.",
+      "main_claim": "Signature migration to post-quantum algorithms ends only when classical trust anchors are removed, and firmware and platform roots are the anchors most exposed to a first cryptographically relevant quantum computer.",
+      "method": "A pilot census of 30 public trust anchors coded against an exposure model with trust horizons, update feasibility and migration-time ranges taken from measured classical transitions.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "public trust anchors in the pilot census",
+          "quantity": "public trust anchors and signing keys in the pilot census",
           "value": "30",
           "section": "Abstract"
         },
         {
-          "quantity": "signaling DNS resolvers that trusted a new root key within two months",
+          "quantity": "share of signaling DNS resolvers that trusted a new root key within two months",
           "value": "91%",
           "section": "Abstract"
         },
         {
-          "quantity": "expiry of a Let's Encrypt cross-sign after its successor root was created",
+          "quantity": "time from creation of successor root to expiry of cross-signed Let's Encrypt certificate",
           "value": "9.3 years",
           "section": "Abstract"
         },
         {
-          "quantity": "resolvers still reporting a root key revoked 7.5 years ago",
+          "quantity": "share of signaling resolvers still reporting a root key revoked 7.5 years ago",
           "value": "0.5-3.5%",
           "section": "Abstract"
         },
@@ -76,7 +76,7 @@
           "section": "Abstract"
         },
         {
-          "quantity": "firmware anchors still exposed at six years",
+          "quantity": "firmware anchors still exposed at six years (November 2032)",
           "value": "all 14",
           "section": "Abstract"
         }
@@ -84,13 +84,14 @@
     },
     "keywords": [
       "harvest-now, forge-later",
-      "trust anchor removal",
-      "signature mosca gap",
-      "secure boot",
-      "post-quantum migration",
-      "exposure window"
+      "trust anchors",
+      "signature migration",
+      "Secure Boot",
+      "removal lag",
+      "signature Mosca gap",
+      "post-quantum PKI"
     ],
-    "builds_on": "Extends the Mosca inequality to authentication, as in Alam, and the Trust-Now, Forge-Later framing of Ivezic and Ounsworth; it adds measured removal lags for trust-anchor classes beyond TLS."
+    "builds_on": "Extends Mosca's inequality from confidentiality to authentication, using the authentication margin of Alam, and extends the harvest-now, decrypt-later threat model to classical signature trust anchors in place of the Trust-Now, Forge-Later framing of Ivezic."
   },
   "references": [
     {

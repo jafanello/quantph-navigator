@@ -27,12 +27,12 @@
   "fulltext_chars": 88844,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
-      "regime": "not-applicable",
+      "regime": "nisq",
       "layer": "software",
       "nature": "theory",
       "research_area": [
@@ -43,48 +43,58 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "low",
       "layer": "low",
       "nature": "high"
     },
-    "summary": "The authors reconstruct mixed quantum states represented as locally purified tensor networks by optimising on a quotient manifold that removes the redundancy from bond and Kraus gauge freedoms. They derive Riemannian gradient and conjugate-gradient updates with a gauge-invariant metric and test them on simulated spin-chain states and on public randomized-measurement data from a 96-qubit IBM processor. On that data the method gives higher reconstruction scores than a tensor-network baseline.",
+    "summary": "The paper fits a compact tensor-network model of a mixed quantum state to measurement data, which is the task of quantum state tomography. The representation has redundant parameters that do not change the state, and the authors remove them with a quotient-geometry optimisation that uses Riemannian gradient and conjugate-gradient steps. The method converges faster and reconstructs states more accurately than Euclidean gradient descent and Adam, including on 96-qubit data from an IBM processor.",
     "key_facts": {
-      "main_claim": "Quotient-manifold Riemannian optimisation of locally purified tensor networks gives faster and more accurate state tomography than Euclidean gradient methods, and a higher AFC validation score than Learn-MPO on 96-qubit IBM Brisbane data.",
-      "method": "Riemannian gradient and conjugate-gradient descent on the quotient manifold of LPDO cores modulo bond and Kraus gauge transformations, with a gauge-invariant metric informed by the surrounding core tensors.",
-      "platform_or_code": "IBM Brisbane processor (public randomized-measurement data, kicked-Ising states)",
+      "main_claim": "Gauge-invariant Riemannian optimisation of locally purified tensor networks gives faster convergence and more accurate tomography, with higher reconstruction scores than a tensor-network baseline on 96-qubit experimental data.",
+      "method": "Riemannian gradient and conjugate-gradient descent on the quotient manifold of gauge-equivalent locally purified tensor network representatives, fitting local reduced density matrices by least squares.",
+      "platform_or_code": "Locally purified density operator tensor networks; experimental data from the IBM Brisbane processor",
       "headline_numbers": [
         {
-          "quantity": "reconstruction score improvement over the state-of-the-art tensor-network tomography method",
-          "value": "around 30%",
+          "quantity": "reconstruction score gain over tensor-network tomography on 96-qubit kicked-Ising states",
+          "value": "around 30% higher",
           "section": "Abstract"
         },
         {
-          "quantity": "system size of the kicked-Ising benchmark",
-          "value": "96 qubits",
-          "section": "Abstract"
+          "quantity": "measurement shots saved to reach the same target fidelity",
+          "value": "approximately 60% fewer",
+          "section": "I Introduction"
         },
         {
-          "quantity": "mean AFC score at n=96 for D=1, QRCG-LPDO versus Learn-MPO",
-          "value": "0.738 versus 0.678",
-          "section": "V.4"
+          "quantity": "infidelity at n=30 (QRCG versus Adam)",
+          "value": "7.0 × 10^-3 versus 6.7 × 10^-2",
+          "section": "V.2 Pure Ground-State Benchmarks"
         },
         {
-          "quantity": "F_HS for the 30-qubit amplitude-damping target with L=3, QRCG versus Adam",
+          "quantity": "computation time to reach F ≥ 0.95 at n=20 (QRCG versus Adam)",
+          "value": "94 seconds versus 400 seconds",
+          "section": "V.2 Pure Ground-State Benchmarks"
+        },
+        {
+          "quantity": "F_HS for 30-qubit amplitude-damping target with L=3 (QRCG versus Adam)",
           "value": "0.983 versus 0.908",
-          "section": "V.3"
+          "section": "V.3 Noisy Heisenberg Mixed States"
+        },
+        {
+          "quantity": "mean AFC score at n=96 for D=2 (Learn-MPO to QRCG-LPDO)",
+          "value": "0.507 to 0.663",
+          "section": "V.4 Reconstruction of Kicked-Ising States from IBM Brisbane Data"
         }
       ]
     },
     "keywords": [
-      "locally purified density operators",
-      "quantum state tomography",
-      "Riemannian optimization",
+      "locally purified density operator",
+      "gauge freedom",
       "quotient manifold",
-      "gauge invariance",
+      "Riemannian conjugate gradient",
+      "quantum state tomography",
       "tensor networks",
-      "kicked-Ising state"
+      "kicked Ising"
     ],
-    "builds_on": "Extends the Learn-MPO tensor-network tomography of reference [14], used as the baseline, by replacing Euclidean LPDO optimisation with gauge-invariant Riemannian updates."
+    "builds_on": "Extends LPDO-based tomography and the Learn-MPO baseline of the kicked-Ising data reference by removing both bond and Kraus gauge freedoms through quotient-manifold optimisation, in place of Euclidean gradient descent and Adam."
   },
   "references": [
     {

@@ -25,10 +25,10 @@
   "fulltext_chars": 85285,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
@@ -45,39 +45,49 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors study pseudo-telepathy nonlocal games built from commuting Pauli observables for any number of qubits, and bound their best classical winning probability. They then examine how the quantum advantage survives when the shared entangled pairs are replaced by noisy Werner states. The result is a closed-form noise threshold for each game, showing that the doily game is about as noise-robust as any larger game on all observables.",
+    "summary": "The paper studies pseudo-telepathy games built from commuting Pauli observables, generalising the magic square and doily games to any number of qubits. It bounds the best classical winning probability, computes exact classical values up to three qubits with a mixed-integer program, and derives closed-form quantum winning probabilities when the entangled pairs are noisy Werner states. For the doily the critical fidelity above which the quantum strategy wins is 0.935, and no game on more qubits tolerates noticeably more noise.",
     "key_facts": {
-      "main_claim": "For Werner-state noise, the quantum advantage of the doily-like games requires the fidelity of the whole shared state to stay above a constant, so these games become harder to win on more qubits, with the doily game about as robust as the other line-point games.",
-      "method": "Symplectic encoding of Pauli words, a mixed-integer linear program for the classical value, and closed-form quantum winning probabilities under identical Werner states.",
+      "main_claim": "With Werner-state pairs, the quantum advantage of the line-point games on all n-qubit observables and their quadrics is governed by the fidelity of the whole shared state, and no such game on three or more qubits tolerates noticeably more noise than the doily.",
+      "method": "Closed-form Werner-state quantum winning probabilities, combined with a 0-1 mixed-integer linear program for the classical values, solved with SCIP.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "critical fidelity of the line-point game on the doily",
+          "quantity": "critical fidelity, line-point game on the doily",
           "value": "0.935",
           "section": "2 Contributions"
         },
         {
-          "quantity": "critical fidelity of the line-point game on all three-qubit observables",
+          "quantity": "critical fidelity, line-point game on all three-qubit observables",
           "value": "0.954",
           "section": "2 Contributions"
         },
         {
-          "quantity": "classical winning probability lower bound for the three-qubit line-line game",
+          "quantity": "classical winning probability of the explicit three-qubit line-line strategy",
           "value": "31/35",
-          "section": "5.5 Line–line versus line–point game bounds"
+          "section": "2 Contributions"
+        },
+        {
+          "quantity": "contextuality degree of the three-qubit space W(5,2)",
+          "value": "63",
+          "section": "5.1"
+        },
+        {
+          "quantity": "contextuality degree of the four-qubit hyperbolic quadric",
+          "value": "315",
+          "section": "5.1"
         }
       ]
     },
     "keywords": [
-      "doily",
-      "magic square",
-      "pseudo-telepathy",
-      "Werner state",
+      "pseudo-telepathy games",
+      "nonlocal games",
       "contextuality degree",
-      "line-point game",
-      "mixed-integer linear program"
+      "Werner states",
+      "doily",
+      "mixed-integer linear program",
+      "noise threshold"
     ],
-    "builds_on": "Extends the doily and magic square game analysis of Kelleher et al. and the earlier Werner-noise study by the same group for the magic square and doily to all Pauli configurations and their quadrics on any number of qubits."
+    "builds_on": "The authors' earlier analysis of noisy magic square and doily games [20], extended from two or three qubits to all n-qubit Pauli configurations and their quadrics."
   },
   "references": [
     {

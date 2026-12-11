@@ -29,10 +29,10 @@
   "fulltext_chars": 96336,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
@@ -46,33 +46,38 @@
     },
     "confidence": {
       "regime": "medium",
-      "layer": "medium",
+      "layer": "low",
       "nature": "high"
     },
-    "summary": "The authors apply a linear-quadratic-Gaussian controller, fed by robust phase estimation measurements, to regulate gate errors on a superconducting processor. Over a week of operation, the regulated single- and two-qubit gates stayed close to target with less calibration overhead than standard recalibration. The controller and its hyperparameter choices are described in detail.",
+    "summary": "The authors regulate single- and two-qubit gate errors on a superconducting processor by combining robust phase estimation with a linear-quadratic-Gaussian controller, which uses a Kalman filter to track drifting coherent errors. Over a week of intermittent measurements on an eight-qubit device, the controller held qubit frequencies and rotation angles close to their targets with much less calibration overhead than periodic recalibration. The approach is presented as a general framework for gate-based platforms.",
     "key_facts": {
-      "main_claim": "LQG control using robust phase estimation error estimates keeps gate errors on a superconducting processor low over a week while reducing calibration overhead compared with standard recalibration.",
-      "method": "Kalman filtering of robust phase estimation error estimates combined with a linear-quadratic regulator, deployed on eight transmon qubits at 30-minute intervals.",
+      "main_claim": "LQG control using robust phase estimation error estimates keeps gate errors on a superconducting processor stable over a week, performing as well as or better than standard recalibration at lower calibration overhead.",
+      "method": "Coherent gate errors are estimated by robust phase estimation, filtered with a Kalman filter, and corrected with a linear-quadratic regulator, with the drive parameters updated every 30 minutes.",
       "platform_or_code": "Superconducting transmon processor (eight qubits in a ring, Advanced Quantum Testbed)",
       "headline_numbers": [
         {
-          "quantity": "number of transmon qubits in the ring processor",
-          "value": "eight",
+          "quantity": "number of transmon qubits in the ring",
+          "value": "8",
           "section": "IV Experimental Implementation"
         },
         {
-          "quantity": "median qubit frequency detuning under idle drift",
-          "value": "10 (13) kHz",
+          "quantity": "median qubit detuning, idle",
+          "value": "10 kHz",
           "section": "IV.1 Ramsey experiment"
         },
         {
-          "quantity": "median qubit frequency detuning under Ramsey recalibration",
-          "value": "4 (5) kHz",
+          "quantity": "median qubit detuning, Ramsey recalibration",
+          "value": "4 kHz",
           "section": "IV.1 Ramsey experiment"
         },
         {
-          "quantity": "median qubit frequency detuning under LQG regulation",
-          "value": "0.07 (1) kHz",
+          "quantity": "median qubit detuning, LQG regulation",
+          "value": "0.07 kHz",
+          "section": "IV.1 Ramsey experiment"
+        },
+        {
+          "quantity": "maximum idle frequency drift",
+          "value": "~200 kHz",
           "section": "IV.1 Ramsey experiment"
         }
       ]
@@ -81,11 +86,12 @@
       "LQG control",
       "robust phase estimation",
       "Kalman filter",
-      "gate calibration drift",
-      "gate regulation",
+      "gate fidelity regulation",
+      "drift stabilisation",
+      "transmon qubits",
       "two-level fluctuators"
     ],
-    "builds_on": "Replaces the standard Ramsey and bootstrapped parameter-sweep recalibration used on the same device with a closed-loop Kalman and LQR regulator built on robust phase estimation."
+    "builds_on": "Replaces the periodic model-based recalibration (Ramsey spectroscopy and bootstrapped parameter sweeps) used on this processor with a closed-loop LQG regulator that uses robust phase estimation error estimates."
   },
   "references": [
     {

@@ -28,10 +28,10 @@
   "fulltext_chars": 57558,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -48,48 +48,49 @@
       "layer": "medium",
       "nature": "medium"
     },
-    "summary": "FTCertQOS is a microkernel operating system for fault-tolerant quantum computers that schedules programs, qubit memory and the syndrome rounds and decoding of each code block so that error correction is never left waiting. Its main properties are proved in Lean, and it is evaluated on a digital design system that simulates transmon, trapped-ion and neutral-atom machines. In simulation it completes workloads about 2.9 times sooner than exclusive use while each process keeps the waiting times of its exclusive run.",
+    "summary": "The authors present FTCertQOS, a small microkernel that manages processes, qubit memory and syndrome-round services for a fault-tolerant quantum computer, and prove its key timing properties in Lean. The kernel is evaluated in a full-stack digital design system that simulates three hardware platforms. The main result is that every bounded system call and fault-tolerance deadline holds in the runs, while sharing the machine gives a throughput gain over exclusive use.",
     "key_facts": {
-      "main_claim": "A verified operating system can guarantee that each code block of a fault-tolerant program receives its syndrome rounds within a deadline, and it completes workloads 2.9 times sooner than exclusive use of the machine.",
-      "method": "The kernel is written in C and its properties are proved in Lean; it is then evaluated by simulating compiled control programs on a full-stack digital design system with noise models.",
-      "platform_or_code": "FTCertQOS microkernel; transmon, trapped-ion and neutral-atom machine models",
+      "main_claim": "A verified operating system can guarantee that fault-tolerance services and syndrome rounds meet their deadlines for many processes sharing a fault-tolerant quantum computer.",
+      "method": "Microkernel design with a Lean formalization and proofs of four properties, refinement to the C kernel, and simulation on a full-stack digital design system with device noise models.",
+      "platform_or_code": "FTCertQOS microkernel on superconducting transmon, trapped-ion and neutral-atom machine models",
       "headline_numbers": [
         {
-          "quantity": "lines of C in the microkernel",
+          "quantity": "size of the microkernel in C",
           "value": "1,838 lines",
           "section": "Abstract"
         },
         {
-          "quantity": "system calls with a proved latency bound",
+          "quantity": "system calls with a proved latency bound checked",
           "value": "12,935",
           "section": "Abstract"
         },
         {
-          "quantity": "throughput gain over exclusive use",
+          "quantity": "throughput gain over exclusive use of the machine",
           "value": "2.9 times",
           "section": "Abstract"
         },
         {
-          "quantity": "concurrent processes on physical qubits",
-          "value": "16 concurrent processes on 1,436 physical qubits",
+          "quantity": "concurrent processes and physical qubits in the largest run",
+          "value": "16 processes on 1,436 physical qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "logical error rate of the worst code block on trapped ions",
-          "value": "4.7 × 10^-4 per round",
+          "quantity": "worst code block logical error rate per round on trapped ions",
+          "value": "4.7 x 10^-4",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "fault-tolerant operating system",
-      "syndrome round deadline",
-      "verified microkernel",
-      "Lean proofs",
-      "magic-state factory scheduling",
-      "RISC-Q control"
+      "fault-tolerant quantum computing",
+      "quantum operating system",
+      "microkernel",
+      "formal verification",
+      "Lean",
+      "syndrome rounds",
+      "logical error rate"
     ],
-    "builds_on": "Quantum OS designs QOS [23], HyperQ [61], HALO [69] and QNodeOS [13], which schedule circuits without error correction; this work adds recurring syndrome rounds and decoding for each waiting process."
+    "builds_on": "Extends quantum operating systems such as QOS, HyperQ, HALO and QNodeOS, which schedule circuits without error correction, by requiring recurring syndrome rounds and decoding for every waiting process."
   },
   "references": [
     {

@@ -30,10 +30,10 @@
   "fulltext_chars": 47982,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "hardware",
@@ -46,34 +46,29 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "low",
+      "regime": "medium",
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors prepare and read out the state of a single trapped barium-133 ion qubit using hyperfine clock states. Optical pumping sets the initial state in 10 μs, and four sequentially optimised optical pulses shelve one state before 300 μs of fluorescence detection. The average state preparation and measurement infidelity is 5.3 × 10^-5 in 354 μs, without ground-state cooling.",
+    "summary": "The authors prepare and read out the state of a single trapped barium-133 ion qubit using optical pumping, a sequence of four optimised 1762 nm shelving pulses and fluorescence detection. The combined state preparation and measurement error is reported at about 5 x 10^-5 with a total duration of 354 microseconds, without ground-state cooling. The preparation step is about 350 times faster than the previous trapped-ion benchmark at comparable fidelity.",
     "key_facts": {
-      "main_claim": "Single-qubit state preparation and readout of a trapped 133Ba+ ion reaches an average infidelity of (5.3 +1.1/-0.9) × 10^-5 in 354 μs without motional ground-state cooling.",
-      "method": "Hyperfine-resolved optical pumping prepares the qubit state, four sequentially optimised 1762 nm E2 pulses shelve one state into a metastable level, and laser-induced fluorescence with a fixed photon-count threshold discriminates the outcome.",
-      "platform_or_code": "Single trapped 133Ba+ ion in a segmented four-blade Paul trap",
+      "main_claim": "Single-shot state preparation and readout of a trapped 133Ba+ qubit reach an average infidelity of 5.3e-5 in 354 microseconds without motional ground-state cooling.",
+      "method": "Hyperfine optical pumping prepares the ground state, four sequentially optimised 1762 nm E2 pulses shelve one qubit state into the metastable D5/2 manifold, and 300 microseconds of laser-induced fluorescence discriminates the two states.",
+      "platform_or_code": "Single trapped 133Ba+ ion",
       "headline_numbers": [
         {
           "quantity": "average SPAM infidelity",
-          "value": "(5.3 +1.1/-0.9) × 10^-5",
+          "value": "(5.3^{+1.1}_{-0.9}) x 10^-5",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "state preparation infidelity for |0>",
+          "value": "(7^{+7}_{-3}) x 10^-6 in 10 microseconds",
           "section": "Abstract"
         },
         {
           "quantity": "total SPAM duration",
-          "value": "354 μs",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "state preparation infidelity",
-          "value": "(7 +7/-3) × 10^-6",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "state preparation duration",
-          "value": "10 μs",
+          "value": "354 microseconds",
           "section": "Abstract"
         },
         {
@@ -82,21 +77,22 @@
           "section": "Abstract"
         },
         {
-          "quantity": "laser-induced fluorescence detection duration",
-          "value": "300 μs",
-          "section": "State-dependent fluorescence detection."
+          "quantity": "total system photon collection efficiency",
+          "value": "0.6%",
+          "section": "Conclusions"
         }
       ]
     },
     "keywords": [
-      "133Ba+ qubit",
-      "optical pumping",
+      "trapped-ion qubit",
+      "barium-133 ion",
+      "state preparation and measurement",
       "cabinet shelving",
+      "optical pumping",
       "single-shot readout",
-      "SPAM fidelity",
-      "sequential pulse optimisation"
+      "fast ancilla reset"
     ],
-    "builds_on": "Improves on the previous highest-fidelity trapped-ion SPAM demonstration of Ref. [1], which operated on millisecond timescales, by using a faster hyperfine optical pumping step and motion-aware sequential shelving pulses without discarding trials."
+    "builds_on": "Extends the previous highest-fidelity trapped-ion SPAM benchmark (ref. [1]), which operated on millisecond timescales; here state preparation is about 350 times faster and readout uses sequentially optimised shelving pulses to tolerate hundreds of motional phonons."
   },
   "references": [
     {

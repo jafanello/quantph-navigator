@@ -24,10 +24,10 @@
   "fulltext_chars": 96650,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "hardware",
@@ -44,24 +44,24 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors build an optimal-control framework for moving a spin qubit between quantum dots in silicon, covering both bucket-brigade and conveyor-mode transport. Local adiabatic waveforms, derived from a nonadiabatic susceptibility, are refined by Pontryagin-maximum-principle optimization of the final spin fidelity under noise and dissipation. In simulation, the optimized protocols reach mean transfer infidelities below 10^-4 for both device models.",
+    "summary": "The authors develop an optimal-control framework for moving a silicon spin qubit between quantum dots, both by bucket-brigade hopping and by a moving potential well. They start from local adiabatic reference waveforms derived from a Landau-Zener model at avoided crossings and refine them with Pontryagin-principle optimisation of the terminal spin fidelity under charge, valley and spin noise. In simulations the optimised protocols reach an average transfer infidelity below 10^-4 for both shuttling modes.",
     "key_facts": {
-      "main_claim": "Optimized shuttling protocols transfer a spin qubit in silicon with average transfer infidelity below 10^-4 for both bucket-brigade and conveyor-mode shuttling.",
-      "method": "Local adiabatic reference waveforms are derived from an effective Landau-Zener model and then refined with PMP-based gradient optimization of the terminal spin-transfer fidelity, evaluated in an eight-level open-system simulation.",
-      "platform_or_code": "Gate-defined silicon quantum dots with spin qubits, bucket-brigade and conveyor-mode shuttling",
+      "main_claim": "Optimised shuttling waveforms transfer a silicon spin qubit with average infidelity below 10^-4 for both bucket-brigade and conveyor-mode shuttling in the modelled devices.",
+      "method": "Pontryagin-maximum-principle optimal control of the pulses, initialised from local adiabatic reference waveforms, evaluated with eight-level open-system simulations under noise.",
+      "platform_or_code": "gate-defined silicon quantum dots (bucket-brigade and conveyor-mode spin shuttling)",
       "headline_numbers": [
         {
-          "quantity": "average transfer infidelity of the optimized protocols",
+          "quantity": "average transfer infidelity",
           "value": "below 10^-4",
           "section": "Abstract"
         },
         {
-          "quantity": "mean transfer infidelity, bucket-brigade device, PMP control",
+          "quantity": "mean transfer infidelity, bucket-brigade with PMP control",
           "value": "6.07×10^-5",
           "section": "Numerical results"
         },
         {
-          "quantity": "six-state mean infidelity, conveyor device, PMP control",
+          "quantity": "six-state mean infidelity, conveyor-mode with PMP control",
           "value": "9.78×10^-5",
           "section": "Numerical results"
         },
@@ -74,18 +74,23 @@
           "quantity": "conveyor-mode shuttling duration",
           "value": "40 ns",
           "section": "Numerical results"
+        },
+        {
+          "quantity": "mean infidelity under independent temporal noise, bucket-brigade PMP",
+          "value": "6.53×10^-5",
+          "section": "Noise dependence"
         }
       ]
     },
     "keywords": [
       "spin qubit shuttling",
+      "bucket-brigade shuttling",
+      "conveyor-mode shuttling",
       "Pontryagin maximum principle",
       "local adiabatic control",
-      "Landau-Zener model",
-      "valley splitting",
-      "silicon quantum dots"
+      "valley splitting"
     ],
-    "builds_on": "Extends the local adiabatic shuttling schedules and the optimal transfer pulses for quantum-dot chains of refs. [80, 81] by refining the local adiabatic waveform with optimization of the terminal spin fidelity."
+    "builds_on": "The local adiabatic schedules of earlier shuttling work, which are refined here by optimising the terminal spin-transfer fidelity rather than only the adiabatic passage."
   },
   "references": [
     {

@@ -23,54 +23,69 @@
   "fulltext_chars": 96851,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
       "nature": "theory",
       "research_area": [
         "information-theory",
-        "many-body-physics"
+        "many-body-physics",
+        "foundations"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
-      "layer": "high",
+      "regime": "low",
+      "layer": "low",
       "nature": "high"
     },
-    "summary": "The authors study a spin-1/2 Ising chain in which each spin interacts only with its nearest neighbours, starting from a product state. Using a transfer-matrix calculation, they optimise the local measurement settings and find that Bell correlations spanning an extensive fraction of the spins appear even at this shortest interaction range. The violation survives at finite temperature, and the authors also map how the result changes as the interaction range grows.",
+    "summary": "The authors study whether short-range Ising couplings in a spin-1/2 chain can create Bell correlations involving a large share of the spins, starting from a product state. Using a transfer-matrix calculation in the thermodynamic limit, with the local measurement settings optimised, they find that even nearest-neighbour couplings give a positive Bell-correlation density that grows with chain size. The density stays positive at finite temperature up to a critical temperature.",
     "key_facts": {
-      "main_claim": "Short-range Ising interactions with optimised local settings generate many-body Bell correlations across an extensive fraction of the spins, even for nearest-neighbour coupling.",
-      "method": "Transfer-matrix evaluation of the many-body Bell correlator in the thermodynamic limit under a site-independent settings ansatz, checked against exact numerics.",
+      "main_claim": "Nearest-neighbour Ising couplings acting on a product state generate many-body Bell correlations whose violation grows linearly with chain length once the local measurement settings are optimised.",
+      "method": "Transfer-matrix evaluation of a many-body Bell correlator in the thermodynamic limit, with site-independent optimised settings, checked against exact numerics at finite size.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "lower bound on the Bell-correlation density at nearest-neighbour coupling",
-          "value": "0.086",
+          "quantity": "Bell-correlation density per spin at nearest-neighbour coupling",
+          "value": "≃ 0.086",
           "section": "IV.1 Exact solution for nearest-neighbor coupling"
         },
         {
-          "quantity": "asymptotic critical coupling r tau_c as r goes to infinity",
-          "value": "0.2613",
+          "quantity": "numerical critical phase at r=1",
+          "value": "τ_c = 0.310",
           "section": "IV.3 Critical time"
+        },
+        {
+          "quantity": "asymptotic critical phase r τ_c as r tends to infinity",
+          "value": "g_c = 0.2613",
+          "section": "IV.3 Critical time"
+        },
+        {
+          "quantity": "critical polarization at nearest-neighbour coupling",
+          "value": "0.958",
+          "section": "V Finite-temperature effects"
+        },
+        {
+          "quantity": "critical temperature of the complete graph in the thermodynamic limit",
+          "value": "2.269185314",
+          "section": "Appendix G The complete graph at finite temperature"
         }
       ]
     },
     "keywords": [
       "many-body Bell correlations",
-      "Ising chain",
+      "Q_N correlator",
       "transfer matrix",
-      "one-axis twisting",
-      "Bell correlator",
-      "nonlocality depth",
-      "finite temperature"
+      "Ising chain",
+      "finite-range interactions",
+      "critical temperature"
     ],
-    "builds_on": "Extends the one-axis twisting generation of many-body Bell correlations from all-to-all bosonic interactions to short-range spin chains, and improves on the x-basis settings of Ref. [24], which need an interaction range of at least 4."
+    "builds_on": "Extends the finite-range analysis of ref. [24], which needs range r=4 when all raising operators are fixed along x, by optimising the local measurement settings so that nearest-neighbour coupling already suffices; the all-to-all one-axis twisting protocol is the reference case."
   },
   "references": [
     {

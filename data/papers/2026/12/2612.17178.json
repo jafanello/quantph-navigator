@@ -24,17 +24,17 @@
   "fulltext_chars": 157347,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
       "nature": "theory",
       "research_area": [
-        "control-characterisation",
-        "quantum-simulation"
+        "quantum-algorithms",
+        "control-characterisation"
       ],
       "application_area": [
         "chemistry"
@@ -43,52 +43,52 @@
     },
     "confidence": {
       "regime": "medium",
-      "layer": "high",
-      "nature": "medium"
+      "layer": "medium",
+      "nature": "low"
     },
-    "summary": "The authors choose which shallow Clifford measurement circuits to run on a quantum computer and how many shots to assign to each, for estimating molecular energies. They optimise a smooth ensemble of circuits jointly across all layers using exact tensor-network gradients, then fix it into one deterministic circuit. In simulations on seven molecules with 8 to 20 qubits, the resulting batch needs substantially fewer shots than product-basis ShadowGrouping at matched depth.",
+    "summary": "The authors choose shallow Clifford measurement circuits and the number of shots per circuit jointly, using a confidence bound on the energy estimator. The circuit ensemble is optimised across all layers with exact tensor-network gradients and then projected to a single deterministic circuit that can be repeated. In simulations of seven molecules with 8 to 20 qubits, the method needs substantially fewer shots for chemical accuracy than a product-basis baseline, with the gain growing with circuit depth.",
     "key_facts": {
-      "main_claim": "Joint optimisation of shallow Clifford circuits and shot allocation, guided by a state-independent confidence bound, reduces the shot count for chemical accuracy relative to product-basis ShadowGrouping and compresses the number of distinct circuits.",
-      "method": "Marginal gains from a state-independent confidence bound guide circuit selection and shot reallocation, and a product ensemble of Clifford circuits is optimised with exact tensor-network gradients before conditional projection to a deterministic circuit.",
-      "platform_or_code": null,
+      "main_claim": "Jointly optimising shallow Clifford measurement circuits and shot allocation reduces the shots needed for chemical accuracy in molecular energy estimation compared with product-basis ShadowGrouping.",
+      "method": "Maximisation of the expected circuit score over a product ensemble of Clifford gates with exact tensor-network gradients, sequential conditional projection to one circuit, and majorisation-minimisation shot reallocation, benchmarked by simulated measurements.",
+      "platform_or_code": "Brickwall shallow Clifford circuits on a periodic chain, simulated with matrix-product states; no hardware platform",
       "headline_numbers": [
         {
-          "quantity": "number of molecules and qubit range of the benchmarks",
-          "value": "seven molecules with 8–20 qubits",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "median reduction in estimated shot count for chemical accuracy at depth two",
+          "quantity": "median reduction in estimated shot count for chemical accuracy relative to ShadowGrouping at depth two",
           "value": "55%",
           "section": "Abstract"
         },
         {
-          "quantity": "median reduction in estimated shot count for chemical accuracy at depth three",
+          "quantity": "median reduction in estimated shot count for chemical accuracy relative to ShadowGrouping at depth three",
           "value": "64%",
           "section": "Abstract"
         },
         {
-          "quantity": "maximum shot reduction factor relative to ShadowGrouping",
-          "value": "up to a factor of 8.1",
+          "quantity": "largest shot-count reduction factor relative to ShadowGrouping",
+          "value": "8.1",
           "section": "Abstract"
         },
         {
-          "quantity": "reduction in distinct circuits on HCl",
+          "quantity": "number of qubits of the molecular Hamiltonians",
+          "value": "8-20 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in the number of distinct circuits on HCl",
           "value": "over two orders of magnitude",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "shot allocation",
       "shallow Clifford circuits",
-      "brickwall layout",
-      "conditional projection",
-      "majorization-minimization",
+      "shot allocation",
       "ShadowGrouping",
-      "molecular energy estimation"
+      "classical shadows",
+      "tensor-network gradients",
+      "chemical accuracy",
+      "conditional projection"
     ],
-    "builds_on": "The ShadowGrouping method of Ref. [19] and the derandomized shallow shadows of Ref. [21]; here circuit choice and shot allocation are optimised jointly and the entangling gates of all layers are optimised together, not fixed one gate at a time."
+    "builds_on": "The ShadowGrouping objective of Ref. [19] and the sequential gate fixing of derandomized shallow shadows [21]; here the gates are optimised jointly across layers and the circuit library is built with shot reallocation, rather than fixing one gate at a time."
   },
   "references": [
     {

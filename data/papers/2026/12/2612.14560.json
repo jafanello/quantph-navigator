@@ -28,12 +28,12 @@
   "fulltext_chars": 21437,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
-      "regime": "nisq",
+      "regime": "fault-tolerant",
       "layer": "software",
       "nature": "theory",
       "research_area": [
@@ -45,47 +45,52 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "low",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors encode each bosonic pseudomode of an Ohmic spin-boson bath in a unary register of several qubits instead of a single qubit, and pair this with an ancilla-reset collision model and a multi-controlled-rotation compiler. Numerical simulations at zero temperature show that the hard-core truncation error largely disappears, leaving the finite-mode fit of the bath correlation function as the main error source. The results are checked against a numerically exact TEMPO reference.",
+    "summary": "The authors simulate a qubit coupled to an Ohmic bath on a gate-model quantum computer by storing each bosonic pseudomode in a unary register of several qubits rather than in a single qubit. A multi-controlled-rotation compiler keeps the circuit cost polynomial, and a 16-qubit layout with two levels per mode is more accurate than one with three levels per mode at the same qubit count. The remaining error is dominated by the classical fit of the bath correlation function rather than by the quantum encoding.",
     "key_facts": {
-      "main_claim": "A unary qudit pseudomode encoding removes the hard-core error of the qubit pseudomode encoding for the Ohmic spin-boson model at alpha=1.",
-      "method": "Each truncated mode is stored in a thermometer qubit register, the Ding-Li-Lin collision-model generator is compiled with multi-controlled rotations, and dynamics are compared with a TEMPO reference.",
+      "main_claim": "A unary qubit encoding of each pseudomode removes the hard-core error of the qubit encoding for the Ohmic spin-boson model at alpha=1, and the N=6, M=2 configuration is more accurate than N=4, M=3 at 16 qubits.",
+      "method": "Each truncated bosonic mode is stored in a unary qubit register and combined with the Ding-Li-Lin ancilla-reset collision model, compiled with multi-controlled rotations, and checked against a TEMPO reference and transpiled circuit counts.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "hard-core error in <sigma_z> removed by the four-level (M=3) pseudomode",
+          "quantity": "hard-core truncation error in <sigma_z> for N=4 pseudomodes",
           "value": "0.068",
           "section": "Abstract"
         },
         {
-          "quantity": "truncation-convergence residual for the four-level pseudomode",
+          "quantity": "remaining Fock-truncation residual after unary encoding",
           "value": "below 0.005",
           "section": "Abstract"
         },
         {
-          "quantity": "maximum deviation over 0 <= t <= 2 for the N=6, M=2 configuration",
+          "quantity": "maximum deviation from the reference over 0 <= t <= 2 for N=6, M=2",
           "value": "0.027",
           "section": "Abstract"
         },
         {
-          "quantity": "qubit cost of the compared configurations",
-          "value": "16 qubits",
-          "section": "Abstract"
+          "quantity": "transpiled CNOT count for N=6, M=2 at Trotter order 1",
+          "value": "2176",
+          "section": "3 Unary qudit encoding and multi-controlled compilation"
+        },
+        {
+          "quantity": "BCF fitting error over [0,2] for N=6",
+          "value": "10.4%",
+          "section": "6.3 16-qubit configuration selection and error budget"
         }
       ]
     },
     "keywords": [
-      "pseudomode",
-      "unary encoding",
-      "Ohmic spin-boson model",
+      "Ohmic spin-boson",
+      "pseudomodes",
+      "unary qudit encoding",
       "D-L-L collision model",
-      "TEMPO",
-      "non-Markovian dynamics"
+      "TEMPO reference",
+      "multi-controlled rotation compiler"
     ],
-    "builds_on": "Extends the hard-core (one-qubit-per-mode) pseudomode encoding and the Ding-Li-Lin ancilla-reset collision model; here each mode uses a unary multi-qubit register, which the authors show removes the hard-core error at alpha=1."
+    "builds_on": "The pseudomode approach with the Ding-Li-Lin (D-L-L) ancilla-reset collision model of Ding et al., which encode each mode in one qubit (hard-core mapping); this work encodes each mode in a unary register of M qubits instead."
   },
   "references": [
     {

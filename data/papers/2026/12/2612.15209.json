@@ -24,10 +24,10 @@
   "fulltext_chars": 138072,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -40,23 +40,23 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "high",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The paper gives a SELECT oracle for the Pauli terms of a lattice Hamiltonian in which each lattice coordinate is decoded separately and the resulting flags are shared across the grid, so the full address is not copied to every cell. On nearest-neighbour hardware with dynamic Clifford+T gates the circuit depth is O(log log N) with O(N) ancillary sites, and it becomes constant depth when arbitrary single-qubit gates are allowed. The bounds concern repeated oracle calls in qubitized walks on balanced lattices with bounded-range Pauli families.",
+    "summary": "Qubitized simulation of lattice Hamiltonians calls a SELECT oracle at every walk step, and on nearest-neighbour hardware the Pauli term it applies can sit far from the register that holds the address. The authors decode each lattice coordinate separately, share the resulting flags along rows and columns through measurement-assisted fanout, and combine them locally in each cell to select the term. The analytical resource bounds give circuit depth that grows as log log N in exact Clifford+T and constant depth when arbitrary single-qubit gates are allowed, with ancillary sites growing linearly in N.",
     "key_facts": {
-      "main_claim": "Coordinate-factorized SELECT circuits on a nearest-neighbour lattice reach depth O(log log N) in exact Clifford+T and O(1) with arbitrary exact single-qubit gates, with O(N) reserved ancillary sites.",
-      "method": "Each coordinate is decoded by its own binary-to-one-hot decoder, the flags are distributed with measurement-assisted fanout, and each cell combines its coordinate and type flags to apply the local Pauli term.",
-      "platform_or_code": null,
+      "main_claim": "A coordinate-factorised SELECT oracle on nearest-neighbour lattices has depth O(log log N) in exact Clifford+T, and O(1) with arbitrary exact single-qubit gates, while reserving O(N) ancillary sites.",
+      "method": "Each lattice coordinate is decoded into one-hot flags by a dedicated decoder, the flags are distributed with dynamic measurement-based fanout, each cell forms its term flag by conjunction before applying the controlled Pauli, and all work is uncomputed; the bounds are derived analytically.",
+      "platform_or_code": "Nearest-neighbour dynamic quantum circuit model on a balanced lattice of fixed dimension; no specific device",
       "headline_numbers": [
         {
-          "quantity": "circuit depth, exact Clifford+T construction",
+          "quantity": "circuit depth of the exact nearest-neighbour Clifford+T construction",
           "value": "O(log log N)",
           "section": "Abstract"
         },
         {
-          "quantity": "circuit depth, arbitrary exact single-qubit gates",
+          "quantity": "circuit depth with arbitrary exact single-qubit gates",
           "value": "O(1)",
           "section": "Abstract"
         },
@@ -71,11 +71,12 @@
       "SELECT oracle",
       "qubitization",
       "coordinate factorization",
-      "measurement-assisted fanout",
-      "nearest-neighbour dynamic circuits",
-      "lattice Hamiltonians"
+      "nearest-neighbour architecture",
+      "dynamic circuits",
+      "measurement-based fanout",
+      "circuit depth"
     ],
-    "builds_on": "Extends the clean-ancilla indicator SELECT circuit of Low et al. and the threaded and unary-iteration SELECT constructions to nearest-neighbour lattices, by decoding each coordinate separately rather than the full address per cell."
+    "builds_on": "Unary iteration and threaded SELECT constructions (refs. 4 and 5) and the clean-ancilla indicator SELECT of Low et al. (ref. 10); here coordinate flags are shared across a nearest-neighbour lattice instead of distributing the full address to every cell."
   },
   "references": [
     {

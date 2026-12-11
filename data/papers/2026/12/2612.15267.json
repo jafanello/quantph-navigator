@@ -24,18 +24,17 @@
   "fulltext_chars": 67715,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "experiment",
       "research_area": [
         "quantum-machine-learning",
-        "open-systems",
-        "hardware-superconducting"
+        "open-systems"
       ],
       "application_area": [
         "machine-learning"
@@ -43,58 +42,53 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "high",
       "layer": "medium",
       "nature": "medium"
     },
-    "summary": "The authors modify the indirect measurements used in online quantum reservoir computing by applying a conditional rotation to a memory qubit after each ancilla click. The rotation angle moves the protocol between phase damping and amplitude damping, and intermediate settings retain more memory at a fixed number of measurement shots. The gain is shown in simulations of Ising and random-circuit reservoirs and in one run on a superconducting processor.",
+    "summary": "The authors add an outcome-conditioned rotation after each weak ancilla measurement in online quantum reservoir computing. This lets them set the state left in memory qubits without changing the measurement outcome probabilities, interpolating between phase damping and amplitude damping. In simulations and on an IBM superconducting processor, the intermediate settings give higher short-term memory capacity than either endpoint, especially at finite shot numbers.",
     "key_facts": {
-      "main_claim": "Intermediate outcome-conditioned resets, called tilted resets, improve reservoir memory capacity over phase damping and amplitude damping, particularly at finite shot budgets.",
-      "method": "The channel and its effect on purity and Pauli spreading are derived analytically, then memory, nonlinear and forecasting performance are evaluated numerically and in one run on IBM hardware.",
-      "platform_or_code": "IBM ibm_marrakesh (Heron r2 superconducting processor); transverse-field Ising and random-circuit quantum reservoirs",
+      "main_claim": "Intermediate tilted resets, set by a conditioned rotation after each measurement, improve memory capacity over phase damping and amplitude damping, particularly with finite shot budgets.",
+      "method": "A measurement protocol with a conditional R_y(phi) rotation on the reservoir qubit, analysed through its quantum channel, purity, population forgetting and Pauli spreading, and benchmarked on memory, NARMA-10 and Santa Fe tasks with simulations and one hardware run.",
+      "platform_or_code": "IBM ibm_marrakesh superconducting processor (Heron r2); Ising and random-circuit quantum reservoirs",
       "headline_numbers": [
         {
-          "quantity": "memory capacity of the tilted reset at 10^4 shots (reset angle pi/2)",
+          "quantity": "memory capacity of the best tilted reset relative to phase damping at 10^4 shots",
+          "value": "approximately 2.5 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "maximum memory capacity at reset angle phi = pi/2",
           "value": "2.36",
           "section": "IV.1 Reset angle and memory"
         },
         {
-          "quantity": "memory capacity of phase damping at 10^4 shots",
+          "quantity": "memory capacity of phase damping",
           "value": "0.96",
           "section": "IV.1 Reset angle and memory"
         },
         {
           "quantity": "memory capacity of the tilted reset on hardware at 10^4 shots",
           "value": "0.90",
-          "section": "IV.4 Demonstration on a superconducting processor"
+          "section": "IV.4 Demonstration on a superconducting quantum processor"
         },
         {
           "quantity": "memory capacity of amplitude damping on hardware at 10^4 shots",
           "value": "0.71",
-          "section": "IV.4 Demonstration on a superconducting processor"
-        },
-        {
-          "quantity": "memory capacity of tilted reset relative to phase damping at 10^4 shots",
-          "value": "approximately 2.5 times",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "shots needed by amplitude damping to match tilted reset",
-          "value": "4--7 times more shots",
-          "section": "Abstract"
+          "section": "IV.4 Demonstration on a superconducting quantum processor"
         }
       ]
     },
     "keywords": [
       "quantum reservoir computing",
-      "tilted reset",
       "measurement back-action",
-      "Pauli spreading",
-      "phase damping",
+      "tilted reset",
       "amplitude damping",
-      "shot noise"
+      "phase damping",
+      "memory capacity",
+      "Pauli spreading"
     ],
-    "builds_on": "The amplitude-damping limit of the monitoring scheme of Morguí-Sancho et al. and the controlled damping after projective measurements of Ricci et al.; here the reset angle is tuned independently of the measurement strength."
+    "builds_on": "Extends the online quantum reservoir computing with indirect ancilla measurements of Ref. [9] and the amplitude-damping monitoring scheme of Morguí-Sancho et al. [24]; here a conditioned rotation sets the post-measurement state while leaving the outcome probabilities unchanged."
   },
   "references": [
     {

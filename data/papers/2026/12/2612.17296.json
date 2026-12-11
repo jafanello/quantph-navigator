@@ -28,36 +28,36 @@
   "fulltext_chars": 92266,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "both",
       "nature": "theory",
       "research_area": [
         "error-correction",
-        "hardware-spins",
-        "compilation-architecture"
+        "compilation-architecture",
+        "hardware-spins"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
       "regime": "high",
-      "layer": "high",
-      "nature": "medium"
+      "layer": "medium",
+      "nature": "high"
     },
-    "summary": "The authors map small high-rate qLDPC codes onto a proposed 54-dot shuttling spin-qubit processor, optimising the syndrome-extraction schedules for that layout. They simulate memory experiments under a device-specific noise model with spatially and temporally correlated coherent errors, and compare the results with Pauli-twirled noise and an unencoded qubit.",
+    "summary": "The authors map small high-rate qLDPC codes onto a planar array of 54 quantum dots with conveyor-mode shuttling, scheduling the syndrome extraction so the non-local checks become feasible. They build a device-specific circuit-level noise model in which coherent errors are correlated in space and time, and simulate memory experiments with a state-vector simulator and a Pauli-twirled version. Their main result is the device parameter window (shuttling speed, gate time, pulse error, readout time) in which the encoded memories beat the bare qubit.",
     "key_facts": {
-      "main_claim": "Small qLDPC codes can be mapped onto a near-term 54-dot spin-qubit device with conveyor-mode shuttling, and coherent correlated noise gives higher logical failure rates than its Pauli-twirled counterpart for several codes.",
-      "method": "Constraint-based scheduling and rail-width optimisation for the device, followed by circuit-level memory simulations with a Gaussian correlated noise field, using a state-vector simulator, Pauli-twirled Stim simulations and BP-OSD decoding.",
-      "platform_or_code": "Planar Ge hole-spin quantum-dot arrays (2×N and 3×N) with conveyor-mode shuttling; qLDPC codes including bivariate bicycle codes and color codes",
+      "main_claim": "Several small qLDPC codes can be mapped onto a 54-dot spin-qubit device, and break-even against a bare qubit requires shuttling faster than 2 m/s, CZ gates shorter than 260 ns and pulse errors below 3×10^-3.",
+      "method": "A scheduling optimisation maps stabilizer codes onto 2×N and 3×N dot arrays, and a Gaussian-field noise model with correlated errors is simulated with coherent and Pauli-twirled circuit-level memory experiments decoded by Frontier and BP-OSD.",
+      "platform_or_code": "Planar Ge hole-spin quantum-dot arrays with conveyor-mode shuttling; qLDPC codes including bivariate bicycle, colour and Reed-Muller codes",
       "headline_numbers": [
         {
-          "quantity": "quantum dots in the device",
-          "value": "54 dots",
+          "quantity": "quantum dots on the device",
+          "value": "54",
           "section": "Abstract"
         },
         {
@@ -77,20 +77,26 @@
         },
         {
           "quantity": "readout duration still tolerable",
-          "value": "as long as 30 µs",
+          "value": "as long as 30 μs",
           "section": "Abstract"
+        },
+        {
+          "quantity": "QEC cycle time",
+          "value": "5 to 13 μs",
+          "section": "Numerical results"
         }
       ]
     },
     "keywords": [
       "qLDPC codes",
-      "conveyor-mode shuttling",
-      "correlated coherent noise",
+      "spin-qubit shuttling",
+      "correlated noise model",
       "Ornstein-Uhlenbeck noise field",
       "bivariate bicycle code",
-      "logical failure rate"
+      "Pauli twirling",
+      "hole spins in Ge"
     ],
-    "builds_on": "Extends the independent Pauli circuit-level noise models used in earlier spin-qubit shuttling QEC studies, and goes beyond Gravier et al., who treated spatial correlations only in the independent and globally shared limits, by deriving correlations from device geometry and the schedule."
+    "builds_on": "Extends the theory proposals that use spin shuttling for non-local qLDPC checks in silicon, and the Gravier et al. distance-3 surface-code study under 1/f noise; unlike independent Pauli channels or temporally correlated noise only, it models spatial and temporal correlations derived from the device layout and schedule."
   },
   "references": [
     {

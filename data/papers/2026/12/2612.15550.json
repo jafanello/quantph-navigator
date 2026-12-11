@@ -24,72 +24,75 @@
   "fulltext_chars": 77598,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
-      "nature": "theory",
+      "nature": "application",
       "research_area": [
         "open-systems"
       ],
       "application_area": [],
-      "impact_field": []
+      "impact_field": [
+        "finance"
+      ]
     },
     "confidence": {
       "regime": "high",
       "layer": "high",
-      "nature": "high"
+      "nature": "medium"
     },
-    "summary": "The paper asks whether a Caldeira-Leggett style open-system Langevin model, driven by market noise, can reproduce the heavy tails of airline stock returns with a power-law exponent near 2.04. The empirical S&P 500 bath is non-Gaussian, and additive driving with it fails to keep the tail. Making the coupling state-dependent reaches the target, but only at a coupling far above what data support through the slow position variable, and at a much smaller coupling through velocity or realized volatility.",
+    "summary": "The authors ask whether a Caldeira-Leggett style open-system Langevin model can reproduce the heavy tails of financial returns, using a three-stock airline model driven by S&P 500 returns. A Gaussian bath gives Gaussian output, and the empirical non-Gaussian bath does not preserve the target tail exponent under linear filtering. State-dependent coupling reaches the target, but only at a strength that depends on how fast the coupling variable evolves, with fast variables needing a much smaller coupling.",
     "key_facts": {
-      "main_claim": "An additive Langevin model driven by empirical S&P 500 returns does not reproduce the airline tail exponent of about 2.04, while state-dependent coupling does, and the timescale of the coupling variable decides how strong that coupling must be.",
-      "method": "Three-body double-well Langevin simulations integrated with the BAOAB scheme, driven by resampled market returns, with the coupling applied through position, velocity and realized volatility, and tail exponents estimated with the Hill estimator.",
+      "main_claim": "Linear filtering of empirical market noise does not reproduce the airline tail exponent, while state-dependent coupling reaches it at a strength set by the timescale of the coupling variable, with fast velocity and realized-volatility channels needing roughly twenty times less coupling than the slow position channel.",
+      "method": "Langevin simulations of a three-body double-well model with BAOAB integration, driven by iid resampled S&P 500 returns with several state-dependent coupling channels, with tail exponents from the Hill estimator.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "Kurtosis of S&P 500 daily returns",
-          "value": "16.5",
-          "section": "V Stage 2: Non-Gaussian Statistics of the Empirical Market Bath"
-        },
-        {
-          "quantity": "Hill tail exponent of S&P 500 returns",
-          "value": "2.29",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "Cross-sectional mean target exponent of airline stocks",
+          "quantity": "target airline tail exponent (cross-sectional mean)",
           "value": "2.04",
           "section": "Abstract"
         },
         {
-          "quantity": "Trading days in the market sample",
-          "value": "2669",
-          "section": "III Empirical Data and Bath Construction"
+          "quantity": "S&P 500 Hill tail exponent",
+          "value": "2.29",
+          "section": "Abstract"
         },
         {
-          "quantity": "Position coupling reaching the target exponent",
+          "quantity": "S&P 500 sample kurtosis",
+          "value": "16.5",
+          "section": "V Stage 2: Non-Gaussian Statistics of the Empirical Market Bath"
+        },
+        {
+          "quantity": "position-coupling strength reaching the target",
           "value": "λ ≈ 7.4",
           "section": "VIII Stage 4: Multiplicative Noise and State-Dependent Coupling"
         },
         {
-          "quantity": "Velocity coupling reaching the target exponent",
+          "quantity": "velocity-coupling strength reaching the target",
           "value": "λ ≈ 0.36",
           "section": "VIII Stage 4: Multiplicative Noise and State-Dependent Coupling"
+        },
+        {
+          "quantity": "cross-stock co-exceedance ratio at zero direct coupling",
+          "value": "seven to nine",
+          "section": "Abstract"
         }
       ]
     },
     "keywords": [
       "Caldeira-Leggett",
-      "multiplicative noise",
-      "Hill estimator",
+      "Langevin dynamics",
       "heavy-tailed returns",
-      "leverage coupling",
-      "BAOAB integrator"
+      "Hill estimator",
+      "multiplicative noise",
+      "state-dependent coupling",
+      "Lévy-stable inputs"
     ],
-    "builds_on": "The Caldeira-Leggett financial analogue of Refs. 26, 27, 31 and 32, which assumes a Gaussian equilibrium bath; here that assumption is tested on S&P 500 data and the bath is replaced by empirical returns with state-dependent coupling."
+    "builds_on": "Tests the Caldeira-Leggett financial analogue of the econophysics literature, in which stocks form a Gaussian thermal bath and quantum corrections produce fat tails, by replacing the Gaussian bath with empirical returns and adding state-dependent coupling."
   },
   "references": [
     {

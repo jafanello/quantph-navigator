@@ -27,10 +27,10 @@
   "fulltext_chars": 37673,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -43,7 +43,7 @@
         "machine-learning"
       ],
       "impact_field": [
-        "drug-design"
+        "other"
       ]
     },
     "confidence": {
@@ -51,49 +51,54 @@
       "layer": "high",
       "nature": "medium"
     },
-    "summary": "The authors extend the Q-DIVER approach, which replaces the classical classification head of an EEG foundation model with a variational quantum circuit. They use differentiable quantum architecture search nested inside a hyperparameter optimisation loop, and evaluate the resulting fixed-topology quantum head in noiseless simulation on three EEG benchmarks. The quantum head is competitive with a classical MLP head on the same backbone, using far fewer head parameters, but trails it on two of the three tasks.",
+    "summary": "The authors use a pretrained EEG foundation model as the backbone for a small variational quantum circuit head, and search the circuit topology and training hyperparameters jointly. On three EEG classification benchmarks, run in noiseless simulation, the quantum head is competitive with a classical multi-layer perceptron head on the same backbone, best on one dataset and behind on the other two. The head has far fewer parameters, and performance under hardware noise is not studied.",
     "key_facts": {
-      "main_claim": "A fixed-topology quantum classification head is a parameter-efficient alternative to a classical MLP head for EEG classification on a large pretrained backbone, though it is not shown to be advantageous in general.",
-      "method": "Differentiable quantum architecture search is nested in an Optuna search over circuit and training hyperparameters, and the best circuit is retrained with repeated runs in noiseless simulation.",
-      "platform_or_code": "PennyLane (v0.42.3) simulation with a DIVER-1 EEG backbone and a QTSTransformer quantum head",
+      "main_claim": "A quantum head with a fixed circuit topology, found by differentiable architecture search, is competitive with a classical MLP head on EEG classification while using far fewer head parameters.",
+      "method": "Nested Optuna hyperparameter search with DiffQAS circuit search during end-to-end fine-tuning of the DIVER-1 backbone, then retraining the single selected circuit with repeated runs, all in noiseless simulation.",
+      "platform_or_code": "PennyLane simulation with the DIVER-1 EEG foundation model and the QTSTransformer quantum head (Q-DIVER framework)",
       "headline_numbers": [
         {
-          "quantity": "classification-head parameters compared with the classical head",
-          "value": "roughly 50x fewer (2.10M)",
+          "quantity": "Classification-head parameters of the quantum model",
+          "value": "2.10M",
           "section": "Abstract"
         },
         {
-          "quantity": "total trainable parameters compared with the classical head",
-          "value": "roughly 3x fewer",
+          "quantity": "Reduction in classification-head parameters relative to the classical head",
+          "value": "roughly 50x fewer",
           "section": "Abstract"
         },
         {
-          "quantity": "parameters of the classical MLP head",
+          "quantity": "Classification-head parameters of the MLP head",
           "value": "105.02M",
           "section": "V Conclusion"
         },
         {
-          "quantity": "parameters of the DIVER-1 backbone",
+          "quantity": "Parameters of the DIVER-1 backbone",
           "value": "51.36M",
           "section": "III-A DIVER-1 Foundation Model"
         },
         {
-          "quantity": "hyperparameter search trials per dataset",
-          "value": "50 trials per dataset",
+          "quantity": "Optuna trials per dataset",
+          "value": "50 trials",
           "section": "III-C 2 Optuna hyperparameter optimization"
+        },
+        {
+          "quantity": "Sensitivity on ADFTD, DIVER-1 + QTS",
+          "value": ".555 ± .022",
+          "section": "IV-B Classification Performance"
         }
       ]
     },
     "keywords": [
-      "EEG classification",
-      "brain foundation model",
-      "DIVER-1",
-      "QTSTransformer",
+      "Q-DIVER",
       "DiffQAS",
-      "Optuna",
-      "variational quantum circuit"
+      "quantum transfer learning",
+      "variational quantum circuit",
+      "EEG classification",
+      "healthcare",
+      "Optuna"
     ],
-    "builds_on": "Extends the Q-DIVER framework, which used one motor-imagery dataset and a single hyperparameter configuration, by adding a nested hyperparameter search, repeated runs and three EEG benchmarks."
+    "builds_on": "Extends the Q-DIVER framework (ref. [8]), which paired the DIVER-1 encoder with a quantum transformer head on one motor imagery dataset; this work adds nested hyperparameter search, a fixed-topology model evaluated with repeated runs, and two further EEG benchmarks."
   },
   "references": [
     {

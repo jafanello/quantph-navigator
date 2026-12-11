@@ -27,46 +27,46 @@
   "fulltext_chars": 110487,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "both",
       "nature": "theory",
       "research_area": [
         "hardware-photonics",
-        "resource-estimation",
-        "error-correction"
+        "error-correction",
+        "resource-estimation"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
       "regime": "high",
-      "layer": "low",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors study heralded photonic generators of Gottesman-Kitaev-Preskill states and ask when a generator can produce a target state exactly. They derive rank conditions on the circuit parameters, optimise heralding probability against state quality, and map the best designs to physical circuits with an estimate of the components and runtime of a large machine. The cheapest designs reach moderate GKP quality, while the highest-quality ones cost much more because their heralding success probability is far lower.",
+    "summary": "The authors give conditions under which a heralded photonic generator of Gottesman-Kitaev-Preskill states produces a target state exactly, and derive design rules for choosing the heralding pattern. For targets out of reach they map the trade-off between state quality and generation rate, then turn the best designs into physical circuits and assess their calibration tolerance and loss. The cheapest designs reach 6 to 7.5 dB of quality, while the highest-quality designs are far more costly because their heralding probability is much lower.",
     "key_facts": {
-      "main_claim": "Generators that minimise resource cost reach 6 to 7.5 dB of GKP quality, while the highest-quality designs cost several orders of magnitude more because of their lower heralding probability.",
-      "method": "Analytic Jacobian rank conditions identify which heralding patterns can reach a target exactly, followed by numerical optimisation of heralding probability and a quality-rate Pareto search, then sensitivity and loss analysis of the physical circuits.",
-      "platform_or_code": "Photonic continuous-variable platform; GKP states with a rectangular-lattice quality measure",
+      "main_claim": "Heralded generators reach the best achievable GKP state exactly when the stellar rank is at or below a parameter-count saturation bound, and the cheapest useful designs reach 6 to 7.5 dB quality.",
+      "method": "Analytic derivation of the output state in the Bargmann representation and a Jacobian rank test per heralding pattern, followed by numerical optimization of heralding probability against state quality, circuit synthesis, and sensitivity and loss analysis.",
+      "platform_or_code": "Photonic continuous-variable platform: squeezed light, linear interferometers and photon-number-resolving detectors",
       "headline_numbers": [
         {
-          "quantity": "quality of generators that minimise resource cost",
+          "quantity": "quality of the cheapest generators",
           "value": "6 to 7.5 dB",
           "section": "Abstract"
         },
         {
           "quantity": "control modes needed to enter the fault-tolerance band without losses",
-          "value": "two",
+          "value": "two control modes",
           "section": "Abstract"
         },
         {
-          "quantity": "detected photons in the quality-optimal circuits",
-          "value": "up to 54",
+          "quantity": "detected photons in quality-optimal circuits",
+          "value": "up to 54 detected photons",
           "section": "I Introduction"
         },
         {
@@ -75,22 +75,23 @@
           "section": "I Introduction"
         },
         {
-          "quantity": "fault-tolerance threshold quality cited for the band",
+          "quantity": "quality of the fault-tolerance reference threshold",
           "value": "5.06 dB",
           "section": "III.4 Deficient pattern conditions"
         }
       ]
     },
     "keywords": [
-      "heralded non-Gaussian state generator",
       "GKP states",
-      "stellar rank",
-      "heralding probability",
-      "quality-rate Pareto front",
+      "heralded state generation",
+      "photonic quantum computing",
+      "non-Gaussian states",
       "photon-number-resolving detection",
-      "saturation bound"
+      "Bargmann representation",
+      "quality-rate Pareto front",
+      "stellar rank"
     ],
-    "builds_on": "The parameter-count conjecture for heralded generators of Su et al. [22]; this paper proves when that count is attained and extends the rate optimisation of Fiurasek [25, 26] to a quality-rate Pareto front with physical circuit costs."
+    "builds_on": "Extends the parameter-count conjecture of Su et al. [22] by proving when it is attained, and the heralding optimization of Fiurášek [25, 26] by adding a quality-rate trade-off and a whole-machine cost estimate."
   },
   "references": [
     {

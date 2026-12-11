@@ -23,18 +23,18 @@
   "fulltext_chars": 80230,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "both",
-      "nature": "tooling-benchmark",
+      "nature": "theory",
       "research_area": [
         "resource-estimation",
-        "compilation-architecture",
-        "error-correction"
+        "error-correction",
+        "hardware-neutral-atoms"
       ],
       "application_area": [
         "cryptanalysis"
@@ -46,19 +46,19 @@
       "layer": "medium",
       "nature": "medium"
     },
-    "summary": "The authors build a compilation pipeline that turns logical circuits into Pauli-product measurements, then into successive atom configurations on a reconfigurable neutral-atom array for qLDPC codes. They apply it to a low-qubit elliptic-curve attack on 256-bit keys in a generalized-bicycle code, with atom transport timing computed from the configurations. Atom movement dominates the runtime, and the authors present their figures as conservative estimates, while the body reports a longer runtime than the abstract.",
+    "summary": "The authors estimate the cost of running the ECC-256 elliptic-curve attack on a fault-tolerant machine built from neutral atoms and a generalized-bicycle qLDPC code. They compile logical circuits into Pauli-product measurements and derive the atom configurations and transport times for each syndrome-extraction round, instead of assuming a cycle time. The result is about 180 days on roughly 101,900 physical qubits, with atom movement dominating the runtime.",
     "key_facts": {
-      "main_claim": "On the [[510,16,24]] generalized-bicycle code, the ECC-256 computation is estimated at 180 days and 101,900 physical qubits, with atom movement dominating the runtime.",
-      "method": "A pipeline compiles logical circuits into Pauli-product measurements, builds their Tanner graphs, edge-colours them into CNOT moments and derives the atom transport times between configurations, then scales compiled circuit units to the full computation.",
-      "platform_or_code": "Reconfigurable neutral-atom arrays; [[510,16,24]] generalized-bicycle qLDPC code",
+      "main_claim": "A low-qubit ECC-256 algorithm can be implemented on a neutral-atom qLDPC architecture in about 180 days using roughly 101,900 physical qubits.",
+      "method": "A compilation pipeline turns logical circuits into Pauli-product measurements, edge-colours their Tanner graphs into CNOT moments, and times the atom transport between configurations.",
+      "platform_or_code": "Reconfigurable neutral-atom array; [[510,16,24]] generalized-bicycle qLDPC code",
       "headline_numbers": [
         {
-          "quantity": "logical qubits in the ECC-256 algorithm",
+          "quantity": "logical qubits in the low-qubit ECC-256 algorithm",
           "value": "1200",
           "section": "Abstract"
         },
         {
-          "quantity": "Toffoli gates in the ECC-256 algorithm",
+          "quantity": "Toffoli gates in the low-qubit ECC-256 algorithm",
           "value": "9×10^7",
           "section": "Abstract"
         },
@@ -76,23 +76,18 @@
           "quantity": "syndrome-extraction round duration",
           "value": "11.7 ms",
           "section": "Abstract"
-        },
-        {
-          "quantity": "total runtime for the full ECC-256 algorithm",
-          "value": "51.84 years",
-          "section": "III.4"
         }
       ]
     },
     "keywords": [
       "qLDPC codes",
       "generalized-bicycle code",
-      "neutral-atom arrays",
+      "neutral-atom transport",
       "Pauli-product measurements",
-      "atom transport",
-      "unary iteration lookup"
+      "ECC-256 resource estimate",
+      "syndrome extraction timing"
     ],
-    "builds_on": "Extends the Pinnacle architecture of Ref. [27] and the neutral-atom ECC-256 estimate of Cain et al. [10] by computing the syndrome-extraction round duration from atom configurations instead of assuming it."
+    "builds_on": "Extends the Pinnacle generalized-bicycle architecture and the neutral-atom ECC-256 estimate of Cain et al. by replacing the assumed syndrome-extraction cycle with one computed from atom movements, which gives a longer runtime."
   },
   "references": [
     {

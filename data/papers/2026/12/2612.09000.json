@@ -27,10 +27,10 @@
   "fulltext_chars": 235728,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -47,48 +47,38 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors prove a quadratic version of Bogolyubov's additive-combinatorics lemma: a dense subset of F_2^n contains a quadratic variety whose points are sums of seven elements of the set that also preserve every quadratic polynomial. They give a quantum algorithm that finds these seven points with polylogarithmically many queries. Using it, they derive uniform quantum worst-case to average-case reductions for any quadratic map over F_2.",
+    "summary": "The paper proves a quadratic version of Bogolyubov's lemma: a subset of F_2^n with positive density contains a quadratic variety whose points are sums of seven elements of the set, with quadratic values preserved. A quantum algorithm finds these decompositions using polylogarithmic queries to the set. The result gives uniform quantum worst-case to average-case reductions for quadratic maps with only a small overhead.",
     "key_facts": {
-      "main_claim": "Every dense subset of F_2^n contains a quadratic variety whose points are seven-point sums of set elements that respect all quadratic polynomials, which yields uniform quantum worst-case to average-case reductions for quadratic maps.",
-      "method": "Quadratic Fourier analysis, including a relative U3 inverse theorem and a density increment, gives the quadratic variety; an algorithm based on stabilizer bootstrapping finds the correction points.",
+      "main_claim": "Every point of a quadratic variety inside A+A+A is a sum of seven points of A that preserves all quadratic polynomials, giving uniform quantum worst-case to average-case reductions for quadratic maps.",
+      "method": "Density increment with quadratic Fourier analysis and the Gowers U3 norm, followed by an implicit quantum Goldreich-Levin algorithm for stabilizer states.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "number of points in the additive local-correction identity",
-          "value": "seven (a_1,...,a_7)",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "queries to A used by the algorithm that constructs W",
+          "quantity": "queries to A used by the quantum algorithm",
           "value": "polylog(n) queries",
           "section": "Abstract"
         },
         {
-          "quantity": "running time of the quantum worst-case algorithm",
-          "value": "Õ_α(T+n^{5/2})",
+          "quantity": "running time of the quantum algorithm constructing the implicit representation of W",
+          "value": "subcubic time",
           "section": "Abstract"
         },
         {
-          "quantity": "complexity of the quadratic variety W",
-          "value": "poly(1/α)",
+          "quantity": "running time of the uniform quantum worst-case algorithm",
+          "value": "O~_alpha(T+n^(5/2))",
           "section": "Abstract"
-        },
-        {
-          "quantity": "running time of the quantum Fourier-correlator algorithm",
-          "value": "n^{ω+o(1)}",
-          "section": "Section 2.2"
         }
       ]
     },
     "keywords": [
       "quadratic Bogolyubov theorem",
+      "quadratic variety",
       "worst-case to average-case reduction",
-      "quadratic varieties",
       "Gowers U3 norm",
-      "stabilizer states",
-      "quantum Goldreich-Levin"
+      "implicit Goldreich-Levin",
+      "stabilizer states"
     ],
-    "builds_on": "Extends the additive-combinatorics quantum worst-case to average-case reductions for linear maps of refs [4, 3] from linear to quadratic maps, by replacing the linear Bogolyubov subspace with a quadratic variety and a seven-point local-correction identity."
+    "builds_on": "Extends the linear Bogolyubov lemma and the linear-map quantum worst-case to average-case reductions of references [3, 4] to quadratic maps, using quadratic varieties in place of subspaces."
   },
   "references": [
     {

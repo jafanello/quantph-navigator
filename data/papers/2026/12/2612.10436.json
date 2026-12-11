@@ -29,10 +29,10 @@
   "fulltext_chars": 88151,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -46,50 +46,51 @@
     "confidence": {
       "regime": "high",
       "layer": "medium",
-      "nature": "high"
+      "nature": "medium"
     },
-    "summary": "The authors propose WideBP, a parallel ensemble belief-propagation decoder for quantum LDPC codes in which each branch prunes a different set of degenerate faults while keeping every logical class. Simulations on bivariate bicycle and other qLDPC codes show lower logical error rates and lower latency than Relay-BP and Beam Search, and a 28-nm ASIC design reaches sub-microsecond mean latency per round.",
+    "summary": "The authors present WideBP, a parallel ensemble of belief-propagation decoders for quantum LDPC codes, where each branch prunes a different set of degenerate faults so that no logical class is lost. The branches are simulated on bivariate-bicycle and related codes, and the paper also reports a 28-nm ASIC design of the decoder. The main result is that a wider ensemble is both more accurate and faster than Relay-BP and Beam Search at the tested noise levels.",
     "key_facts": {
-      "main_claim": "Ensemble width with degeneracy-based pruning makes belief-propagation decoding both more accurate and faster, with WideBP-300 beating Relay-BP and Beam Search on the [[144,12,12]] bivariate bicycle code.",
-      "method": "Pruning sets built from degenerate fault triples so that no branch loses the correct logical class, parallel min-sum BP branches with a quorum vote, and CPU timing and ASIC simulation.",
-      "platform_or_code": "bivariate bicycle [[144,12,12]] code with a 28-nm ASIC decoder design",
+      "main_claim": "Pruning a different set of degenerate faults in each parallel BP branch, without removing any logical class, makes the ensemble more accurate and lower in latency as its width grows, and beats Relay-BP on the [[144,12,12]] bivariate-bicycle code.",
+      "method": "Pruning sets are built offline from degenerate triples of faults under a rule that prunes at most one fault per triple, and the branches are run in parallel with a quorum vote; performance is measured by Monte Carlo simulation on a CPU and by an ASIC design.",
+      "platform_or_code": "Decoder for qLDPC codes, evaluated on the [[144,12,12]] bivariate-bicycle code, with a 28-nm ASIC implementation",
       "headline_numbers": [
         {
-          "quantity": "logical error rate per round of the ASIC decoder",
+          "quantity": "logical error rate per round, WideBP on ASIC at p=0.1%",
           "value": "2.5x10^-8",
           "section": "Abstract"
         },
         {
-          "quantity": "mean latency per round of the ASIC decoder",
+          "quantity": "mean latency per round on the ASIC",
           "value": "0.24 us",
           "section": "Abstract"
         },
         {
-          "quantity": "average decoding speed-up over Relay-BP on [[144,12,12]] at p=0.1%",
+          "quantity": "mean speed-up over Relay-BP on the [[144,12,12]] code",
           "value": "29x",
           "section": "Abstract"
         },
         {
-          "quantity": "worst-case decoding speed-up over Relay-BP on [[144,12,12]] at p=0.1%",
+          "quantity": "worst-case speed-up over Relay-BP on the [[144,12,12]] code",
           "value": "464x",
           "section": "Abstract"
         },
         {
-          "quantity": "error-correction cycle of superconducting processors used as reference",
+          "quantity": "superconducting error-correction cycle used as reference",
           "value": "1 us",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "WideBP",
+      "belief propagation",
+      "ensemble decoding",
       "degenerate faults",
       "pruning sets",
-      "ensemble belief propagation",
-      "quorum vote",
-      "28-nm ASIC decoder"
+      "bivariate bicycle code",
+      "low-latency decoding",
+      "ASIC decoder"
     ],
-    "builds_on": "Extends ensemble decoders such as GARI of Ref. [50] and sequential Relay-BP of Ref. [44]; unlike them, the branches differ by pruning degenerate faults rather than by update order or memory strength, and run in parallel with no later stages."
+    "builds_on": "The Relay-BP sequential decoder of Ref. [44] and the ensemble decoder GARI of Ref. [50]; WideBP runs parallel branches with no sequential stages and gets its diversity from pruning degenerate faults rather than from update orders or extra auxiliary nodes."
   },
   "references": [
     {

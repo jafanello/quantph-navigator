@@ -33,17 +33,17 @@
   "fulltext_chars": 67034,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "hardware",
       "nature": "experiment",
       "research_area": [
         "sensing-metrology",
-        "control-characterisation"
+        "quantum-optics-amo"
       ],
       "application_area": [],
       "impact_field": []
@@ -53,49 +53,48 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors measure the complex reflectivity of two Fabry-Perot cavities, first alone and then in series, using a two-tone heterodyne beatnote on a tabletop 1064 nm setup. Spatial mode mismatch and a spurious cavity formed by back-reflection through an imperfect Faraday isolator both distort the series response, and the back-reflection is identified by actuating the cavity mirrors. The work targets commissioning of multi-cavity filter systems for frequency-dependent squeezing in gravitational-wave detectors.",
+    "summary": "The authors measure the complex reflectivity of two Fabry-Perot cavities, first alone and then in series, using a two-tone heterodyne beatnote on a tabletop setup. Single-cavity results agree with power scans, but in series spatial mode mismatch and back-reflection through the isolator between the cavities distort the response. The back-reflection forms a spurious cavity that makes the resonances asymmetric, and better isolation reduces this effect.",
     "key_facts": {
-      "main_claim": "The complex reflectivity of two cavities in series deviates from the product of the single-cavity responses because of mode mismatch and back-reflection through the isolator, and both effects must be accounted for when commissioning such systems.",
-      "method": "Two-tone heterodyne measurement of the probe-local oscillator beatnote in reflection, fitted with a modal model of the cavities and checked against power scans and FINESSE simulations.",
-      "platform_or_code": "Tabletop pair of Fabry-Perot cavities at 1064 nm for frequency-dependent squeezing",
+      "main_claim": "The response of two cavities in series differs from the product of the single-cavity responses because of spatial mode mismatch and a spurious cavity formed by back-reflection through the Faraday isolator between them.",
+      "method": "Two-tone heterodyne measurement of the complex reflectivity of each cavity and of the pair in series, fitted with a modal overlap model and a reduced spurious-cavity model.",
+      "platform_or_code": "Tabletop pair of Fabry-Perot cavities with a 1064 nm laser",
       "headline_numbers": [
+        {
+          "quantity": "Length of each cavity",
+          "value": "30 cm",
+          "section": "II Experimental setup and measurement principle"
+        },
         {
           "quantity": "Free spectral range of each cavity",
           "value": "500 MHz",
           "section": "II Experimental setup and measurement principle"
         },
         {
-          "quantity": "Fitted |eta_1| of the single cavity CAV1",
-          "value": "1.004",
+          "quantity": "Input-mirror transmission of CAV2 (complex-reflectivity fit)",
+          "value": "2.119 %",
           "section": "III Characterization of a single cavity"
         },
         {
-          "quantity": "Fitted |eta_2| of the single cavity CAV2",
-          "value": "0.958",
-          "section": "III Characterization of a single cavity"
-        },
-        {
-          "quantity": "Round-trip back-reflection coefficient rho from the joint fit",
-          "value": "0.053",
+          "quantity": "Effective back-reflection coefficient of the spurious cavity",
+          "value": "rho ≃ 0.053",
           "section": "V Cavity reflectivity asymmetry from back-reflected light"
         },
         {
-          "quantity": "Length of each cavity",
-          "value": "30 cm",
-          "section": "II Experimental setup and measurement principle"
+          "quantity": "CAV2 fundamental-mode power fraction for the LO, optimized alignment",
+          "value": "92.6 %",
+          "section": "IV Characterization of the two-cavity system"
         }
       ]
     },
     "keywords": [
-      "filter cavity",
       "complex reflectivity",
-      "heterodyne beatnote",
+      "heterodyne measurement",
       "mode mismatch",
-      "back-reflection",
+      "spurious cavity",
       "frequency-dependent squeezing",
-      "Fano-like asymmetry"
+      "filter cavities"
     ],
-    "builds_on": "Extends the single-cavity complex-reflectivity inference from power scans and the phase-sensitive measurement of Slagmolen et al. to two cavities in series, which the paper says had not been measured directly before."
+    "builds_on": "Extends the phase-sensitive complex-reflectivity techniques of Slagmolen et al. and Spector and Kozlowski, which were demonstrated on single cavities, to two cavities in series."
   },
   "references": [
     {

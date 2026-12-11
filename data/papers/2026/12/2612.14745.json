@@ -29,14 +29,14 @@
   "fulltext_chars": 118510,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
-      "nature": "theory",
+      "nature": "application",
       "research_area": [
         "other"
       ],
@@ -44,29 +44,27 @@
         "optimisation",
         "other"
       ],
-      "impact_field": [
-        "other"
-      ]
+      "impact_field": []
     },
     "confidence": {
       "regime": "high",
       "layer": "low",
-      "nature": "medium"
+      "nature": "low"
     },
-    "summary": "The authors add a lead-time prediction to simulated bifurcation, a quantum-inspired oscillator method for Ising and QUBO problems, so that the coupling field is evaluated at extrapolated oscillator positions. Ablations on 31 benchmark instances show lower gaps to best-known values, and a haplotype-phasing workflow on a human chromosome shows lower error rates. The solvers run classically on a GPU, not on quantum hardware.",
+    "summary": "The authors modify simulated bifurcation, a solver for Ising-type combinatorial optimization built on classical oscillator dynamics, by evaluating the coupling field at positions extrapolated from the oscillator momenta. Ablations on 31 benchmark instances show a smaller mean gap to the best-known objective values in both solver families, and the variant is also applied to haplotype phasing on a human chromosome, where it lowers the error rate.",
     "key_facts": {
-      "main_claim": "Evaluating the coupling field at predicted oscillator positions reduces the final optimisation gap of both ballistic and discrete simulated bifurcation without extra coupling-matrix products.",
-      "method": "Phase-leading coupling with lead-time extrapolation from current momenta, compared with zero-lead controls, tabu-enhanced variants and the original solvers on Gset, K2000 and Beasley QUBO instances, with time-to-solution measured on a GPU.",
-      "platform_or_code": "Simulated bifurcation solvers (bSB, dSB) run on an NVIDIA T4 GPU",
+      "main_claim": "Evaluating the simulated bifurcation coupling at momentum-extrapolated oscillator positions reduces the mean relative gap to the best-known objective values in both the ballistic and discrete solver families.",
+      "method": "Phase-leading variants (PLbSB, PLdSB) of bSB and dSB, compared with zero-lead controls and tabu-enhanced solvers on Gset, K2000 and Beasley QUBO instances using time to solution, plus a haplotype-phasing workflow on HG002 chromosome 22.",
+      "platform_or_code": "NVIDIA T4 GPU; QHap-fast SNP-based haplotype-phasing workflow",
       "headline_numbers": [
         {
-          "quantity": "benchmark instances in the ablations",
-          "value": "31",
+          "quantity": "benchmark instances on which PLbSB reaches the best-known value at least once",
+          "value": "22 instances",
           "section": "Abstract"
         },
         {
-          "quantity": "instances where ballistic PLbSB reaches the best-known value at least once",
-          "value": "22",
+          "quantity": "instances on which PLdSB has lower estimated time to solution than dSB",
+          "value": "30 instances",
           "section": "Abstract"
         },
         {
@@ -75,8 +73,18 @@
           "section": "Abstract"
         },
         {
-          "quantity": "Hamming error rate on HG002 chromosome 22, bSB to PLbSB coupling",
+          "quantity": "Hamming error rate in haplotype phasing, bSB coupling replaced by PLbSB coupling in the original QHap-fast workflow",
           "value": "24.60% to 7.25%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "SNPs in the blockwise evaluation of the single-pass workflow",
+          "value": "28,656 SNPs",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "benchmark instances in the ablations",
+          "value": "31 instances",
           "section": "Abstract"
         }
       ]
@@ -87,9 +95,10 @@
       "quantum-inspired optimization",
       "Max-Cut",
       "QUBO",
-      "haplotype phasing"
+      "haplotype phasing",
+      "time to solution"
     ],
-    "builds_on": "The ballistic and discrete simulated bifurcation solvers (bSB, dSB) and the tabu-enhanced SB variant; this work evaluates the coupling field at positions predicted from the current momenta instead of at the current positions."
+    "builds_on": "Extends the ballistic and discrete simulated bifurcation solvers (bSB and dSB) by evaluating the coupling field at positions predicted from the momenta instead of the current positions or signs."
   },
   "references": [
     {

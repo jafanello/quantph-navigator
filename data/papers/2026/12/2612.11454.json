@@ -23,42 +23,45 @@
   "fulltext_chars": 92162,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "not-applicable",
-      "layer": "neither",
+      "layer": "software",
       "nature": "theory",
       "research_area": [
         "cryptography",
         "complexity"
       ],
       "application_area": [],
-      "impact_field": []
+      "impact_field": [
+        "cybersecurity"
+      ]
     },
     "confidence": {
-      "regime": "high",
-      "layer": "high",
+      "regime": "low",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The paper studies two-message key agreement in which both parties query a random oracle in superposition but exchange only classical messages. It shows that an eavesdropper who makes only polynomially many classical queries can recover the key up to the honest disagreement probability plus a small margin, whenever one party keeps classical memory or a short-description quantum memory. As a consequence, public-key encryption with classical keys is impossible in the random function and random permutation oracle models.",
+    "summary": "The paper studies key agreement and public-key encryption in which the parties query a random oracle in superposition but exchange only classical messages. It shows that a classical eavesdropper making polynomially many classical queries can guess the key almost as well as the honest parties whenever one party keeps classical memory between rounds, which rules out public-key encryption with classical keys. The main tool is a classical simulation of quantum oracle queries, which also extends the attack to some quantum memory states.",
     "key_facts": {
-      "main_claim": "Key agreement in which Alice keeps classical memory between rounds is broken by a classical eavesdropper, so public-key encryption with classical keys is impossible in the QROM and QRPM.",
-      "method": "A classical simulation of quantum oracle queries, based on the Aaronson-Ambainis theorem, is used to build a substitute list of queried entries from which a classical attacker samples Alice's private information.",
+      "main_claim": "Every two-message key agreement in which Alice keeps classical memory is broken by a classical eavesdropper with polynomially many classical queries, so public-key encryption with classical keys is impossible in the random-function and random-permutation oracle models.",
+      "method": "A classical simulation of quantum oracle queries, based on the Aaronson-Ambainis theorem, builds a substitute list that lets a classical eavesdropper resample the honest parties' hidden state.",
       "platform_or_code": null,
       "headline_numbers": []
     },
     "keywords": [
-      "classical eavesdropper",
+      "key agreement",
+      "public-key encryption",
       "quantum random oracle model",
-      "QCCC key agreement",
-      "public-key encryption with classical keys",
-      "Aaronson-Ambainis theorem",
-      "substitute list"
+      "classical eavesdropper",
+      "aaronson-ambainis theorem",
+      "QCCC",
+      "random permutation"
     ],
-    "builds_on": "Extends the QCCC key agreement attacks of Austrin et al. [ACC+22] and the simulator of Blanc et al. [BDST26] to imperfect completeness, quantum memory and random permutations, sampling the key from its conditional distribution instead of selecting one with a union bound."
+    "builds_on": "Extends the perfectly complete attacks of Austrin et al. and of Li, Li, Li and Liu to imperfect completeness, random permutations and quantum memory with a short description, using a different simulation from the concurrent attack of Cakan, Khurana and Tomer."
   },
   "references": [
     {

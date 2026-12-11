@@ -23,10 +23,10 @@
   "fulltext_chars": 16454,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -43,49 +43,54 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The paper designs a lattice-surgery interface between two modules of a surface-code processor that uses only d intermodule Bell pairs per syndrome round while keeping fault distance d. It achieves this by running the surface code as a dynamic morphing circuit on a degree-three hexagonal layout, which removes the extra seam crossings of the previous Bell-measurement scheme on a square layout. Stim and PyMatching simulations at bulk error rate 10^-3 show lower logical failure rates than that scheme at equal Bell-pair cost.",
+    "summary": "The authors design a lattice-surgery merge between two modular surface-code patches in which a dynamically morphed surface code is laid out on a hexagonal, degree-three lattice. This reduces the number of seam-crossing couplers, and so the number of intermodule Bell pairs needed per syndrome round, to d. Circuit-level simulations indicate that the fault distance is kept at d, whereas the earlier d-Bell-pair protocol loses distance.",
     "key_facts": {
-      "main_claim": "Remote surface-code lattice surgery can use d intermodule Bell pairs per syndrome round and still keep fault distance d, by realising the surface code on a hexagonal, degree-three layout with dynamic morphing.",
-      "method": "Analytic construction of a morphing syndrome-extraction circuit with teleported seam-crossing CNOTs, followed by numerical search for graph-like logical errors and circuit-level simulation with decoding.",
-      "platform_or_code": "Rotated surface code on a hexagonal (degree-three) layout with dynamic morphing circuits",
+      "main_claim": "Lattice surgery between modular surface-code patches can use d intermodule Bell pairs per syndrome round while preserving distance d, by realising the surface code on a degree-three hexagonal layout.",
+      "method": "Morphing syndrome-extraction circuit with teleported seam-crossing CNOTs, checked by a search for graph-like logical errors and by stim circuit-level simulations decoded with PyMatching.",
+      "platform_or_code": "Rotated surface code on a hexagonal degree-three layout using dynamic morphing circuits, for modular architectures",
       "headline_numbers": [
         {
-          "quantity": "Bell pairs per syndrome round, conventional teleported merge",
+          "quantity": "intermodule Bell pairs per syndrome round, conventional teleported merge",
           "value": "2d-1",
           "section": "Abstract"
         },
         {
-          "quantity": "Bell pairs per syndrome round, proposed interface",
+          "quantity": "intermodule Bell pairs per syndrome round, proposed interface",
           "value": "d",
           "section": "Abstract"
         },
         {
-          "quantity": "Bell pairs over a d-round merge, proposed interface",
+          "quantity": "Bell pairs over a d-round merge",
           "value": "d^2",
           "section": "Abstract"
         },
         {
-          "quantity": "fault distance of the hexagonal protocol relative to bulk distance d",
-          "value": "d^hex = d",
+          "quantity": "fault distance of the hexagonal protocol",
+          "value": "d",
           "section": "Fault distance"
         },
         {
           "quantity": "odd code distances checked for fault distance",
           "value": "3 to 25",
           "section": "Fault distance"
+        },
+        {
+          "quantity": "distance of proposed scheme matching the d=25 scheme of Ref. [8]",
+          "value": "d=21",
+          "section": "Numerical results"
         }
       ]
     },
     "keywords": [
-      "lattice surgery",
-      "dynamic surface code",
-      "hexagonal connectivity",
-      "Bell-measurement surgery",
       "morphing circuits",
+      "dynamic surface code",
+      "hexagonal layout",
+      "Bell-measurement lattice surgery",
+      "intermodule Bell pairs",
       "fault distance",
       "modular architecture"
     ],
-    "builds_on": "Extends the Bell-measurement lattice surgery of Ref. [8], which uses d Bell pairs per round on a square layout but has reduced fault distance from hook errors; here the same Bell-pair cost is kept and the distance is restored by a degree-three morphing construction."
+    "builds_on": "Bell-measurement lattice surgery of Ref. [8], which uses d Bell pairs per round on a square layout but reduces the fault distance; this work keeps the d Bell-pair cost and restores distance d on a degree-three hexagonal layout."
   },
   "references": [
     {

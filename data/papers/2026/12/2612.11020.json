@@ -27,10 +27,10 @@
   "fulltext_chars": 111496,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -47,14 +47,14 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
+      "layer": "high",
       "nature": "medium"
     },
-    "summary": "The authors build a fault-tolerant quantum circuit that evaluates a fitted molecule-surface potential, the corrugation-reducing procedure interpolant, coherently inside a first-quantized simulation of nuclear wave-packet dynamics. The circuit is applied to H2 scattering from Cu(111), and an executable Qualtran implementation gives the gate and qubit counts. Exact gate-level simulation checks the fixed-point potential against floating-point values within the 43 meV chemical-accuracy scale.",
+    "summary": "The authors present a fault-tolerant quantum algorithm that propagates the six-dimensional nuclear wave packet of a diatomic molecule scattering from a metal surface. The molecule-surface potential, given as a classically fitted interpolant, is evaluated coherently inside the quantum circuit. For the H2 on Cu(111) benchmark, gate-level simulation shows the circuit reproduces the classical potential within chemical accuracy, with resource counts of under 2,000 logical qubits and about 10^9 Toffoli gates per shot.",
     "key_facts": {
-      "main_claim": "A fault-tolerant circuit can evaluate a CRP molecule-surface potential coherently, and for the H2/Cu(111) benchmark one propagation step needs fewer than 2,000 peak logical qubits.",
-      "method": "Gate-level exact simulation of the compiled potential propagator on sampled configurations, combined with a gate and qubit count from the executable Qualtran implementation of one Trotter step.",
-      "platform_or_code": "Qualtran 0.7.0; benchmark system H2/Cu(111)",
+      "main_claim": "A quantum circuit can evaluate a fitted molecule-surface potential coherently, giving an end-to-end fault-tolerant resource estimate for six-dimensional nuclear dynamics of H2 on Cu(111).",
+      "method": "Reversible arithmetic and QROM load the spline coefficients of the corrugation-reducing procedure interpolant inside a second-order Trotter step, and the circuit is counted from an executable Qualtran implementation.",
+      "platform_or_code": "Fault-tolerant logical-qubit circuit; Qualtran 0.7.0 (resource counts); H2/Cu(111) benchmark",
       "headline_numbers": [
         {
           "quantity": "peak logical qubits",
@@ -72,27 +72,32 @@
           "section": "Abstract"
         },
         {
-          "quantity": "agreement with floating-point CRP surface (chemical-accuracy scale)",
+          "quantity": "chemical-accuracy scale for the potential",
           "value": "43 meV",
           "section": "Abstract"
         },
         {
-          "quantity": "largest deviation of the Optimized precision profile",
+          "quantity": "largest deviation of the Optimized profile",
           "value": "23.41 meV",
           "section": "IV.2 Precision requirements"
+        },
+        {
+          "quantity": "Toffoli gates for one Trotter step (Optimized profile)",
+          "value": "181,678",
+          "section": "IV.3 Gate and qubit resources"
         }
       ]
     },
     "keywords": [
-      "corrugation-reducing procedure",
       "first-quantized encoding",
+      "corrugation-reducing procedure",
+      "molecule-surface scattering",
+      "H2/Cu(111)",
       "Toffoli count",
-      "QROM",
       "phase kickback",
-      "wave-packet dynamics",
       "sticking probability"
     ],
-    "builds_on": "The corrugation-reducing procedure of Ref. [8] and the classical time-dependent wave-packet calculations of H2/Cu(111); here the CRP potential is evaluated on the fly in a quantum circuit instead of being tabulated over the full grid."
+    "builds_on": "Extends classical six-dimensional wave-packet calculations on CRP-fitted surfaces to a fault-tolerant circuit that evaluates the fitted potential on the fly, instead of loading a full-grid table or using a closed-form potential."
   },
   "references": [
     {

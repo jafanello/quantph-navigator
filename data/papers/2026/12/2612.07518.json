@@ -26,13 +26,13 @@
   "fulltext_chars": 248705,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "not-applicable",
-      "layer": "neither",
+      "layer": "hardware",
       "nature": "experiment",
       "research_area": [
         "control-characterisation",
@@ -44,56 +44,46 @@
     "confidence": {
       "regime": "high",
       "layer": "low",
-      "nature": "low"
+      "nature": "medium"
     },
-    "summary": "The authors introduce FAST-EHT, a method that obtains the effective Hamiltonian of a unitary propagator from an operator-form Fourier sawtooth series with Fejér averaging. The series needs only matrix multiplications, avoids a matrix logarithm or eigendecomposition, and gives analytical gradients for optimal control. The method is applied to design broadband NMR inversion pulses and pulsed dynamic nuclear polarization sequences.",
+    "summary": "The authors introduce FAST-EHT, a way to obtain the effective Hamiltonian of a unitary propagator from an operator-form Fourier sawtooth series with Fejér weights. The series uses only matrix multiplications, avoids eigen-decomposition, and gives analytic gradients that suit optimal control. The method is used to design broadband NMR inversion pulses and pulsed dynamic nuclear polarization sequences.",
     "key_facts": {
-      "main_claim": "FAST-EHT gives a convergent, Lie-algebra-preserving effective Hamiltonian from propagator powers, with exact analytical derivatives, and yields new benchmarks for broadband NMR and DNP pulses.",
-      "method": "An operator Fourier sawtooth expansion of log U in powers of U and its adjoint, with Fejér weights applied to the truncated series.",
-      "platform_or_code": null,
+      "main_claim": "An operator-form Fourier sawtooth expansion with Fejér averaging gives a convergent, physically valid effective Hamiltonian with analytic derivatives, usable for optimal control of spin systems.",
+      "method": "The matrix logarithm of the propagator is expanded in its powers and adjoint powers with Fejér weights, evaluated by matrix multiplications, and differentiated recursively for gradient-based optimisation.",
+      "platform_or_code": "NMR spin-1/2 systems and pulsed DNP electron-nuclear spin systems; FAST-EHT framework",
       "headline_numbers": [
         {
-          "quantity": "expansion order used for the examples",
-          "value": "around 10",
-          "section": "2.1 The operator Fourier Sawtooth expansion"
-        },
-        {
-          "quantity": "matrix multiplications for a degree-25 polynomial with Paterson-Stockmeyer",
-          "value": "8",
-          "section": "2.1.2 Computational acceleration via the Paterson-Stockmeyer Method"
-        },
-        {
-          "quantity": "matrix multiplications for a degree-100 polynomial with Paterson-Stockmeyer",
-          "value": "18",
-          "section": "2.1.2 Computational acceleration via the Paterson-Stockmeyer Method"
-        },
-        {
-          "quantity": "speed-up over Schur decomposition at N=10",
-          "value": "10x",
+          "quantity": "Speed-up over Schur decomposition for expansion orders 10, 25 and 50",
+          "value": "roughly 10x, 5x and 2x",
           "section": "2.6 Computational Efficiency and Algorithmic Stability"
         },
         {
-          "quantity": "coupling-to-RF ratio at which AHT diverges",
-          "value": "ω_D/ω_rf ≥ 1.0",
-          "section": "2.5 Comparison with Average Hamiltonian Theory: Homonuclear dipolar decoupling"
+          "quantity": "Matrix multiplications for a degree-25 matrix polynomial",
+          "value": "8 matrix multiplications",
+          "section": "2.1.2 Computational acceleration via the Paterson-Stockmeyer Method"
         },
         {
-          "quantity": "number of Cartesian product operators in the SU(4) test Hamiltonian",
-          "value": "15",
-          "section": "2.4 Convergence of the Fourier Sawtooth expansion and the effect of Fejér averaging"
+          "quantity": "Relative error of the matrix logarithm at expansion order 100",
+          "value": "sub-1%",
+          "section": "2.6 Computational Efficiency and Algorithmic Stability"
+        },
+        {
+          "quantity": "Typical expansion order",
+          "value": "N around 10",
+          "section": "2.1 The operator Fourier Sawtooth expansion"
         }
       ]
     },
     "keywords": [
-      "effective Hamiltonian theory",
+      "effective Hamiltonian",
+      "matrix logarithm",
       "Fourier sawtooth expansion",
       "Fejér averaging",
-      "matrix logarithm",
       "optimal control",
-      "SORDOR pulses",
+      "broadband NMR inversion pulse",
       "dynamic nuclear polarization"
     ],
-    "builds_on": "Extends exact effective Hamiltonian theory (EEHT) and the Magnus-based average Hamiltonian theory, replacing eigenvalue-based or time-ordered expansions with a series in propagator powers that stays convergent for strong driving."
+    "builds_on": "Extends exact effective Hamiltonian theory and average Hamiltonian theory (Magnus expansion), which need eigenvalues or are limited to a bounded driving regime, by an operator-form expansion with no eigen-decomposition and no Magnus-radius limit."
   },
   "references": [
     {

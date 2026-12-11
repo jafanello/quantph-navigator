@@ -23,17 +23,18 @@
   "fulltext_chars": 75221,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
       "nature": "theory",
       "research_area": [
         "quantum-algorithms",
-        "complexity"
+        "complexity",
+        "error-correction"
       ],
       "application_area": [],
       "impact_field": []
@@ -43,21 +44,31 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The paper asks how a multi-step quantum computation can reuse intermediate conclusions when each step may fail, by keeping the classical measurement outcome of each step as a checkpoint and repeating only the failed step. It proves tight bounds on the expected number of attempts and on how far the distribution of conclusions can drift, in terms of the error of a single attempt. A chain of welded-tree searches shows that an exponential quantum-classical query separation survives these checkpoints.",
+    "summary": "The authors study multi-step quantum reasoning in which each step's classical measurement outcome serves as a checkpoint, so that a failed step can be repeated alone. They prove tight bounds on the expected number of attempts and on how an imperfect single-attempt outcome distribution changes the joint distribution of the conclusions. They also build a chain of welded-tree searches that keeps an exponential quantum-classical query separation even with checkpoints.",
     "key_facts": {
-      "main_claim": "Classical checkpoints after each round keep the expected number of attempts and the distribution error of the conclusions bounded in terms of the single-attempt error, and a chain of welded-tree searches keeps an exponential query separation.",
-      "method": "Analytical proofs of tight bounds on attempts and total error, a conditioning-on-success lemma, and a reduction of the welded-tree chain to the single-tree oracle hardness, checked by numerical simulation.",
+      "main_claim": "The expected number of attempts and the total error of the conclusions are bounded in terms of the error of a single attempt, and a chain of welded-tree searches retains an exponential quantum-classical query separation.",
+      "method": "Analytical proofs (trace-distance and total-variation bounds, conditioning on success, product bounds) together with an optimisation of error allocation across rounds and numerical checks.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "expected queries of the welded-tree chain for trees of height n",
-          "value": "O(T n^10)",
-          "section": "I Introduction"
+          "quantity": "bound on total error for twenty rounds with attempt error 0.005 and success probability 0.5",
+          "value": "about 0.18",
+          "section": "III.2 Conditioning on success and the attempt error"
         },
         {
-          "quantity": "bound on expected attempts for twenty rounds with q = 0.5 and attempt error 0.005",
+          "quantity": "bound on expected number of attempts for the same twenty rounds",
           "value": "40.4",
           "section": "III.2 Conditioning on success and the attempt error"
+        },
+        {
+          "quantity": "guaranteed cost of equal error shares relative to the optimum",
+          "value": "9.8 times",
+          "section": "IV Optimal allocation of the attempt errors"
+        },
+        {
+          "quantity": "expected queries of the welded-tree chain",
+          "value": "O(Tn^10)",
+          "section": "I Introduction"
         }
       ]
     },
@@ -65,12 +76,11 @@
       "classical checkpoint",
       "restart cost",
       "selection bias",
-      "attempt error",
-      "conditioning on success",
       "welded tree",
-      "total variation distance"
+      "conditioning on success",
+      "attempt error"
     ],
-    "builds_on": "Extends the welded-tree quantum walk of Childs et al. and the pathfinding chain of Li by using independent oracles and an exact link verification, and adds bounds on restart cost and conclusion distribution under imperfect attempts."
+    "builds_on": "Builds on the welded-tree quantum walk of Childs et al. and the pathfinding chain of Li; here the chain has independent oracles and the restart and attempt-error bounds are new."
   },
   "references": [
     {

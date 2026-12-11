@@ -28,64 +28,64 @@
   "fulltext_chars": 31819,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
       "nature": "theory",
       "research_area": [
+        "quantum-algorithms",
         "quantum-machine-learning",
-        "quantum-algorithms"
+        "open-systems"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "low",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors model a walker on a maze as a discrete-time quantum stochastic walk, where a tunable coin randomness interpolates between coherent and classical motion. A deep Q-network agent rewires the maze between walk steps to raise the probability of reaching an absorbing exit. Simulations on 6 by 6 mazes show that transport peaks at intermediate randomness, and the trained agent improves transport at every randomness level tested.",
+    "summary": "The authors model a quantum walker on a bipartite lattice whose connections can be switched between steps, with a stochastic coin that interpolates between coherent and classical walks. A deep Q-network agent learns which connections to add or remove so as to maximise the probability that the walker reaches an absorbing sink. The trained agent raises transport at every level of coin stochasticity, and the best stochasticity under control is low.",
     "key_facts": {
-      "main_claim": "Without control, transport to the sink is maximal at low but non-zero coin stochasticity, and a reinforcement learning agent that modifies the maze topology between steps improves transport at every stochasticity level.",
-      "method": "Numerical simulation of a discrete-time quantum stochastic walk on a bipartite lattice, with a deep Q-network agent trained for each maze and stochasticity value.",
+      "main_claim": "A reinforcement-learning agent that reconfigures the maze between steps of a discrete-time quantum stochastic walk increases sink transport at every stochasticity level.",
+      "method": "Numerical simulation of a discrete-time quantum walk with a stochastic coin, with a deep Q-network trained for each maze and stochasticity value.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "number of perfect mazes in the no-control study",
-          "value": "150",
-          "section": "IV.1 Transport Without Control"
+          "quantity": "size of the perfect maze studied",
+          "value": "6×6",
+          "section": "IV"
         },
         {
-          "quantity": "action depth of the learned agent",
+          "quantity": "action depth of the agent",
           "value": "N=4",
-          "section": "IV.2 Transport With Learned Control"
+          "section": "IV.2"
         },
         {
-          "quantity": "training episodes per agent",
-          "value": "5,000",
-          "section": "IV.2 Transport With Learned Control"
+          "quantity": "share of optimal transport reached by the classical limit for the shortest paths (L=6)",
+          "value": "98%",
+          "section": "IV.1"
         },
         {
-          "quantity": "fraction of runs in which control improves transport",
-          "value": "more than 99%",
-          "section": "IV.2 Transport With Learned Control"
+          "quantity": "share of optimal transport reached by the coherent walk for the shortest paths (L=6)",
+          "value": "18%",
+          "section": "IV.1"
         }
       ]
     },
     "keywords": [
-      "discrete-time quantum stochastic walk",
       "quantum maze",
-      "Grover coin",
+      "discrete-time quantum stochastic walk",
+      "stochastic coin",
       "deep Q-network",
-      "environment-assisted quantum transport",
-      "bipartite lattice",
-      "dynamic topology"
+      "environment-assisted transport",
+      "sink probability"
     ],
-    "builds_on": "Extends the continuous-time quantum maze problem of Dalla Pozza et al. by using a discrete-time walk in which the agent changes the topology between steps instead of during continuous evolution."
+    "builds_on": "The continuous-time quantum maze problem of Dalla Pozza et al., which this work recasts as a discrete-time walk with a unitary bipartite lattice in which the agent acts between steps."
   },
   "references": [
     {

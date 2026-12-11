@@ -27,53 +27,69 @@
   "fulltext_chars": 61280,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
       "nature": "theory",
       "research_area": [
         "many-body-physics",
+        "open-systems",
         "classical-simulation"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "high",
-      "layer": "medium",
+      "regime": "medium",
+      "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors write a deterministic nonlinear Kraus map for two replicas of a monitored circuit that share one measurement record. Its output equals a purity average over trajectories weighted by the squared Born probabilities. Stabilizer simulations of a Clifford brickwork circuit reproduce this result, and the squared-Born weighting shifts the purification crossover to higher measurement probabilities, with finite-size sharpening that suggests a transition.",
+    "summary": "The authors write the purity of a monitored circuit after same-record postselection as a deterministic nonlinear Kraus map in a doubled Hilbert space. They show this equals an average over trajectories weighted by the squared Born probabilities, which suppresses purification at intermediate measurement rates compared with ordinary Born averaging. Stabilizer simulations of a Clifford brickwork circuit confirm the agreement, and the finite-size data show signs of a purification transition.",
     "key_facts": {
-      "main_claim": "The doubled-state Kraus evolution with a shared measurement record equals the purity averaged over a squared-Born reweighted trajectory ensemble, and it shows signatures of a purification transition without trajectory sampling.",
-      "method": "Derivation of the nonlinear doubled Kraus map and its trajectory interpretation, checked against reweighted stabilizer simulations of a Clifford brickwork circuit with periodic boundaries.",
+      "main_claim": "Imposing the same measurement record on two replicas gives a deterministic nonlinear Kraus evolution whose purity equals a trajectory average weighted by squared Born probabilities.",
+      "method": "The doubled Kraus map is derived analytically, checked on a two-site two-step model by enumerating all 81 trajectories, and compared with reweighted stabilizer simulations of a brickwork XX+ZZ Clifford circuit.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "trajectory records enumerated in the two-site, two-step minimal model",
+          "quantity": "trajectories enumerated in the minimal two-site model",
           "value": "81",
-          "section": "III.1 Minimal Model"
+          "section": "Section III.1"
         },
         {
-          "quantity": "system size of the stabilizer simulations in the appendix",
-          "value": "n=64",
+          "quantity": "nonzero-weight trajectories in the minimal model",
+          "value": "73",
+          "section": "Section III.2"
+        },
+        {
+          "quantity": "system size of the stabilizer comparison at larger scale",
+          "value": "n = 64",
+          "section": "Appendix C"
+        },
+        {
+          "quantity": "trajectories per data point in the stabilizer simulations",
+          "value": "O(10^4)",
+          "section": "Section V"
+        },
+        {
+          "quantity": "measurement probability where the normalised covariance is minimal",
+          "value": "p ~ 0.4",
           "section": "Appendix C"
         }
       ]
     },
     "keywords": [
       "monitored quantum circuits",
+      "purification transition",
       "squared-Born weighting",
       "doubled Hilbert space",
-      "purification transition",
       "stabilizer simulation",
       "nonlinear Kraus map"
     ],
-    "builds_on": "Extends the two-replica SWAP method for purity (Ref. [34]) and the doubled-space Lindblad study of Ref. [35] to discrete-time monitored circuits, using a deterministic same-record map instead of stochastic trajectory sampling."
+    "builds_on": "The continuous-time doubled Lindblad study of ref. [35] with squared-Born trajectory weights; this paper gives a discrete-time brickwork Clifford circuit with same-record postselection and a deterministic doubled-state evolution."
   },
   "references": [
     {

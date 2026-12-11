@@ -23,58 +23,60 @@
   "fulltext_chars": 65041,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
       "nature": "theory",
       "research_area": [
         "information-theory",
-        "control-characterisation"
+        "open-systems"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "low",
+      "regime": "medium",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The paper finds the exact white-noise level below which a GHZ state can no longer contain entanglement blocks of a given size, by solving a small linear program whose dual gives a witness that can be measured. It extends the result to noise models that leave only one off-diagonal coherence, and shows that at large qubit numbers the depth scales with the binary entropy. Applied to published raw data from IBM devices, the witness certifies larger entanglement depth than the fidelity does.",
+    "summary": "The paper finds the exact noise level at which a GHZ state of N qubits drops to a given entanglement depth, by solving a small linear program whose dual gives a measurable witness. At large N the depth follows a universal staircase set by the binary entropy. The same witness is applied to published raw measurement data from superconducting processors, where it certifies large entanglement depth in cases where fidelity certifies none.",
     "key_facts": {
-      "main_claim": "The exact white-noise threshold for a GHZ state to be k-producible is the optimum of a linear program over cuts and partitions, and its dual gives a measurable entanglement-depth witness.",
-      "method": "Duality of a packing and covering linear program over bipartitions and k-partitions, solved in exact rational arithmetic, plus a convex criterion for single-coherence X states applied to Z-basis populations and parity amplitudes.",
-      "platform_or_code": "IBM superconducting processors (published raw GHZ data)",
+      "main_claim": "For white-noise GHZ states the exact entanglement-depth threshold for every depth and qubit number is the optimum of a linear program, and this witness certifies larger depth than fidelity on published raw data below fidelity 1/2.",
+      "method": "Linear programming over qubit bipartitions and partitions, with dual witnesses and an explicit decomposition meeting them, extended to single-coherence X states via a convex program.",
+      "platform_or_code": "GHZ states on superconducting processors (published raw data)",
       "headline_numbers": [
         {
-          "quantity": "certified entanglement depth on 100-qubit GHZ data at fidelity 0.07",
-          "value": "at least 29 of 100 qubits",
+          "quantity": "qubit count and certified entanglement depth on published raw IBM data",
+          "value": "depth at least 29 of 100 qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "exact GHZ weight threshold for depth 2 at N=4",
-          "value": "3/11",
-          "section": "Exact threshold"
+          "quantity": "GHZ fidelity of the same published raw data",
+          "value": "0.07",
+          "section": "Abstract"
         },
         {
-          "quantity": "certified depth under local depolarizing noise at N=100, q=0.1",
-          "value": "at least 84",
-          "section": "Comparison with other criteria"
+          "quantity": "exact white-noise threshold for depth 2 at N = 4",
+          "value": "3/11",
+          "section": "Exact threshold"
         }
       ]
     },
     "keywords": [
-      "GHZ states",
       "entanglement depth",
+      "GHZ states",
+      "white noise",
+      "linear program",
       "k-producible states",
-      "linear programming witness",
+      "entanglement witness",
       "single-coherence X states",
-      "parity oscillation"
+      "binary entropy staircase"
     ],
-    "builds_on": "Extends the one-sided GHZ-coherence criteria of Hong, Gao and Yan, whose uniform cut weights are a feasible point of the new LP, and closes the gap left by the exact results known only for full separability and biseparability."
+    "builds_on": "Extends the uniform-cut-weight criterion of Hong, Gao and Yan, and the separability limits of Dür and Cirac and of Gühne and Seevinck, by optimising the cut weights exactly for every depth."
   },
   "references": [
     {

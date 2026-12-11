@@ -22,10 +22,10 @@
   "fulltext_chars": 212808,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "both",
@@ -38,28 +38,18 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "high",
       "layer": "low",
-      "nature": "low"
+      "nature": "medium"
     },
-    "summary": "The paper asks how many classical bits two modules must exchange to infer the sign of a logical measurement on a shared surface-code patch. It derives area-law lower and upper bounds for the message length as the seam grows, for both one-way and adaptive communication, and for noisy repeated circuits. The bounds are checked by simulation and by replaying recorded syndromes from four superconducting and neutral-atom processors.",
+    "summary": "The author asks how many classical bits two modules must exchange to infer the sign of a logical measurement on a shared surface-code patch. Exponential error suppression needs classical traffic that grows with the length of the seam between the modules, and with the number of rounds in a noisy circuit with destructive readout, even when adaptive feedback is allowed. The bounds are supported by simulations and by boundary messages applied to recorded shots from four superconducting and neutral-atom processors.",
     "key_facts": {
-      "main_claim": "Recovering a logical sign across a seam needs classical communication growing linearly with seam length at low noise, and order n times T bits for noisy modular circuits over T rounds.",
-      "method": "Analytical bounds on selective risk for boundary messages, combined with simulations and virtual cuts applied to recorded measurement data from four processors.",
-      "platform_or_code": "Surface-code patch split between modules; recorded data from Willow, Kunlun, IBM ibm_fez and Harvard/QuEra.",
+      "main_claim": "Exponential suppression of logical-sign errors needs classical communication that grows with the seam length, and with the number of rounds times the seam length under noisy destructive readout, and feedback does not change this order.",
+      "method": "Analytical bounds on the bits needed to infer the hidden logical frame, combined with strip-based boundary protocols that are checked by Monte Carlo simulation and applied to recorded experimental shots.",
+      "platform_or_code": "Surface-code patch (Bell-shared checks); records from Google Willow, Kunlun, IBM ibm_fez and Harvard/QuEra processors",
       "headline_numbers": [
         {
-          "quantity": "local circuit noise in the certified circuit-level bound",
-          "value": "0.10%",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "arbitrary Pauli noise on independent Bell links",
-          "value": "1%",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "simulated blocks compared",
+          "quantity": "simulated blocks",
           "value": "22,966,000",
           "section": "Abstract"
         },
@@ -69,22 +59,32 @@
           "section": "Abstract"
         },
         {
-          "quantity": "full-coverage logical error on Willow distance-7 Z memory with the sparse alternative message",
-          "value": "6.286%",
-          "section": "V"
+          "quantity": "simultaneous local circuit noise",
+          "value": "0.10%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "arbitrary Pauli noise on independent Bell links",
+          "value": "1%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "bits recovering the exact posterior on a strip of width L",
+          "value": "3L+2 bits",
+          "section": "Abstract"
         }
       ]
     },
     "keywords": [
+      "classical communication",
       "area law",
-      "boundary message",
       "modular quantum error correction",
       "surface code",
+      "boundary messages",
       "selective risk",
-      "Bell readout",
-      "classical communication"
+      "Bell readout"
     ],
-    "builds_on": "Extends surface-code decoder work that sends syndrome or local summaries downstream (Fowler-style matching and predecoding, cited as [1, 2, 5]), asking instead how few bits must cross a cut after check extraction and whether adaptive feedback lowers that minimum."
+    "builds_on": "Surface-code decoders that take classical input proportional to patch width, and the confidence-based selection of yoked codes; this work bounds the minimum traffic that must cross a cut after check extraction and shows that adaptive feedback does not lower its order."
   },
   "references": [
     {

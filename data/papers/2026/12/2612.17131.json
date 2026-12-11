@@ -27,17 +27,17 @@
   "fulltext_chars": 38212,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "both",
       "nature": "theory",
       "research_area": [
-        "error-correction",
         "compilation-architecture",
+        "error-correction",
         "hardware-trapped-ions"
       ],
       "application_area": [],
@@ -48,11 +48,11 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors propose a distributed version of the walking cat architecture for trapped-ion fault-tolerant computing, in which qubit modules share entanglement through a non-local Bell factory with distillation. Simulations of compiled Hamiltonian simulation circuits show that the distributed configurations run close to the monolithic architecture when the entanglement rate is high enough. The results are based on simulated circuits and noise models, not on new laboratory data.",
+    "summary": "The authors propose a distributed version of the trapped-ion walking cat architecture, in which separate modules of quantum LDPC code blocks are linked by a non-local Bell-state factory with entanglement distillation. They benchmark it on Hamiltonian simulation circuits compiled for a monolithic device. At a link rate of 1 kHz and 3% raw Bell-state error, the runtime slowdown is between 1.3 and 1.7 times.",
     "key_facts": {
-      "main_claim": "A distributed trapped-ion architecture with 418 logical qubits over 19 modules can run with the same expected runtime as the monolithic walking cat architecture, using Bell states of 97.6% fidelity and entanglement rates of 2.1 kHz per module.",
-      "method": "Logical measurements between modules are built from non-local cat-state stitching using distilled Bell states, and runtimes are estimated with a sixth-order Trotter circuit benchmark through a deterministic heuristic and a cycle-by-cycle simulation.",
-      "platform_or_code": "Trapped-ion walking cat architecture with [[102,22,9]] quantum LDPC memory blocks and [[54,2,10]] magic-state factory codes",
+      "main_claim": "A distributed trapped-ion walking cat architecture can run Hamiltonian simulation circuits on 418 logical qubits over 19 modules with the same expected runtime as the monolithic architecture when entanglement is distributed at the required rate.",
+      "method": "Logical measurements across modules are built from non-local cat-state stitching using distilled Bell states, and the runtime is estimated with a syndrome-extraction-cycle simulation on compiled circuits.",
+      "platform_or_code": "Trapped-ion walking cat architecture with [[102,22,9]] LDPC memory blocks and [[54,2,10]] magic-state factories",
       "headline_numbers": [
         {
           "quantity": "logical qubits in the Hamiltonian simulation circuits",
@@ -60,13 +60,13 @@
           "section": "Abstract"
         },
         {
-          "quantity": "modules over which the circuits are executed",
+          "quantity": "modules the circuits are executed over",
           "value": "19",
           "section": "Abstract"
         },
         {
-          "quantity": "fidelity of the Bell states used",
-          "value": "97.6%",
+          "quantity": "Bell state fidelity",
+          "value": "97.6% fidelity",
           "section": "Abstract"
         },
         {
@@ -75,27 +75,22 @@
           "section": "Abstract"
         },
         {
-          "quantity": "slowdown of the distributed architecture compared to the monolithic one",
-          "value": "1.3x to 1.7x",
-          "section": "I. Introduction"
-        },
-        {
-          "quantity": "Bell states consumed per non-local logical measurement between two distance-9 LDPC codes",
-          "value": "about 25",
-          "section": "I. Introduction"
+          "quantity": "runtime slowdown compared to the monolithic architecture",
+          "value": "1.3× to 1.7×",
+          "section": "I Introduction"
         }
       ]
     },
     "keywords": [
       "walking cat architecture",
       "distributed quantum computing",
-      "non-local logical measurement",
-      "entanglement distillation",
-      "DEJMPS protocol",
+      "non-local Bell factory",
+      "DEJMPS distillation",
       "quantum LDPC codes",
-      "Bell factory"
+      "logical measurement",
+      "entanglement distribution"
     ],
-    "builds_on": "The monolithic walking cat architecture of earlier work, extended here to several QPUs connected by a non-local Bell factory with entanglement distillation, rather than a single device."
+    "builds_on": "The walking cat architecture of its reference [48], extended with a non-local Bell factory so that logical measurements can act on blocks in two connected QPUs."
   },
   "references": [
     {

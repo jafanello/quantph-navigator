@@ -38,10 +38,10 @@
   "fulltext_chars": 66630,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -56,43 +56,43 @@
     },
     "confidence": {
       "regime": "medium",
-      "layer": "low",
-      "nature": "high"
+      "layer": "high",
+      "nature": "medium"
     },
-    "summary": "Finite-power Laplacian moments of the Hodge Laplacian are computed on node ego-graphs and appended to standard node features before graph neural network training. They keep mesoscale structure that the Betti-number limit discards, and they let the network separate motifs that the one-dimensional Weisfeiler-Leman test cannot. On a telecommunications fraud benchmark they give small gains in all reported metrics, and all computation is classical.",
+    "summary": "The authors add multiscale spectral features, computed from the Hodge Laplacian of each node's local subgraph, to standard graph neural networks. The features separate graph motifs that message passing cannot distinguish, and they slightly improve GraphSAGE fraud detection on a telecommunications network dataset. The quantum link is prospective, since all features in this work are computed classically.",
     "key_facts": {
-      "main_claim": "Adding finite-power Laplacian moments to node features improves GraphSAGE fraud detection on a telecom benchmark across all reported metrics, and lets it separate 1-WL-indistinguishable motifs.",
-      "method": "Normalized Hodge-Laplacian moments are computed on node-centred ego-graphs, concatenated with the original node features and passed to GraphSAGE, then compared with a baseline over ten random seeds.",
+      "main_claim": "Finite-power Laplacian moments of node-centred ego-graphs add structural information that improves graph neural network performance, including fraud detection on a telecommunications benchmark.",
+      "method": "Normalised Hodge-Laplacian moments are computed on ego-graphs over several simplicial orders and powers, concatenated with the original node features, and used as input to GraphSAGE.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "Macro AUC with Laplacian-moment features (mean over ten seeds)",
+          "quantity": "macro AUC with Laplacian-moment features",
           "value": "0.9243 ± 0.0169",
           "section": "5.4 Comparison of GNN Detection Performance"
         },
         {
-          "quantity": "Macro recall with Laplacian-moment features (mean over ten seeds)",
+          "quantity": "macro AUC without Laplacian-moment features",
+          "value": "0.9204 ± 0.0169",
+          "section": "5.4 Comparison of GNN Detection Performance"
+        },
+        {
+          "quantity": "macro recall with Laplacian-moment features",
           "value": "0.8449 ± 0.0237",
           "section": "5.4 Comparison of GNN Detection Performance"
         },
         {
-          "quantity": "p-value of the two-sample t-test on recall",
-          "value": "0.026",
-          "section": "5.4 Comparison of GNN Detection Performance"
-        },
-        {
-          "quantity": "Classification accuracy with Laplacian-moment features on synthetic motifs",
+          "quantity": "accuracy with Laplacian-moment features on the synthetic motif task",
           "value": "100%",
           "section": "4.3 Validation with Synthetic Data"
         },
         {
-          "quantity": "Classification accuracy without Laplacian-moment features on synthetic motifs",
+          "quantity": "accuracy without Laplacian-moment features on the synthetic motif task",
           "value": "50%",
           "section": "4.3 Validation with Synthetic Data"
         },
         {
-          "quantity": "Vertices in the synthetic background graph",
-          "value": "208 vertices",
+          "quantity": "vertices in the synthetic background graph",
+          "value": "208",
           "section": "4.3 Validation with Synthetic Data"
         }
       ]
@@ -102,11 +102,11 @@
       "Hodge Laplacian",
       "ego-graph",
       "clique complex",
-      "1-WL indistinguishable motifs",
-      "GraphSAGE",
-      "telecom fraud detection"
+      "Weisfeiler-Leman test",
+      "graph learning",
+      "fraud detection"
     ],
-    "builds_on": "Earlier work that uses Laplacian moments to estimate Betti numbers; here finite powers are kept as node features rather than treated only as an approximation of the Betti-number limit."
+    "builds_on": "Earlier Laplacian-moment work used for Betti-number estimation [4, 5]; here the finite-power values, not the Betti-number limit, are appended to node features, unlike the random-walk and NetLSD encodings."
   },
   "references": [
     {

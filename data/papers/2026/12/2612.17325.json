@@ -24,10 +24,10 @@
   "fulltext_chars": 89905,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -44,30 +44,35 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors give an explicit circuit for the quantum Fourier transform over the symmetric group S_n, built by induction along the chain of symmetric groups. They replace the inner loop that erases an ancilla digit register with oblivious amplitude amplification, which lowers the gate count. The construction uses about n^(5/2) gates and about n qubits, improving on the previous n^3 gate bound.",
+    "summary": "The authors give an explicit quantum circuit for the Fourier transform over the symmetric group, a basic primitive for hidden subgroup problems and representation-theoretic computations. They follow Beals' inductive construction, but erase an ancilla register all at once with oblivious amplitude amplification instead of one value at a time. The resulting gate count improves on the previous best construction for the same transform, and the authors report logical resource estimates in an open-source repository.",
     "key_facts": {
-      "main_claim": "The quantum Fourier transform over S_n can be implemented with a gate count improved from the previous state of the art.",
-      "method": "Inductive Beals-type construction in which the digit-register erasure is done by O(sqrt(m)) rounds of oblivious amplitude amplification per level instead of m sequential stages.",
+      "main_claim": "The quantum Fourier transform over the symmetric group S_n can be implemented with a gate count improved from the previous best, using amplitude amplification in the erasure step.",
+      "method": "Beals' inductive circuit is kept, but the loop over digit values is replaced by a few rounds of oblivious amplitude amplification on a partially erased register, so each level costs fewer gates.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "gate count of the QFT over S_n (this work)",
-          "value": "O~(n^{5/2}) one- and two-qubit gates",
+          "quantity": "one- and two-qubit gate count",
+          "value": "O~(n^{5/2})",
           "section": "Abstract"
         },
         {
-          "quantity": "number of qubits",
-          "value": "O~(n) qubits",
+          "quantity": "qubit count",
+          "value": "O~(n)",
           "section": "Abstract"
         },
         {
-          "quantity": "gate count of prior state of the art (Bruinsma, Grinko, Ozols)",
-          "value": "O~(n^3) gates",
+          "quantity": "gate count of the previous best construction",
+          "value": "O~(n^3)",
           "section": "Abstract"
         },
         {
-          "quantity": "qubit count of the two tableaux",
-          "value": "3/2 n log_2 n + O(n) qubits",
+          "quantity": "qubit count of the main theorem",
+          "value": "3/2 n log2 n + O(n) qubits",
+          "section": "1.2 Overview of our circuit construction"
+        },
+        {
+          "quantity": "number of Young rotations in the circuit",
+          "value": "pi/5 n^{5/2} + n^2",
           "section": "1.2 Overview of our circuit construction"
         }
       ]
@@ -75,12 +80,12 @@
     "keywords": [
       "quantum Fourier transform",
       "symmetric group",
-      "Beals induction",
+      "Beals construction",
       "oblivious amplitude amplification",
       "Young's orthogonal form",
-      "resource estimation"
+      "gate complexity"
     ],
-    "builds_on": "Extends the Beals inductive QFT over S_n as costed by Bruinsma, Grinko and Ozols, replacing their sequential erasure of the coset digit with a single amplitude-amplification step per level."
+    "builds_on": "Improves the Beals-type circuit analysed by Bruinsma, Grinko and Ozols, which erases the digit register one value at a time, by replacing that O(n)-step loop with O(sqrt(n)) rounds of oblivious amplitude amplification."
   },
   "references": [
     {

@@ -24,45 +24,41 @@
   "fulltext_chars": 63537,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
-      "layer": "hardware",
+      "layer": "both",
       "nature": "theory",
       "research_area": [
-        "many-body-physics",
-        "hardware-superconducting"
+        "control-characterisation",
+        "hardware-superconducting",
+        "many-body-physics"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "low",
+      "regime": "medium",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors propose a driven ring of three Kerr resonators in which the one-, two- and three-photon components of a stored state are routed to different sites. The routing uses drive-selected fractional resonances that depend on the number of photons in each bound cluster, and interference between virtual paths sets the phases. Simulations of the model give target-state probabilities above 0.95 and fidelities that a passive linear network cannot reach.",
+    "summary": "The authors propose a driven ring of three Kerr resonators in which a drive with half-integer frequency offsets lets bound photon clusters tunnel resonantly, so that one, two and three photons are routed to different sites in a single coherent operation. Simulations of the full time-dependent model give target-state probabilities above 0.95 for all three components, far above what a passive linear network can reach. Average fidelity stays near 0.88 under typical superconducting-circuit dissipation, and the sorted components can be read out locally or used for photon-number-selective phase operations.",
     "key_facts": {
-      "main_claim": "Fractional Floquet resonances let the one-, two- and three-photon Fock components of a stored state be sorted onto different sites of a driven Kerr ring in a single coherent operation.",
-      "method": "Analytical second-order Floquet perturbation theory for photon-number-dependent tunnelling, checked against exact Floquet calculations, with time-dependent and Lindblad simulations of the three-site ring to optimise the drive.",
-      "platform_or_code": "Driven Kerr resonator ring modelling superconducting circuits (transmon-scale parameters)",
+      "main_claim": "Photon-number-dependent Floquet tunneling in a driven ring of Kerr resonators coherently sorts the one-, two- and three-photon components of a stored state onto different sites.",
+      "method": "Floquet and second-order effective pair-hopping theory, checked against exact Floquet calculations, with full time-dependent Lindblad simulations that include photon loss and dephasing.",
+      "platform_or_code": "Driven ring of three Kerr resonators, with transmon-scale parameters for superconducting circuits",
       "headline_numbers": [
         {
-          "quantity": "target-state probability for each of the one-, two- and three-photon components",
+          "quantity": "target-state probability for each Fock component",
           "value": "above 0.95",
           "section": "Abstract"
         },
         {
-          "quantity": "probability of the best passive linear network",
+          "quantity": "probability for a single-input passive linear network",
           "value": "at most 0.131",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "fidelity of superpositions of up to three photons without dissipation",
-          "value": "above 0.95",
           "section": "Abstract"
         },
         {
@@ -71,27 +67,32 @@
           "section": "Abstract"
         },
         {
-          "quantity": "single-photon target-state probability at the sorting time",
+          "quantity": "pair transfer probability from site 1 to site 2 at the sorting time",
           "value": "0.958",
-          "section": "Main text"
+          "section": "Results"
         },
         {
-          "quantity": "sorting time in the circuit example",
-          "value": "0.521 μs",
-          "section": "Main text"
+          "quantity": "sorting time",
+          "value": "t*=50T_d ~ 19.6/J",
+          "section": "Results"
+        },
+        {
+          "quantity": "drive frequency",
+          "value": "omega_d=16J",
+          "section": "Results"
         }
       ]
     },
     "keywords": [
       "Floquet engineering",
-      "fractional photon-assisted tunnelling",
       "Kerr resonators",
-      "Fock state sorting",
+      "photon-number sorting",
+      "bound photon clusters",
+      "fractional photon-assisted tunneling",
       "synthetic flux",
-      "bound-pair tunnelling",
-      "photon-number-selective phase gate"
+      "Bose-Hubbard model"
     ],
-    "builds_on": "Extends fractional photon-assisted tunnelling of bound clusters, predicted for driven condensates and few-atom double wells, from transport to a coherent routing operation that acts on the Fock components of one stored state, where passive linear networks are limited."
+    "builds_on": "Extends fractional photon-assisted tunneling of bound atom pairs in driven lattices, which was used to make one cluster tunnel resonantly; here the fractional resonances route different photon-number sectors to different sites."
   },
   "references": [
     {

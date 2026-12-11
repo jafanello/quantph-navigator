@@ -28,69 +28,65 @@
   "fulltext_chars": 54697,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "hardware",
-      "nature": "theory",
+      "nature": "tooling-benchmark",
       "research_area": [
         "cryptography",
         "hardware-photonics"
       ],
       "application_area": [],
-      "impact_field": []
+      "impact_field": [
+        "cybersecurity"
+      ]
     },
     "confidence": {
       "regime": "high",
-      "layer": "high",
-      "nature": "medium"
+      "layer": "medium",
+      "nature": "low"
     },
-    "summary": "The authors propose a simulation workflow that links electromagnetic device simulation of integrated photonic components to system-level compact models, so that security flaws in QKD chips can be checked before fabrication. They apply it to a silicon 2x2 multimode interferometer used for basis selection, where wavelength-dependent splitting lets an eavesdropper bias the basis choice, and to a carrier-depletion phase modulator whose loss varies with applied voltage. In simulation, a broadband filter and an attenuation compensation reduce these effects.",
+    "summary": "The authors propose a simulation workflow that checks integrated photonic components for quantum key distribution chips before fabrication. It links electromagnetic simulations of each device to system-level compact models and tests whether imperfections that pass standard design-kit checks open attack routes. Two case studies, a multimode interferometer and a carrier-depletion phase modulator, show such routes, and the authors report a filter and an attenuation-compensation scheme that reduce the effect.",
     "key_facts": {
-      "main_claim": "Device non-idealities of standard photonic components can open security loopholes in chip-based QKD, and a simulation framework can evaluate and mitigate them before tape-out.",
-      "method": "Electromagnetic simulation of the components in Lumerical MODE and CHARGE gives S-parameters, which are imported into Lumerical INTERCONNECT for system-level QKD simulation with an intercept-and-resend attack model.",
-      "platform_or_code": "Silicon-on-insulator integrated photonics (Lumerical MODE, CHARGE and INTERCONNECT)",
+      "main_claim": "Device imperfections that meet conventional photonic specifications can break the assumptions of QKD security proofs, and a pre-fabrication simulation framework can reveal them and test countermeasures.",
+      "method": "Device-level electromagnetic simulation of scattering parameters, imported as compact models into system-level simulation of a BB84 link, used to evaluate an intercept-and-resend attack and the secure key rate.",
+      "platform_or_code": "Silicon-on-insulator integrated photonics (multimode interferometer and carrier-depletion phase modulator)",
       "headline_numbers": [
         {
-          "quantity": "overall QBER induced by the wavelength-dependent attack with balanced basis choice",
+          "quantity": "QBER-induced overall error rate of the wavelength-dependent attack",
           "value": "1.7%",
-          "section": "III.2"
-        },
-        {
-          "quantity": "Z-basis error rate induced by the attack",
-          "value": "0.5%",
-          "section": "III.2"
-        },
-        {
-          "quantity": "X-basis error rate induced by the attack",
-          "value": "2.9%",
-          "section": "III.2"
+          "section": "III.2 Security Vulnerability Assessment Induced by MMI Imperfections"
         },
         {
           "quantity": "reduction in maximum transmission distance under attack",
           "value": "approximately 35 km",
-          "section": "III.2"
+          "section": "III.2 Security Vulnerability Assessment Induced by MMI Imperfections"
         },
         {
-          "quantity": "maximum tolerable injection power",
-          "value": "1.6 W",
-          "section": "III.3"
+          "quantity": "attenuation introduced by the cascaded filters at 1780 nm",
+          "value": "169.27 dB",
+          "section": "III.3 Implementation and Validation of the Defense Strategy"
+        },
+        {
+          "quantity": "total length of the phase modulator compact model",
+          "value": "9555 µm",
+          "section": "IV.1 Phase Modulator Characterization and Functional Feasibility Analysis"
         }
       ]
     },
     "keywords": [
-      "quantum key distribution",
-      "integrated photonics",
+      "integrated photonic QKD",
       "multimode interferometer",
       "carrier-depletion phase modulator",
+      "S-parameters",
       "wavelength-dependent attack",
-      "security by design",
-      "Lumerical INTERCONNECT"
+      "pre-fabrication security evaluation"
     ],
-    "builds_on": "The wavelength-dependent intercept-and-resend attack of Ref. [28] and the beam-splitter attack analysis of Ref. [27]; here the attack is evaluated on simulated device responses of specific chip components rather than an idealised beam splitter."
+    "builds_on": "Uses the wavelength-dependent intercept-and-resend attack of Ref. [28] and the QBER-monitoring countermeasure of Ref. [27], but applies them to chip-level device models instead of an idealised beam splitter."
   },
   "references": [
     {

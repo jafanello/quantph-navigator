@@ -23,16 +23,17 @@
   "fulltext_chars": 81464,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
       "nature": "theory",
       "research_area": [
-        "foundations"
+        "foundations",
+        "information-theory"
       ],
       "application_area": [],
       "impact_field": []
@@ -42,10 +43,10 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors define a one-sided version of the local polytope in which the distribution over Alice's deterministic strategies is fixed and the reachable correlations for each of Bob's settings are described. This set is a zonotope for binary measurements of Bob, and its facets do not grow with the number of Bob's settings, so a finite number of settings suffices to reveal nonlocality. Applied to three noisy Pauli measurements, the approach shows that nonlocality cannot appear below a visibility threshold that is tight.",
+    "summary": "The authors define a one-sided version of Bell locality: fix a distribution over one party's deterministic strategies and ask which correlations the other party can produce locally. For binary measurements of that party the resulting sets are zonotopes, and in general they are Minkowski sums of simplices, so testing locality reduces to a finite linear program whose size does not grow with the number of settings. Applied to three noisy Pauli measurements, the method shows that the measurements cannot produce nonlocal correlations at visibilities up to 1/sqrt(2), and this threshold is tight.",
     "key_facts": {
-      "main_claim": "For three noisy Pauli measurements of Alice, Bell nonlocality cannot arise up to visibility 1/sqrt(2), even though the measurements are incompatible above 1/sqrt(3).",
-      "method": "Local correlations are characterised as a zonotope or Minkowski sum of simplices determined by a fixed distribution over Alice's deterministic strategies, and locality is tested through a finite set of facet inequalities.",
+      "main_claim": "Bell locality can be tested with a finite set of linear conditions on a fixed distribution over one party's strategies, and three noisy Pauli measurements cannot violate a Bell inequality up to visibility 1/sqrt(2).",
+      "method": "Derivation of the one-sided local polytope as a zonotope or Minkowski sum of simplices, reduction of the locality test to a linear program, and an analytic proof for the noisy Pauli case.",
       "platform_or_code": null,
       "headline_numbers": [
         {
@@ -54,27 +55,26 @@
           "section": "Abstract"
         },
         {
-          "quantity": "visibility up to which three noisy Pauli measurements cannot lead to Bell nonlocality",
+          "quantity": "visibility up to which the three noisy Pauli measurements cannot give Bell nonlocality",
           "value": "1/sqrt(2)",
           "section": "Abstract"
         },
         {
-          "quantity": "number of conditions for the local example in the (3,2,2) scenario with four settings of Bob",
-          "value": "40 conditions on 8 weights",
-          "section": "IV.1 A local example"
+          "quantity": "facet normals of the (3,2,2) one-sided polytope",
+          "value": "40",
+          "section": "III Two outcomes for Bob"
         }
       ]
     },
     "keywords": [
+      "Bell nonlocality",
       "one-sided Bell polytope",
       "zonotope",
-      "Bell nonlocality",
-      "local hidden variable model",
       "measurement incompatibility",
       "noisy Pauli measurements",
-      "facet inequalities"
+      "locality linear program"
     ],
-    "builds_on": "The local polytope description of Bell-local correlations, whose tight Bell inequalities are known fully only for small scenarios; here the polytope is replaced by a one-sided set with a fixed distribution over Alice's deterministic strategies, whose facets do not grow with Bob's number of settings."
+    "builds_on": "The local polytope description of Bell correlations, where all tight Bell inequalities must be known, is replaced by a one-sided polytope that fixes only one party's strategy distribution; it also addresses the conjecture of Ref. [40] on three incompatible but pairwise jointly measurable Pauli measurements."
   },
   "references": [
     {

@@ -28,70 +28,69 @@
   "fulltext_chars": 85868,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "experiment",
       "research_area": [
         "quantum-simulation",
-        "error-mitigation",
-        "hardware-other"
+        "hardware-other",
+        "error-mitigation"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
-      "nature": "medium"
+      "layer": "high",
+      "nature": "high"
     },
-    "summary": "The authors simulate a Majorana T-junction braiding protocol as a Trotterized sequence of short pulses and check the braid gate fidelity both numerically and on the ibm_fez superconducting processor. Error mitigation raises the measured fidelity from about 70% to about 99.6%. They also sketch a transmon-based device layout in which the same non-adiabatic protocol could run on genuine Majorana zero modes.",
+    "summary": "The authors simulate a gate-based version of braiding Majorana zero modes in a four-qubit T-junction model, using Trotterized time evolution after a Jordan-Wigner mapping. Run on the ibm_fez superconducting processor with dynamical decoupling, Pauli twirling and inverted-circuit zero-noise extrapolation, the braid fidelity is recovered close to the theoretical prediction. The paper also sketches a top-transmon device layout in which the same protocol could be tested with real Majorana modes.",
     "key_facts": {
-      "main_claim": "A gate-based, non-adiabatic Trotterized protocol reproduces the Majorana braid gate in the noiseless limit, and error-mitigated runs on ibm_fez reach a minimum gate fidelity of 99.6% on average.",
-      "method": "Jordan-Wigner mapping of the T-junction Hamiltonian to four qubits, first-order Trotterization of the time-ordered propagator, and minimum gate fidelity over superpositions of ground-state subspaces, run on hardware with dynamical decoupling, Pauli twirling and inverted-circuit zero-noise extrapolation.",
-      "platform_or_code": "IBM ibm_fez superconducting processor (Heron r2) and Qiskit",
+      "main_claim": "A non-adiabatic, gate-based Trotterized protocol reproduces a Majorana braid gate, and error-mitigated runs on ibm_fez recover the theoretical gate fidelity closely.",
+      "method": "First-order Trotterization of the time-dependent Majorana T-junction Hamiltonian, mapped to qubits by Jordan-Wigner, run on hardware with error mitigation.",
+      "platform_or_code": "ibm_fez superconducting processor (Heron r2); top-transmon Majorana architecture",
       "headline_numbers": [
         {
-          "quantity": "error-mitigated minimum gate fidelity on ibm_fez",
-          "value": "99.6% ± 0.04%",
-          "section": "Introduction"
+          "quantity": "extrapolated gate fidelity, four-qubit experiment on ibm_fez with icZNE",
+          "value": "0.996±0.004",
+          "section": "II.2 Experiment"
         },
         {
-          "quantity": "raw gate fidelity on ibm_fez without post-processing",
-          "value": "around 70%",
-          "section": "Introduction"
-        },
-        {
-          "quantity": "extrapolated gate fidelity, four-qubit experiment",
-          "value": "0.996 ± 0.004",
+          "quantity": "raw gate fidelity without zero-noise extrapolation",
+          "value": "around 0.7",
           "section": "II.2 Experiment"
         },
         {
           "quantity": "extrapolated gate fidelity, three-qubit experiment",
-          "value": "0.989 ± 0.007",
+          "value": "0.989±0.007",
           "section": "II.2 Experiment"
         },
         {
-          "quantity": "Trotter steps and time scale used on hardware",
-          "value": "N=2, τ=3",
-          "section": "II.2 Experiment"
+          "quantity": "time for four braiding cycles in the top-transmon proposal",
+          "value": "about 8 μs",
+          "section": "III Top-transmon proposal"
+        },
+        {
+          "quantity": "CZ gates after transpilation at optimization level 3",
+          "value": "67 rounds of CZ-gates",
+          "section": "Methods: Error-Mitigation"
         }
       ]
     },
     "keywords": [
-      "Majorana zero modes",
-      "T-junction braiding",
+      "Majorana braiding",
+      "T-junction",
       "Trotterization",
-      "gate-based braiding",
-      "inverted-circuit zero noise extrapolation",
+      "inverted-circuit zero-noise extrapolation",
       "top-transmon",
-      "Jordan-Wigner transformation"
+      "gate-based braiding"
     ],
-    "builds_on": "Implements the adiabatic T-junction braiding protocol of Burrello, van Heck and Akhmerov as a discrete sequence of non-overlapping pulses, rather than adiabatic evolution or measurement-based braiding."
+    "builds_on": "Extends the adiabatic braiding protocol of Burrello, van Heck and Akhmerov and the top-transmon architecture of Hyart et al.; the braid is instead realised as a sequence of isolated pulses in a gate-based circuit."
   },
   "references": [
     {

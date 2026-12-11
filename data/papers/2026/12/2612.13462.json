@@ -26,10 +26,10 @@
   "fulltext_chars": 61593,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -42,48 +42,47 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "high",
+      "regime": "medium",
       "layer": "high",
       "nature": "medium"
     },
-    "summary": "The authors present PauliVerify, a checker that tests whether two quantum circuits agree up to an allowed approximation error, which is the situation created by Clifford+T synthesis. It propagates Pauli generators through both circuits and turns the resulting coefficient mismatches, plus the error from discarded small terms, into lower and upper bounds on process infidelity. On Hamiltonian simulation circuits the bounds accept approximate rewrites within tolerance, reject injected errors, and scale to 128 logical qubits on a laptop.",
+    "summary": "The authors present PauliVerify, a checker that decides whether two quantum circuits agree up to a chosen approximation tolerance. It propagates Pauli generators through both circuits and turns the mismatches, plus truncation errors, into lower and upper bounds on process infidelity. On structured Hamiltonian simulation circuits it verifies instances with up to 128 logical qubits on a laptop, where exact checkers stop at much smaller sizes.",
     "key_facts": {
-      "main_claim": "Pauli-propagation bounds on process infidelity can certify approximate equivalence of quantum circuits and scale far beyond exact or matrix-based checkers.",
-      "method": "Propagate the 2n Pauli generators through both circuits with a truncating Pauli propagation backend, track discarded coefficient norms, and combine generator mismatches into bounds; add Clifford deferral, parallel generator runs and early rejection.",
-      "platform_or_code": "PauliPropagation.jl backend (Julia) for Pauli propagation; Clifford+T circuits",
+      "main_claim": "Approximate circuit equivalence can be certified within a tolerance using Pauli-propagation bounds on process infidelity, scaling to larger circuits than exact equivalence checkers.",
+      "method": "Pauli generators are propagated through both circuits with the PauliPropagation.jl backend, discarded coefficients are tracked as truncation error, and the resulting intervals are compared with a tolerance, with Clifford deferral, parallel execution and early rejection.",
+      "platform_or_code": "PauliPropagation.jl (Julia Pauli propagation backend); Clifford+T synthesis",
       "headline_numbers": [
         {
-          "quantity": "Logical qubits in verified structured Hamiltonian simulation circuits",
+          "quantity": "logical qubits in the largest verified structured Hamiltonian simulation circuit",
           "value": "128 logical qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "Increase over the largest instance verified by the evaluated baselines",
+          "quantity": "increase over the largest instance verified by the evaluated baselines",
           "value": "16×",
           "section": "Abstract"
         },
         {
-          "quantity": "Process-infidelity acceptance threshold used in the benchmarks",
-          "value": "10^-8",
+          "quantity": "circuit pairs in the accuracy comparison",
+          "value": "62 quantum circuit pairs",
           "section": "VI-B RQ1: Equivalence Threshold for Distinguishing Approximately Equal and Truly Unequal Circuits"
         },
         {
-          "quantity": "T-count reduction for the 64-qubit circuit versus the partitioned matrix method",
-          "value": "10.1%",
-          "section": "VI-E Case Study: Verification-guided FTQC Synthesis Optimization"
+          "quantity": "speed-up of early rejection on the invalid 25-qubit candidate",
+          "value": "392×",
+          "section": "VI-F Case Study: Verifying AI proposed Circuit Optimizations"
         }
       ]
     },
     "keywords": [
-      "approximate circuit equivalence",
       "Pauli propagation",
-      "process infidelity bounds",
-      "Clifford deferral",
-      "early rejection",
+      "approximate equivalence checking",
+      "process infidelity",
       "Clifford+T synthesis",
-      "PauliPropagation.jl"
+      "early rejection",
+      "AI-optimised circuits"
     ],
-    "builds_on": "Extends the Pauli-generator exact equivalence criterion of the Clifford checker cited as [47] to approximate equivalence by adding process-infidelity bounds and truncation-error accounting."
+    "builds_on": "Extends the exact Pauli-generator equivalence criterion of reference [47] to approximate equivalence, adding infidelity bounds that account for truncated propagation."
   },
   "references": [
     {

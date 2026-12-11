@@ -25,10 +25,10 @@
   "fulltext_chars": 49389,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
@@ -45,22 +45,44 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The paper applies a stochastic action analysis, which finds the most likely measurement-conditioned path, to a continuously monitored two-level system under linear Markovian feedback designed to stabilise a chosen Bloch state. The feedback produces a singular, well-like structure in phase space that traps trajectories near the target. Trajectory-based control gives better short-time stabilisation and fidelity than ensemble-averaged control, and with strong dephasing this advantage holds only over short evolution times, while ensemble-averaged control is more robust at long times.",
+    "summary": "The authors apply a stochastic action principle to a continuously monitored two-level system under linear measurement feedback, which is meant to drive the qubit to a chosen Bloch state. Feedback that follows the most-likely measurement path stabilizes individual trajectories better at short times, especially under strong dephasing. Ensemble-averaged feedback is more robust over longer evolution times.",
     "key_facts": {
-      "main_claim": "Feedback chosen along the most likely path stabilises individual trajectories better than ensemble-averaged feedback at short times, while both converge at long times; under strong dephasing the advantage is limited to short evolution times.",
-      "method": "Stochastic path-integral (stochastic action) analysis of the continuously monitored qubit with linear feedback, extremised to obtain the most likely path and its phase-space portrait, followed by numerical trajectory simulations.",
+      "main_claim": "Feedback optimized along the most-likely path gives better short-time stabilization of individual trajectories than ensemble-averaged feedback, while both converge at long times.",
+      "method": "The stochastic path-integral action is extended to include linear Markovian feedback, extremized to obtain the most-likely path and its phase-space structure, and the resulting control is compared with ensemble-averaged control by simulating random trajectories.",
       "platform_or_code": null,
-      "headline_numbers": []
+      "headline_numbers": [
+        {
+          "quantity": "minimum time to reach the target Bloch angle",
+          "value": "approximately 3.9τ",
+          "section": "IV Most-likely feedback control"
+        },
+        {
+          "quantity": "stability band radius",
+          "value": "0.01",
+          "section": "IV Most-likely feedback control"
+        },
+        {
+          "quantity": "target Bloch angle",
+          "value": "3π/10",
+          "section": "III Feedback stabilization of a two-level system"
+        },
+        {
+          "quantity": "evolution time for the MLP advantage",
+          "value": "T<τ",
+          "section": "IV.1 Effect of dephasing"
+        }
+      ]
     },
     "keywords": [
       "stochastic action",
-      "most likely path",
-      "linear Markovian feedback",
+      "most-likely path",
+      "continuous monitoring",
+      "linear feedback",
       "phase-space portrait",
       "dephasing",
-      "Bloch radius purity"
+      "Bloch-angle stabilization"
     ],
-    "builds_on": "Extends the stochastic path-integral formalism of Ref. [25] to include linear Markovian feedback, and compares most-likely-path control with the ensemble-averaged stabilisation scheme of Ref. [10]."
+    "builds_on": "Extends the stochastic path-integral formalism of Ref. [25] and the state-costate treatment of Ref. [32] by adding linear feedback, and compares most-likely-path control with the ensemble-averaged stabilization of Ref. [10]."
   },
   "references": [
     {

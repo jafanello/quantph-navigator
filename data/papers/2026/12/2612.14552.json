@@ -24,41 +24,46 @@
   "fulltext_chars": 112565,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
       "nature": "theory",
       "research_area": [
-        "communication-networks",
-        "information-theory"
+        "information-theory",
+        "communication-networks"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
       "regime": "medium",
-      "layer": "medium",
+      "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors study how many qubits must be communicated between two labs so that one lab can apply n parallel queries of an unknown single-qubit gate held by the other. They give a protocol whose cost matches the Holevo information bound to leading order, and show that a parallel-query protocol without intermediate communication costs more. The results are analytical, with a no-go argument for classical-only communication.",
+    "summary": "The authors study how few qubits must be sent between two labs so that a remote party can apply the same unknown single-qubit gate to a client's input using exactly n queries. They give a protocol that reaches the Holevo limit of 3 log2 n qubits when the labs may exchange messages between queries. Without such exchanges, they show that (7/2) log2 n is the optimal leading-order cost.",
     "key_facts": {
-      "main_claim": "The optimal leading-order communication cost for remote compression of n queries to an unknown qubit gate is 3 log2 n qubits when the labs can communicate between queries, and (7/2) log2 n otherwise.",
-      "method": "A coherent round-trip protocol based on Schur-Weyl spin splitting and Bell-pair cobit communication, with converse bounds from the Holevo information and a multiblock communication lower bound.",
+      "main_claim": "The optimal leading-order communication cost for remote compression of n parallel queries to an unknown qubit gate is 3 log2 n qubits when messages can be exchanged between queries, and (7/2) log2 n otherwise.",
+      "method": "A coherent round-trip protocol that splits the spin in the Schur basis, with matching lower bounds from an analysis of multi-block communication.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "optimal leading-order communication cost with communication between queries",
-          "value": "3 log2 n qubits",
+          "quantity": "optimal leading-order communication cost with messages between queries",
+          "value": "3log2 n qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "optimal leading-order communication cost without communication between queries",
-          "value": "(7/2) log2 n qubits",
+          "quantity": "optimal leading-order communication cost without messages between queries",
+          "value": "(7/2)log2 n",
           "section": "Abstract"
+        },
+        {
+          "quantity": "cost of the zero-error Schur-Weyl protocol",
+          "value": "4log2 n",
+          "section": "The Schur-Weyl limit"
         }
       ]
     },
@@ -67,10 +72,10 @@
       "Holevo limit",
       "Schur-Weyl decomposition",
       "coherent round trip",
-      "cobit communication",
-      "parallel query model"
+      "parallel query model",
+      "qubit gate communication cost"
     ],
-    "builds_on": "Extends the qubit-state compression cost of (3/2) log2 n from ref. [12] and the Schur-Weyl protocol with cost 4 log2 n; the authors reach the Holevo limit 3 log2 n for gates with a coherent protocol that avoids measurement."
+    "builds_on": "The qubit-state compression cost of (3/2) log2 n from Ref. [12] and the Schur-Weyl protocol of Ref. [29] at 4 log2 n; this work reaches the Holevo limit for gates, closing the gap left by those results."
   },
   "references": [
     {

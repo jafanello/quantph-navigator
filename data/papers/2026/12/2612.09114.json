@@ -25,10 +25,10 @@
   "fulltext_chars": 87002,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -44,46 +44,40 @@
     "confidence": {
       "regime": "high",
       "layer": "high",
-      "nature": "low"
+      "nature": "medium"
     },
-    "summary": "The authors propose a compiler method that allocates the error budget of a fault-tolerant Hamiltonian simulation across all compilation stages at once, based on the error of the observable the user needs. Trotter and synthesis errors are measured concretely on blocks of the circuit, and extrapolated from small systems where that is justified. On nine Hamiltonian families at 12 qubits, the total execution cost is reported to be more than 70 times lower than that of a static per-stage baseline.",
+    "summary": "The paper proposes an end-to-end error budgeting method for compiling Hamiltonian time evolution for fault-tolerant quantum computers. Instead of fixing the error share of each compilation stage in advance, it adjusts the shares using estimates of the error in the observable and in the compiled unitary, computed concretely on small systems or blocks. Across nine Hamiltonian families at 12 qubits, the approach reduces the total space-time cost by more than 70 times compared with the static per-stage allocation.",
     "key_facts": {
-      "main_claim": "End-to-end, observable-aware error budgeting lowers the total execution cost of fault-tolerant Hamiltonian simulation compared with static per-stage error allocation.",
-      "method": "Concolic error estimation combining concrete circuit simulation with symbolic bounds, followed by a search over the split of the error budget, implemented in the BQSKit compiler.",
-      "platform_or_code": "BQSKit compiler framework; surface code with lattice surgery and magic-state factories",
+      "main_claim": "A dynamic end-to-end error budget, combining observable-level and concrete unitary error estimates, lowers the total execution cost of Hamiltonian simulation compared with static per-stage error allocation.",
+      "method": "Concolic error estimation of Trotter and gate-synthesis errors inside the BQSKit compiler, with a global search over the split of the error budget and resource estimation for the surface code with lattice surgery.",
+      "platform_or_code": "Surface code with lattice surgery and magic-state factories; BQSKit compiler",
       "headline_numbers": [
         {
-          "quantity": "reduction in total execution cost vs static per-stage baseline",
-          "value": "more than 70x",
+          "quantity": "reduction in total execution cost (space-time volume times shots) versus static allocation",
+          "value": "more than 70×",
           "section": "Abstract"
         },
         {
-          "quantity": "geometric-mean cost reduction at 12 qubits, searched concolic global workflow",
-          "value": "142x",
-          "section": "1. Introduction"
+          "quantity": "geometric-mean cost reduction of searched-CG versus S at 12 qubits",
+          "value": "142×",
+          "section": "Introduction"
         },
         {
-          "quantity": "cost reduction from the concolic unitary workflow alone at 12 qubits",
-          "value": "1.24x",
-          "section": "1. Introduction"
-        },
-        {
-          "quantity": "number of Hamiltonian types evaluated",
-          "value": "nine",
-          "section": "Abstract"
+          "quantity": "number of qubits at which concrete circuit simulation is feasible on a single GPU",
+          "value": "≈14 qubits",
+          "section": "Introduction"
         }
       ]
     },
     "keywords": [
       "concolic error budgeting",
-      "Trotter error",
-      "observable error",
-      "gridsynth",
-      "T count",
-      "magic-state factory",
-      "BQSKit synthesis"
+      "Trotterization",
+      "Clifford+T synthesis",
+      "BQSKit",
+      "magic-state factories",
+      "space-time volume"
     ],
-    "builds_on": "Static per-stage error allocation in fault-tolerant compilers (Alonso-Linaje et al. 2025; Beverland et al. 2022; Javadi-Abhari et al. 2024), replaced here by dynamic end-to-end budgeting that uses observable error."
+    "builds_on": "Extends the static per-stage error allocation used in prior compilation workflows (Alonso-Linaje et al., Beverland et al., Javadi-Abhari et al.) by budgeting observable error and using concrete, not symbolic, error estimates across stages."
   },
   "references": [
     {

@@ -26,13 +26,13 @@
   "fulltext_chars": 40450,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "nisq",
-      "layer": "hardware",
+      "layer": "both",
       "nature": "experiment",
       "research_area": [
         "control-characterisation",
@@ -47,40 +47,30 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors measure the gate fidelity of controlled-NOT operations between qubits separated by up to 14 intermediate qubits on two IBM superconducting processors. They reconstruct the unitary part of the noisy channel from measurement data with two methods. The average fidelity falls as the separation grows, and most of the loss appears to be local rather than nonlocal.",
+    "summary": "The authors measure how the fidelity of a CX gate changes when the control and target qubits are separated by more intermediate qubits on two IBM Heron r2 superconducting processors. They reconstruct the unitary part of the noisy channel with two tomography methods and check the procedure against noisy simulators. The average fidelity of the reconstructed unitary falls with distance on both devices, and local rotations recover much of the lost fidelity.",
     "key_facts": {
-      "main_claim": "The average fidelity of the reconstructed unitary for a CX gate degrades with the physical distance between control and target qubits on two IBM Heron r2 devices.",
-      "method": "Unitary part of the noisy channel reconstructed from measurements with orthogonal basis reconstruction and Procrustes tomography, then average fidelity computed against the ideal CX, with local-rotation optimisation as a further check.",
+      "main_claim": "The average fidelity of reconstructed unitaries degrades as a function of distance between control and target qubits on two IBM Heron r2 devices.",
+      "method": "Unitary reconstruction from measurement data using orthogonal basis reconstruction and Procrustes tomography, with simulator benchmarks and local-rotation optimisation of the reconstructed gates.",
       "platform_or_code": "IBM Heron r2 superconducting processors (Fez and Kingston)",
       "headline_numbers": [
         {
-          "quantity": "average fidelity of reconstructed unitaries at the largest distance",
+          "quantity": "average fidelity of the unitary portion at the largest distance",
           "value": "96%",
           "section": "IV Concluding Remarks"
         },
         {
+          "quantity": "infidelity reduction from local optimisation at larger distance",
+          "value": "40–99%",
+          "section": "III.3 Local corrections"
+        },
+        {
           "quantity": "qubits per device",
-          "value": "156 qubits",
+          "value": "156",
           "section": "II.4 Hardware"
         },
         {
-          "quantity": "distance range of control and target qubits",
-          "value": "d in {0,...,14}",
-          "section": "III.4 Non-local unitary errors"
-        },
-        {
-          "quantity": "two-qubit gate speed, Fez",
-          "value": "68.2 ns",
-          "section": "II.4 Hardware"
-        },
-        {
-          "quantity": "CZ error, Fez, averaged over qubits and connections",
+          "quantity": "CZ error of the Fez processor (average)",
           "value": "0.004 342",
-          "section": "II.4 Hardware"
-        },
-        {
-          "quantity": "CZ error, Kingston, averaged over qubits and connections",
-          "value": "0.006 796",
           "section": "II.4 Hardware"
         }
       ]
@@ -88,12 +78,13 @@
     "keywords": [
       "distant CX gate",
       "unitary reconstruction",
-      "orthogonal basis reconstruction",
       "Procrustes tomography",
+      "orthogonal basis reconstruction",
+      "IBM Heron r2",
       "average gate fidelity",
       "heavy-hex topology"
     ],
-    "builds_on": "Uses the orthogonal basis reconstruction of ref [26] and the Procrustes tomography of ref [28] to study distant CX gates on hardware, where the device shows a distance trend that the device simulators do not predict."
+    "builds_on": "Applies the orthogonal basis reconstruction of Ref. [26] and the Procrustes tomography of Ref. [28] to distance-dependent CX gates on hardware, where earlier use was on simulated or general channels."
   },
   "references": [
     {

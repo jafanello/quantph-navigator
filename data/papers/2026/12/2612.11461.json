@@ -24,10 +24,10 @@
   "fulltext_chars": 172428,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -37,40 +37,53 @@
         "information-theory"
       ],
       "application_area": [],
-      "impact_field": []
+      "impact_field": [
+        "cybersecurity"
+      ]
     },
     "confidence": {
       "regime": "high",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The paper studies all-or-nothing oblivious transfer, a primitive in which a receiver gets a sender's bit only with some probability and the sender never learns whether it arrived. The authors prove that it cannot be implemented with unconditional security, and that for perfectly correct protocols at receipt probability one half, quantum protocols beat every classical one on a trade-off between guessing advantages. For malicious adversaries, a product bound raises the known lower bound on the cheating advantage from 1.097 to about 1.215.",
+    "summary": "The authors study all-or-nothing oblivious transfer, in which a receiver obtains a sender's bit only with some probability and the sender never learns whether it arrived. They prove that this primitive cannot be made unconditionally secure, even approximately, and that for perfectly correct protocols at receipt probability one half a quantum protocol beats every classical one on the trade-off between the two cheating advantages. A product bound also raises the known lower bound on the cheating advantage against malicious parties.",
     "key_facts": {
-      "main_claim": "All-or-nothing oblivious transfer cannot be unconditionally secure, and quantum protocols outperform all classical protocols on the guessing trade-off at perfect correctness and receipt probability one half.",
-      "method": "Information-theoretic impossibility proofs using guessing advantages and trace-distance bounds, with a semidefinite-programming argument in the strategy formalism for the malicious product bound.",
+      "main_claim": "All-or-nothing oblivious transfer cannot be implemented with unconditional security, and for perfectly correct protocols at p=1/2 quantum protocols outperform all classical ones.",
+      "method": "Information-theoretic impossibility proofs against semi-honest and purified adversaries, plus a semidefinite-programming argument in the strategy formalism for malicious parties.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "sum 2 eps_secA + eps_secB for the known quantum protocol against malicious adversaries",
-          "value": "(2*sqrt(2)-1)/4 < 1/2",
+          "quantity": "previous lower bound on the malicious cheating advantage",
+          "value": "1.097",
           "section": "Abstract"
         },
         {
-          "quantity": "lower bound on the malicious cheating advantage, from the known bound to the new bound",
-          "value": "1.097 to (1+sqrt(7))/3 approx. 1.215",
+          "quantity": "improved lower bound on the malicious cheating advantage at p=1/2",
+          "value": "(1+√7)/3 ≈ 1.215",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "2ε_secA+ε_secB of the known quantum protocol",
+          "value": "(2√2−1)/4",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "classical trade-off between guessing advantages",
+          "value": "2ε_secA+ε_secB ≥ 1/2",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
       "all-or-nothing oblivious transfer",
-      "Rabin OT",
+      "rabin oblivious transfer",
+      "purified adversaries",
       "guessing advantage",
-      "purified adversary",
-      "cheating advantage",
-      "strategy formalism"
+      "impossibility bound",
+      "semidefinite programming",
+      "malicious security"
     ],
-    "builds_on": "Extends the malicious-model lower bound of Andersson et al. on the cheating advantage, obtained through Kitaev's bound, by a direct product bound on the two guessing probabilities."
+    "builds_on": "Extends the two-pure-state quantum protocol of Cheong, Hsieh and Koshiba and the malicious-model lower bound of Andersson, Bansal, Peat, Sikora and Wu (1.097); the product bound raises that bound to 1.215 and the classical trade-off is sharp against semi-honest parties."
   },
   "references": [
     {

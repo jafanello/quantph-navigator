@@ -24,60 +24,63 @@
   "fulltext_chars": 19002,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
       "nature": "theory",
       "research_area": [
-        "open-systems",
         "many-body-physics",
-        "classical-simulation"
+        "open-systems"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
       "regime": "high",
-      "layer": "high",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors study a driven and dissipative nitrogen-vacancy centre in diamond coupled to a bath of nuclear spins, using a variational product-state ansatz for the steady state. They find a first-order transition in nuclear spin polarisation for both regular and randomly placed spins, and they reduce the number of variational parameters for the disordered case with a functional form. The results indicate that dissipative polarisation of nuclear spins remains possible in disordered ensembles.",
+    "summary": "The authors study a nitrogen-vacancy centre in diamond whose electron spin is driven and decays while coupled to a bath of nuclear spins. They use a variational product-state ansatz that minimises a norm of the Lindblad generator to find the steady state. For both regular and randomly placed nuclear spins they find a first-order jump between nuclear polarisations, and they replace the many disordered variational parameters with a short fitted functional form.",
     "key_facts": {
-      "main_claim": "The steady state of the driven-dissipative NV centre and its nuclear spin bath shows a first-order transition in nuclear magnetisation, present for both homogeneous and disordered hyperfine couplings.",
-      "method": "A Gutzwiller product-state variational ansatz is optimised by minimising the Hilbert-Schmidt norm of the Liouvillian, and for disordered couplings the per-spin parameters are replaced by a parametrised functional form.",
-      "platform_or_code": "Nitrogen-vacancy centre in diamond with 13C nuclear spin bath (central-spin model); QuTiP and SciPy SLSQP",
+      "main_claim": "The collective nuclear spin bath undergoes a first-order steady-state transition between polarisations, present for both regular and disordered hyperfine couplings, and no steady-state bistability is found in the variational treatment.",
+      "method": "A Gutzwiller product-state ansatz is optimised by minimising a Hilbert-Schmidt norm of the Liouvillian applied to the variational state using SLSQP; for the disordered case the per-site parameters are replaced by a functional form fitted to the homogeneous case.",
+      "platform_or_code": "Nitrogen-vacancy centre in diamond coupled to 13C nuclear spins",
       "headline_numbers": [
+        {
+          "quantity": "system size of the homogeneous variational calculation",
+          "value": "N = 100",
+          "section": "IV.1 Homogeneous case"
+        },
+        {
+          "quantity": "system sizes of the Monte Carlo benchmark",
+          "value": "N = 4, 8, 12",
+          "section": "IV.1 Homogeneous case"
+        },
         {
           "quantity": "variational parameters in the disordered case",
           "value": "13",
           "section": "IV.2 Disordered case"
         },
         {
-          "quantity": "system size of the homogeneous variational result",
-          "value": "N = 100",
-          "section": "IV.1 Homogeneous case"
-        },
-        {
           "quantity": "location of the steep jump in spin-up density",
-          "value": "Ω/Ω0 ≈ 0.7",
+          "value": "Omega/Omega_0 approx. 0.7",
           "section": "IV.2 Disordered case"
         }
       ]
     },
     "keywords": [
-      "driven-dissipative",
-      "nitrogen-vacancy centre",
+      "NV center",
       "nuclear spin bath",
-      "variational principle",
+      "variational Lindblad steady state",
       "Gutzwiller ansatz",
       "first-order transition",
-      "hyperfine disorder"
+      "disordered hyperfine couplings"
     ],
-    "builds_on": "Extends the mean-field description of NV-nuclear spin polarisation in Ref. [18] with a correlated variational treatment that includes disorder; it does not find the bistable region reported in Ref. [18], which it attributes to neglected correlations as in Ref. [16]."
+    "builds_on": "Polarisation of the nuclear spin bath by driven-dissipative NV dynamics as in Ref. [18]; the bistable region reported there does not appear in the variational analysis, which finds a unique steady state."
   },
   "references": [
     {

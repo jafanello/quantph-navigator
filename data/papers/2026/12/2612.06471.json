@@ -23,10 +23,10 @@
   "fulltext_chars": 141340,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -42,22 +42,27 @@
     },
     "confidence": {
       "regime": "low",
-      "layer": "high",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors adapt recent confidence-sequence statistics to build adaptive stopping rules that end a quantum experiment once a target accuracy is reached, rather than fixing the shot count in advance. They compare several rules on ground-state energies, state and channel fidelities, and dynamical observables. The rules cut the number of measurements by roughly an order of magnitude for molecular energies and by a few times for dynamics.",
+    "summary": "The authors use anytime-valid confidence sequences to decide, while a quantum experiment is still running, when enough measurement shots have been collected to reach a target accuracy. Compared with fixed shot budgets from universal concentration bounds, the stopping rules cut the number of measurements substantially for molecular ground-state energies and for dynamical observables. The same approach gives relative-accuracy fidelity estimates for stabilizer states and channels.",
     "key_facts": {
-      "main_claim": "Early stopping rules based on confidence sequences give rigorous (epsilon, delta) accuracy guarantees with substantially fewer measurements than preallocating shots from universal concentration bounds.",
-      "method": "Confidence sequences built from empirical-Bernstein and betting-type supermartingale inequalities, with predictable plugin estimates of the variance, are used as stopping rules and compared with union-bound and Hoeffding-based preallocation.",
+      "main_claim": "Adaptive stopping rules based on confidence sequences reach a prescribed accuracy with rigorous guarantees while using far fewer measurements than preallocated shot counts.",
+      "method": "Confidence sequences built from Ville's inequality with predictable plugin estimators are used as stopping rules and compared with empirical-Bernstein union-bound, betting and Hoeffding-based allocations on simulated and molecular problems.",
       "platform_or_code": null,
       "headline_numbers": [
+        {
+          "quantity": "reduction in measurements for molecular ground-state energies to chemical accuracy",
+          "value": "order of magnitude",
+          "section": "Abstract"
+        },
         {
           "quantity": "reduction in measurements for dynamical observables",
           "value": "2–5×",
           "section": "Abstract"
         },
         {
-          "quantity": "shot reduction for Trotterized Ising dynamics with quasiprobabilistic synthesis",
+          "quantity": "shot reduction for Trotterized Ising dynamics with probabilistic angle interpolation",
           "value": "5–10×",
           "section": "I Introduction"
         }
@@ -66,12 +71,12 @@
     "keywords": [
       "confidence sequences",
       "adaptive stopping rules",
-      "shot allocation",
+      "anytime-valid inference",
       "empirical Bernstein",
-      "direct fidelity estimation",
-      "probabilistic angle interpolation"
+      "shot-efficient estimation",
+      "fidelity estimation"
     ],
-    "builds_on": "Extends the betting-inspired confidence sequences of Waudby-Smith et al. and the empirical-Bernstein union-bound stopping rules of prior chemistry measurement work, by adding accuracy-dependent predictable plugins that stop earlier at finite sample sizes."
+    "builds_on": "Extends the empirical-Bernstein and betting confidence sequences of Waudby-Smith et al. and the union-bound stopping rules of earlier chemistry measurement work, by adding accuracy-dependent plugins that stop sooner."
   },
   "references": [
     {

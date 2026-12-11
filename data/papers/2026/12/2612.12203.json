@@ -25,10 +25,10 @@
   "fulltext_chars": 13456,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "hardware",
@@ -38,47 +38,55 @@
         "quantum-machine-learning"
       ],
       "application_area": [],
-      "impact_field": [
-        "telecommunications"
-      ]
+      "impact_field": []
     },
     "confidence": {
       "regime": "high",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "A one-dimensional convolutional residual network is trained on raw, time-resolved voltage traces from two single-photon detectors to tell genuine single-photon light from pseudothermal light. Segments of 40 microseconds are enough for about 98 percent accuracy on the binary task and about 95 percent on five mixing ratios. The approach is pitched as a fast way to check source quality in situ.",
+    "summary": "The authors record the voltage traces of two single-photon detectors in a lab setup that mixes photon pairs from a down-conversion source with pseudothermal light. A one-dimensional residual convolutional network trained on 40 microsecond segments of these traces tells single-photon light from pseudothermal light and recovers the mixing ratio. The approach avoids the long correlation measurements normally needed to check source quality.",
     "key_facts": {
-      "main_claim": "A residual network classifies single-photon versus pseudothermal light from 40-microsecond detector traces with 98.4% mean validation accuracy.",
-      "method": "Laboratory measurements of SPDC and rotating-diffuser light sources, with both detector channels recorded on an oscilloscope, were segmented and used to train a 1D-ResNet over five independent trials.",
-      "platform_or_code": "Photonic setup with an SPDC photon-pair source and single-photon detectors",
+      "main_claim": "A 1D residual convolutional network identifies the photon statistics of a light source directly from raw time-resolved detector voltage traces.",
+      "method": "Two-channel detector segments of several lengths are z-score normalised and fed to a 1D-ResNet, trained with Adam and evaluated by mean validation accuracy over five trials, with a baseline 1D CNN for comparison.",
+      "platform_or_code": "Fibre-coupled SPDC photon-pair source with single-photon detectors and a 1D-ResNet classifier",
       "headline_numbers": [
         {
-          "quantity": "mean validation accuracy, binary single-photon vs pseudothermal classification",
+          "quantity": "mean validation accuracy, binary single-photon versus pseudothermal classification",
           "value": "98.4%",
           "section": "Abstract"
         },
         {
-          "quantity": "accuracy resolving five single-photon/pseudothermal mixing ratios",
-          "value": "95.3%",
+          "quantity": "accuracy, five single-photon/pseudothermal mixing ratios",
+          "value": "95.3 %",
           "section": "Abstract"
         },
         {
-          "quantity": "segment length of detector trace used per decision",
+          "quantity": "segment duration used for classification",
           "value": "40 μs",
           "section": "Abstract"
+        },
+        {
+          "quantity": "detector sampling rate",
+          "value": "125 MS/s",
+          "section": "2 Experiment"
+        },
+        {
+          "quantity": "baseline CNN accuracy, five-class task",
+          "value": "87.6±13.7%",
+          "section": "4 Results"
         }
       ]
     },
     "keywords": [
+      "1D-ResNet",
       "single-photon source verification",
       "pseudothermal light",
-      "1D-ResNet",
       "photon statistics",
       "time-resolved detector traces",
-      "free-space optical links"
+      "deep learning"
     ],
-    "builds_on": "Extends the machine-learning classification of coherent versus thermal light from photon-number distributions, which works on pre-processed statistics, by classifying directly from raw analogue detector traces."
+    "builds_on": "Extends the machine-learning discrimination of coherent and thermal light from photon-number distributions cited as ref. [39]; here the classifier works on raw analog detector traces, with no photon-number reconstruction or correlation measurement."
   },
   "references": [
     {

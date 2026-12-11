@@ -28,10 +28,10 @@
   "fulltext_chars": 138772,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -46,52 +46,49 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "low",
-      "layer": "high",
+      "regime": "medium",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors propose a variational real-time simulation method whose ansatz is a fully expressive state-preparation circuit with a closed-form metric on the sphere of state amplitudes, so only the Hamiltonian-dependent driving vector must be estimated on hardware. Benchmarks on the two-mode Bose-Hubbard model and a Fermi-Hubbard lattice, with ideal and finite-shot estimates, show half-fidelity times well beyond the tested baselines. An energy-projection step helps energy conservation, mainly under finite sampling.",
+    "summary": "The authors propose a real-time variational simulation method that uses a state-preparation circuit whose metric on the amplitude sphere is known in closed form, so only the Hamiltonian-dependent driving vector has to be estimated on hardware. Energy-corrected geodesic steps keep the energy drift small when it appears. In ideal-expectation numerical benchmarks on bosonic and fermionic lattice models, the time before the fidelity drops to one half is far longer than for three baseline methods.",
     "key_facts": {
-      "main_claim": "A variational real-time evolution with an analytical metric reaches half-fidelity times about 10^4 times longer than the longest-lived baseline for bosons and about 10^2 times longer for fermions, under ideal expectation values.",
-      "method": "McLachlan's principle is applied to an explicit hyperspherical state-preparation circuit, with the driving vector estimated from energies of auxiliary states and integrated by an energy-projected Runge-Kutta scheme.",
+      "main_claim": "With ideal expectation values, the variational method keeps the fidelity with the exact state above one half for much longer than the tested baseline methods on Bose-Hubbard and Fermi-Hubbard models.",
+      "method": "McLachlan's principle applied to a fully expressive state-preparation ansatz with an analytic round metric, integrated by energy-projected Runge-Kutta steps and benchmarked by numerical simulation.",
       "platform_or_code": null,
       "headline_numbers": [
         {
           "quantity": "bosons in the two-mode Bose-Hubbard benchmark",
-          "value": "255",
+          "value": "255 bosons on 8 qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "qubits for the Bose-Hubbard benchmark",
-          "value": "8",
+          "quantity": "fermions in the 2x4 Fermi-Hubbard benchmark",
+          "value": "eight fermions on 16 qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "qubits for the Fermi-Hubbard lattice",
-          "value": "16",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "half-fidelity time gain over longest-lived baseline, bosons",
+          "quantity": "half-fidelity time gain over the longest-lived baseline, bosons",
           "value": "~10^4",
           "section": "Abstract"
         },
         {
-          "quantity": "half-fidelity time gain over longest-lived baseline, fermions",
+          "quantity": "half-fidelity time gain over the longest-lived baseline, fermions",
           "value": "~10^2",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "McLachlan variational principle",
+      "variational real-time evolution",
+      "McLachlan principle",
       "analytical round metric",
-      "half-fidelity time",
+      "hyperspherical parametrization",
       "Bose-Hubbard model",
       "Fermi-Hubbard model",
-      "energy-projected RK4"
+      "half-fidelity time",
+      "energy projection"
     ],
-    "builds_on": "Extends variational quantum real-time evolution (VarQRTE, ref. [14]) and the state-preparation circuits of ref. [17] by using the analytical round metric of the amplitude sphere instead of a measured metric, and adding an energy projection."
+    "builds_on": "Extends variational real-time evolution (VarQRTE) and projected variational dynamics (p-VQD) by using a closed-form diagonal metric, so the metric no longer has to be measured on quantum hardware."
   },
   "references": [
     {

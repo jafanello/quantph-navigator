@@ -25,10 +25,10 @@
   "fulltext_chars": 58321,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -42,42 +42,44 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
-      "layer": "high",
+      "regime": "low",
+      "layer": "medium",
       "nature": "medium"
     },
-    "summary": "The authors propose a decomposition method for binary quadratic optimisation in which the pricing subproblems of a matrix generation scheme are handed to quantum heuristics, with a classical exact solver used to verify optimality. For Max Cut they add a graph decomposition into smaller subgraphs that fit the size limits of current devices. The experiments are simulations, and they report fewer classical pricing calls than the classical baseline.",
+    "summary": "The authors use a classical matrix generation scheme for binary quadratic problems and replace the exact pricing step with quantum annealing or Grover adaptive search, while keeping an exact classical check for optimality. They also decompose large Max Cut graphs into smaller overlapping subgraphs so that each pricing problem fits a small quantum device. Results are obtained entirely by simulation and show fewer classical pricing calls, but the gains are presented as a proof of concept.",
     "key_facts": {
-      "main_claim": "Quantum annealing used as a heuristic pricing solver inside matrix generation reduces the number of classical pricing calls while the classical verification keeps the optimality guarantee.",
-      "method": "Hybrid matrix generation with quantum annealing and QAOA as pricing solvers, plus a KaHIP-based edge-covering subgraph decomposition for Max Cut, evaluated by simulation.",
-      "platform_or_code": "D-Wave quantum annealing simulator, PennyLane QAOA, Qiskit Grover Adaptive Search, CPLEX as classical solver",
+      "main_claim": "Quantum pricing inside matrix generation, combined with a graph decomposition of Max Cut, reduces the number of classical pricing calls while keeping the exact optimality check.",
+      "method": "Hybrid column and matrix generation in which quantum annealing or Grover adaptive search, simulated classically, solves the pricing problems, with a KaHIP-based edge-covering decomposition of the graph.",
+      "platform_or_code": "D-Wave quantum annealing simulator; Qiskit Grover adaptive search; PennyLane QAOA",
       "headline_numbers": [
         {
-          "quantity": "reduction in pricing subproblems solved by a classical solver with quantum annealing",
-          "value": "23% on average",
+          "quantity": "reduction in pricing problems solved classically with quantum annealing",
+          "value": "23%",
           "section": "5 Conclusion"
         },
         {
-          "quantity": "memory limit for the SDP relaxation comparison",
-          "value": "32 GB of RAM",
+          "quantity": "maximum subgraph size in the Max Cut decomposition",
+          "value": "15 nodes",
           "section": "4.4 Experimental Results"
         },
         {
-          "quantity": "number of QAOA layers used in simulation",
-          "value": "p=3",
+          "quantity": "QAOA circuit depth used in simulation",
+          "value": "p=3 layers",
           "section": "3.2 Experimental Results"
         }
       ]
     },
     "keywords": [
-      "binary quadratic problems",
+      "binary quadratic problem",
       "matrix generation",
-      "Dantzig-Wolfe decomposition",
-      "Max Cut subgraph decomposition",
+      "column generation",
+      "QUBO",
+      "Max Cut decomposition",
+      "quantum annealing",
       "Grover adaptive search",
-      "hybrid column generation"
+      "QAOA"
     ],
-    "builds_on": "Extends the matrix generation scheme of Bettiol et al. (2022) by using quantum heuristics for pricing with classical verification, and differs from the coloring-specific hybrid of Da Silva Coelho et al. (2023) by applying to general BQP formulations."
+    "builds_on": "Builds on the matrix generation scheme of Bettiol et al. (2022) and the hybrid quantum column generation of Da Silva Coelho et al. (2023), with a general decomposition rather than their vertex-colouring specific formulation."
   },
   "references": [
     {

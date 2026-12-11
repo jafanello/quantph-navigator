@@ -25,17 +25,16 @@
   "fulltext_chars": 99613,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
       "nature": "theory",
       "research_area": [
-        "communication-networks",
-        "control-characterisation"
+        "communication-networks"
       ],
       "application_area": [],
       "impact_field": []
@@ -45,12 +44,17 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors study how a qubit state moves between two end spins through a finite dimerized spin chain that hosts edge modes. They reduce the chain to an effective four-state model, which gives exact conditions for perfect and near-perfect transfer. They also show that calibrating the end couplings for each disorder realization restores high fidelity, at the cost of tighter control requirements.",
+    "summary": "The authors study how a qubit can be sent between two external spins coupled to a finite Su-Schrieffer-Heeger spin chain, using an effective four-state model derived from the exact finite-size spectrum. Perfect and pretty good transfer conditions are derived, and the effect of disorder is shown to be compensated by a static calibration of the boundary couplings, giving ensemble-averaged qubit fidelities above 0.999996.",
     "key_facts": {
-      "main_claim": "Edge-mode-mediated transfer between two external qubits through an SSH channel reaches high fidelity at a fundamental resonance, and static calibration of the two external couplings compensates internal-bond disorder.",
-      "method": "An effective four-state Hamiltonian is derived from the exact finite-size spectrum of the SSH channel and compared with full-chain dynamics, with numerical optimization of the couplings and a calibration analysis over disorder ensembles.",
+      "main_claim": "Static calibration of the two external couplings restores resonant state transfer through a disordered SSH channel, giving ensemble-averaged qubit fidelities exceeding 0.999996 with a fixed phase correction.",
+      "method": "An effective four-state Hamiltonian is derived from the exact finite-size edge-mode spectrum of the channel, and its predictions are compared with full-chain numerical dynamics, including disorder ensembles.",
       "platform_or_code": null,
       "headline_numbers": [
+        {
+          "quantity": "transfer probability after local optimisation",
+          "value": "exceeding 0.999997",
+          "section": "V"
+        },
         {
           "quantity": "ensemble-averaged qubit fidelity after calibration",
           "value": "exceeding 0.999996",
@@ -62,22 +66,26 @@
           "section": "Abstract"
         },
         {
-          "quantity": "transfer probability of optimized resonance, N=18",
-          "value": "exceeding 0.999997 at tau of about 3.26",
-          "section": "V Conclusions"
+          "quantity": "channel length and coupling ratio of the optimisation example",
+          "value": "N = 18, Jv/J0 = 300",
+          "section": "III.5"
+        },
+        {
+          "quantity": "asymptotic bound on full-chain infidelity",
+          "value": "O(v^(-2-4/N))",
+          "section": "Abstract"
         }
       ]
     },
     "keywords": [
       "SSH chain",
-      "edge modes",
+      "edge-mode state transfer",
       "perfect state transfer",
       "pretty good state transfer",
-      "four-state Hamiltonian",
-      "disorder compensation",
-      "static calibration"
+      "static calibration",
+      "reflection-correlated disorder"
     ],
-    "builds_on": "Extends the spin-chain perfect-state-transfer conditions of Christandl et al. to a projected subspace of a finite SSH channel, and adds static calibration of the external couplings where earlier boundary-control and disorder studies keep the couplings fixed."
+    "builds_on": "Christandl et al. perfect-state-transfer chains with the four-site coupling pattern (Refs. 9, 10), realised here in the projected subspace of a dimerized SSH channel rather than engineered throughout the chain."
   },
   "references": [
     {

@@ -23,18 +23,17 @@
   "fulltext_chars": 65113,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
       "nature": "theory",
       "research_area": [
-        "foundations",
-        "many-body-physics",
-        "information-theory"
+        "information-theory",
+        "many-body-physics"
       ],
       "application_area": [],
       "impact_field": []
@@ -44,30 +43,30 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The paper asks how many spins each observer must control on their side of a cut in the critical transverse-field Ising chain to approach the CHSH value Tsirelson's bound. Working on the disordered side near criticality, the author shows that the half-chain shortfall from the bound decays as a power of the correlation length, with the exponent set by the Schmidt-weight spectrum. Sufficient and necessary block sizes are derived, and growing blocks approach the bound more slowly than the half-chain reference.",
+    "summary": "The paper asks how many spins next to a cut each observer must control in the ground state of a transverse-field Ising chain to reach the CHSH value Tsirelson's bound near the critical point. Using the exact Schmidt spectrum of the half-chain, the author shows that the shortfall from the bound shrinks as a power of the correlation length, and derives block-length bounds that match up to logarithmic factors. The results are analytical, with no new experimental data.",
     "key_facts": {
-      "main_claim": "Blocks of order x log x spins per observer reproduce the optimal half-chain CHSH expectation, while resolving the shortfall needs at least order sqrt(x)/(log x)^12 spins per observer.",
-      "method": "Analytic analysis of the corner-transfer-matrix entanglement spectrum, combined with Lieb-Robinson clustering and a recovery-map argument for the sufficient length and a two-largest-eigenvalue argument for the necessary length.",
+      "main_claim": "Near criticality, the shortfall of the half-chain CHSH expectation from Tsirelson's bound decreases as x^(-1/24) up to logarithmic factors, and blocks of order x log x spins per observer reproduce the optimal expectation.",
+      "method": "Analytical derivation from the exact entanglement spectrum of the Ising half-chain, pairing consecutive Schmidt weights for the CHSH settings, with clustering and recovery arguments for the block-length bounds.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "CHSH expectation bound on half-chain (Tsirelson bound)",
+          "quantity": "exponent of the half-chain deficit as a function of correlation length x",
+          "value": "x^(-1/24)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "block length sufficient to reproduce the optimal expectation",
+          "value": "O(x log x) spins per observer",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "block length required to resolve the deficit to vanishing relative discrepancy",
+          "value": "order sqrt(x)/(log x)^12 spins per observer",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Tsirelson's bound for the CHSH expectation",
           "value": "2√2",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "scaling exponent of the half-chain deficit with correlation length x",
-          "value": "x^{-1/24}",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "block size per observer sufficient to reproduce the optimal expectation",
-          "value": "O(x log x) spins",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "block size per observer required to resolve the deficit",
-          "value": "at least order sqrt(x)/(log x)^12 spins",
           "section": "Abstract"
         }
       ]
@@ -75,12 +74,13 @@
     "keywords": [
       "CHSH inequality",
       "transverse-field Ising chain",
-      "half-chain entanglement spectrum",
+      "half-chain",
       "Schmidt weights",
+      "correlation length",
       "block measurements",
-      "sorted-pairing deficit"
+      "Tsirelson bound"
     ],
-    "builds_on": "Keyl et al., who showed that the critical Ising half-chain CHSH supremum equals Tsirelson's bound; this work asks how many spins per observer are needed to approach that bound, not only whether it is attained."
+    "builds_on": "Keyl et al. showed that the critical half-chain CHSH supremum reaches Tsirelson's bound; this paper asks how many spins per observer finite blocks need, and how the deficit scales as the chain approaches criticality from the disordered side."
   },
   "references": [
     {

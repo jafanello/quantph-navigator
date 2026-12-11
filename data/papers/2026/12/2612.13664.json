@@ -24,10 +24,10 @@
   "fulltext_chars": 44327,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -41,16 +41,16 @@
     "confidence": {
       "regime": "high",
       "layer": "high",
-      "nature": "high"
+      "nature": "medium"
     },
-    "summary": "The authors build a decoder for binary quantum LDPC codes by reading the lift structure of the code as a finite-field representation, so that groups of binary checks act as symbol checks in belief propagation. The resulting bit marginals feed an ordered-statistics step that returns a correction consistent with the measured syndrome. In depolarizing-noise simulations on a [[1458,486,14]] code, the proposed decoder has a much lower frame error rate than a qubit-level binary decoder.",
+    "summary": "The authors propose a decoder for binary quantum LDPC codes that reads the sparse binary blocks of a lifted code as multiplication in a finite field. Syndrome bits are grouped into symbol checks, decoded with nonbinary belief propagation and then refined with ordered-statistics decoding. On a [[1458,486,14]] code under depolarizing noise, its frame error rate is about 1/380 of that of a qubit-level binary decoder at a depolarizing probability of 0.050.",
     "key_facts": {
-      "main_claim": "A decoder that exploits the lift structure of binary quantum LDPC codes gives a lower frame error rate than the qubit-level binary decoder on the [[1458,486,14]] code under depolarizing noise.",
-      "method": "Binary checks are grouped into symbol checks over a finite field, nonbinary belief propagation is run on them, and the bit marginals are passed to ordered-statistics decoding, with additional candidates generated when the first stage fails.",
-      "platform_or_code": "Binary quantum LDPC codes from a pair-partition lift; the [[1458,486,14]] code is the test case",
+      "main_claim": "Sparse binary blocks in the second lift keep every physical check at weight at most 12, and a decoder that exploits their finite-field structure achieves a much lower frame error rate than a qubit-level binary decoder on the same code.",
+      "method": "Symbol checks are formed from the binary checks by reading each block as multiplication by a field element, nonbinary belief propagation runs on them, and the bit marginals seed ordered-statistics decoding with a Pauli-weight selection rule.",
+      "platform_or_code": "Binary quantum LDPC codes from pair-partition quasi-cyclic lifts",
       "headline_numbers": [
         {
-          "quantity": "code parameters [[n,k,d]]",
+          "quantity": "code parameters [[n,k,d]] used for decoding",
           "value": "[[1458,486,14]]",
           "section": "Abstract"
         },
@@ -60,37 +60,32 @@
           "section": "Abstract"
         },
         {
-          "quantity": "frame error rate, binary decoder",
-          "value": "4.07×10^-4",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "frame error rate, proposed decoder",
+          "quantity": "observed frame error rate, proposed decoder",
           "value": "1.07×10^-6",
           "section": "Abstract"
         },
         {
-          "quantity": "ratio of proposed to binary decoder frame error rate",
-          "value": "about 1/380",
+          "quantity": "observed frame error rate, binary decoder",
+          "value": "4.07×10^-4",
           "section": "Abstract"
         },
         {
-          "quantity": "maximum qubits acting on one physical check",
-          "value": "at most 12",
+          "quantity": "maximum physical check weight",
+          "value": "12 qubits",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
+      "quantum LDPC codes",
       "lift structure",
-      "binary quantum LDPC codes",
-      "nonbinary belief propagation",
-      "ordered-statistics decoding",
-      "pair-partition construction",
-      "frame error rate",
-      "depolarizing channel"
+      "belief propagation",
+      "ordered statistics decoding",
+      "finite-field symbol decoding",
+      "pair-partition codes",
+      "normal basis"
     ],
-    "builds_on": "Extends the pair-partition binary codes of earlier work and the F_256 joint-prior decoder of Ref. [13] by using the sparse binary blocks themselves as the field representation, so each physical check stays at weight 12."
+    "builds_on": "Extends the pair-partition quasi-cyclic construction and the earlier F_256 joint-prior decoder by using type-II optimal normal basis blocks, which keep the physical check weight at 12 independently of block size, and by decoding over the symbol representation."
   },
   "references": [
     {

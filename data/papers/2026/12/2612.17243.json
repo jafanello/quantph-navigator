@@ -26,10 +26,10 @@
   "fulltext_chars": 116403,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -46,49 +46,33 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors cultivate small magic-state codes in parallel and embed them into a larger high-rate qLDPC host code, where they are consumed by transversal teleportation to a data register. This gives addressable T, sqrt(T), CS and CCZ gates without code surgery. Circuit-level simulations on several qLDPC families report lower spacetime cost and logical error rate than surgery-based benchmarks.",
+    "summary": "The authors embed small magic-state cultivation codes into larger high-rate qLDPC host codes, so that selected logical non-Clifford gates can be applied by postselected code switching and transversal teleportation rather than code surgery. Circuit-level simulations for several host families report lower spacetime cost and logical error rate than surface-code cultivation followed by code surgery.",
     "key_facts": {
-      "main_claim": "Embedding cultivated small-code magic states into a high-rate qLDPC host enables addressable non-Clifford gates with lower spacetime overhead and logical error rate than state-of-the-art protocols.",
-      "method": "Embedding conditions (logical alignment, stabilizer preservation, fault-distance preservation) are searched at code-capacity level and checked by circuit-level Monte Carlo simulation under a uniform physical error rate.",
-      "platform_or_code": "qLDPC code families (bivariate bicycle, tricycle, quadcycle, hypergraph product and ultra-high-rate pair-partition codes), simulated",
+      "main_claim": "Embedding small codes in a high-rate host allows addressable T, sqrt(T), CS and CCZ gates with lower spacetime cost and logical error than the compared protocols.",
+      "method": "Embedding conditions for logical alignment, stabiliser preservation and fault distance, followed by circuit-level Monte Carlo simulation with postselection.",
+      "platform_or_code": "High-rate qLDPC codes, including bivariate bicycle, tricycle, quadcycle, hypergraph product and pair-partition codes",
       "headline_numbers": [
         {
-          "quantity": "spacetime volume reduction compared with state-of-the-art protocols",
+          "quantity": "Reduction in spacetime volume",
           "value": "up to a factor of 8",
           "section": "Abstract"
         },
         {
-          "quantity": "logical error rate reduction compared with state-of-the-art protocols",
+          "quantity": "Reduction in logical error rate",
           "value": "up to a factor of 40",
           "section": "Abstract"
-        },
-        {
-          "quantity": "cost per logical T gate, three-copy [[7,1,3]] construction in BB72",
-          "value": "approximately 1.9×10^3",
-          "section": "IV.1 Parallel high-fidelity T gates in BB72"
-        },
-        {
-          "quantity": "logical error rate, three-copy [[7,1,3]] construction in BB72",
-          "value": "approximately 3.2×10^-6",
-          "section": "IV.1 Parallel high-fidelity T gates in BB72"
-        },
-        {
-          "quantity": "cost of six-copy construction per applied T gate at p=10^-3",
-          "value": "1400 qubit-layers",
-          "section": "IV.2 Beyond BB72: Arbitrary host qLDPC codes"
         }
       ]
     },
     "keywords": [
       "magic-state cultivation",
+      "qLDPC codes",
+      "bivariate bicycle codes",
       "code embedding",
-      "high-rate qLDPC codes",
-      "bivariate bicycle code",
       "transversal teleportation",
-      "postselection",
-      "addressable non-Clifford gates"
+      "postselection"
     ],
-    "builds_on": "Extends magic-state cultivation in surface and colour codes followed by code surgery into qLDPC codes, as in the benchmarks the paper cites; here the cultivated states are embedded in a high-rate host and consumed transversally."
+    "builds_on": "Extends magic-state cultivation in surface and colour codes followed by code surgery, replacing the surgery step with transversal consumption after embedding in a high-rate host."
   },
   "references": [
     {

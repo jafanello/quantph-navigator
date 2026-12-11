@@ -24,10 +24,10 @@
   "fulltext_chars": 45680,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -40,38 +40,48 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "high",
-      "layer": "medium",
+      "regime": "medium",
+      "layer": "high",
       "nature": "high"
     },
-    "summary": "The paper revisits a protocol that estimates the diagonal of a distributed graph state using only local Bell measurements and classical communication. It proves that the number of copies needed matches the scaling of fully coherent measurements, under a fidelity-above-one-half assumption. Numerical simulations are used to check the bounds, and a lighter variant that estimates a single entry is also analysed.",
+    "summary": "The authors revisit a protocol that estimates the diagonal elements of a distributed graph-state density matrix using local Bell measurements and classical post-processing, with no quantum memory beyond two copies. They prove that for fidelity above one half the sample complexity matches that of fully coherent measurements, up to optimal scaling, and they add a simplex projection step to keep the estimates physical. Numerical simulations with a stabilizer simulator confirm the scaling and a lighter single-entry variant.",
     "key_facts": {
-      "main_claim": "For fidelity above one half, learning the graph-diagonal elements with local operations and classical communication needs a sample count that matches the minimax-optimal scaling.",
-      "method": "Analytical bounds from Walsh-Hadamard post-processing, simplex projection and concentration inequalities, checked by numerical simulations with stabiliser circuits.",
+      "main_claim": "Local Bell sampling with classical post-processing learns the graph-diagonal elements of a distributed state with minimax-optimal sample complexity when the fidelity to the graph state exceeds one half.",
+      "method": "Analytical bounds from Walsh-Hadamard transform of Bell-measurement statistics, McDiarmid concentration, followed by Euclidean projection onto the probability simplex, checked by numerical simulation.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "fidelity of the state used in the numerical simulations",
+          "quantity": "fidelity used in the numerical simulations of the complete graph state",
           "value": "F = 0.7",
-          "section": "II.6 Numerical simulations"
+          "section": "II.5 Statistical analysis"
         },
         {
-          "quantity": "number of consumed state pairs per trial",
-          "value": "N = 10^5",
-          "section": "II.6 Numerical simulations"
+          "quantity": "number of Bell-sampled pairs consumed per trial in the simulations",
+          "value": "N = 10^5 pairs",
+          "section": "II.5 Statistical analysis"
+        },
+        {
+          "quantity": "number of independent trials averaged per data point",
+          "value": "100 trials",
+          "section": "II.5 Statistical analysis"
+        },
+        {
+          "quantity": "graph size in the single-parameter estimation simulation",
+          "value": "40-qubit graph state, F = 0.53",
+          "section": "II.5 Statistical analysis"
         }
       ]
     },
     "keywords": [
       "bell sampling",
       "graph states",
-      "graph-diagonal states",
+      "quantum networks",
+      "state characterization",
       "sample complexity",
-      "LOCC",
-      "single-parameter estimation",
-      "quantum networks"
+      "simplex projection",
+      "stabilizer simulation"
     ],
-    "builds_on": "The Bell Sampling for Quantum Networks protocol of the original BSQN work; this paper sharpens its sample-complexity bounds and adds a simplex projection step that the original formulation did not have."
+    "builds_on": "Extends the Bell Sampling for Quantum Networks protocol of the original BSQN paper, which gave a looser sample bound; here the bound is shown to be minimax-optimal and a simplex projection step is added that the original did not have."
   },
   "references": [
     {

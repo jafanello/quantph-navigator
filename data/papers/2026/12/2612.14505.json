@@ -26,16 +26,17 @@
   "fulltext_chars": 71720,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
-      "regime": "fault-tolerant",
+      "regime": "both",
       "layer": "software",
       "nature": "review",
       "research_area": [
         "quantum-algorithms",
+        "complexity",
         "resource-estimation"
       ],
       "application_area": [
@@ -48,38 +49,38 @@
       ]
     },
     "confidence": {
-      "regime": "medium",
-      "layer": "low",
+      "regime": "low",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The review asks how the choice of Grover search procedure should depend on what the output is used for. It contrasts exact amplification and fixed-point search, where the output must stay coherent, with restarted runs where a measured candidate can be checked, and shows that early measurement in the sparse-target limit lowers the expected number of iterations per verified answer. It then surveys cryptanalysis, optimisation and amplitude-estimation applications and the resource costs they imply, alongside small hardware demonstrations.",
+    "summary": "This review examines when Grover search is the right tool, depending on whether the output must stay coherent or is a measured candidate that can be checked. For checkable candidates, the authors analyse the expected cost per verified answer under independent restarts and find that stopping early can cut the expected number of iterations by about 12% in the sparse-target limit. It also surveys applications in cryptanalysis, optimisation and amplitude estimation, and compares resource needs with small hardware demonstrations.",
     "key_facts": {
-      "main_claim": "The best Grover stopping rule depends on whether the output must stay coherent or is a measured candidate that can be checked, and early measurement with restarts reduces the expected iteration count in the sparse-target limit.",
-      "method": "Analytical cost model with expected-cost comparisons, combined with a literature review of search variants, applications and small hardware experiments.",
+      "main_claim": "For a measured candidate that can be verified, early measurement and independent restarts reduce the expected number of Grover iterations by about 12% relative to measuring at the first success peak, provided that other costs are negligible.",
+      "method": "Review of Grover variants (phase matching, fixed-point search, restarts), with an expected-cost analysis per verified solution based on the standard rotation law and a comparison with application resource estimates and small hardware experiments.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "reduction in expected number of Grover iterations with early measurement and restarts (sparse-target limit)",
+          "quantity": "reduction in expected number of Grover iterations with early measurement and restarts",
           "value": "about 12%",
           "section": "Abstract"
         },
         {
-          "quantity": "single-run success probability at the restart run length",
+          "quantity": "optimal run length for the sparse-target limit",
+          "value": "t_restart ≃ 0.583 sqrt(N/M)",
+          "section": "3 The measures of search cost"
+        },
+        {
+          "quantity": "single-run success probability at that run length",
           "value": "approximately 0.845",
           "section": "3 The measures of search cost"
         },
         {
-          "quantity": "optimal restart run length",
-          "value": "0.583√(N/M)",
-          "section": "3 The measures of search cost"
-        },
-        {
-          "quantity": "success probability at the nearest-integer iteration count for N=8",
+          "quantity": "success probability of standard search for N=8 at the nearest integer T=2",
           "value": "121/128",
           "section": "4.3 Choosing the iteration count for exact search"
         },
         {
-          "quantity": "success probability of distributed two-qubit search over two ion-trap modules",
+          "quantity": "success probability of distributed trapped-ion Grover search, averaged over four oracle settings",
           "value": "71(1)%",
           "section": "5.5 Experimental demonstrations of Grover search"
         }
@@ -89,12 +90,11 @@
       "Grover search",
       "amplitude amplification",
       "fixed-point search",
-      "phase matching",
-      "expected cost per verified solution",
       "restart strategy",
-      "resource estimation"
+      "verified solution cost",
+      "phase matching"
     ],
-    "builds_on": "Extends the optimal-iteration and randomised-iteration results of Boyer et al. and the fixed-point construction of Yoder et al., reframing them as expected cost per verified solution rather than success probability alone."
+    "builds_on": "The Boyer et al. fixed-run-length analysis and BBHT randomized iteration counts, extended here by including readout, verification and restart costs in the expected cost per verified solution; the review proposes no new algorithm."
   },
   "references": [
     {

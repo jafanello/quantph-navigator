@@ -22,10 +22,10 @@
   "fulltext_chars": 122454,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -38,13 +38,13 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
-      "nature": "high"
+      "layer": "high",
+      "nature": "medium"
     },
-    "summary": "The paper builds a family of decoders for quantum error correction from a cluster expansion of the decoding problem, grouping error configurations into weighted sets of correlated faults. The most accurate variant, the cluster-swap decoder, is evaluated on the rotated surface code under circuit-level noise in Stim simulations. It reaches a higher threshold than matching-based decoders and closes most of the gap to the exact maximum-likelihood decoder.",
+    "summary": "The paper derives a cluster expansion of the decoding problem for stabilizer codes with circuit-level noise, turning the sum over error configurations into a sum over partitions of the fired detectors. Truncating this expansion gives a minimum-weight clustering decoder and a cluster-swap decoder, which is tested by simulation on the rotated surface code. The cluster-swap decoder has a higher threshold than minimum-weight perfect matching and closes most of the gap to the exact maximum-likelihood decoder.",
     "key_facts": {
-      "main_claim": "The cluster-swap decoder has a higher threshold than minimum-weight perfect matching and correlated matching on the rotated surface code under uniform circuit-level noise, and closes most of the gap to the exact maximum-likelihood decoder.",
-      "method": "An exact cluster expansion of the sector partition functions of the detector error model is truncated by weight, giving minimum-weight clustering and a swap-gas correction, evaluated by simulation.",
+      "main_claim": "A cluster-swap decoder built from the connected correlation functions of the noise has a higher threshold than minimum-weight perfect matching and closes between 82% and 99.6% of the gap between the most-likely-error decoder and the maximum-likelihood decoder on the rotated surface code.",
+      "method": "Exact cluster expansion of the sector partition functions, truncated to minimum-weight clustering and a swap gas, evaluated by simulation of circuit-level noise.",
       "platform_or_code": "Rotated surface code under uniform circuit-level depolarizing noise, simulated with Stim",
       "headline_numbers": [
         {
@@ -58,17 +58,12 @@
           "section": "Abstract"
         },
         {
-          "quantity": "threshold of correlated matching",
-          "value": "0.899(1)%",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "error suppression factor of the cluster-swap decoder at p = 0.2%",
+          "quantity": "error suppression factor at a physical error rate of 0.2%",
           "value": "9.5(2)",
           "section": "Abstract"
         },
         {
-          "quantity": "fraction of the gap between the most-likely-error and maximum-likelihood decoders closed by the cluster-swap decoder",
+          "quantity": "fraction of the gap to the maximum-likelihood decoder closed by the cluster-swap decoder",
           "value": "between 82% and 99.6%",
           "section": "Abstract"
         }
@@ -79,11 +74,12 @@
       "polymer gas",
       "cluster-swap decoder",
       "minimum-weight clustering",
+      "surface code decoder",
       "maximum-likelihood decoding",
       "circuit-level noise",
       "detector error model"
     ],
-    "builds_on": "Extends minimum-weight perfect matching and correlated matching, which pair syndrome defects, to correlated faults of any size by weighting set partitions of the fired detectors with syndrome-independent cluster-expansion couplings."
+    "builds_on": "Extends minimum-weight perfect matching, correlated matching and the most-likely-error search decoder Tesseract by replacing the single lightest error with a truncated sum over fault clusters that approximates the exact maximum-likelihood decoder."
   },
   "references": [
     {

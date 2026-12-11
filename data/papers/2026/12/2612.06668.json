@@ -22,10 +22,10 @@
   "fulltext_chars": 115421,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "both",
@@ -39,43 +39,43 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "high",
+      "layer": "medium",
       "nature": "medium"
     },
-    "summary": "The authors show that a local, postselecting decoder can give a zero score to a syndrome that still leads to a wrong logical prediction, and they give exact recurrences and bounds on the resulting logical risk. They apply the framework to surface-code memory data from the Willow and Kunlun superconducting processors, where zero-score shots still account for most accepted failures.",
+    "summary": "The paper studies postselected decoding of surface and bicycle codes, where a decoder accepts a shot when its local island analysis looks confident. It shows that a decoder can assign zero local error probability to a wrong logical prediction, and gives exact recombination formulas and certified risk intervals for accepted failures. Applied to published measurement data from the Willow and Kunlun superconducting processors, most accepted failures fall in the zero-score group, which contradicts the expected ordering of risk.",
     "key_facts": {
-      "main_claim": "Zero local score does not guarantee a correct logical prediction; on Willow and Kunlun data, zero-score shots still carry most accepted logical failures.",
-      "method": "Exact recomposition of island decoder records into a labelled detector model, with recurrence-based risk intervals, checked against released hardware outcomes and a belief-propagation comparator.",
-      "platform_or_code": "Google Willow and Kunlun superconducting processors; rotated surface code and bivariate bicycle codes",
+      "main_claim": "A local decoder can assign zero error probability to a wrong logical prediction, and on accepted shots of two superconducting processors most accepted failures carry zero local score.",
+      "method": "Exact recomposition of labelled fault histories into independent island contributions, yielding certified bounds on accepted-failure risk, applied to circuit models and paired outcomes from measured hardware shots.",
+      "platform_or_code": "Google Willow and Kunlun superconducting processors; surface codes and bivariate bicycle codes",
       "headline_numbers": [
         {
-          "quantity": "hardware shots analysed",
+          "quantity": "shots in the hardware analysis of standard predictors",
           "value": "648,109",
           "section": "Abstract"
         },
         {
-          "quantity": "accepted failures covered by zero scores on Willow",
-          "value": "95.6%",
+          "quantity": "zero-score share of accepted shots on Willow and Kunlun",
+          "value": "98.3% and 94.4%",
           "section": "Abstract"
         },
         {
-          "quantity": "reduction in Google-RL risk at half retention on distance-seven Willow relative to Lee score",
-          "value": "13.25-fold",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "R5/R7 ratio at equal acceptance for three rules at p=0.0005",
+          "quantity": "ratio of logical risks R5/R7 at equal acceptance, surface memory",
           "value": "2.90",
           "section": "Abstract"
         },
         {
-          "quantity": "processing-time reduction from scoring only the least confident fifth",
+          "quantity": "reduction of Google-RL risk by the matching gap relative to Lee at half retention",
+          "value": "13.25-fold",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "processing time reduction from scoring only the least confident fifth",
           "value": "7.13",
           "section": "Abstract"
         },
         {
-          "quantity": "zero-score share of accepted shots on Willow",
-          "value": "98.3%",
+          "quantity": "errors retained in simulated BB144 at 90% retention with selective gap scoring",
+          "value": "16",
           "section": "Abstract"
         }
       ]
@@ -83,12 +83,12 @@
     "keywords": [
       "postselected decoding",
       "structural blind spot",
-      "island decoder",
-      "canonical recomposition",
+      "maximum-likelihood class decoding",
       "surface code",
-      "bicycle codes"
+      "bivariate bicycle code",
+      "heavy-tail risk bound"
     ],
-    "builds_on": "Builds on the published Willow and Kunlun surface-code data (Refs. [45, 46], [47, 48]) and on the correlated-matching and BP+OSD comparators; it differs by scoring decoders through exact class-minima blind spots and risk intervals rather than average logical error rates."
+    "builds_on": "Extends the one-round small-set-flip postselection analysis of Ref.[11] to multi-round detector histories, and compares against Lee's BP+LSD score [6, 7] and the BP+OSD-CS-7 comparator."
   },
   "references": [
     {

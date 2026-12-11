@@ -28,10 +28,10 @@
   "fulltext_chars": 99313,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -48,39 +48,43 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors show how a classical calibration of a scattering matrix and its parameter derivatives fixes a complete squeezed-light probe and homodyne readout for estimating several properties of a target at once. They apply the method to localization, orientation and shape estimation in an 80-channel waveguide, with and without disorder. The squeezed probes lower the summed-variance bound several-fold compared with optimal classical light and reach Heisenberg scaling when enough squeezed wavefronts are used.",
+    "summary": "The authors use a numerical optimisation to turn the classical scattering matrix of a multimode waveguide into a complete squeezed-light probe and homodyne readout for estimating several target properties at once. For localisation, orientation and shape in an 80-channel waveguide, a few squeezed wavefronts lower the summed-variance bound by factors of about 2 to 4 relative to the best classical illumination at the same photon budget. Some designed probes reach Heisenberg scaling for all parameters, and the homodyne readout reaches the quantum bound numerically.",
     "key_facts": {
-      "main_claim": "Squeezed wavefronts chosen from a classical scattering calibration lower the joint estimation bound below optimal classical illumination, and reach simultaneous Heisenberg scaling with the minimum number of squeezed wavefronts.",
-      "method": "Numerical optimization of squeezed probe wavefronts and photon fractions from the scattering matrix and its derivatives, with the quantum Cramer-Rao bound and an optimized homodyne readout.",
-      "platform_or_code": "quasi-two-dimensional multimode waveguide with 80 channels",
+      "main_claim": "A classical calibration of the scattering matrix and its parameter derivatives fixes a squeezed-light multiparameter protocol that beats optimal classical illumination and can give simultaneous Heisenberg scaling.",
+      "method": "Numerical optimisation of squeezed wavefronts and photon fractions using generalised Wigner-Smith operators, with the readout optimised against the quantum Cramer-Rao bound.",
+      "platform_or_code": "Quasi-two-dimensional 80-channel multimode waveguide scattering model (numerical)",
       "headline_numbers": [
         {
-          "quantity": "number of waveguide channels",
+          "quantity": "number of incident channels in the waveguide",
           "value": "80",
           "section": "Abstract"
         },
         {
-          "quantity": "reduction factor of the summed-variance bound relative to optimal coherent light",
+          "quantity": "reduction factor of the summed-variance bound relative to optimal classical illumination",
           "value": "2.32 to 4.36",
-          "section": "3.1 Squeezed wavefronts versus optimal classical wavefront shaping"
+          "section": "3.1"
         },
         {
-          "quantity": "reference mean photon budget per repetition",
-          "value": "sinh^2(1) = 1.381",
-          "section": "3 Results"
+          "quantity": "mean incident photons per repetition at the reference budget",
+          "value": "1.38",
+          "section": "3.1"
+        },
+        {
+          "quantity": "squeezing at the reference budget",
+          "value": "8.7 dB",
+          "section": "3"
         }
       ]
     },
     "keywords": [
-      "Wigner-Smith operator",
-      "multiparameter estimation",
       "squeezed light",
-      "homodyne detection",
+      "Wigner-Smith operators",
+      "multiparameter estimation",
       "Heisenberg scaling",
-      "wavefront shaping",
-      "scattering matrix"
+      "homodyne detection",
+      "wavefront shaping"
     ],
-    "builds_on": "Extends the optimal coherent wavefront shaping of Ref. [12] and the multiparameter wavefront protocol of Ref. [103] to squeezed light and to a complete joint readout."
+    "builds_on": "Extends the single-parameter scattering-matrix and squeezed-wavefront approach of Refs. [12, 73] to joint multiparameter estimation, using the squeezed-mode rank bound of Ref. [75]."
   },
   "references": [
     {

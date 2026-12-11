@@ -28,10 +28,10 @@
   "fulltext_chars": 145905,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
@@ -49,48 +49,53 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors design a globally driven Rydberg atom array in which a logical qutrit sits in each triangular three-atom cell, with ancilla atoms cancelling the unwanted symmetry-breaking couplings. Exact diagonalization of the full microscopic Hamiltonian shows its low-energy spectrum matches a Z3 chiral clock chain that hosts parafermion edge modes. Noiseless simulations of two state-preparation protocols are also reported.",
+    "summary": "The authors propose a way to realise the Z3 chiral clock model, a minimal lattice model with parafermion edge modes, on a globally driven array of Rydberg atoms. Each logical qutrit is a triangle of three atoms, and two ancilla atoms per bond plus per-atom detuning offsets cancel the symmetry-breaking couplings. Exact diagonalisation of the full microscopic Hamiltonian shows that the low-energy spectrum matches the target model at realistic parameters, with the edge-mode splitting collapsing exponentially with chain length.",
     "key_facts": {
-      "main_claim": "A globally driven Rydberg atom array with ancilla atoms and per-vertex detunings realizes the low-energy sector of the Z3 chiral clock model.",
-      "method": "Perturbative derivation of the effective qutrit Hamiltonian, numerical optimization of the microscopic atomic parameters, and exact diagonalization of the full Rydberg Hamiltonian.",
-      "platform_or_code": "Rydberg atom arrays (87Rb atoms, parameters chosen for the QuEra Aquila platform)",
+      "main_claim": "A globally driven Rydberg atom array with two ancilla atoms per bond realises the low-energy sector of the Z3 chiral clock model, including its parafermion edge-mode spectrum.",
+      "method": "The effective clock Hamiltonian is derived from the microscopic Rydberg Hamiltonian by perturbative analysis, then the operating point is set by numerical optimisation and checked by exact diagonalisation and quench simulations.",
+      "platform_or_code": "Rydberg atom arrays (87Rb atoms, parameters within QuEra Aquila constraints)",
       "headline_numbers": [
         {
-          "quantity": "chiral coupling J at the optimal point",
+          "quantity": "chiral coupling J at the operating point",
           "value": "32.78 kHz",
           "section": "I Introduction"
         },
         {
-          "quantity": "chiral phase at the optimal point",
+          "quantity": "chiral phase at the operating point",
           "value": "25.02°",
           "section": "I Introduction"
         },
         {
-          "quantity": "transverse field at the optimal point",
+          "quantity": "transverse field at the operating point",
           "value": "22.33 kHz",
           "section": "I Introduction"
         },
         {
-          "quantity": "system size of exact diagonalization",
+          "quantity": "system size of exact diagonalisation",
           "value": "28 two-level atoms",
           "section": "I Introduction"
         },
         {
-          "quantity": "logical qutrits in the largest exact diagonalization",
-          "value": "six",
-          "section": "I Introduction"
+          "quantity": "global Rabi frequency",
+          "value": "1.18 MHz",
+          "section": "C.3 Local search in the cancellation basin"
+        },
+        {
+          "quantity": "cell detuning",
+          "value": "19.50 MHz",
+          "section": "III.2 Qutrit encoding and the transverse field"
         }
       ]
     },
     "keywords": [
       "Z3 chiral clock model",
       "parafermion edge modes",
-      "Rydberg atom array",
-      "logical qutrit",
+      "Rydberg atom arrays",
       "ancilla atoms",
-      "exact diagonalization"
+      "exact diagonalization",
+      "global Rabi drive"
     ],
-    "builds_on": "Extends the Rydberg-chain chiral-clock studies that probed criticality (Ref. [21]) by building the full microscopic clock Hamiltonian, which those setups do not realize."
+    "builds_on": "Extends the constrained Rydberg-chain realisations of chiral clock criticality, which reproduce the universality class but not the clock Hamiltonian itself, by building the full Z3 clock chain microscopically with ancillas that cancel the Z3-breaking terms."
   },
   "references": [
     {

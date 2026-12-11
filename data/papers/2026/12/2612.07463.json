@@ -22,63 +22,63 @@
   "fulltext_chars": 108819,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "both",
       "nature": "theory",
       "research_area": [
         "information-theory",
-        "hardware-superconducting"
+        "hardware-other"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
       "regime": "medium",
-      "layer": "medium",
+      "layer": "low",
       "nature": "high"
     },
-    "summary": "The paper gives a test for whether a declared target mode in a multimode memory carries the quantum state, rather than only a classical key that other paths could replace. It shows that disturbing the target is not enough, so the test bounds how much the other paths can pass to the readout, which yields a Bell-fidelity threshold. Applied to a modelled bulk acoustic resonator, the threshold stays above the certification limit for holds up to 61.5 microseconds with incoherent leakage and up to 22.8 microseconds with coherent leakage.",
+    "summary": "The paper proposes a test of whether a declared target mode in a multimode quantum memory holds the quantum information at a given time, without modelling its internal dynamics. Other paths into the readout are bounded by a transmissivity w, and a Bell fidelity above (1+w)/2 certifies a quantum role for the target. Applied to a modelled bulk acoustic resonator with a hold-time calibration, the predicted test passes for holds up to about 61.5 microseconds for incoherent leakage and 22.8 microseconds for coherent leakage.",
     "key_facts": {
-      "main_claim": "A Bell fidelity above (1+w)/2 certifies a quantum contribution from a declared target mode, where w bounds the combined transmissivity of all other paths to the readout.",
-      "method": "Separability-based bounds on any classical-target model for a fixed single-rail or heterodyne readout, with w calibrated by hold-time spectroscopy of a published bulk acoustic resonator model.",
+      "main_claim": "A Bell fidelity above (1+w)/2 certifies a quantum contribution from a declared target mode, where w bounds the combined transmissivity of the other paths to the readout.",
+      "method": "Analytic bounds on classical-target channels under a passive-readout null model, combined with an independent hold-time calibration of the competing-path transmissivity in a modelled bulk acoustic resonator.",
       "platform_or_code": "Bulk acoustic resonator coupled to a superconducting qubit (modelled)",
       "headline_numbers": [
         {
-          "quantity": "hold time up to which the certification holds, incoherent leakage",
-          "value": "61.5 μs",
+          "quantity": "predicted hold time for certification with incoherent leakage",
+          "value": "61.5 us",
           "section": "Abstract"
         },
         {
-          "quantity": "hold time up to which the certification holds, coherent leakage",
-          "value": "22.8 μs",
+          "quantity": "predicted hold time for certification when leakage may be coherent",
+          "value": "22.8 us",
           "section": "Abstract"
         },
         {
-          "quantity": "calibrated frequency band",
-          "value": "±0.5 MHz",
+          "quantity": "calibrated frequency band around the target",
+          "value": "+/- 0.5 MHz",
           "section": "Abstract"
         },
         {
-          "quantity": "population outside the calibrated sector",
-          "value": "at most 2%",
+          "quantity": "population allowed outside the calibrated sector",
+          "value": "2%",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "entanglement-breaking channel",
+      "quantum memory certification",
       "classical target",
-      "Bell fidelity threshold",
       "bulk acoustic resonator",
-      "hold-time spectroscopy",
-      "rival access"
+      "Bell fidelity",
+      "passive readout",
+      "hold-time spectroscopy"
     ],
-    "builds_on": "Extends the untrusted-device memory tests of Ref. [7] and the trapped-ion two-time crosstalk certification of Ref. [18]; here the test concerns a declared target mode rather than the whole device, and disturbing the target is shown not to suffice."
+    "builds_on": "Extends the untrusted-device memory tests of Refs. [7, 8, 9] and the two-time crosstalk test of Ref. [18] to a declared target mode, by bounding the competing paths rather than assuming them absent."
   },
   "references": [
     {

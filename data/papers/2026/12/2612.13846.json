@@ -29,16 +29,17 @@
   "fulltext_chars": 342718,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
       "nature": "theory",
       "research_area": [
-        "information-theory",
+        "communication-networks",
+        "control-characterisation",
         "quantum-algorithms"
       ],
       "application_area": [],
@@ -49,39 +50,22 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors propose Quantum Nature Import, a protocol that moves an unknown quantum state from a natural system into a quantum processor using only probe access and no gates or measurements on the system itself. It combines a Hamiltonian-learning method based on infinite-temperature autocorrelations with Hayden-Preskill-Yoshida-Kitaev decoding, with optional amplification. Exact expressions and stability bounds are derived, and numerical benchmarks on spin-boson-type models show the learned decoder matches the exact-Hamiltonian decoder for noiseless data.",
+    "summary": "The authors propose a protocol that moves an unknown quantum state from a natural system into a quantum processor using only access to a separate probe, without controlling or measuring the system directly. The Hamiltonian of the system is first learned from probe data, and a decoder built from it then reverses the scrambling dynamics so that the state reappears on the processor with a success probability set by those dynamics. Benchmarks on small spin and light-matter models show that the learned decoder performs as well as one built from the exact Hamiltonian.",
     "key_facts": {
-      "main_claim": "A coherent transfer of an unknown quantum state from a natural system to a quantum processor is possible using only probe access, by learning the Hamiltonian and then running a learned HPYK recovery decoder.",
-      "method": "Infinite-temperature autocorrelation matching fits the Hamiltonian from probe measurements, and the fitted Hamiltonian builds a decoder for Hayden-Preskill-Yoshida-Kitaev recovery, analysed analytically and tested numerically.",
+      "main_claim": "An unknown quantum state of a natural system can be coherently imported into a quantum processor using probe access alone, once the Hamiltonian has been learned from probe data.",
+      "method": "Hamiltonian learning from infinite-temperature probe autocorrelations, followed by Hayden-Preskill-Yoshida-Kitaev recovery with optional Grover amplification, analysed in closed form and tested numerically.",
       "platform_or_code": null,
-      "headline_numbers": [
-        {
-          "quantity": "Oracle conditional fidelity, Dicke model with N=3 and n_cav=12",
-          "value": "0.380",
-          "section": "System-size dependence of iTAM identifiability"
-        },
-        {
-          "quantity": "Acceptance probability, Dicke model with N=3 and n_cav=12",
-          "value": "0.101",
-          "section": "System-size dependence of iTAM identifiability"
-        },
-        {
-          "quantity": "Largest fidelity error at noise standard deviation 1e-3 in the autocorrelation noise study",
-          "value": "2.6e-3",
-          "section": "Noise robustness of iTAM"
-        }
-      ]
+      "headline_numbers": []
     },
     "keywords": [
       "quantum nature import",
-      "Hayden-Preskill-Yoshida-Kitaev recovery",
+      "Hamiltonian learning",
+      "HPYK recovery",
       "infinite-temperature autocorrelation matching",
-      "Petz map",
       "Grover amplification",
-      "Dicke model",
-      "Hamiltonian learning"
+      "Petz recovery"
     ],
-    "builds_on": "Extends the HPYK decoding protocol of Yoshida and Kitaev with a learned Hamiltonian and needing only probe access, whereas the quantum probe tomography of Ref. [23] needs autocorrelations at several temperatures and iTAM uses a single infinite-temperature point."
+    "builds_on": "The Hayden-Preskill-Yoshida-Kitaev recovery protocol of Yoshida and Kitaev, extended to natural systems whose Hamiltonian is unknown and is learned from probe-only data, instead of the known Hamiltonian and reversed dynamics assumed by the Dicke-model proposals of Cheng et al. and Vikram et al."
   },
   "references": [
     {

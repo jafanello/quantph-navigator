@@ -25,73 +25,67 @@
   "fulltext_chars": 109818,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
       "nature": "theory",
       "research_area": [
-        "classical-simulation",
-        "quantum-machine-learning"
+        "classical-simulation"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
+      "layer": "high",
       "nature": "medium"
     },
-    "summary": "The authors propose AtomTrick, a machine-learning interatomic potential that builds messages between atoms without Clebsch-Gordan products. Each atom's hidden state is read as the expansion of its local environment, and messages use learned, reflection-symmetric linear maps in a bond-aligned frame. It matches or improves on strong equivariant baselines on rMD17, MD22 and SPICE while running faster, and it stays stable in nanosecond molecular dynamics.",
+    "summary": "The authors treat each atom's hidden state as the expansion of a function describing its surroundings, and derive that the message between two atoms must respect the rotations and reflections about the bond axis. From this they build a transformer for machine-learning force fields that avoids Clebsch-Gordan tensor products. It matches or beats strong equivariant baselines on rMD17, MD22 and SPICE, runs faster than most of them, and gives stable nanosecond molecular dynamics.",
     "key_facts": {
-      "main_claim": "AtomTrick, a Clebsch-Gordan-free equivariant transformer built on learned O(2)-linear projections in the bond frame, matches or improves on strong equivariant baselines on rMD17, MD22 and SPICE.",
-      "method": "Interatomic messages are re-expressed about the receiver and mapped by radially gated O(2)-equivariant linear maps in a bond-aligned frame, trained on energies and forces with conservative force prediction and compared with published baselines.",
-      "platform_or_code": "AtomTrick equivariant transformer; rMD17, MD22 and SPICE datasets; OpenMM for molecular dynamics",
+      "main_claim": "An interatomic message read as a change of origin of the sender's environment function is fixed to O(2) symmetry about the bond axis, and a CG-free transformer built on this matches or improves on equivariant baselines.",
+      "method": "Learned, radially gated O(2)-equivariant linear projections in the bond frame serve as keys and values in an equivariant transformer, trained on rMD17, MD22 and SPICE.",
+      "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "Parameters of the AtomTrick model",
-          "value": "3.73M",
+          "quantity": "model size",
+          "value": "3.73M parameters",
           "section": "5.1 Experimental setup"
         },
         {
-          "quantity": "Increase in force MAE when O(2) is relaxed to SO(2)",
+          "quantity": "force MAE increase when relaxing O(2) to SO(2)",
           "value": "41.8%",
           "section": "5.5 Ablations"
         },
         {
-          "quantity": "Speed-up against Equiformer",
-          "value": "1.4–4.4 ×",
-          "section": "5.6 Efficiency"
+          "quantity": "pooled force MAE on SPICE test set",
+          "value": "7.44 meV/Å",
+          "section": "5.4 SPICE"
         },
         {
-          "quantity": "Speed-up against EquiformerV2",
-          "value": "7.5–13.4 ×",
-          "section": "5.6 Efficiency"
-        },
-        {
-          "quantity": "Length of molecular dynamics runs",
-          "value": "1 ns",
+          "quantity": "NVE energy drift in molecular dynamics",
+          "value": "-0.17 ± 0.16 meV/atom/ns",
           "section": "5.7 Molecular dynamics stability"
         },
         {
-          "quantity": "Mean rMD17 force MAE of the full model",
-          "value": "2.23 meV/Å",
-          "section": "5.5 Ablations"
+          "quantity": "length of stable molecular dynamics run",
+          "value": "1 ns",
+          "section": "5.7 Molecular dynamics stability"
         }
       ]
     },
     "keywords": [
-      "equivariant force field",
+      "equivariant force fields",
       "O(2)-linear projection",
-      "Clebsch-Gordan-free",
-      "equivariant transformer",
+      "CG-free equivariant transformer",
+      "machine-learning force fields",
       "rMD17",
-      "SPICE"
+      "molecular dynamics"
     ],
-    "builds_on": "The edge-aligned SO(2) linear layers of eSCN and EquiformerV2 and the Clebsch-Gordan product models NequIP and MACE; here the edge operator must commute with the full O(2) stabiliser of the bond axis, not only SO(2)."
+    "builds_on": "Extends the SO(2) edge-aligned layers of eSCN and EquiformerV2 and the Clebsch-Gordan equivariant transformers such as Equiformer; the message is restricted to the full O(2) stabiliser of the bond axis instead of SO(2)."
   },
   "references": [
     {

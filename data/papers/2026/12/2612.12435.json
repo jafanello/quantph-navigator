@@ -28,10 +28,10 @@
   "fulltext_chars": 53410,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
@@ -46,51 +46,56 @@
     },
     "confidence": {
       "regime": "medium",
-      "layer": "low",
-      "nature": "medium"
+      "layer": "medium",
+      "nature": "high"
     },
-    "summary": "The paper trains a reinforcement-learning scheduler that decides which pending remote-gate entanglement request to serve when a photonic link between two trapped-ion processors becomes free. In discrete-event simulations of 100-qubit circuits, it shortens mean execution time relative to first-come, first-served and rule-based dispatch on every circuit tested. Smaller studies cover the storage age of Bell pairs and an illustrative fidelity projection.",
+    "summary": "The authors study which pending entanglement request a distributed quantum computer should serve first when several remote operations compete for a photonic link that generates Bell pairs stochastically. They train a reinforcement-learning scheduler, built on a pretrained cost model with an attention correction, and compare it in discrete-event simulations with first-come-first-served, priority-rule and planning schedulers. On eight 100-qubit benchmark circuits it shortens mean execution time relative to first-come-first-served on every circuit and reduces the storage time of Bell pairs.",
     "key_facts": {
-      "main_claim": "A learned scheduler that chooses which Bell-pair demand to serve on each free link reduces mean simulated makespan relative to first-come, first-served dispatch on all eight 100-qubit benchmark circuits, with the compiled program and hardware unchanged.",
-      "method": "An actor-critic policy trained with proximal policy optimization, whose actor adds a transformer-based correction to a pretrained candidate-cost model, evaluated in discrete-event simulation against rule-based, planning and fitted CP-SAT protocols.",
-      "platform_or_code": "Two trapped-ion QPUs connected by heralded photonic Bell-pair links (simulated)",
+      "main_claim": "A learned scheduler that decides at run time which entanglement demand to serve shortens mean execution time of distributed circuits relative to first-come-first-served, with no change to hardware or compiled programs.",
+      "method": "Proximal policy optimization of an actor-critic scheduler whose actor adds transformer-based logit corrections to a supervised cost model, evaluated in discrete-event simulation with matched generation outcomes.",
+      "platform_or_code": "Two trapped-ion QPUs connected by photonic links, timing from an IonQ Forte profile",
       "headline_numbers": [
         {
-          "quantity": "reduction in mean makespan relative to FCFS on the Ising-model circuit",
+          "quantity": "reduction in mean makespan relative to first-come-first-served, Ising-model 100-qubit circuit",
           "value": "15.6%",
           "section": "Abstract"
         },
         {
-          "quantity": "reference entanglement-generation rate per link",
+          "quantity": "increase in fitted 28-qubit output-state fidelity for a modelled 15% reduction in execution time",
+          "value": "47%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "per-link Bell-pair generation rate at the reference setting",
           "value": "50 Hz",
           "section": "5.2 Performance across workloads"
         },
         {
-          "quantity": "mean storage age of consumed Bell pairs for the 18-qubit Ising circuit, FCFS to RL",
-          "value": "4.1 ms to 2.0 ms",
+          "quantity": "mean Bell-pair storage age under first-come-first-served and under the learned scheduler, 18-qubit Ising circuit",
+          "value": "4.1 ms and 2.0 ms",
           "section": "5.4 Output-state and Bell-pair fidelity"
-        },
-        {
-          "quantity": "relative gain in fitted 28-qubit output-state fidelity for a modelled 15% reduction in execution time",
-          "value": "47%",
-          "section": "Abstract"
         },
         {
           "quantity": "Bell-pair storage cutoff at the reference setting",
           "value": "50 ms",
           "section": "2 Hardware model and assumptions"
+        },
+        {
+          "quantity": "projected logical failure probability for a distance-7 code, before and after halving the seam infidelity",
+          "value": "about 43% and 4%",
+          "section": "5.4 Output-state and Bell-pair fidelity"
         }
       ]
     },
     "keywords": [
-      "Bell-pair scheduling",
-      "entanglement prefetching",
       "distributed quantum computing",
+      "entanglement scheduling",
+      "Bell-pair storage",
+      "stochastic resource-constrained scheduling",
       "proximal policy optimization",
-      "actor-critic",
-      "makespan"
+      "entanglement prefetching"
     ],
-    "builds_on": "Extends the runtime-adaptive scheduling of Promponas et al., Pouryousef et al. and Liu et al. by isolating the choice of which pending entanglement demand to serve on a free link, and replacing rule-based or planning policies with a learned one."
+    "builds_on": "Extends the stochastic resource-constrained project scheduling and priority-dispatch approaches to distributed circuits, and the compile-time and runtime reinforcement-learning schedulers of Kuo et al. and Promponas et al., by isolating the runtime choice of which demand to serve on a free link with the compiled program held fixed."
   },
   "references": [
     {

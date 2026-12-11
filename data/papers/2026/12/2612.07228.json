@@ -25,10 +25,10 @@
   "fulltext_chars": 66863,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -37,21 +37,23 @@
         "cryptography"
       ],
       "application_area": [],
-      "impact_field": []
+      "impact_field": [
+        "cybersecurity"
+      ]
     },
     "confidence": {
       "regime": "high",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors prove the security of differential-phase-shift quantum key distribution when the source emits correlated pulses, which is what happens at high clock rates. Their proof assumes only an upper bound on the correlation length and lower bounds on the vacuum emission probabilities, and it reuses an existing security analysis for uncorrelated sources. The receiver needs one interferometer with a delay matched to the correlation length, and numerical simulations give key rates that are positive at nearest-neighbour correlations.",
+    "summary": "The authors prove the security of differential-phase-shift quantum key distribution when the emitted laser pulses are correlated with each other. The proof needs only an upper bound on the correlation length and lower bounds on the vacuum-state emission probabilities, and it reduces the problem to an existing proof for independent pulses by changing the delay of Bob's interferometer. Numerical simulations suggest key rates of about a megabit per hour over tens of kilometres for nearest-neighbour correlations.",
     "key_facts": {
-      "main_claim": "DPS QKD remains secure with correlated pulse sources, given an upper bound on the correlation length and lower bounds on vacuum-state emission probabilities.",
-      "method": "A reduction theorem maps phase-error estimation for each group of pulses (indices modulo l_c+1) onto the existing uncorrelated-source DPS proof, using a single (l_c+1)-pulse-delay Mach-Zehnder interferometer at Bob.",
+      "main_claim": "DPS QKD stays secure with correlated pulse sources when Bob's interferometer delay is set to the correlation length plus one, requiring only vacuum-emission lower bounds.",
+      "method": "Phase-error estimation for correlated sources is reduced group by group to an existing uncorrelated-source proof, using isometries between state families with matching Gram matrices.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "bit error rate used in the key-rate simulation",
+          "quantity": "bit error rate",
           "value": "1%",
           "section": "I Introduction"
         },
@@ -66,32 +68,26 @@
           "section": "VI Simulation of the key rate"
         },
         {
-          "quantity": "pulse repetition rate",
-          "value": "1 GHz",
-          "section": "VI Simulation of the key rate"
-        },
-        {
-          "quantity": "fiber distance at the quoted operating point",
+          "quantity": "fiber distance at the example point",
           "value": "approximately 70 km",
           "section": "VI Simulation of the key rate"
         },
         {
-          "quantity": "secret bits per hour at the quoted operating point",
-          "value": "3.6 x 10^6",
+          "quantity": "pulse repetition rate",
+          "value": "1 GHz",
           "section": "VI Simulation of the key rate"
         }
       ]
     },
     "keywords": [
-      "differential-phase-shift QKD",
+      "differential-phase-shift qkd",
       "correlated sources",
       "vacuum-state emission probability",
       "reduction theorem",
       "phase-error rate",
-      "source characterization",
-      "Mach-Zehnder interferometer"
+      "mach-zehnder interferometer"
     ],
-    "builds_on": "Extends the uncorrelated-source DPS security proof of Ref. [14] and the vacuum-probability-based source characterization of Ref. [15] to correlated sources, using the reduction theorem of Ref. [31]; unlike the correlated-source RRDPS implementation of Ref. [29], it needs only one passive MZI."
+    "builds_on": "Extends the uncorrelated-source DPS security proof of Ref. [14] and the vacuum-probability-based analysis of Ref. [15], and differs by allowing source correlations and needing only vacuum lower bounds; uses the reduction theorem of Ref. [31]."
   },
   "references": [
     {

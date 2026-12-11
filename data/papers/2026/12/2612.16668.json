@@ -32,10 +32,10 @@
   "fulltext_chars": 104478,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
@@ -51,12 +51,12 @@
     "confidence": {
       "regime": "high",
       "layer": "medium",
-      "nature": "medium"
+      "nature": "high"
     },
-    "summary": "The authors learn a sparse Pauli-Lindblad noise model that reproduces the noisy expectation values of one specific target circuit, rather than reconstructing the full device noise. The model is fitted from measured Pauli expectation values of structure-matched Clifford circuits and then used for zero-noise extrapolation and probabilistic error cancellation. Tested on nine qubits of a 13-qubit superconducting processor for Ising dynamics, it reduces errors by more than an order of magnitude at short depths and gives a useful estimate at 180 controlled-Z gates.",
+    "summary": "The authors learn a sparse noise model for each target circuit from noisy results of structure-matched Clifford circuits, which can be computed classically, and use that model in standard error mitigation. On nine qubits of a 13-qubit superconducting processor, the learned model makes zero-noise extrapolation of Ising dynamics much closer to the noiseless result, including a ten-step circuit with 180 controlled-Z gates.",
     "key_facts": {
-      "main_claim": "A target-equivalent sparse Pauli-Lindblad noise model, learned from Clifford training circuits, reproduces the noisy target expectation values and supports error mitigation on hardware.",
-      "method": "Noise rates are fitted by non-negative least squares from measured Pauli expectation values of structure-matched Clifford circuits, then used to amplify noise for zero-noise extrapolation.",
+      "main_claim": "Target-equivalent noise learning yields a noise model that reproduces the noisy expectation values of a target circuit and supports zero-noise extrapolation and probabilistic error cancellation.",
+      "method": "A sparse Pauli-Lindblad model is fitted by nonnegative least squares to noisy Pauli expectation values of Clifford training circuits with the same structure as the target circuit.",
       "platform_or_code": "13-qubit superconducting quantum processor (nine connected qubits used)",
       "headline_numbers": [
         {
@@ -65,29 +65,29 @@
           "section": "Abstract"
         },
         {
+          "quantity": "size of the superconducting processor",
+          "value": "13-qubit",
+          "section": "Abstract"
+        },
+        {
           "quantity": "native controlled-Z gates in the deepest circuit",
           "value": "up to 180",
           "section": "Abstract"
         },
         {
-          "quantity": "distance of zero-noise point estimate from noiseless reference, ten-step circuit",
-          "value": "within $10^{-2}$",
+          "quantity": "difference between zero-noise estimate and noiseless reference",
+          "value": "within 10^-2",
           "section": "Abstract"
         },
         {
-          "quantity": "qubits in numerical simulations",
+          "quantity": "qubits in finite-shot numerical simulations",
           "value": "up to 64 qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "zero-noise estimate of average magnetization, N=10 Trotter steps",
-          "value": "0.3243 ± 0.0216",
-          "section": "II.4 Experimental demonstration of TENL-assisted ZNE for Trotterized Ising dynamics"
-        },
-        {
-          "quantity": "Clifford training circuits per learned model",
+          "quantity": "Clifford training circuits per target circuit",
           "value": "40",
-          "section": "II.4 Experimental demonstration of TENL-assisted ZNE for Trotterized Ising dynamics"
+          "section": "II.4"
         }
       ]
     },
@@ -96,10 +96,11 @@
       "sparse Pauli-Lindblad model",
       "zero-noise extrapolation",
       "probabilistic error cancellation",
-      "Trotterized Ising dynamics",
+      "Trotter error extrapolation",
+      "transverse-field Ising model",
       "Clifford training circuits"
     ],
-    "builds_on": "Extends layerwise sparse Pauli-Lindblad noise learning, which shares one noise model across all occurrences of a layer, by learning a separate target-specific model for each layer occurrence."
+    "builds_on": "Layer-by-layer sparse Pauli-Lindblad learning of Kim et al. [21], which shares one noise model per repeated layer; here a separate channel is assigned to each layer occurrence and noise that does not affect the target observable is omitted."
   },
   "references": [
     {

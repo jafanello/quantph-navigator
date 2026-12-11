@@ -25,19 +25,19 @@
   "fulltext_chars": 145551,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
       "nature": "review",
       "research_area": [
-        "quantum-algorithms"
+        "quantum-algorithms",
+        "complexity"
       ],
       "application_area": [
-        "linear-algebra",
         "finance"
       ],
       "impact_field": [
@@ -47,12 +47,12 @@
     "confidence": {
       "regime": "medium",
       "layer": "high",
-      "nature": "low"
+      "nature": "medium"
     },
-    "summary": "The authors examine whether quantum algorithms could cut the cost of estimating a high-dimensional covariance matrix from classical data, using the POET factor-model estimator as the classical benchmark. They derive numerical tolerances for the spectral step and compare quantum and classical costs, and they test the resulting estimates on simulated panels and on historical portfolio data. The paper concludes that published bounds do not yet show whether quantum computation reduces the total cost of the full estimate.",
+    "summary": "The paper reviews quantum algorithms for estimating covariance matrices from classical observations and sets their costs against POET, a classical factor-based estimator, at numerical tolerances taken from statistical error rates. It derives entrywise error bounds for two ways of using an approximate factor subspace and tests them on simulated panels and on a historical portfolio study. Its conclusion is that the published bounds do not show whether quantum computation lowers the total cost of the estimate.",
     "key_facts": {
-      "main_claim": "Published quantum algorithm bounds leave open whether quantum computation reduces the total cost of estimating a regularised factor covariance from classical observations.",
-      "method": "Entrywise error bounds are derived for two uses of an approximate factor subspace and compared with the POET benchmark, then checked on simulated panels and a historical portfolio study.",
+      "main_claim": "Published quantum bounds do not settle whether quantum computation reduces the total cost of estimating a regularised factor covariance matrix from classical data, because the answer depends on the intended output.",
+      "method": "A review of quantum primitives such as qPCA, amplitude estimation and QSVT is combined with derived entrywise error tolerances, classical simulations of 100 panels and a historical portfolio study.",
       "platform_or_code": null,
       "headline_numbers": [
         {
@@ -61,14 +61,24 @@
           "section": "Abstract"
         },
         {
-          "quantity": "positive-definite estimates after subtracting the directly fitted common covariance",
+          "quantity": "positive-definite estimates from subtracting the fitted common covariance",
           "value": "six",
           "section": "Abstract"
         },
         {
-          "quantity": "positive-definite estimates after projecting out the factors or refitting the loadings by least squares",
+          "quantity": "positive-definite estimates after projecting out the factors or refitting the loadings",
           "value": "100 each",
           "section": "Abstract"
+        },
+        {
+          "quantity": "observations and variables in the band design",
+          "value": "T = 252 observations of p = 500 variables",
+          "section": "2.5 Threshold choice and the running illustration"
+        },
+        {
+          "quantity": "monthly rebalances in the historical study",
+          "value": "312",
+          "section": "7.6 An empirical study of thresholding feasibility"
         }
       ]
     },
@@ -76,11 +86,12 @@
       "covariance estimation",
       "POET",
       "quantum PCA",
-      "amplitude estimation",
-      "QSVT",
-      "portfolio risk"
+      "approximate factor model",
+      "positive definiteness",
+      "portfolio risk",
+      "QRAM"
     ],
-    "builds_on": "Uses the POET estimator of Fan et al. (2013) as the classical benchmark, and asks what the quantum covariance routines of Rebentrost and Lloyd (2024) and Kerenidis et al. (2020) would need to supply to it."
+    "builds_on": "The POET estimator of Fan et al. (2013) as the classical benchmark, and the quantum PCA and covariance-state routines of Lloyd et al. (2014) and Rebentrost and Lloyd (2024), with a cost comparison that those bounds do not give."
   },
   "references": [
     {

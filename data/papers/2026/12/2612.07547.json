@@ -24,10 +24,10 @@
   "fulltext_chars": 52197,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
@@ -46,54 +46,49 @@
       "layer": "medium",
       "nature": "medium"
     },
-    "summary": "The authors propose a single number, the gain, which measures how strongly the classical readout network of a hybrid quantum model magnifies errors in the circuit measurements, and which can be computed on a laptop before any hardware run. They test it on quantum physics-informed neural networks for Helmholtz problems across two noisy simulators and two real processors. Hardware error follows the gain as a power law, whereas accuracy in noiseless simulation does not predict it.",
+    "summary": "The authors solve Helmholtz-type differential equations with hybrid quantum physics-informed neural networks, whose small 4-qubit circuit feeds a classical readout network. They compute a single sensitivity number, the gain of that readout, on a laptop before any hardware run, and compare it with the error each model shows on two noisy simulators and on two real processors. Across 61 evaluations the hardware error follows the gain as a power law, while simulated accuracy does not predict hardware performance.",
     "key_facts": {
-      "main_claim": "Hardware error of hybrid quantum PINN models follows a power law in a gain computed before hardware use, while noiseless simulation accuracy does not predict hardware performance.",
-      "method": "The gain is the largest norm of the gradient of the classical postprocessor with respect to the four measured values over 16 grid points, regressed log-log against relative L2 error across 61 model-backend evaluations.",
-      "platform_or_code": "IonQ Forte and IBM Marrakesh processors with IonQ and IBM noise-model simulators; 4-qubit hardware-efficient ansatz implemented in PennyLane and PyTorch",
+      "main_claim": "The gain of the classical readout, computed before any hardware run, predicts how much a hybrid quantum model's error grows on real noisy hardware.",
+      "method": "The maximum slope of the classical postprocessor with respect to the circuit outputs is computed by automatic differentiation and fitted against the hardware error of quantum PINNs on four backends.",
+      "platform_or_code": "IonQ Forte and IBM Marrakesh processors, with IBM and IonQ noise-model simulators; PennyLane and PyTorch",
       "headline_numbers": [
         {
-          "quantity": "model-backend evaluations",
-          "value": "61",
+          "quantity": "Model-backend evaluations in the fit",
+          "value": "61 evaluations",
           "section": "Abstract"
         },
         {
-          "quantity": "trained models",
-          "value": "22",
+          "quantity": "Coefficient of determination of the power-law fit",
+          "value": "R^2 = 0.86",
           "section": "Abstract"
         },
         {
-          "quantity": "shots per circuit",
-          "value": "512",
-          "section": "1.1 Background and terminology"
-        },
-        {
-          "quantity": "R^2 of the gain fit",
-          "value": "0.86",
+          "quantity": "Hardware error of the high-gain model on both machines",
+          "value": "93-97% error",
           "section": "Abstract"
         },
         {
-          "quantity": "hardware error of a model with gain 36",
-          "value": "93-97%",
+          "quantity": "Hardware error of the low-gain model on both machines",
+          "value": "33-38% error",
           "section": "Abstract"
         },
         {
-          "quantity": "hardware error of a model with gain 3.7",
-          "value": "33-38%",
-          "section": "Abstract"
+          "quantity": "Measurement shots per circuit",
+          "value": "512 shots",
+          "section": "4.1 Evaluation protocol"
         }
       ]
     },
     "keywords": [
-      "hybrid quantum-classical models",
       "quantum physics-informed neural networks",
-      "postprocessor gain",
-      "hardware noise sensitivity",
-      "Helmholtz equation",
+      "hybrid quantum-classical models",
+      "gain",
+      "hardware noise",
       "IonQ Forte",
-      "IBM Marrakesh"
+      "IBM Marrakesh",
+      "Helmholtz equation"
     ],
-    "builds_on": "Adds to Annis et al., who study which circuit properties predict performance under simulated noise, and Lakhdar-Hamina et al., who benchmark one network on trapped-ion and superconducting hardware, by placing the predictor in the classical readout and testing it on real hardware for PDE solvers."
+    "builds_on": "Extends the QPINN literature, which evaluated models only on simulators, and the noise studies of Annis et al. and Lakhdar-Hamina et al., by predicting hardware error from a classical readout gain instead of circuit properties."
   },
   "references": [
     {

@@ -25,10 +25,10 @@
   "fulltext_chars": 54964,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -41,52 +41,41 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "high",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors introduce a stochastic decoder that passes one-bit messages and uses a flat tracking-forecast-memory rule, derived by collapsing the recursive tree structure of earlier designs. The rule replaces the replicated trees with a single shared count and lets the memory keep learning from check messages during conflicts. In circuit-level memory simulations on rotated surface, Gross and Two-Gross codes the decoder lowers logical error rates relative to belief propagation and matches or beats Relay-BP.",
+    "summary": "The authors propose a variable-node architecture for stochastic LDPC decoders that replaces the replicated recursive trees of tracking forecast memory with one shared majority count compared against the previous output. Simulations of circuit-level memories of rotated surface, Gross and Two-Gross codes show lower logical error rates than belief propagation and performance comparable to Relay-BP.",
     "key_facts": {
-      "main_claim": "A stochastic decoder with one-bit messages substantially outperforms belief propagation on qLDPC code memories and matches or surpasses Relay-BP.",
-      "method": "A recursively sorted tree of variable-node inputs is shown to collapse to a flat majority-versus-previous-output rule, with factorized learning on check messages, and the decoder is evaluated by simulation under code-capacity and circuit-level noise.",
-      "platform_or_code": "Rotated surface code, Gross code [[144,12,12]] and Two-Gross code [[288,12,18]] memories, decoded with stochastic message passing",
+      "main_claim": "A one-bit stochastic decoder with flat tracking forecast memory decodes qLDPC codes much better than belief propagation and matches or beats Relay-BP.",
+      "method": "The recursive tracking-forecast-memory tree is shown to collapse into a flat majority-versus-previous-output rule, which is then evaluated by simulation on classical and quantum code benchmarks.",
+      "platform_or_code": "rotated surface code, Gross code and Two-Gross code under circuit-level noise",
       "headline_numbers": [
         {
-          "quantity": "reduction of logical error rate relative to BP on circuit-level memories",
+          "quantity": "reduction of logical error rate relative to BP",
           "value": "up to four orders of magnitude",
           "section": "Abstract"
         },
         {
-          "quantity": "improvement over BP for distance-11 rotated surface code at p=0.001",
-          "value": "about 8700×",
+          "quantity": "advantage over BP at p=0.001 for distance-11 surface code",
+          "value": "about 8700x",
           "section": "IV-C 1 Surface Code Memory"
         },
         {
-          "quantity": "logical error rate of fFTFM-1 on Two-Gross code at p=0.0025",
-          "value": "(2.41±0.77)×10^-8",
+          "quantity": "Two-Gross code decoding fault-tolerant memory, distance",
+          "value": "18",
           "section": "IV-C 3 Two-Gross Code Memory"
-        },
-        {
-          "quantity": "logical error rate of fFTFM on Gross code, code capacity, at p=0.02",
-          "value": "approximately 3×10^-4",
-          "section": "IV-B"
-        },
-        {
-          "quantity": "mean stochastic decoding cycles per solution, Gross code XYZ decoding, at p=0.0015",
-          "value": "113.4",
-          "section": "IV-D Real-Time Decoding"
         }
       ]
     },
     "keywords": [
       "stochastic decoding",
-      "tracking forecast memory",
-      "flat tracking forecast memory",
-      "factorized forecast memory",
       "qLDPC codes",
-      "Relay-BP",
-      "circuit-level noise"
+      "tracking forecast memory",
+      "one-bit messages",
+      "circuit-level noise",
+      "Relay-BP"
     ],
-    "builds_on": "Relay-BP of Müller et al. and classical tracking-forecast-memory stochastic decoders (Tree TFM and MTFM); the flat rule removes the replicated per-edge trees and keeps learning during conflicts."
+    "builds_on": "Extends the tree-based tracking forecast memory of earlier stochastic decoders by showing the tree reduces to one flat rule with a shared count and factorized learning, and benchmarks against Relay-BP."
   },
   "references": [
     {

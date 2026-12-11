@@ -26,10 +26,10 @@
   "fulltext_chars": 108068,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -42,58 +42,56 @@
       "application_area": [
         "differential-equations"
       ],
-      "impact_field": [
-        "navigation-sensing"
-      ]
+      "impact_field": []
     },
     "confidence": {
       "regime": "medium",
       "layer": "medium",
-      "nature": "high"
+      "nature": "medium"
     },
-    "summary": "The paper gives explicit quantum circuits for a Strang time step of the wave equation in a heterogeneous medium. A controlled shift aligns the coupled amplitudes, so one piecewise-linear coefficient rotation can encode the varying wave speed. The circuits use O(log N) two-qubit gates per time step for fixed K segments, and the authors confirm the gate counts by transpiling to IBM processor topologies.",
+    "summary": "The authors give explicit quantum circuits for one time step of the wave equation in a medium with spatially varying wave speed, avoiding the Fourier transform that only works for constant speed. The wave speed is approximated by linear segments and the coefficient rotation is conjugated by a controlled shift. Statevector simulations and transpilation to three IBM topologies support the claim that a step needs a gate count that grows logarithmically with the number of grid points at fixed segment number.",
     "key_facts": {
-      "main_claim": "For a fixed number of wave-speed segments, one Strang time step of the variable-speed wave equation on a 1D grid of N points uses O(log N) two-qubit gates and depth, including nearest-neighbour routing.",
-      "method": "A finite-difference Hamiltonian is split by Strang splitting, and the shift is conjugated by a controlled increment so that a single line-segment coefficient rotation implements the weighted-shift factor.",
-      "platform_or_code": "Qiskit circuits, transpiled to IBM Miami, IBM Torino and IBM Brisbane topologies",
+      "main_claim": "One Strang time step of the variable-speed wave equation on N grid points uses O(log N) two-qubit gates and O(log N) depth at fixed K, on any topology containing a path of 2 log N qubits.",
+      "method": "A controlled shift brings coupled amplitudes to the same address, a single position-dependent rotation with piecewise-linear wave-speed encoding implements the weighted shift, and the circuits are checked by statevector simulation and transpilation.",
+      "platform_or_code": "Qiskit; transpilation to IBM Miami, IBM Torino and IBM Brisbane",
       "headline_numbers": [
         {
-          "quantity": "CNOT gates per time step, n=12, K=4 (shift-conjugated versus carry-based)",
-          "value": "732 versus 4,932",
-          "section": "I Introduction"
+          "quantity": "two-qubit gates per Strang time step on a one-dimensional grid at fixed K",
+          "value": "O(log N)",
+          "section": "Abstract"
         },
         {
-          "quantity": "CNOT gates per time step for K=1 (second algorithm)",
+          "quantity": "CNOT gates per time step for K=1",
           "value": "20n-12",
-          "section": "I Introduction"
+          "section": "Introduction"
         },
         {
-          "quantity": "Reproduction error of the target Strang step",
+          "quantity": "CNOT gates at n=12 for K=4, shift-conjugated versus carry-based circuit",
+          "value": "732 versus 4,932",
+          "section": "Introduction"
+        },
+        {
+          "quantity": "reduction in CNOT gates at n=12 for K=4",
+          "value": "6.7×",
+          "section": "Introduction"
+        },
+        {
+          "quantity": "agreement of the circuit with the target Strang time step",
           "value": "2.7×10^-14",
-          "section": "I Introduction"
-        },
-        {
-          "quantity": "Relative state error when K increases from 4 to 32",
-          "value": "6% to below 0.31%",
-          "section": "I Introduction"
-        },
-        {
-          "quantity": "Two-dimensional energy reproduction error on 16×16 grid",
-          "value": "within 0.005",
-          "section": "I Introduction"
+          "section": "Introduction"
         }
       ]
     },
     "keywords": [
-      "wave equation",
-      "heterogeneous media",
-      "shift-conjugated circuit",
-      "coefficient rotation",
+      "variable-speed wave equation",
       "Strang splitting",
-      "linear-segment approximation",
-      "heavy-hex topology"
+      "shift conjugation",
+      "piecewise-linear wave speed",
+      "finite-difference Hamiltonian",
+      "heavy-hex transpilation",
+      "logarithmic gate count"
     ],
-    "builds_on": "Extends the explicit finite-difference circuits of Sato et al. and the grouped-Pauli construction of Arseniev and Zacharov, reducing the per-step gate count from O(N log N) or O(n^2) to O(Kn) by conjugating a single coefficient rotation with a controlled shift."
+    "builds_on": "Builds on the explicit finite-difference circuits of Sato et al. [11] for constant speed and the grouped Pauli circuits of Arseniev and Zacharov [17] for blockwise-constant speed; here the speed is approximated by linear segments and the shift is conjugated, giving O(Kn) gates per step without a QFT."
   },
   "references": [
     {

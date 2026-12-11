@@ -25,10 +25,10 @@
   "fulltext_chars": 33804,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
@@ -46,34 +46,29 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors train a small convolutional neural network on optimal rearrangement paths for small arrays and use it to plan how to move atoms into a defect-free target pattern. The planner is adapted to two transport methods for neutral-atom tweezers, acousto-optic deflectors and spatial light modulators, and is benchmarked against exact search, Hungarian matching and Tetris. It gives planning times of a few milliseconds for arrays of about ten thousand atoms, with fewer line operations or shorter longest moves than the baselines.",
+    "summary": "The authors train a small convolutional network, using breadth-first search solutions as training data, to plan how atoms in a neutral-atom array are moved into a defect-free target pattern. The planner is adapted to two transport schemes, acousto-optic deflectors and spatial light modulators. For a 10,000-atom array at 90% filling it plans moves in about 20 ms for the deflector scheme and 2.5 ms for the modulator scheme, with fewer moves than Hungarian matching.",
     "key_facts": {
-      "main_claim": "A lightweight CNN trained on breadth-first search trajectories gives near-optimal and fast rearrangement plans for large neutral-atom arrays with both AOD and SLM transport.",
-      "method": "A fully convolutional network predicts site-wise move scores, which feed a dynamic-programming line planner for AODs and a sparse matching decoder with continuous clearance checks for SLMs.",
+      "main_claim": "A lightweight convolutional network yields fast atom rearrangement paths for both AOD and SLM transport in large neutral-atom arrays.",
+      "method": "A CNN is trained on breadth-first search trajectories and combined with a dynamic-programming line planner (AOD) and a sparse assignment decoder with continuous clearance checks (SLM).",
       "platform_or_code": "Neutral-atom tweezer arrays with acousto-optic deflectors and spatial light modulators",
       "headline_numbers": [
         {
-          "quantity": "AOD planning time for a 10,000 atom array at 90 % filling",
+          "quantity": "planning time for AOD transport, 10,000-atom array, 90% filling",
           "value": "20 ms",
           "section": "Abstract"
         },
         {
-          "quantity": "SLM transport planning time for a 10,000 atom array at 90 % filling",
+          "quantity": "planning time for SLM transport, 10,000-atom array, 90% filling",
           "value": "2.5 ms",
           "section": "Abstract"
         },
         {
-          "quantity": "atom array size",
-          "value": "10,000 atoms",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "reduction in AOD line operations compared with the Hungarian algorithm",
+          "quantity": "reduction in AOD line operations compared with Hungarian matching",
           "value": "70%",
           "section": "I Introduction"
         },
         {
-          "quantity": "trainable parameters of the backbone",
+          "quantity": "parameters of the convolutional backbone",
           "value": "2,625",
           "section": "III Architecture"
         }
@@ -82,14 +77,12 @@
     "keywords": [
       "atomic rearrangement",
       "convolutional neural network",
-      "breadth-first search",
       "acousto-optic deflector",
       "spatial light modulator",
-      "Hungarian matching",
-      "tweezer array",
-      "neutral atoms"
+      "breadth-first search",
+      "Hungarian matching"
     ],
-    "builds_on": "Benchmarked against the Tetris line-move rearrangement of ref. 14 and global Hungarian matching; the new planner replaces hand-designed moves with a CNN policy trained on exact BFS trajectories of small arrays."
+    "builds_on": "Extends the Hungarian-matching and Tetris rearrangement methods of earlier work; the CNN is trained on exact breadth-first search trajectories and the SLM planner uses a sparse candidate graph instead of a global assignment."
   },
   "references": [
     {

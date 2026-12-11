@@ -30,14 +30,14 @@
   "fulltext_chars": 70694,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
-      "nature": "tooling-benchmark",
+      "nature": "application",
       "research_area": [
         "resource-estimation",
         "classical-simulation",
@@ -53,13 +53,13 @@
     "confidence": {
       "regime": "medium",
       "layer": "medium",
-      "nature": "low"
+      "nature": "medium"
     },
-    "summary": "The authors benchmark density functional theory, coupled-cluster and DMRG energies against measured activation free energies for glutathione reactions of 50 covalent drug warheads. Coupled cluster with a complete-basis-set correction is far more accurate than DFT, and DMRG shows that its larger absolute errors largely cancel in the reaction barrier. They then estimate the logical-qubit cost of quantum phase estimation for the remaining active-space correction.",
+    "summary": "The authors benchmark quantum-chemistry methods for predicting the glutathione reactivity of covalent drug warheads against measured activation free energies for 50 compounds. Coupled-cluster theory with a complete-basis-set correction is much more accurate than density functional theory, and DMRG references show that its absolute energy errors largely cancel in reaction barriers. They then estimate the logical-qubit cost of quantum phase estimation for the remaining active-space correction, obtaining 247 to 1224 logical qubits depending on the batching choice.",
     "key_facts": {
-      "main_claim": "Coupled-cluster reaction barriers for glutathione reactivity of covalent warheads are accurate because reactant and transition-state errors largely cancel, so the remaining active-space correction is small enough to target with fault-tolerant quantum phase estimation.",
-      "method": "Comparison of DFT and coupled-cluster single-point energies with complete-basis-set correction against experimental activation free energies, DMRG reference energies extrapolated to infinite bond dimension for four warheads, and quantum phase estimation resource estimates using a BLISS-THC Hamiltonian.",
-      "platform_or_code": "ORCA, PySCF and block2 classical codes; fault-tolerant quantum phase estimation with BLISS-THC Hamiltonian representation",
+      "main_claim": "Coupled-cluster with complete-basis-set correction predicts glutathione reactivity of covalent warheads far better than DFT, and the residual active-space correction is a bounded target for fault-tolerant quantum phase estimation.",
+      "method": "A-SCORE composite workflow combining DFT thermal corrections, CCSD and CCSD(T) with density-based basis-set correction, DMRG active-space references, and quantum phase estimation resource estimates with a BLISS-THC Hamiltonian.",
+      "platform_or_code": "Fault-tolerant quantum phase estimation with BLISS-THC Hamiltonians; classical software ORCA 6.0.1, block2 DMRG and PySCF.",
       "headline_numbers": [
         {
           "quantity": "mean absolute error of DFT against experimental activation free energies",
@@ -77,17 +77,17 @@
           "section": "Abstract"
         },
         {
-          "quantity": "barrier error of coupled cluster for the four DMRG-benchmarked warheads",
-          "value": "0.6 kcal/mol",
+          "quantity": "coupled-cluster correlation-energy errors relative to DMRG",
+          "value": "up to 7 kcal/mol",
           "section": "Abstract"
         },
         {
-          "quantity": "logical qubits for the four transition-state resource estimates",
+          "quantity": "logical qubits for resource estimates across four transition states",
           "value": "247-1224 logical qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "logical qubits for the largest active space at maximum batching",
+          "quantity": "logical qubits for the largest active space (84 electrons in 59 orbitals) at maximum batching",
           "value": "426 logical qubits",
           "section": "Abstract"
         }
@@ -101,9 +101,9 @@
       "DMRG active space",
       "quantum phase estimation",
       "BLISS-THC",
-      "logical qubit resource estimate"
+      "drug discovery"
     ],
-    "builds_on": "Extends the DFT-based glutathione reactivity studies of Cee et al. and Birkholz et al. by benchmarking coupled-cluster and DMRG methods on a larger, more diverse warhead set and by adding quantum resource estimates."
+    "builds_on": "Extends the DFT and machine-learning warhead-reactivity studies of Cee et al., Birkholz et al., Palazzesi et al. and Zhang et al. with post-Hartree-Fock coupled-cluster and DMRG benchmarks and a fault-tolerant resource estimate."
   },
   "references": [
     {

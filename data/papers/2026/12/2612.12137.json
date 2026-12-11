@@ -24,10 +24,10 @@
   "fulltext_chars": 97871,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -37,61 +37,57 @@
         "information-theory"
       ],
       "application_area": [],
-      "impact_field": []
+      "impact_field": [
+        "cybersecurity"
+      ]
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
+      "layer": "high",
       "nature": "high"
     },
-    "summary": "The author proposes a quantum key distribution protocol in which each optical block carries a symbol from a large alphabet, encoded as phase states over several identical photons. Security is proved against an eavesdropper who measures jointly on all emitted blocks but has restricted quantum storage, with non-binary error correction used for reconciliation. Under stated ideal assumptions and a 50 km link, the bounds reach about 0.3 to 0.6 secret bits per emitted block.",
+    "summary": "The authors propose a quantum key distribution protocol in which the raw-key symbol is encoded in the phases of many optical modes carried by blocks of photons, and the measurement basis is revealed to the receiver only after a protected delay. They prove finite-key secrecy against coherent attacks in this model and derive asymptotic key-rate bounds using non-binary reconciliation. For a 50 km link with ideal readout, single-photon blocks in 1024 modes give 0.585 secret bits per emitted block, and a second photon raises this to 0.641.",
     "key_facts": {
-      "main_claim": "The protocol gives composable finite-key secrecy against coherent attacks, and its asymptotic key-rate lower bound per emitted block rises with block size and with a second photon.",
-      "method": "Analytical security proof using Boolean hypercontractivity on the eavesdropper's pre-disclosure measurement likelihoods, followed by a finite-key leftover hash bound and non-binary LDPC reconciliation.",
-      "platform_or_code": null,
+      "main_claim": "Within the stated delayed-access and restricted-storage model, the IR-KV-QCT protocol has composable finite-key secrecy against coherent attacks, and gives key-rate bounds for 50 km links.",
+      "method": "Boolean hypercontractivity bounds the guessing probability and the mutual information of any pre-disclosure measurement, and non-binary Slepian-Wolf reconciliation over F_n is used for the key rate.",
+      "platform_or_code": "IR-KV-QCT protocol on n-mode optical blocks; no specific device is modelled",
       "headline_numbers": [
         {
-          "quantity": "secret bits per emitted block, single photon, 128 modes",
+          "quantity": "secret bits per emitted block, single-photon block, 128 modes, 50 km",
           "value": "0.327",
           "section": "Abstract"
         },
         {
-          "quantity": "secret bits per emitted block, single photon, 1024 modes",
+          "quantity": "secret bits per emitted block, single-photon block, 1024 modes, 50 km",
           "value": "0.585",
           "section": "Abstract"
         },
         {
-          "quantity": "secret bits per emitted block, second photon, 1024 modes",
+          "quantity": "secret bits per emitted block, second photon in 1024 modes",
           "value": "0.641",
           "section": "Abstract"
         },
         {
-          "quantity": "gain from second photon in 1024 modes",
-          "value": "9.5 %",
+          "quantity": "gain from the second photon in 1024 modes",
+          "value": "9.5%",
           "section": "Abstract"
         },
         {
-          "quantity": "link length for the key-rate bounds",
-          "value": "50 km",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "reconciliation leakage for observation-dependent acceptance",
-          "value": "0.731 bits per accepted symbol",
+          "quantity": "bound per emitted block with observation-dependent acceptance at acceptance probability 0.09",
+          "value": "0.065 bits",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "quantum computational timelock",
+      "quantum key distribution",
       "Khot-Vishnoi game",
       "hypercontractivity",
       "finite-key security",
       "Slepian-Wolf reconciliation",
-      "high-dimensional QKD",
-      "multi-photon blocks"
+      "quantum computational timelock"
     ],
-    "builds_on": "Extends the MUB-QCT and hidden-matching QCT protocols of Vyas and Alléaume and Mazzoncini et al., which yield one binary raw-key bit per accepted block, by encoding an n-ary symbol in phase states over m photons and reconciling over F_n."
+    "builds_on": "Extends the HM-QCT protocol of Mazzoncini et al. (2025) and the MUB-QCT protocol of Vyas and Alleaume (2026), which give one binary raw-key symbol per logical block, by encoding an n-ary symbol in the phase states of m photons."
   },
   "references": [
     {

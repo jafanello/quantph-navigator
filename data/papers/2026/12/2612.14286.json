@@ -28,17 +28,17 @@
   "fulltext_chars": 53196,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
-      "layer": "hardware",
+      "layer": "both",
       "nature": "experiment",
       "research_area": [
         "communication-networks",
-        "cryptography",
+        "control-characterisation",
         "quantum-machine-learning"
       ],
       "application_area": [],
@@ -51,24 +51,24 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors predict the drift of polarization in photon pairs sent through fibre channels with an LSTM neural network, and use the predictions to drive a polarization controller ahead of time. The channels were four fibre links, two of them deployed in a metropolitan network. The stabilized BB84 states reached an average fidelity of about 0.99, within a control window of 75 to 224 ms after latency.",
+    "summary": "The authors track how the polarization of photon pairs drifts in fiber-optic quantum channels, both on spools and on deployed metropolitan links, sampled at 1 kHz. A two-layer LSTM network predicts the drift 500 ms ahead, and the prediction drives a polarization controller so that the channel is corrected before the error builds up. Across four polarization states the measured state fidelity stays near 0.99 within an effective control window of 75 to 224 ms.",
     "key_facts": {
-      "main_claim": "Predictive, software-driven polarization control with an LSTM network can stabilize a fibre quantum channel, replacing reactive feedback and reference signals.",
-      "method": "Polarization amplitude and relative phase were measured at 1 kHz from SPDC photon pairs, an LSTM was trained on four channels, and its predictions drove a polarization controller in real time.",
-      "platform_or_code": "Type-II SPDC biphoton source in PPKTP at 1570 nm, SMF-28 fibre and deployed fibre links in Chattanooga",
+      "main_claim": "Predicting polarization drift with an LSTM network allows proactive real-time stabilization of a fiber quantum channel, without a separate reference signal.",
+      "method": "Polarization amplitude and relative phase are reconstructed from photon-pair coincidence counts at 1 kHz, low-pass filtered, and used to train an LSTM predictor that commands a polarization controller in real time.",
+      "platform_or_code": "Type-II SPDC photon-pair source at 1570 nm with SMF-28 fiber spools and deployed metropolitan fiber links",
       "headline_numbers": [
         {
-          "quantity": "sampling rate of polarization measurements",
+          "quantity": "sampling rate of polarization characterization",
           "value": "1 kHz",
           "section": "Abstract"
         },
         {
-          "quantity": "LSTM prediction horizon",
+          "quantity": "prediction horizon",
           "value": "500 ms",
           "section": "Abstract"
         },
         {
-          "quantity": "average relative phase prediction error (MSE)",
+          "quantity": "relative phase prediction error (MSE)",
           "value": "as low as 0.12%",
           "section": "Abstract"
         },
@@ -78,20 +78,20 @@
           "section": "Abstract"
         },
         {
-          "quantity": "effective control window after latency",
+          "quantity": "effective control window",
           "value": "75 to 224 ms",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "polarization stabilization",
+      "polarization drift",
       "LSTM",
-      "predictive control",
-      "SPDC biphoton source",
+      "predictive stabilization",
+      "fiber-optic quantum network",
       "BB84",
-      "fibre quantum channel",
-      "Uhlmann-Jozsa fidelity"
+      "polarization controller",
+      "biphoton source"
     ],
     "builds_on": null
   },

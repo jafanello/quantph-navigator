@@ -25,10 +25,10 @@
   "fulltext_chars": 70609,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
@@ -43,50 +43,41 @@
     "confidence": {
       "regime": "high",
       "layer": "high",
-      "nature": "medium"
+      "nature": "high"
     },
-    "summary": "The authors train a residual neural-network ensemble, with an XGBoost baseline, to separate positive-partial-transpose from non-positive-partial-transpose two-qutrit states built from weighted graphs, using only the nonzero generalized Bloch observables. Reduced feature sets keep most of the accuracy, and the authors derive separability conditions to build control sets. On PPT-entangled states absent from training, the models mostly predict the entangled class, which the authors present as an observation rather than proof that the classifiers learn entanglement.",
+    "summary": "The authors train a neural-network ensemble and a gradient-boosting baseline to tell PPT from NPT two-qutrit states built from weighted graphs, using only 44 of the 80 generalised Bloch observables that are non-zero for these real states. The classifier reaches about 96 per cent accuracy on unseen graphs and keeps most of that with reduced observable sets. On PPT-entangled states that were absent from training, the models mostly answer NPT, and the authors present this as an observation rather than proof that the models learn entanglement.",
     "key_facts": {
-      "main_claim": "The PPT/NPT character of graph-derived two-qutrit states can be classified from the 44 nonzero Gell-Mann observables, with 95.7% accuracy on graphs unseen in training.",
-      "method": "A residual MLP ensemble and an XGBoost baseline are trained on Gell-Mann expectation values with labels from a partial-transpose eigenvalue test, with mutual information and SHAP used for feature reduction.",
+      "main_claim": "A residual MLP ensemble separates PPT from NPT two-qutrit graph-derived states with 95.7% accuracy on graphs not seen in training, using 44 real observables.",
+      "method": "Labelled states are generated from weighted graphs with exact partial-transpose eigenvalue tests, split at graph level, and trained on Gell-Mann expectation values; features are ranked by mutual information and SHAP.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "number of graph-derived states in the dataset",
-          "value": "1.5 × 10^6",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "test accuracy of the full 44-observable classifier on unseen graphs",
+          "quantity": "accuracy of full 44-feature MLP ensemble on held-out graphs",
           "value": "95.7%",
           "section": "Abstract"
         },
         {
-          "quantity": "number of nonzero Gell-Mann observables for real states",
-          "value": "44 of the 80",
+          "quantity": "number of training states",
+          "value": "1.5 × 10^6",
           "section": "Abstract"
         },
         {
-          "quantity": "accuracy of the reduced 36-observable feature set",
-          "value": "94.9%",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "accuracy of the reduced 32-observable feature set",
-          "value": "93.4%",
+          "quantity": "non-zero observables for real two-qutrit states",
+          "value": "44 of the 80 Gell-Mann observables",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "PPT/NPT classification",
       "A_alpha graph states",
-      "Gell-Mann observables",
+      "PPT/NPT classification",
       "PPT-entangled states",
       "enhanced CCNR criterion",
-      "SHAP feature analysis"
+      "generalised Bloch representation",
+      "SHAP feature analysis",
+      "two-qutrit entanglement"
     ],
-    "builds_on": "Extends the A_alpha graph-state construction of Kumar and Adhikari to machine-learning classification of PPT/NPT character, where the earlier work studied the states analytically."
+    "builds_on": "Extends the A_alpha graph-state construction of Kumar and Adhikari to machine-learning entanglement classification, and uses the enhanced CCNR criterion of Zhang et al. to certify PPT-entangled test states."
   },
   "references": [
     {

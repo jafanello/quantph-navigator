@@ -23,50 +23,35 @@
   "fulltext_chars": 22075,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
       "nature": "tooling-benchmark",
       "research_area": [
-        "compilation-architecture",
-        "quantum-machine-learning"
+        "quantum-machine-learning",
+        "compilation-architecture"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "low",
+      "regime": "medium",
       "layer": "high",
       "nature": "medium"
     },
-    "summary": "The paper trains small language models to write complete OpenQASM 2.0 programs that prepare three families of states on two to five qubits. A deterministic router admits requests and a simulator checks each first circuit against the target state. The specialists match a direct construction on a public panel and produce nearly all correct circuits on sealed panels.",
+    "summary": "The author trains three small 124-million-parameter language models from random initialization, each for one family of two-to-five-qubit states, to write complete OpenQASM 2.0 state-preparation programs. A deterministic router admits the requests and a simulator checks each first circuit against the target state. The models match a direct parser-based construction on a public panel and produce almost only correct circuits on sealed panels, while a paraphrase pilot shows lower end-to-end delivery.",
     "key_facts": {
-      "main_claim": "Small specialist language models generate correct OpenQASM state-preparation circuits for admitted exact-format requests, and verification withholds the single incorrect circuit.",
-      "method": "Three randomly initialised 124-million-parameter decoders are trained per state family, with a router and a state-vector verifier, and evaluated on sealed and public panels against a deterministic baseline.",
-      "platform_or_code": "OpenQASM 2.0 with qelib1.inc; Qiskit",
+      "main_claim": "Small specialist language models generate correct OpenQASM state-preparation circuits for exact-format requests, matching a deterministic baseline, but end-to-end delivery drops for Gemini-assisted free-form wording.",
+      "method": "Three specialist GPT-2-style decoders trained on synthetic prompt-circuit pairs, gated by a request router and checked by state-vector simulation against analytical targets.",
+      "platform_or_code": "OpenQASM 2.0 with qelib1.inc, evaluated with Qiskit",
       "headline_numbers": [
         {
           "quantity": "correct first circuits on sealed exact-format requests",
-          "value": "383/384",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "correct first circuits on the public panel",
-          "value": "24/24",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "exact-format requests delivered in the paired pilot",
-          "value": "18/18",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "Gemini-assisted paraphrase requests delivered in the paired pilot",
-          "value": "10/18",
+          "value": "383 of 384",
           "section": "Abstract"
         },
         {
@@ -75,9 +60,24 @@
           "section": "2 Task and system"
         },
         {
+          "quantity": "correct first circuits on the public specialist panel",
+          "value": "24/24",
+          "section": "4 Results"
+        },
+        {
           "quantity": "off-contract input mutations held",
           "value": "1,536",
-          "section": "3 Evaluation"
+          "section": "4 Results"
+        },
+        {
+          "quantity": "corrupted outputs blocked by the verifier",
+          "value": "1,337",
+          "section": "4 Results"
+        },
+        {
+          "quantity": "Gemini-assisted paraphrases delivered",
+          "value": "10/18",
+          "section": "Abstract"
         }
       ]
     },
@@ -85,11 +85,11 @@
       "OpenQASM 2.0",
       "state preparation",
       "small language models",
-      "state-vector verification",
-      "exact-format requests",
-      "deterministic baseline"
+      "code generation",
+      "simulator verification",
+      "paraphrase pilot"
     ],
-    "builds_on": "Compares against a direct two-sparse state-preparation construction (sparse preparation of Gleinig and Hoefler) on the public panel, using simple controlled-X fan-out for the two-branch baseline."
+    "builds_on": "Extends LLM code generation for quantum circuits such as KetGPT [14] by checking each first circuit against the requested amplitudes, using a narrow exact-format state-preparation task instead of general generation."
   },
   "references": [
     {

@@ -23,13 +23,13 @@
   "fulltext_chars": 72904,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
-      "layer": "neither",
+      "layer": "software",
       "nature": "theory",
       "research_area": [
         "complexity",
@@ -40,47 +40,52 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "high",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors define a many-to-one communication game in which N senders each send one bit or one qubit to a receiver who must guess a joint parity. They find the exact optimal classical value, including shared randomness and classical cooperation among senders, and show that a single product-state strategy with a GHZ-basis measurement, using no shared entanglement, wins with a bias that grows without bound in N. The advantage persists when up to N-2 senders cooperate, though not against every bipartition of the senders.",
+    "summary": "The authors define a family of guessing games in which N senders each send one bit or one qubit to a receiver who has no input, and they solve the classical optimum exactly. A product-state strategy with a GHZ-basis measurement wins with probability cos^2(pi/8) for every N, so the quantum-to-classical bias ratio grows without bound. The advantage persists when up to N-2 senders cooperate classically, by broadcasting or by forming a coalition.",
     "key_facts": {
-      "main_claim": "Without shared entanglement, a single quantum strategy beats every classical strategy in a many-to-one parity game by a ratio that grows without bound with the number of senders, and the advantage survives classical cooperation among up to N-2 senders.",
-      "method": "The optimal classical value is obtained by reducing to deterministic encodings and bounding the resulting sums with a phase identity, and an explicit product-state encoding with GHZ-basis decoding at the receiver is analysed for the quantum value.",
+      "main_claim": "Without shared entanglement, a quantum strategy beats the optimal classical value by a ratio that grows without bound with the number of senders, and this advantage survives classical cooperation among up to N-2 senders.",
+      "method": "The classical optimum is bounded for all strategies through a complex-number identity and a factorisation of the sum over inputs, and an explicit deterministic strategy attains the bound; the quantum value is lower-bounded by an explicit product-state strategy with a GHZ-basis measurement.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "Winning probability of the quantum strategy for every N",
+          "quantity": "optimal winning probability for product qubit states with entangled basis measurement",
           "value": "cos^2(pi/8)",
           "section": "Abstract"
         },
         {
-          "quantity": "Ratio of quantum to classical biases",
-          "value": "2^{floor(N/2) - 1/2}",
+          "quantity": "optimal classical winning probability as the number of senders grows",
+          "value": "1/2",
           "section": "Abstract"
         },
         {
-          "quantity": "Optimal classical merit without collaboration",
-          "value": "2^{N + ceil(N/2)}",
+          "quantity": "ratio of quantum to classical biases without collaboration",
+          "value": "2^{floor(N/2)-1/2}",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "optimal classical value without collaboration",
+          "value": "2^{N+ceil(N/2)}",
           "section": "IV Main Result"
         },
         {
-          "quantity": "Quantum merit of the strategy of Sec. III.2",
-          "value": "2^{2N - 1/2}",
+          "quantity": "quantum strategy value",
+          "value": "2^{2N-1/2}",
           "section": "IV Main Result"
         }
       ]
     },
     "keywords": [
       "many-to-one communication",
+      "guessing game",
       "GHZ-basis measurement",
-      "parity game",
-      "genuine multipartite advantage",
-      "classical cooperation",
-      "shared randomness",
-      "product qubit states"
+      "unbounded quantum advantage",
+      "classical cooperation among senders",
+      "no shared entanglement",
+      "genuine multipartite nonlocality"
     ],
-    "builds_on": "Generalises the two-sender task of Ref. [4] for self-testing Bell-basis measurements to N senders, and tests robustness against cooperation in the sense of the Svetlichny notion of genuine multipartite nonlocality, which the authors show is only partly met."
+    "builds_on": "Extends the two-sender self-testing task of Ref. [4] to N senders and borrows the Svetlichny notion of genuine multipartite nonlocality, but requires robustness only against classical cooperation of up to N-2 senders rather than against every bipartition."
   },
   "references": [
     {

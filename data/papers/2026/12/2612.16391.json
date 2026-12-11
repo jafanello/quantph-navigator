@@ -23,10 +23,10 @@
   "fulltext_chars": 116228,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -38,52 +38,42 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "high",
-      "layer": "high",
+      "regime": "medium",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The paper addresses zero-noise extrapolation under finite shot counts, where a higher-order correction can reduce model bias but also increase statistical variance. The author proposes a correction weight that adapts to the measured region of curvature signal-to-noise, chosen by minimax regret over a design interval built from the same measurement batch. Gaussian and finite-shot Pauli simulations show lower mean risk than fixed ridge regression over the stronger-curvature intervals examined.",
+    "summary": "The paper proposes a way to choose how much of a higher-order curvature correction to keep in zero-noise extrapolation when each noise-scaled measurement uses a finite number of shots. The correction weight is chosen per design region of the unknown curvature signal-to-noise ratio, by minimising worst-case regret relative to an oracle. In Gaussian models and finite-shot Pauli simulations, the method has risk comparable to or below optimal fixed ridge regression over the weak-curvature intervals examined, and lower risk over stronger-curvature intervals.",
     "key_facts": {
-      "main_claim": "The region-adaptive curvature correction is comparable to or lower in mean risk than fixed ridge regression over weak-curvature intervals, and lower by 72.38% and 89.44% over two stronger-curvature intervals in the Gaussian model.",
-      "method": "The standardized intercept risk of linear-to-quadratic extrapolation is derived under Gaussian and finite-shot Pauli models, and the correction is chosen to minimise maximum regret over a design interval obtained by inverting a noncentral chi-squared test on the observed statistic.",
+      "main_claim": "A region-adaptive curvature correction, with its weight set by minimax regret over a design interval, reduces standardised intercept risk relative to optimal fixed ridge regression on stronger-curvature intervals.",
+      "method": "Analytic risk decomposition under a Gaussian model with known covariance, minimax-regret optimisation over a design interval, and finite-shot Pauli simulations.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "Reduction in mean risk of Free relative to Ridge, first stronger-curvature interval",
+          "quantity": "mean risk reduction, Free vs Ridge, first stronger-curvature interval",
           "value": "72.38%",
           "section": "Abstract"
         },
         {
-          "quantity": "Reduction in mean risk of Free relative to Ridge, second stronger-curvature interval",
+          "quantity": "mean risk reduction, Free vs Ridge, second stronger-curvature interval",
           "value": "89.44%",
           "section": "Abstract"
         },
         {
-          "quantity": "Excess standardized risk of Free over quadratic extrapolation at Γ = 10",
-          "value": "8.7%",
+          "quantity": "excess risk of Free over quadratic extrapolation",
+          "value": "about 8.7% to 0.5% as Gamma increases from 10 to 20",
           "section": "Abstract"
-        },
-        {
-          "quantity": "Excess standardized risk of Free over quadratic extrapolation at Γ = 20",
-          "value": "0.5%",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "Repeated batches in the same-batch numerical check",
-          "value": "100,000",
-          "section": "Appendix B"
         }
       ]
     },
     "keywords": [
       "zero-noise extrapolation",
       "finite-shot sampling",
-      "adaptive higher-order correction",
       "minimax regret",
+      "curvature correction",
       "ridge regression",
-      "noncentral chi-squared test"
+      "Pauli measurements"
     ],
-    "builds_on": "The fixed-proportion ridge and Hoerl–Kennard–Baldwin shrinkage used for curvature correction in ZNE; here the correction weight is chosen adaptively from the same batch and optimised over a design region."
+    "builds_on": "Linear and quadratic zero-noise extrapolation and the one-dimensional Hoerl-Kennard-Baldwin shrinkage; here the shrinkage weight is set by a region-adaptive minimax-regret rule rather than a fixed or HKB form."
   },
   "references": [
     {

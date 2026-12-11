@@ -22,17 +22,18 @@
   "fulltext_chars": 204741,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
       "nature": "tooling-benchmark",
       "research_area": [
         "quantum-machine-learning",
-        "classical-simulation"
+        "complexity",
+        "quantum-algorithms"
       ],
       "application_area": [
         "machine-learning",
@@ -45,50 +46,52 @@
     "confidence": {
       "regime": "medium",
       "layer": "high",
-      "nature": "medium"
+      "nature": "high"
     },
-    "summary": "The authors implement 14 quantum, quantum-inspired and classical classifiers for Earth observation images and 6 closures for a two-scale Lorenz-96 climate model, all simulated on a classical computer. They test each model on unseen ground, such as a held-out block of a hyperspectral scene or a Berlin satellite scene, next to a classical counterpart given the same inputs. The quantum models match their classical counterparts, while the choice of input features matters more than the model family.",
+    "summary": "The authors train quantum, quantum-inspired and classical models on Earth observation images and on a two-scale Lorenz-96 climate model. Each quantum model is compared with a classical counterpart given the same inputs, and the models are tested on data outside their training set. Quantum models match their classical counterparts on the same inputs, entangling kernels trail them, and the choice of input features matters more than the model family.",
     "key_facts": {
-      "main_claim": "On the same inputs, the best quantum models are as accurate as their classical counterparts, and accuracy on unseen ground is about 17 points lower than beside the training pixels.",
-      "method": "Quantum, quantum-inspired and classical models were trained on EuroSAT and three hyperspectral scenes and tested on held-out blocks and an unseen Sentinel-2 scene, with simulated circuits and simulated annealing in place of a quantum annealer.",
-      "platform_or_code": "none; gate-based circuits simulated on a conventional computer",
+      "main_claim": "On held-out and unseen data, the best quantum models are as accurate as their classical counterparts on the same inputs, while the entangling kernel is behind.",
+      "method": "Models were trained on EuroSAT and on blocks of three hyperspectral scenes and tested on unseen ground; a quantum circuit was trained as a closure of the Lorenz-96 system and run at five forcings. All gate-based circuits were simulated exactly on a conventional computer.",
+      "platform_or_code": "Simulated gate-based quantum circuits, no hardware",
       "headline_numbers": [
         {
-          "quantity": "accuracy drop on held-out blocks of Pavia University relative to pixels beside the training data",
+          "quantity": "accuracy loss on held-out blocks of Pavia University relative to pixels beside training data",
           "value": "17 points",
           "section": "Abstract"
         },
         {
-          "quantity": "accuracy gap of the entangling quantum kernel behind the RBF kernel",
+          "quantity": "overall accuracy, quantum kernel without entanglement vs RBF kernel on Pavia University held-out blocks",
+          "value": "68.5% vs 68.4%",
+          "section": "Main conclusion and findings"
+        },
+        {
+          "quantity": "accuracy of entangling kernel behind RBF kernel",
           "value": "2.3 to 5.0 points",
           "section": "Main conclusion and findings"
         },
         {
-          "quantity": "accuracy of a quantum kernel with one qubit per input on the standard sets of Indian Pines",
-          "value": "96.5%",
-          "section": "Main conclusion and findings"
-        },
-        {
-          "quantity": "held-out block accuracy of the quantum kernel without entanglement on Pavia University",
-          "value": "68.5%",
-          "section": "Main conclusion and findings"
-        },
-        {
-          "quantity": "accuracy loss of the projected quantum kernel with 10,000 shots per expectation value",
+          "quantity": "accuracy loss of projected quantum kernel with 10,000 shots per expectation value",
           "value": "approximately 7 points",
+          "section": "Main conclusion and findings"
+        },
+        {
+          "quantity": "direct comparisons of quantum model with classical counterpart",
+          "value": "48 (22 level, 24 behind, 2 ahead)",
           "section": "Main conclusion and findings"
         }
       ]
     },
     "keywords": [
+      "held-out blocks",
+      "EuroSAT",
+      "hyperspectral classification",
       "quantum kernel",
       "projected quantum kernel",
-      "held-out blocks",
       "Lorenz-96 closure",
-      "effective dimension",
-      "EuroSAT"
+      "data re-uploading circuit",
+      "QUBO"
     ],
-    "builds_on": "Extends the QML benchmarks of the article [20] and the kernel benchmarks of the article [23] by testing models on unseen ground beside classical counterparts, and the cloud-cover circuit of the article [17] by running the circuit inside the climate model rather than only scoring it outside."
+    "builds_on": "Tests the quantum kernels of refs. [1, 2, 37] and the circuit closure of ref. [17] on unseen data beside classical counterparts on the same inputs, a protocol that the cited quantum machine learning studies did not use."
   },
   "references": [
     {

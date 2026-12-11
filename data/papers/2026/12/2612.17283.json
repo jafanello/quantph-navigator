@@ -23,31 +23,31 @@
   "fulltext_chars": 97003,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
       "nature": "theory",
       "research_area": [
         "classical-simulation",
-        "complexity"
+        "hardware-superconducting"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "low",
+      "regime": "medium",
       "layer": "low",
       "nature": "high"
     },
-    "summary": "The authors use a coherent-core simulation method, which keeps quantum coherence on a subset of qubits and represents the rest by stochastic fields, to compute first- and second-order out-of-time-order correlators for the 2D random circuits run on Google's Willow processor. They compare the results with experimental data and with previously reported classical simulations at 40, 65 and 95 qubits. The main result is higher signal-to-noise ratios than the reported classical methods at much lower cost, including a 65-qubit second-order correlator that matches experiment at a level earlier taken to indicate advantage.",
+    "summary": "The authors simulate first- and second-order out-of-time-order correlators of the two-dimensional random circuits run on Google's Willow processor on a classical computer. The method keeps quantum coherence within a small subset of qubits and represents the remaining qubits as correlated stochastic fields. It reproduces the 40-qubit benchmarks with far less compute than earlier classical simulations, and it reproduces the fluctuations of the 65-qubit second-order correlators against experimental data at a signal-to-noise ratio of 2.24.",
     "key_facts": {
-      "main_claim": "A coherent-core simulation with stochastic bath fields reproduces OTOC fluctuations of Willow circuits, including 65-qubit second-order OTOCs, at a fraction of the previously estimated classical cost, which challenges quantum-advantage claims based on these correlators.",
-      "method": "Coherent-core simulation: qubits are selected by influence weights to form a core simulated coherently, while the remaining qubits are sampled as correlated stochastic Z fields coupled to the core.",
-      "platform_or_code": "Google Willow quantum processor circuits, two-dimensional random circuits",
+      "main_claim": "A classical coherent-core simulation reproduces the fluctuations of 65-qubit off-diagonal second-order OTOCs measured on Willow, a regime where a practical quantum advantage was claimed.",
+      "method": "Two-qubit gates are rewritten as swaps plus diagonal interactions, a coherent core of qubits is selected by influence weights, and the remaining qubits are sampled as stochastic Z fields.",
+      "platform_or_code": "Google Willow superconducting quantum processor",
       "headline_numbers": [
         {
           "quantity": "signal-to-noise ratio, 40-qubit first-order OTOCs",
@@ -55,8 +55,8 @@
           "section": "Abstract"
         },
         {
-          "quantity": "signal-to-noise ratio, 40-qubit off-diagonal second-order OTOCs",
-          "value": "8.20",
+          "quantity": "reduction in reported classical runtime, 40-qubit first-order OTOCs",
+          "value": "3000",
           "section": "Abstract"
         },
         {
@@ -70,27 +70,26 @@
           "section": "Abstract"
         },
         {
-          "quantity": "reduction in reported classical runtime, 40-qubit first-order OTOCs",
-          "value": "factor of 3000",
+          "quantity": "peak memory, 40-qubit first-order OTOC run",
+          "value": "1.33 GiB",
           "section": "Abstract"
         },
         {
-          "quantity": "memory used, 40-qubit first-order OTOC calculation",
-          "value": "1.33 GiB",
-          "section": "Abstract"
+          "quantity": "coherent core size, 65-qubit second-order OTOCs",
+          "value": "28 qubits",
+          "section": "II.7 Classical simulation of larger quantum circuits"
         }
       ]
     },
     "keywords": [
-      "out-of-time-order correlators",
       "coherent-core simulation",
+      "out-of-time-order correlators",
+      "random quantum circuits",
       "stochastic bath fields",
-      "Willow processor",
-      "classical simulation",
-      "quantum advantage verification",
-      "Pauli averaging"
+      "signal-to-noise ratio",
+      "quantum advantage verification"
     ],
-    "builds_on": "Extends the tensor-network Monte Carlo and Pauli-averaged classical references of Ref. [5] for OTOCs on Willow, using a coherent-core approximation in place of cached tensor-network sampling and reproducing the 65-qubit correlators the reference could only estimate."
+    "builds_on": "Extends the tensor-network and Monte Carlo classical simulations of the Willow OTOC experiment in Ref. [5] by keeping quantum coherence in a core of qubits and modelling the rest as stochastic fields instead of simulating the full dynamics."
   },
   "references": [
     {

@@ -24,15 +24,16 @@
   "fulltext_chars": 41060,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
       "nature": "theory",
       "research_area": [
+        "quantum-algorithms",
         "mathematical-physics"
       ],
       "application_area": [],
@@ -40,29 +41,34 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
+      "layer": "high",
       "nature": "high"
     },
-    "summary": "The work asks whether a continuous-time quantum walk on a path graph can spread its walker evenly over all vertices once the observation time is averaged over a suitable probability measure. For the path on eight vertices, which was the first open case, it gives an explicit set of seventeen sampling times and positive weights, checked with exact and interval arithmetic. Together with earlier criteria, this settles the question for all paths up to 63 vertices.",
+    "summary": "The paper studies whether a continuous-time quantum walk on a path graph has uniform average mixing, meaning that a probability distribution over observation times makes every vertex equally reachable on average. It gives explicit finite certificates, checked with interval arithmetic, for the open case of P_8 and sixteen further paths. Together with an earlier result, this classifies all paths up to 63 vertices, and a parity-collision obstruction is conjectured to be the only one.",
     "key_facts": {
-      "main_claim": "The path P_8 has uniform average mixing, and together with earlier results uniform average mixing on paths P_n with 2 <= n <= 63 is classified.",
-      "method": "An explicit certificate is built from a linear system on sampled times and weights, and its nonsingularity and positivity are verified by interval arithmetic in three implementations.",
+      "main_claim": "The path P_8 has uniform average mixing, and with earlier results uniform average mixing on paths P_n with 2 <= n <= 63 holds exactly when no parity collision occurs among the Bohr frequencies.",
+      "method": "Finite certificates: a linear system for positive sampling weights on rational times, solved and verified with exact and interval arithmetic in three implementations.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "rational sampling times in the certificate for P_8",
-          "value": "17",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "range of path sizes n classified",
+          "quantity": "path vertex range of the classification",
           "value": "2 <= n <= 63",
           "section": "Abstract"
         },
         {
-          "quantity": "decimal places to which the weights are enclosed",
-          "value": "more than 47 decimal places",
-          "section": "1.3. Results"
+          "quantity": "rational sampling times in the P_8 certificate",
+          "value": "seventeen",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "further paths with certificates",
+          "value": "sixteen",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "smallest certified weight, standard library implementation",
+          "value": "0.02457921792546155411",
+          "section": "What the verification proves"
         }
       ]
     },
@@ -71,10 +77,11 @@
       "uniform average mixing",
       "path graph",
       "Bohr frequencies",
-      "computer-assisted proof",
-      "interval arithmetic"
+      "parity collision",
+      "interval arithmetic",
+      "computer-assisted proof"
     ],
-    "builds_on": "Kang's positive and negative criteria for uniform average mixing on paths, which left P_8 open; this work adds explicit finite certificates for P_8 and sixteen further paths."
+    "builds_on": "Extends the uniform average mixing framework of Baptista, Coutinho and Marques and the positive and negative criteria for paths of Kang, supplying explicit certificates for the moduli that Kang left undecided, starting with P_8."
   },
   "references": [
     {

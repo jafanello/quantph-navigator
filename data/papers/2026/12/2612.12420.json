@@ -22,60 +22,45 @@
   "fulltext_chars": 89725,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
       "nature": "theory",
       "research_area": [
         "cryptography",
-        "communication-networks",
-        "complexity"
+        "complexity",
+        "communication-networks"
       ],
       "application_area": [],
-      "impact_field": []
+      "impact_field": [
+        "cybersecurity"
+      ]
     },
     "confidence": {
       "regime": "high",
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The note explains a protocol, found with AI assistance, in which two parties holding inputs and a shared random string each send one message to a referee, so that the referee learns a secret exactly when a chosen Boolean function is true. The construction encodes the function as a multilinear polynomial over a finite field and uses two-level edge states whose relative signs carry the function value, with polynomially many quantum qubits sent. This gives a super-polynomial gain over the best known classical protocols for worst-case functions, and it yields secret sharing schemes whose quantum shares are asymptotically smaller than the classical ones.",
+    "summary": "The paper expounds a construction, produced with AI assistance, that realises every Boolean function in conditional disclosure of secrets using polynomial-sized quantum messages and polynomial shared randomness. Alice sends quantum states whose structure depends on her input and the secret, Bob sends classical data, and the referee recovers the secret only when the function is satisfied. The result gives a super-polynomial improvement over the best known classical protocols and yields secret sharing schemes with quantum shares that are smaller than classical ones for forbidden-graph access structures.",
     "key_facts": {
-      "main_claim": "Every Boolean function can be implemented in quantum conditional disclosure of secrets with polynomial-size quantum messages and polynomial-size shared classical randomness.",
-      "method": "An explicit signed-cycle protocol that extends the function to a multilinear polynomial over a finite field and uses edge states whose phases are fixed by the function value.",
+      "main_claim": "Every function can be implemented in quantum conditional disclosure of secrets with polynomial-sized quantum messages and polynomial shared classical randomness, a super-polynomial improvement over known classical strategies.",
+      "method": "A signed-cycle protocol in which edge states on an L-dimensional space carry phases given by a multilinear extension of the function, with the sign pattern fixed by polynomial interpolation over a finite field.",
       "platform_or_code": null,
-      "headline_numbers": [
-        {
-          "quantity": "Qubits of communication from Alice",
-          "value": "O(n^3 (log n) (log(1/epsilon))^2 / delta^2) qubits",
-          "section": "1 Introduction"
-        },
-        {
-          "quantity": "Bits of communication from Bob",
-          "value": "O(n^4 (log n) (log(1/epsilon))^2 / delta^2) bits",
-          "section": "1 Introduction"
-        },
-        {
-          "quantity": "Bits of shared randomness",
-          "value": "O(n^4 (log n) (log(1/epsilon))^2 / delta^2) bits",
-          "section": "1 Introduction"
-        }
-      ]
+      "headline_numbers": []
     },
     "keywords": [
       "conditional disclosure of secrets",
       "f-routing",
-      "signed-cycle protocol",
-      "edge states",
       "secret sharing",
       "forbidden-graph access structures",
+      "signed-cycle protocol",
       "polynomial interpolation"
     ],
-    "builds_on": "Extends the quantum CDS and f-routing protocol of Bogner, which has linear entanglement but exponential communication, and the classical 2^O(sqrt(n log n)) CDS protocol; here communication and randomness are polynomial, but correctness and privacy are approximate."
+    "builds_on": "Extends the quantum CDS results of Bogner, who gave linear entanglement and exponential communication with an exact implementation, and improves on the classical 2^O(sqrt(n log n)) protocol of the earlier matching-vector construction, at the price of small errors and imperfect privacy."
   },
   "references": [
     {

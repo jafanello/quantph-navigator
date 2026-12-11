@@ -25,10 +25,10 @@
   "fulltext_chars": 109372,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -42,51 +42,56 @@
     "confidence": {
       "regime": "high",
       "layer": "high",
-      "nature": "medium"
+      "nature": "high"
     },
-    "summary": "The paper studies decoders for the rotated planar surface code, in which Weighted Union-Find is a fast but less accurate alternative to minimum-weight perfect matching. The authors add two refinements, one that picks the boundary sink of bridging clusters by minimum weight and one that adds a second cluster expansion and selects the lighter of two forests per shot. Simulations on Stim circuits up to distance 13 show that the second decoder closes part of the logical error gap to matching while keeping similar thresholds.",
+    "summary": "The paper studies decoders for rotated planar surface codes, where syndrome data must be turned into a correction. It compares two refinements of the Weighted Union-Find decoder against exact minimum-weight perfect matching, using event-driven C++ simulations on Stim circuits under circuit-level and phenomenological noise. The second refinement recovers part of the logical error gap to matching at larger code distances while keeping the threshold close to the baseline.",
     "key_facts": {
-      "main_claim": "A dual-path Weighted Union-Find decoder closes part of the logical error rate gap to minimum-weight perfect matching at high distance without retuning, while keeping thresholds close to baseline Weighted Union-Find.",
-      "method": "Event-driven C++ simulation of decoders on Stim-generated rotated surface-code memory circuits under circuit-level and phenomenological noise, with the gap closure measured on a logarithmic scale.",
-      "platform_or_code": "Rotated planar surface code",
+      "main_claim": "Choosing the lighter of two spanning-tree error chains per shot removes the over-merging seen with unconditional cluster expansion, and keeps thresholds close to Weighted Union-Find while closing part of the gap to matching.",
+      "method": "Event-driven C++ Monte Carlo simulation of Weighted Union-Find variants with minimum-weight tree peeling and growth-time-deficit expansion, on Stim rotated surface-code memory circuits for distances 3 to 13.",
+      "platform_or_code": "rotated planar surface code; Stim detector error model",
       "headline_numbers": [
         {
-          "quantity": "circuit-level threshold of the second decoder",
+          "quantity": "circuit-level threshold of the second decoder (Weighted Union-Find baseline 0.7186%)",
           "value": "0.7207%",
           "section": "Abstract"
         },
         {
-          "quantity": "phenomenological threshold of the second decoder",
+          "quantity": "phenomenological threshold of the second decoder (Weighted Union-Find baseline 3.5724%)",
           "value": "3.5657%",
           "section": "Abstract"
         },
         {
-          "quantity": "gap closure near threshold, circuit-level, second decoder",
+          "quantity": "near-threshold circuit-level gap closure at d=13 for the second decoder",
           "value": "+14.86%",
           "section": "Abstract"
         },
         {
-          "quantity": "gap closure deep sub-threshold, phenomenological, second decoder at d=13",
+          "quantity": "gap closure of the single-path extended decoder at d=13, deep sub-threshold circuit-level",
+          "value": "-407.13%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "deep sub-threshold phenomenological gap closure at d=13 for the second decoder",
           "value": "+27.16%",
           "section": "Abstract"
         },
         {
-          "quantity": "serial peeling multiplier of extended branch at d=13",
+          "quantity": "serial peeling multiplier of the extended branch relative to the first decoder at d=13",
           "value": "102.9×",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "Weighted Union-Find",
+      "weighted union-find",
       "minimum-weight perfect matching",
-      "surface code decoder",
+      "tree peeling",
       "over-locality",
       "dual-path selection",
-      "peeling workload",
-      "Stim"
+      "circuit-level noise",
+      "logarithmic MWPM-gap closure"
     ],
-    "builds_on": "Extends the Weighted Union-Find decoder of Wu et al. by replacing its arbitrary boundary sink with a minimum-weight choice for bridging clusters and by adding a growth-time-deficit expansion with per-shot selection between two forests."
+    "builds_on": "Extends the Weighted Union-Find decoder of Wu et al. by choosing the boundary sink of bridging clusters by minimum weight and by adding growth-time-deficit expansion, with dual-path selection in the second decoder."
   },
   "references": [
     {

@@ -56,12 +56,12 @@
   "fulltext_chars": 376459,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
-      "regime": "nisq",
+      "regime": "both",
       "layer": "both",
       "nature": "experiment",
       "research_area": [
@@ -82,55 +82,55 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors sample instantaneous quantum polynomial-time circuits encoded in 30 logical qubits, using 80 neutral atoms and an error-detecting code with in-place entangling gates. Postselection on detected errors and atom loss yields a sampling fidelity of 20.5% under strict postselection. A second experiment samples a classically trained IQP circuit for a mortgage-pooling optimisation problem on a nine-mortgage synthetic instance.",
+    "summary": "The authors run instantaneous quantum polynomial-time (IQP) circuits on a neutral atom processor, with 30 logical qubits encoded in 80 physical qubits using a small error-detecting code. Entangling gates are applied in place, with one array reconfiguration, and detected errors are removed by postselection. A second experiment trains an IQP circuit classically and then samples a solution to a QUBO model of mortgage pooling on the same processor.",
     "key_facts": {
-      "main_claim": "Logical IQP circuits on 30 logical qubits encoded in 80 neutral atoms can be sampled on a neutral atom processor, reaching 20.5% normalized linear cross-entropy benchmark fidelity under strict postselection.",
-      "method": "Logical IQP circuits built from [[8,3,2]] code blocks, executed with in-place CZ gates and one array reconfiguration, with postselection on atom loss and stabilizer checks; the mortgage QUBO circuit is trained classically and then sampled on the processor.",
+      "main_claim": "Logical IQP sampling with 30 logical qubits on a neutral atom processor reaches a stated normalized linear cross-entropy fidelity of 20.5% under strict postselection, and a classically trained IQP circuit finds a good solution to a synthetic mortgage-pooling QUBO.",
+      "method": "Logical circuits built from the [[8,3,2]] code using in-place CZ and CCZ gates, executed on hardware, with postselection on detected atom loss and stabilizer violations.",
       "platform_or_code": "Infleqtion Sqale neutral atom processor; [[8,3,2]] error-detecting code",
       "headline_numbers": [
         {
-          "quantity": "logical qubits in the hypergraph-state experiment",
-          "value": "30 logical qubits",
+          "quantity": "logical qubits",
+          "value": "30",
           "section": "Abstract"
         },
         {
-          "quantity": "physical qubits used for the logical register",
-          "value": "80 physical qubits",
+          "quantity": "physical qubits",
+          "value": "80",
           "section": "Abstract"
         },
         {
-          "quantity": "increase in the proportion of accepted shots in the ideal support from postselection",
-          "value": "2,262×",
+          "quantity": "increase in accepted shots in the ideal support from postselection",
+          "value": "2,262x",
           "section": "Abstract"
         },
         {
-          "quantity": "normalized linear cross-entropy benchmark fidelity, maximum-likelihood estimate",
+          "quantity": "normalized linear cross-entropy benchmark fidelity",
           "value": "20.5%",
           "section": "Abstract"
         },
         {
-          "quantity": "fraction of maximum payoff reached on the synthetic nine-mortgage problem",
+          "quantity": "fraction of maximum payoff on synthetic nine-mortgage problem",
           "value": "89.7%",
           "section": "Abstract"
         },
         {
-          "quantity": "CZ fidelity conditioned on retention of both atoms",
-          "value": "98.8 %",
-          "section": "II.5 Physical implementation"
+          "quantity": "raw shots",
+          "value": "88,218",
+          "section": "Section III.2"
         }
       ]
     },
     "keywords": [
       "IQP circuits",
-      "neutral atom array",
       "in-place entangling gates",
       "[[8,3,2]] code",
       "postselection",
-      "atom loss correction",
+      "normalized linear cross-entropy",
       "QUBO",
-      "mortgage pooling"
+      "mortgage pooling",
+      "atom loss"
     ],
-    "builds_on": "Extends the logical IQP demonstration of Ref. [3] on a zoned reconfigurable neutral atom array, using in-place CZ gates with minimal atom transport instead of moving atoms to entangling zones."
+    "builds_on": "Extends the logical IQP circuits on the [[8,3,2]] code demonstrated in a reconfigurable neutral atom array [3], using in-place entangling gates instead of zoned atom transport."
   },
   "references": [
     {

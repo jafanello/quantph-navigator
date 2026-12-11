@@ -24,13 +24,13 @@
   "fulltext_chars": 70269,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
-      "regime": "fault-tolerant",
-      "layer": "software",
+      "regime": "not-applicable",
+      "layer": "neither",
       "nature": "tooling-benchmark",
       "research_area": [
         "quantum-algorithms"
@@ -39,57 +39,58 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "low",
+      "regime": "high",
       "layer": "high",
-      "nature": "medium"
+      "nature": "low"
     },
-    "summary": "The authors check core quantum algorithm theorems by formalising them in Lean 4 and trace how mathematical flaws in published papers spread to citing works. Most flaws leave the main claim intact, and composition errors account for most weakened or refuted claims. Later authors usually avoid inheriting an error by rebuilding the proof, and the authors argue that machine-checked formalisation in a shared library can contain such propagation.",
+    "summary": "The authors check core quantum algorithm results in the Lean 4 proof assistant and trace how flawed statements spread through later citing papers. Most discrepancies leave the main claim intact, but composition errors, which combine results with mismatched assumptions, account for most of the weakened or refuted claims. Later authors usually avoid propagating errors by rebuilding proofs privately rather than through public corrections, which motivates a shared formal library.",
     "key_facts": {
-      "main_claim": "Composition errors, not single-step slips, account for most weakened or refuted main claims, and later authors mostly contain propagation by rebuilding proofs rather than by public correction.",
-      "method": "Lean 4 formalisation of core quantum algorithm results together with a citation-network analysis of how citing papers use affected statements.",
-      "platform_or_code": "Lean 4 with Mathlib; Qatlib library",
+      "main_claim": "Composition errors account for three quarters of weakened or refuted main claims, while later authors mostly contain propagation by rebuilding proofs rather than through public corrections.",
+      "method": "Formalization of core results in Lean 4 combined with a citation-network analysis of how discrepancies in earlier papers are handled by citing works.",
+      "platform_or_code": "Lean 4 with Mathlib; Qatlib Lean 4 library",
       "headline_numbers": [
         {
-          "quantity": "distinct discrepancies classified",
-          "value": "116",
+          "quantity": "substantive citing uses that rebuild the needed proofs",
+          "value": "88.5% (438 of 495)",
+          "section": "2.1 How citing papers contain error propagation"
+        },
+        {
+          "quantity": "classified discrepancies",
+          "value": "116 distinct discrepancies",
           "section": "2.3 Where composition errors arise and how they affect main claims"
         },
         {
-          "quantity": "share of substantive uses where later authors rebuild the proof",
-          "value": "88.5%",
-          "section": "2.1 How citing papers contain error propagation"
+          "quantity": "weakened or refuted main claims caused by composition errors",
+          "value": "27 of 36",
+          "section": "2.3 Where composition errors arise and how they affect main claims"
         },
         {
-          "quantity": "classified citations to affected works",
-          "value": "3,014",
-          "section": "2.1 How citing papers contain error propagation"
-        },
-        {
-          "quantity": "substantive uses of the affected result",
-          "value": "495",
-          "section": "2.1 How citing papers contain error propagation"
-        },
-        {
-          "quantity": "formalized papers in the shared library",
-          "value": "over 800",
-          "section": "3 Discussion"
+          "quantity": "discrepancies leaving the main claim intact",
+          "value": "80 of 116",
+          "section": "2.3 Where composition errors arise and how they affect main claims"
         },
         {
           "quantity": "Lean 4 modules in the shared library",
           "value": "over 13,000",
           "section": "3 Discussion"
+        },
+        {
+          "quantity": "formalized papers in the shared library",
+          "value": "over 800",
+          "section": "3 Discussion"
         }
       ]
     },
     "keywords": [
-      "Lean 4",
       "error propagation",
-      "composition errors",
+      "Lean 4 formalization",
       "Qatlib",
-      "citation tracking",
+      "composition errors",
+      "proof rebuilding",
+      "citation analysis",
       "quantum algorithm proofs"
     ],
-    "builds_on": "Prior error-propagation and erratum studies of quantum algorithm results, such as the QSVT leakage bound of Gilyen et al. and the HHL filter bound of Harrow et al.; here the errors are checked by Lean 4 formalisation and tracked across a citation network."
+    "builds_on": "Extends the Lean 4 checking of individual quantum algorithm results to a citation-network analysis of how discrepancies in prior papers propagate, using the Quantum Algorithm Zoo corpus and the authors' own Qatlib library."
   },
   "references": [
     {

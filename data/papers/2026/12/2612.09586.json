@@ -26,10 +26,10 @@
   "fulltext_chars": 52532,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "hardware",
@@ -43,46 +43,41 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "low",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors model a continuously driven single-photon source built from a cavity mode and two emitters with a three-body interaction. They add a coherent coupling to an auxiliary emitter state before dissipative relaxation, which delays premature recovery of the emitter. Analytical and numerical results show that this improves the trade-off between photon brightness and multiphoton suppression, especially at stringent purity levels.",
+    "summary": "The authors propose a coherent shelving scheme for continuously driven single-photon sources based on a three-body cavity interaction. A coherent drive moves the emitter into an auxiliary level before it relaxes, which slows premature return to the photon-generating state. A master-equation analysis in the weak-driving limit shows that, at a fixed multiphoton correlation, the brightness scales more favourably than with direct relaxation or incoherent shelving.",
     "key_facts": {
-      "main_claim": "Coherent shelving of the emitter through an auxiliary state suppresses premature recovery and raises the maximum brightness of a continuous single-photon source at fixed second-order correlation, with a cube-root scaling in the high-purity limit.",
-      "method": "Lindblad master equation solved numerically for the steady state, with weak-driving and slow-recovery expansions giving analytical scaling laws for g2 and brightness.",
-      "platform_or_code": null,
+      "main_claim": "Coherent shelving raises the maximum brightness under a fixed finite-window second-order correlation bound, with S_max scaling as the cube root of the bound, against linear scaling for direct relaxation.",
+      "method": "Lindblad master equation solved numerically and expanded analytically in the weak-driving limit, with the quantum regression theorem used for finite-window correlations.",
+      "platform_or_code": "Cavity-QED model with a three-level emitter and a two-level emitter; superconducting-circuit implementation suggested.",
       "headline_numbers": [
         {
-          "quantity": "reduction of finite-window correlation g_bin(2)(T) at kappa T = 10 relative to direct relaxation",
+          "quantity": "reduction of finite-window g2 relative to direct relaxation at kappa T = 10",
           "value": "approximately 70",
-          "section": "III"
+          "section": "Sec. III"
         },
         {
-          "quantity": "reduction of finite-window correlation g_bin(2)(T) at kappa T = 10 relative to incoherent shelving",
-          "value": "approximately 8",
-          "section": "III"
+          "quantity": "brightness relative to direct relaxation at epsilon = 10^-5",
+          "value": "approximately 63",
+          "section": "Sec. V"
         },
         {
-          "quantity": "fraction of brightness retained at kappa T = 20 relative to the T to 0 limit, coherent shelving",
-          "value": "approximately 29%",
-          "section": "IV"
-        },
-        {
-          "quantity": "fraction of maximum brightness retained at epsilon = 1e-5 in the absence of intrinsic relaxation, coherent shelving",
-          "value": "approximately 62%",
-          "section": "V"
+          "quantity": "brightness relative to incoherent shelving at epsilon = 10^-5",
+          "value": "3.8",
+          "section": "Sec. V"
         }
       ]
     },
     "keywords": [
-      "coherent shelving",
       "single-photon source",
-      "brightness-purity trade-off",
+      "coherent shelving",
       "three-body interaction",
-      "second-order correlation",
-      "photon blockade"
+      "brightness-purity trade-off",
+      "finite-window second-order correlation",
+      "premature recovery"
     ],
-    "builds_on": "Extends the three-body single-photon source scheme of ref. [30] by adding coherent coupling to an auxiliary emitter state before relaxation, instead of direct relaxation or incoherent shelving."
+    "builds_on": "The three-body photon-blockade source of Ref. [30], extended by adding a coherently coupled auxiliary emitter state so that recovery is suppressed without lengthening the mean recovery time."
   },
   "references": [
     {

@@ -27,16 +27,17 @@
   "fulltext_chars": 72784,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
       "nature": "theory",
       "research_area": [
-        "quantum-algorithms"
+        "quantum-algorithms",
+        "compilation-architecture"
       ],
       "application_area": [
         "differential-equations"
@@ -50,39 +51,55 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors build variational quantum algorithms that solve a linear panel-method system for potential flow around an airfoil and the nonlinear Burgers equation. They use Hadamard-test cost evaluation, operator-learned block encodings with a single ancilla, and a front-tracking scheme for upwind directions. Noise-free state-vector simulations match classical reference solutions to relative errors of about 10^-4 %.",
+    "summary": "The authors build variational quantum algorithms for linear and nonlinear fluid-flow problems, using a Hadamard-test cost function and a single ancilla for block encoding. Dense operators are compressed into shallow gate sequences by operator learning, and an upwind scheme is kept efficient by tracking the zero-crossings of the flow with selective readouts. Noise-free state-vector simulations reproduce the classical reference solutions of an airfoil potential-flow problem and of Burgers' equation to about 10^-4 percent.",
     "key_facts": {
-      "main_claim": "Variational quantum algorithms with operator-learned block encodings and front-tracking can handle dense non-unitary CFD operators and upwind-biased schemes without post-selection or full state tomography.",
-      "method": "A least-squares residual cost is minimised variationally with a hardware-efficient ansatz, and the cost terms are evaluated with Hadamard-test circuits using learned single-ancilla block encodings.",
+      "main_claim": "Variational quantum algorithms can solve the linear panel-method system for airfoil flow and a nonlinear upwind-discretised Burgers' equation, matching classical references in noise-free simulation.",
+      "method": "The linear system is solved by minimising a least-squares residual with a Hadamard-test cost function, using operator-learned block encodings and a front-tracking rule for the upwind direction.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "qubits used for the panel-method Hadamard test",
-          "value": "6 qubits",
-          "section": "IV.1 Test Case and Numerical Setup"
-        },
-        {
-          "quantity": "unknowns in the panel-method linear system",
-          "value": "32 unknowns",
-          "section": "IV.1 Test Case and Numerical Setup"
-        },
-        {
-          "quantity": "relative error of VQA versus classical reference",
+          "quantity": "relative error of the variational solutions against the classical reference",
           "value": "about 10^-4 %",
           "section": "Abstract"
+        },
+        {
+          "quantity": "unknowns of the panel-method linear system",
+          "value": "32",
+          "section": "IV.1 Test Case and Numerical Setup"
+        },
+        {
+          "quantity": "qubits employed for the panel-method problem",
+          "value": "6",
+          "section": "IV.1 Test Case and Numerical Setup"
+        },
+        {
+          "quantity": "maximum local Peclet number of the Burgers test case",
+          "value": "8.9",
+          "section": "V.2 Test Case and Numerical Setup"
+        },
+        {
+          "quantity": "qubits of the circuit for the quadratic terms in the Burgers test case",
+          "value": "21",
+          "section": "V.2 Test Case and Numerical Setup"
+        },
+        {
+          "quantity": "relative deviation between the VQA and LU-decomposition solutions",
+          "value": "2.3e-6",
+          "section": "IV.2 Results"
         }
       ]
     },
     "keywords": [
+      "variational quantum algorithm",
       "panel method",
-      "Burgers equation",
+      "Burgers' equation",
       "upwind scheme",
-      "front-tracking",
       "operator learning",
       "block encoding",
-      "Hadamard test"
+      "Hadamard test",
+      "front-tracking"
     ],
-    "builds_on": "Extends the Hadamard-test VQA of Bengoechea et al. [13], which needed a band-matrix diagonal decomposition and full state tomography for upwind directions; here dense operators are handled by operator learning and upwind directions by front-tracking."
+    "builds_on": "Extends the band-matrix Hadamard-test VQA of Bengoechea et al. to arbitrary dense operators through the operator learning of Over et al., and replaces the full state tomography used by Bengoechea et al. for the upwind direction with front-tracking."
   },
   "references": [
     {

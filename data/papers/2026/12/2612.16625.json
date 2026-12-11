@@ -28,10 +28,10 @@
   "fulltext_chars": 19696,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -49,17 +49,17 @@
     "confidence": {
       "regime": "medium",
       "layer": "high",
-      "nature": "medium"
+      "nature": "high"
     },
-    "summary": "The authors feed the outputs of two small echo state reservoirs into a 10-qubit circuit built from a quantum-game entangling pattern, and read out the forecast with kernel ridge regression based on state fidelity. On 15-minute output data from a solar plant, across five time splits, the quantum readout gives higher R-squared and lower error than linear and RBF classical readouts, and varies less across reservoir initialisations. The result rests on one dataset and on one-step open-loop predictions.",
+    "summary": "A hybrid model feeds the outputs of two small echo state networks into a 10-qubit quantum kernel ridge readout, where the features are encoded as local rotations sandwiched between an entangling operator and its inverse. On five chronological splits of 15-minute output data from a Greek photovoltaic plant, the quantum readout reaches higher mean R-squared and lower mean squared error than linear and RBF classical ridge readouts, with less variance across random reservoir seeds.",
     "key_facts": {
-      "main_claim": "A quantum-game feature map with a fidelity kernel ridge readout gives more accurate and more stable photovoltaic output forecasts than linear and RBF classical ridge readouts.",
-      "method": "Two parallel echo state reservoirs feed a 10-qubit quantum-game circuit with a fidelity statevector kernel, evaluated against classical ridge baselines over five chronological splits with 15 runs each.",
-      "platform_or_code": "10-qubit quantum-game feature map with fidelity statevector kernel (software; no device named)",
+      "main_claim": "A quantum-game feature map used as a kernel readout gives higher and more stable solar power forecasting accuracy than linear and RBF classical readouts.",
+      "method": "Two parallel echo state networks feed a 10-qubit quantum game circuit whose fidelity kernel is used in kernel ridge regression, evaluated on five chronological splits with 15 runs each.",
+      "platform_or_code": null,
       "headline_numbers": [
         {
           "quantity": "qubits in the quantum feature map",
-          "value": "10 qubits",
+          "value": "10",
           "section": "III-B Quantum games based feature map"
         },
         {
@@ -68,36 +68,36 @@
           "section": "II Data and experimental setup"
         },
         {
-          "quantity": "training set size per split",
-          "value": "3,000",
+          "quantity": "chronological splits",
+          "value": "five",
           "section": "II Data and experimental setup"
         },
         {
-          "quantity": "median R^2 of the quantum readout",
+          "quantity": "median R^2, quantum kernel readout",
           "value": "approximately 0.95",
           "section": "IV-B Aggregated performance and initialization stability"
         },
         {
-          "quantity": "median R^2 of classical RBF and linear readouts",
-          "value": "approximately 0.94 (RBF) and 0.90 (linear)",
+          "quantity": "median R^2, classical RBF readout",
+          "value": "approximately 0.94",
           "section": "IV-B Aggregated performance and initialization stability"
         },
         {
-          "quantity": "rated capacity of the PV plant",
-          "value": "~2.6 MW",
-          "section": "II Data and experimental setup"
+          "quantity": "median R^2, classical linear readout",
+          "value": "approximately 0.90",
+          "section": "IV-B Aggregated performance and initialization stability"
         }
       ]
     },
     "keywords": [
-      "quantum reservoir computing",
+      "quantum game",
       "quantum kernel ridge regression",
-      "quantum games",
+      "reservoir computing",
       "echo state network",
       "fidelity kernel",
       "photovoltaic forecasting"
     ],
-    "builds_on": "Extends the hybrid reservoir architecture of Liliopoulos et al. (ref. 11) by replacing its readout with a quantum-game kernel, using the pairwise entangling operator of Varsamis et al. (ref. 14)."
+    "builds_on": "Extends the hybrid reservoir architecture of Liliopoulos et al. [11] by using a quantum game-based kernel readout on real solar output data, with the pairwise entangling operator taken from Varsamis et al. [14]."
   },
   "references": [
     {

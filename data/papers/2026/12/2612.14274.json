@@ -24,10 +24,10 @@
   "fulltext_chars": 44100,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -45,52 +45,52 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
-      "nature": "medium"
+      "layer": "high",
+      "nature": "low"
     },
-    "summary": "The author encodes the kinetic equation for monoenergetic neoclassical transport in a stellarator as a linear system and solves it with the HHL quantum linear-system algorithm, emulated ideally on a statevector. The quantum estimate of the radial transport coefficient agrees with the classical DKES solver to within 0.54 percent. A resolution study suggests that the logical evolution cost grows more slowly than classical dense-block elimination.",
+    "summary": "The author rewrites the monoenergetic drift-kinetic equation for stellarator neoclassical transport as a linear system and solves it with the HHL quantum linear-system algorithm, tested by ideal circuit emulation on a prescribed magnetic surface. The quantum estimate of the radial transport coefficient agrees with the classical DKES solver within 0.54%. A resolution study suggests favourable cost scaling, provided the evolution operators can be implemented efficiently.",
     "key_facts": {
-      "main_claim": "A quantum linear-system algorithm reproduces the classical DKES radial transport coefficient for a prescribed stellarator magnetic surface, with favourable cost scaling if the evolution operators can be implemented efficiently.",
-      "method": "The drift-kinetic equation is discretised by a Fourier-Legendre Galerkin projection, and the HHL circuit with phase estimation and an interference readout gives the transport coefficient, emulated as an ideal statevector and sampled by the Born rule.",
-      "platform_or_code": "Harrow-Hassidim-Lloyd algorithm, ideal statevector emulation; classical reference solver DKES",
+      "main_claim": "A quantum linear-system calculation reproduces the classical DKES radial transport coefficient for a prescribed stellarator surface to within 0.54%.",
+      "method": "The drift-kinetic equation is discretised in Fourier and Legendre modes, and the HHL circuit with phase estimation encodes the inverse and reads out the transport coefficient by interference, tested with ideal statevector emulation.",
+      "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "Largest relative difference from DKES",
+          "quantity": "relative difference of quantum estimate from DKES",
           "value": "0.54%",
           "section": "Abstract"
         },
         {
-          "quantity": "System qubits at zero radial electric field",
-          "value": "ten system qubits",
+          "quantity": "logical qubits of the circuit at zero radial electric field",
+          "value": "26",
           "section": "3.1 Agreement with classical calculations"
         },
         {
-          "quantity": "System qubits at finite radial electric field",
-          "value": "eleven system qubits",
+          "quantity": "logical qubits of the circuit at finite radial electric field",
+          "value": "27",
           "section": "3.1 Agreement with classical calculations"
         },
         {
-          "quantity": "Logical qubits of the complete circuits",
-          "value": "26 and 27 logical qubits",
+          "quantity": "phase (clock) qubits m",
+          "value": "14",
           "section": "3.1 Agreement with classical calculations"
         },
         {
-          "quantity": "Decrease of transport coefficient as the normalised electric field goes from 0 to 0.2",
+          "quantity": "decrease of transport coefficient as normalised electric field rises from 0 to 0.2",
           "value": "approximately 37%",
           "section": "3.1 Agreement with classical calculations"
         }
       ]
     },
     "keywords": [
+      "HHL algorithm",
       "neoclassical transport",
       "stellarator",
       "drift-kinetic equation",
-      "HHL algorithm",
-      "quantum phase estimation",
-      "DKES",
-      "shot noise"
+      "Fourier-Legendre discretisation",
+      "phase estimation",
+      "fusion plasma"
     ],
-    "builds_on": "Applies the HHL quantum linear-system algorithm to monoenergetic stellarator transport, checking it against the classical DKES variational solver rather than reproducing a classical matrix method."
+    "builds_on": "Extends the classical DKES variational solver used as reference, and applies the HHL linear-system algorithm to a monoenergetic transport moment instead of a full response array."
   },
   "references": [
     {

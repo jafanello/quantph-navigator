@@ -43,10 +43,10 @@
   "fulltext_chars": 98547,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
@@ -54,7 +54,7 @@
       "research_area": [
         "quantum-simulation",
         "hardware-superconducting",
-        "error-mitigation"
+        "field-theory-gravity"
       ],
       "application_area": [
         "high-energy-nuclear"
@@ -66,39 +66,55 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors prepare the ground state of a minimal SU(2) lattice gauge theory with dynamical staggered fermions and a plaquette term on six superconducting fluxonium qubits, using a shallow hardware-efficient circuit. They map the string-breaking transition as the gauge and mass couplings are varied, after readout, decoherence and symmetry-based error mitigation. The magnitude of the magnetic energy grows on pair creation only for SU(2), and not for its Z2 counterpart, which gives a noise-robust test that a non-Abelian theory was simulated.",
+    "summary": "The authors prepare the ground state of a minimal two-dimensional SU(2) lattice gauge theory with dynamical fermions on six superconducting fluxonium qubits, using a shallow variational-style circuit with error mitigation. They map where a pair of static charges breaks the flux string between them as the gauge and mass couplings change, finding a sharp transition at weak coupling and a smooth crossover at strong coupling. A magnetic-energy observable separates the non-Abelian model from its Z2 counterpart even on the noisy device.",
     "key_facts": {
-      "main_claim": "String breaking with dynamical fermions and a magnetic term is observed for an SU(2) lattice gauge theory on a fluxonium processor, and the magnetic energy distinguishes SU(2) from its Z2 counterpart.",
-      "method": "Ground states are prepared with a hardware-efficient ansatz whose parameters are optimised classically, and the observables are measured after readout error mitigation, operator decoherence renormalization and post-selection.",
-      "platform_or_code": "Superconducting fluxonium qubits; SU(2) Kogut-Susskind lattice gauge theory",
+      "main_claim": "String breaking in an SU(2) lattice gauge theory with dynamical fermions and a magnetic term is observed on a fluxonium processor, and a magnetic-energy observable distinguishes it from the Abelian Z2 theory despite noise.",
+      "method": "A hardware-efficient ansatz with classically pre-optimised parameters prepares the ground state, then readout correction, operator decoherence renormalisation and symmetry post-selection are applied to the measured data.",
+      "platform_or_code": "six-qubit superconducting fluxonium processor (a chain of seven fluxonium qubits, six used)",
       "headline_numbers": [
         {
-          "quantity": "number of fluxonium qubits used",
+          "quantity": "number of superconducting fluxonium qubits used",
           "value": "six",
           "section": "Abstract"
         },
         {
-          "quantity": "CZ gate fidelities",
+          "quantity": "median deviation of the measured particle density from exact values over the grid",
+          "value": "0.017",
+          "section": "IV String-breaking coupling map"
+        },
+        {
+          "quantity": "CZ gate fidelity",
           "value": "around 99 %",
           "section": "III Experimental realization on a fluxonium QPU"
         },
         {
-          "quantity": "median deviation of the measured particle density from exact values over the grid",
-          "value": "0.017",
+          "quantity": "optimisation parameters in the circuit",
+          "value": "72",
+          "section": "III Experimental realization on a fluxonium QPU"
+        },
+        {
+          "quantity": "two-qubit gates in the circuit",
+          "value": "25",
+          "section": "III Experimental realization on a fluxonium QPU"
+        },
+        {
+          "quantity": "critical mass at g = 1.14",
+          "value": "0.369",
           "section": "IV String-breaking coupling map"
         }
       ]
     },
     "keywords": [
       "string breaking",
-      "SU(2) lattice gauge theory",
       "fluxonium qubits",
-      "staggered fermions",
-      "magnetic energy discriminator",
-      "symmetry-protected level crossing",
-      "operator decoherence renormalization"
+      "SU(2) lattice gauge theory",
+      "magnetic term",
+      "Z2 gauge theory",
+      "Abelian discriminator",
+      "error mitigation",
+      "hardware-efficient ansatz"
     ],
-    "builds_on": "Extends Euclidean and tensor-network studies of static string breaking with dynamical matter, and real-time string-breaking experiments on quantum hardware, to an equilibrium non-Abelian experiment on a single plaquette."
+    "builds_on": "Extends the real-time SU(2) string-breaking experiments on quantum hardware to equilibrium ground-state preparation with dynamical fermions and a magnetic term, and uses a Z2 counterpart to test for non-Abelian behaviour."
   },
   "references": [
     {

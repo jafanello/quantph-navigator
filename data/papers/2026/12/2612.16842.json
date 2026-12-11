@@ -26,10 +26,10 @@
   "fulltext_chars": 33039,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
@@ -47,31 +47,26 @@
     "confidence": {
       "regime": "high",
       "layer": "medium",
-      "nature": "low"
+      "nature": "medium"
     },
-    "summary": "The authors propose a framework that places each member of a quantum neural network ensemble on its own chiplet, splits each member's circuit into subcircuits that fit that chiplet's qubit count, and runs the subcircuits as a pipeline. Tests on MNIST, Fashion-MNIST and Digits use ideal and noisy simulators and IBM hardware, and show larger logical models than a single chip can hold, with up to 8% higher accuracy and up to 8.9x throughput gain under a timing model calibrated to the backends.",
+    "summary": "EnsembleCut cuts each quantum neural network that is too large for one small chip into subcircuits, assigns each ensemble member to its own chiplet, and runs the subcircuits as a pipeline. On simulators and on IBM Quantum processors it runs logical models larger than the chip budget, with up to 8% higher classification accuracy and up to 8.9x higher throughput than sequential execution under the authors' timing model.",
     "key_facts": {
-      "main_claim": "Chiplet-based ensembles with intra-model circuit cutting and pipelined execution can run quantum neural networks larger than any single chiplet and can raise classification accuracy over single-model baselines.",
-      "method": "Each ensemble member is assigned to one chiplet, cut into subcircuits with the cutting method of Ref. [29], and the pipeline throughput is estimated from transpiled circuits and backend calibration data; accuracy is measured in simulation and on IBM hardware.",
-      "platform_or_code": "IBM Quantum processors (ibm_miami, ibm_fez, ibm_aachen) and FakeBackend models; PennyLane with TensorFlow/Keras",
+      "main_claim": "Heterogeneous multi-chiplet ensembles with intra-model circuit cutting and pipelined execution run quantum neural networks larger than any single chiplet and improve classification accuracy over single-model baselines.",
+      "method": "Each ensemble member is cut to fit its chiplet's qubit budget, each subcircuit is mapped to one chip, and throughput is estimated with a calibration-based pipeline timing model, tested on ideal, noisy and real IBM backends.",
+      "platform_or_code": "IBM Quantum superconducting processors (ibm_miami, ibm_fez, ibm_aachen) and FakeBackend models; PennyLane with TensorFlow/Keras",
       "headline_numbers": [
         {
-          "quantity": "classification accuracy gain over the single-model baseline",
+          "quantity": "classification accuracy gain over single-model baseline",
           "value": "up to 8%",
           "section": "Abstract"
         },
         {
           "quantity": "speedup over conventional sequential execution",
-          "value": "up to 8.9×",
+          "value": "up to 8.9x",
           "section": "Abstract"
         },
         {
-          "quantity": "logical qubits of the largest MNIST model run on 5-qubit chiplets",
-          "value": "12",
-          "section": "IV-B Architectural Feasibility Under Chiplet Constraints"
-        },
-        {
-          "quantity": "pipeline rate of the IBM Miami 8-3 configuration",
+          "quantity": "pipeline rate on IBM Miami 8-3 configuration",
           "value": "14.9K samples/s",
           "section": "IV-D Pipeline Execution Efficiency and Throughput"
         }
@@ -79,13 +74,13 @@
     },
     "keywords": [
       "circuit cutting",
-      "quantum chiplets",
+      "chiplet architecture",
       "ensemble learning",
       "pipelined execution",
       "quantum neural networks",
-      "IBM FakeBackend"
+      "IBM Quantum"
     ],
-    "builds_on": "Applies the circuit cutting methodology of Ref. [29] within each member of the quantum ensemble classifiers of Ref. [10], and differs by deploying one model per chiplet with cut-aware pipelined execution across heterogeneous chiplets."
+    "builds_on": "Uses the circuit-cutting methodology of reference [29] for cut placement and reconstruction, but applies it independently within each member of a heterogeneous ensemble mapped onto separate chiplets, with chip-level pipelining."
   },
   "references": [
     {

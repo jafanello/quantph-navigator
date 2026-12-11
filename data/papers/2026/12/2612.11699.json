@@ -24,17 +24,16 @@
   "fulltext_chars": 64834,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
       "nature": "theory",
       "research_area": [
-        "quantum-algorithms",
-        "resource-estimation"
+        "quantum-algorithms"
       ],
       "application_area": [
         "search-sampling"
@@ -42,34 +41,29 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "low",
       "layer": "high",
-      "nature": "medium"
+      "nature": "high"
     },
-    "summary": "The authors design two coherent circuits that build random-walk steps from signed differences of past samples, so that the steps follow the covariance of the history without ever forming the covariance matrix. They add an adaptive mesh refinement scheme whose grid spacing is set from known step basis vectors, and test the methods by simulation on seven two-dimensional data geometries. The methods give lower next-step covariance error than the selected quantum baselines that use readout, when those are also given refinement.",
+    "summary": "The authors design quantum circuits that generate random-walk steps scaled by the covariance of past samples, as used in adaptive Markov chain Monte Carlo, without computing the covariance matrix explicitly. They add an adaptive mesh refinement scheme that uses bounds from the step basis vectors to refine the mesh around the walk. Simulations on several two-dimensional data geometries show lower next-step covariance error than the selected classical-resource-based baselines when both use the same refinement.",
     "key_facts": {
-      "main_claim": "Coherent covariance-scaled random-walk steps, combined with adaptive mesh refinement, give lower next-step covariance error than the selected readout-based quantum baselines in the tested setting.",
-      "method": "Pair-difference identity turned into lazy-coin controlled signed additions on a history register, with a per-group mesh spacing chosen from the step basis vectors, evaluated by simulation.",
+      "main_claim": "Two coherent step-generation methods produce covariance-scaled random-walk steps on a quantum processor, and adaptive mesh refinement lowers their next-step covariance error relative to the fixed local mesh.",
+      "method": "Pair-difference identity with lazy coins and random signs, rounded to a mesh whose spacing is chosen per history group, evaluated by simulation against readout-based covariance baselines.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "error reduction factor with AMR for pair sum",
+          "quantity": "reduction factor in next-step covariance error with AMR, pair sum method",
           "value": "approximately 3.5",
           "section": "Section VI"
         },
         {
-          "quantity": "error reduction factor with AMR for single random pair",
+          "quantity": "reduction factor in next-step covariance error with AMR, single random pair method",
           "value": "approximately 5.4",
           "section": "Section VI"
         },
         {
-          "quantity": "qubits per parameter on the fixed mesh",
-          "value": "8 qubits (256 cells)",
-          "section": "Section VI"
-        },
-        {
-          "quantity": "qubits per parameter with AMR",
-          "value": "9 qubits",
+          "quantity": "qubits per parameter for the AMR runs",
+          "value": "9",
           "section": "Section VI"
         }
       ]
@@ -79,10 +73,10 @@
       "covariance-scaled steps",
       "pair-difference identity",
       "adaptive mesh refinement",
-      "quantum random walk",
-      "Gaussian proposal"
+      "coherent random walk",
+      "history-based proposals"
     ],
-    "builds_on": "Covariance-scaled proposals of Tian et al. for trans-dimensional curve fitting, which need the covariance matrix; here the steps are generated coherently from history pair differences and the covariance is never computed."
+    "builds_on": "Turns the covariance-scaled proposals of classical adaptive MCMC (Tian et al., Ref. [23]) into coherent pair-difference circuits, instead of estimating the covariance and reading it out as in the covariance preparation and amplitude estimation methods compared in Table 3."
   },
   "references": [
     {

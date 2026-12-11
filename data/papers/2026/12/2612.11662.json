@@ -26,16 +26,17 @@
   "fulltext_chars": 403005,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
-      "regime": "nisq",
+      "regime": "not-applicable",
       "layer": "software",
       "nature": "theory",
       "research_area": [
         "quantum-machine-learning",
+        "open-systems",
         "complexity"
       ],
       "application_area": [],
@@ -46,44 +47,44 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors study whether a learner with quantum memory keeps an exponential sample advantage over single-copy learners when the state source is constant-depth and subject to local depolarizing noise. In one dimension the advantage disappears, because the noise breaks the state into short independent clusters that single-qubit measurements can learn. In two and three dimensions, explicit constant-depth sources keep a constant-copy Bell-test advantage.",
+    "summary": "The authors ask whether a learner with quantum memory keeps a large sample advantage when the state comes from a shallow local circuit and every qubit suffers fixed depolarizing noise. In one dimension the answer is no: single-qubit Pauli measurements learn any such state with polynomially many copies. In two and three dimensions, below a noise threshold, they build fully separable states for which two-copy Bell tests need a constant number of copies while single-copy strategies need exponentially many.",
     "key_facts": {
-      "main_claim": "Under fixed-rate local depolarization, constant-depth one-dimensional sources are learnable from polynomially many single-qubit Pauli measurements, while in two and three dimensions constant-copy inter-sample Bell tests keep a superpolynomial advantage over single-copy learners.",
-      "method": "Cluster decomposition of the depolarized state for the one-dimensional case, and explicit code-based constant-depth source constructions with an analysis of single-copy and Bell-test sample costs in two and three dimensions.",
+      "main_claim": "In one dimension, depolarized constant-depth sources are learnable from polynomially many single-copy measurements, while in two and three dimensions below a noise threshold a constant-copy Bell test separates quantum from single-copy learners.",
+      "method": "The 1D result follows from a percolation-type decomposition of the noisy state into independent clusters; the 2D and 3D results use fully separable states that hide linear-code parities in unknown local Pauli bases, with a Bell test on corresponding data qubits.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "copies in the Bell test distinguishing the states",
+          "quantity": "single-copy measurements needed in 2D to distinguish the states",
+          "value": "exp[Ω(√n/log n)] adaptive single-copy measurements",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "single-copy measurements needed in 3D to distinguish the states",
+          "value": "exp[Ω(n^(2/3)/log^2 n)] adaptive single-copy measurements",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "copies used by the pairwise Bell test",
           "value": "64 copies",
           "section": "Abstract"
         },
         {
-          "quantity": "adaptive single-copy measurements needed in two dimensions",
-          "value": "exp[Ω(√n/log n)]",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "adaptive single-copy measurements needed in three dimensions",
-          "value": "exp[Ω(n^{2/3}/log^2 n)]",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "quantum copy cost of the Bell test in the promise test",
-          "value": "N_Q ≤ 64",
-          "section": "2D and 3D learning advantage"
+          "quantity": "depth of the planar crossbar source",
+          "value": "depth-9",
+          "section": "Local sources and spatial optimality"
         }
       ]
     },
     "keywords": [
-      "quantum memory advantage",
+      "quantum learning advantage",
+      "quantum memory",
       "depolarizing noise",
-      "constant-depth local sources",
-      "Bell tests",
-      "percolation",
-      "separable states",
-      "learnability"
+      "site percolation",
+      "Bell test",
+      "linear codes",
+      "sample complexity"
     ],
-    "builds_on": "Single-copy learnability results for noiseless constant-depth states and the inter-sample Bell-test advantage of Refs. [1, 16, 2]; here noise is handled by percolation in 1D and by a classical-code construction in 2D and 3D."
+    "builds_on": "Extends the inter-sample SWAP and Bell-test advantage of quantum memory to fixed-rate depolarizing noise in 2D and 3D, where the prior holographic-code result tested purity only under low-rate boundary erasures."
   },
   "references": [
     {

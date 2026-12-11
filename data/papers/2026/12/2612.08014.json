@@ -23,10 +23,10 @@
   "fulltext_chars": 139439,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -42,43 +42,44 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The paper presents a quantum-circuit optimizer for Clifford+T circuits that precomputes a map from exact unitaries to minimal representative circuits and then makes a single linear pass over the input, replacing each bounded subcircuit with a smaller equivalent. On benchmark suites, including a 143,000-gate Hamiltonian simulation circuit, it removes more gates than the compared optimizers and runs orders of magnitude faster.",
+    "summary": "The paper presents tzap, a quantum circuit optimizer that precomputes a map from exact Clifford+T unitaries to smallest equivalent circuits. It then scans the input circuit once, replacing each bounded subcircuit with its minimal representative when one is smaller. On a 143,000-gate Hamiltonian simulation circuit it removes 89% of gates in about a third of a second, whereas the best competing tool removes 43% after 36 minutes.",
     "key_facts": {
-      "main_claim": "A linear-pass optimizer based on minimal unitary representative maps reduces gate counts more than leading traditional optimizers and superoptimizers while running orders of magnitude faster and scaling to circuits with millions of operations.",
-      "method": "A minimal unitary representative map is synthesized by enumerating Clifford+T circuits in order of size with exact symbolic arithmetic, then used to replace each bounded subcircuit in one incremental pass over the input circuit.",
-      "platform_or_code": "Clifford+T circuits; tzap optimizer",
+      "main_claim": "A precomputed minimal-representative map over exact unitaries lets a single linear pass reduce large fault-tolerant circuits faster and by more than existing optimizers and superoptimizers.",
+      "method": "Enumeration of circuits by size to build a minimal unitary representative map with exact symbolic arithmetic, followed by incremental greedy replacement of bounded subcircuits; soundness is checked in Lean.",
+      "platform_or_code": "tzap optimizer, Clifford+T gate set",
       "headline_numbers": [
         {
-          "quantity": "circuit size of the Hamiltonian simulation benchmark",
-          "value": "143,000 gates",
-          "section": "1. Introduction"
-        },
-        {
-          "quantity": "gate reduction of the proposed optimizer on that circuit",
+          "quantity": "gates removed from a Hamiltonian simulation circuit",
           "value": "89%",
           "section": "1. Introduction"
         },
         {
-          "quantity": "runtime of the proposed optimizer on that circuit",
+          "quantity": "gates in the Hamiltonian simulation circuit",
+          "value": "143,000",
+          "section": "1. Introduction"
+        },
+        {
+          "quantity": "optimization time for that circuit",
           "value": "0.34 s",
           "section": "1. Introduction"
         },
         {
-          "quantity": "best gate reduction of a competing optimizer on that circuit",
+          "quantity": "best competing gate reduction on that circuit",
           "value": "43%",
           "section": "1. Introduction"
         }
       ]
     },
     "keywords": [
-      "circuit superoptimization",
+      "quantum circuit superoptimization",
       "minimal unitary representative map",
+      "murm",
       "Clifford+T",
       "linear-scan optimization",
-      "gate count reduction",
-      "Lean formalization"
+      "Lean formalization",
+      "tzap"
     ],
-    "builds_on": "Extends search-based superoptimizers (Xu et al. 2022, 2023, 2025; Yang et al. 2026) by replacing their expensive rule-ordering search with a precomputed semantic map from unitaries to minimal circuits and a single linear pass."
+    "builds_on": "Replaces the rule-set search of existing superoptimizers and the hand-written rewrite passes of traditional optimizers with a semantic lookup table from unitaries to minimal circuits."
   },
   "references": [
     {

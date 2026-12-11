@@ -27,10 +27,10 @@
   "fulltext_chars": 30220,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -49,43 +49,53 @@
       "layer": "high",
       "nature": "medium"
     },
-    "summary": "The authors let a large language model agent choose each step of an adaptive variational quantum eigensolver during the calculation, deciding whether to screen candidate excitations, grow the circuit, relax amplitudes or check convergence. Noiseless simulations of methane, phosphine and hypochlorous acid bond scans show that this needs far fewer energy and gradient measurements than the standard full-pool ADAPT-VQE to reach the same gradient threshold. Final parameter counts and energy errors stay close to the standard method.",
+    "summary": "An LLM agent is placed inside the ADAPT-VQE loop, where at each step it chooses whether to screen candidate excitations, grow the circuit, relax amplitudes or run a convergence check, based on the measurement cost accumulated so far. In noiseless simulations of bond scans for H6, methane, phosphine and hypochlorous acid, the agent reached the same gradient threshold with 88.5-99.5% fewer equivalent energy evaluations than full-pool ADAPT-VQE, with energy errors differing by at most 0.166 mHa.",
     "key_facts": {
-      "main_claim": "Embedding an LLM agent that selects each ADAPT-VQE operation reduces equivalent energy evaluations by 88.5 to 99.5 percent relative to full-pool single-operator ADAPT-VQE at a common gradient threshold, across 27 geometries.",
-      "method": "Noiseless emulation of ADAPT-VQE in the STO-3G basis with Jordan-Wigner mapping, where an LLM agent chooses screen, grow, optimise or check operations, and costs are counted in equivalent energy evaluations.",
-      "platform_or_code": "ADAPT-VQE with PySCF orbitals and Jordan-Wigner qubit mapping, emulated classically",
+      "main_claim": "Embedding an LLM agent that steers the ADAPT-VQE operations during execution reduces the cumulative measurement cost of molecular ground-state calculations across 27 geometries relative to full-pool single-operator ADAPT-VQE.",
+      "method": "Noiseless classical emulation of the variational circuits in the particle-conserving sector, with an LLM agent choosing each operation from the measured gradients and cost record, benchmarked against four fixed schedules.",
+      "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "reduction in equivalent energy evaluations relative to full-pool single-operator ADAPT-VQE",
-          "value": "88.5–99.5% fewer",
+          "quantity": "reduction in equivalent energy evaluations vs full-pool ADAPT-VQE, across 27 geometries",
+          "value": "88.5-99.5%",
           "section": "Abstract"
         },
         {
-          "quantity": "number of geometries studied",
+          "quantity": "bond geometries studied (methane, phosphine, hypochlorous acid)",
           "value": "27",
           "section": "Abstract"
         },
         {
-          "quantity": "agreement of parameter counts at each geometry",
+          "quantity": "maximum energy error difference vs full-pool ADAPT-VQE",
+          "value": "0.166 mHa",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "parameter count agreement with full-pool ADAPT-VQE",
           "value": "within 6%",
           "section": "Abstract"
         },
         {
-          "quantity": "maximum difference in energy error relative to full configuration interaction",
-          "value": "0.166 mHa",
-          "section": "Abstract"
+          "quantity": "measurement cost reduction, linear H6 chain at 1.2 Å",
+          "value": "73.4%",
+          "section": "4.1 Sources of measurement savings in the hydrogen chain"
+        },
+        {
+          "quantity": "median saving vs full-pool ADAPT-VQE across geometries",
+          "value": "93.7%",
+          "section": "4.2 Measurement cost and ansatz length along three bond stretches"
         }
       ]
     },
     "keywords": [
-      "ADAPT-VQE",
       "LLM agent",
+      "ADAPT-VQE",
       "agent-in-the-loop",
+      "measurement cost",
       "equivalent energy evaluations",
-      "Hessian recycling",
       "molecular ground state"
     ],
-    "builds_on": "Extends the ADAPT-VQE adaptive ansatz construction, including its full-pool gradient test, by letting an LLM agent decide the order of screening, growth and amplitude optimisation, rather than following a fixed schedule."
+    "builds_on": "Full-pool single-operator ADAPT-VQE, used as the control; it differs by letting an LLM agent choose each operation during execution rather than following a fixed full-pool schedule, whereas the Hive [23] evolved state-preparation programs offline against ADAPT-VQE baselines."
   },
   "references": [
     {

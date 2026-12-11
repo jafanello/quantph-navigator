@@ -23,69 +23,75 @@
   "fulltext_chars": 45730,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
-      "regime": "not-applicable",
+      "regime": "nisq",
       "layer": "both",
       "nature": "theory",
       "research_area": [
         "sensing-metrology",
         "quantum-machine-learning",
-        "control-characterisation"
+        "hardware-superconducting"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "low",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors train a reinforcement-learning agent to write short gate sequences that prepare near-critical ground states of the quantum Rabi model, which are then used as probes for estimating the coupling and the atomic transition frequency. The sequences are learned in ideal and in calibration-noise simulations, and they are compared with a slow adiabatic sweep. Per the paper, the learned probes reach higher preparation fidelity at equal time and give a time-normalised Fisher information several orders of magnitude larger.",
+    "summary": "The authors train a reinforcement-learning agent to find short, hardware-compatible gate sequences that prepare near-critical ground states of the quantum Rabi model, which are probes for estimating the coupling and the atomic transition frequency. The learned sequences reach higher preparation fidelity than a local adiabatic sweep at equal time, and they keep a much larger information rate per unit time, both in ideal simulation and with a noise model calibrated on an IBM device.",
     "key_facts": {
-      "main_claim": "Reinforcement-learned gate sequences prepare near-critical quantum Rabi ground states faster than local adiabatic evolution, raising the time-normalised quantum Fisher information by about five to six orders of magnitude at matched preparation fidelity.",
-      "method": "A target-conditioned, GRPO-style reinforcement-learning policy proposes single-qubit U3 and CNOT gates on an eight-qubit encoding, with a monotonic fidelity filter, trained in ideal and density-matrix simulations.",
-      "platform_or_code": "Quantum Rabi model probes; noise model from an IBM Boston calibration snapshot (simulated, eight-qubit linear chain)",
+      "main_claim": "Reinforcement-learned short gate sequences prepare near-critical Rabi probes with higher fidelity than local adiabatic evolution and give a time-normalized quantum Fisher information about five to six orders of magnitude higher at the same preparation fidelity.",
+      "method": "A target-conditioned quantum reinforcement learning agent, trained with a group-relative policy-gradient method, selects single-qubit and CNOT gates in ideal and calibration-derived noisy density-matrix simulators, and the accepted gates form the probe-preparation circuit.",
+      "platform_or_code": "Simulated eight-qubit register with the calibration snapshot of an IBM Boston device (qubits 0-7), applied to the quantum Rabi model",
       "headline_numbers": [
         {
-          "quantity": "qubits in the register encoding the probe",
-          "value": "8 qubits",
-          "section": "III Quantum reinforcement learning probes"
+          "quantity": "time-normalized QFI improvement of QRL over local adiabatic preparation at matched fidelity",
+          "value": "approximately five to six orders of magnitude",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "qubits in the encoded register",
+          "value": "eight qubits",
+          "section": "III"
         },
         {
           "quantity": "bosonic Fock space truncation",
-          "value": "N_b = 128 levels",
-          "section": "III Quantum reinforcement learning probes"
+          "value": "N_b=128 levels",
+          "section": "III"
         },
         {
           "quantity": "gate proposals per trajectory",
-          "value": "32",
-          "section": "III Quantum reinforcement learning probes"
+          "value": "D=32",
+          "section": "III"
         },
         {
-          "quantity": "time-normalised QFI ratio, QRL over local adiabatic preparation",
+          "quantity": "QFI ratio between QRL and adiabatic preparation at matched fidelity",
           "value": "on the order of 10^5 to 10^6",
-          "section": "V Numerical results"
+          "section": "V"
         },
         {
-          "quantity": "cumulative preparation fidelity of the example sequence after three blocks",
+          "quantity": "cumulative preparation fidelity after three compiled blocks",
           "value": "approximately 0.986",
-          "section": "V Numerical results"
+          "section": "V"
         }
       ]
     },
     "keywords": [
-      "quantum Rabi model",
       "quantum reinforcement learning",
-      "time-normalised quantum Fisher information",
+      "quantum Rabi model",
       "critical quantum metrology",
-      "ground-state preparation",
-      "GRPO"
+      "time-normalized quantum Fisher information",
+      "state preparation",
+      "noisy simulation",
+      "local adiabatic evolution"
     ],
-    "builds_on": "Extends the optimised local adiabatic schedule for the quantum Rabi model (ref. 33 of the paper) by replacing the slow sweep with learned short gate sequences, and adopts the effective-QFI estimate of the reinforcement-learning critical metrology work of ref. 81."
+    "builds_on": "Extends the local adiabatic schedule for quantum Rabi ground states of ref. [33], which is limited by critical slowing down, by replacing the sweep with short learned gate sequences."
   },
   "references": [
     {

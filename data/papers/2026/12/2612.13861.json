@@ -25,10 +25,10 @@
   "fulltext_chars": 87958,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
@@ -37,60 +37,42 @@
         "classical-simulation",
         "many-body-physics"
       ],
-      "application_area": [
-        "materials"
-      ],
+      "application_area": [],
       "impact_field": []
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
-      "nature": "high"
+      "layer": "high",
+      "nature": "medium"
     },
-    "summary": "The authors combine stochastic sampling of minimally entangled typical thermal states with multistate Bennett acceptance ratio reweighting, so that samples collected at a few temperatures give thermal observables over a continuous temperature range. The method is benchmarked against exact and quantum Monte Carlo results for spin models and then applied to the frustrated triangular-lattice J1-J2 Heisenberg model. It gives free energies and entropies directly from the same simulations.",
+    "summary": "The authors introduce continuous METTS, a tensor-network method that reuses the intermediate states of minimally entangled typical thermal state sampling. Samples drawn at a few coarse temperatures are reweighted with the multistate Bennett acceptance ratio, which gives thermal observables and free energies over a continuous temperature range. The method is benchmarked against exact and quantum Monte Carlo results for Heisenberg models on square and triangular lattices.",
     "key_facts": {
-      "main_claim": "Reweighting METTS samples from a coarse temperature grid with MBAR yields thermal expectation values, free energies and entropies over a continuous temperature range at a fraction of the cost of independent runs.",
-      "method": "Tensor-network imaginary-time evolution of product states (METTS) with TDVP, reweighted across temperatures by the multistate Bennett acceptance ratio, benchmarked against quantum Monte Carlo, exact diagonalization and finite-temperature Lanczos.",
-      "platform_or_code": null,
+      "main_claim": "Reweighting METTS samples from a few sampling temperatures with MBAR gives thermal expectation values, free energies and entropies on a dense temperature grid.",
+      "method": "Imaginary-time evolution of product states on matrix-product states with TDVP, combined with multistate Bennett acceptance ratio reweighting and checked against quantum Monte Carlo and finite-temperature Lanczos results.",
+      "platform_or_code": "ITensor library (tensor-network software framework)",
       "headline_numbers": [
         {
-          "quantity": "Square-lattice cylinder size for the nearest-neighbour benchmark",
-          "value": "16×6",
-          "section": "Reweighting in the METTS Ensemble"
-        },
-        {
-          "quantity": "Triangular-lattice cylinder size",
-          "value": "12×6",
+          "quantity": "number of temperatures obtained from seven sampling temperatures",
+          "value": "136 temperatures",
           "section": "Square- and triangular-lattice AFM"
         },
         {
-          "quantity": "Thermodynamic temperatures obtained from seven sampling temperatures",
-          "value": "136",
-          "section": "Square- and triangular-lattice AFM"
-        },
-        {
-          "quantity": "Specific-heat drop temperature for the triangular lattice at J2/J1=0",
-          "value": "T≈0.22 J1",
-          "section": "Square- and triangular-lattice AFM"
-        },
-        {
-          "quantity": "Effective sample size ratio R_eff for beta J1 above 6",
-          "value": "≳0.7R",
+          "quantity": "effective sample sizes at two sampling temperatures",
+          "value": "R = 973 and R = 238",
           "section": "Reweighting in the METTS Ensemble"
         }
       ]
     },
     "keywords": [
-      "continuous METTS",
+      "METTS",
       "MBAR",
-      "reweighting",
-      "imaginary-time evolution",
-      "TDVP",
-      "matrix product states",
-      "triangular-lattice J1-J2 Heisenberg model",
-      "free energy"
+      "C-METTS",
+      "continuous-temperature reweighting",
+      "J1-J2 Heisenberg model",
+      "triangular lattice",
+      "matrix-product states"
     ],
-    "builds_on": "Extends the minimally entangled typical thermal states algorithm, which reweights samples only within a single temperature chain, by pooling intermediate states from all temperatures with MBAR."
+    "builds_on": "Single-temperature METTS sampling, which this work extends by reweighting the intermediate states from several sampling temperatures with MBAR."
   },
   "references": [
     {

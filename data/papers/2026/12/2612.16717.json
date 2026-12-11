@@ -23,17 +23,17 @@
   "fulltext_chars": 112426,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
-      "regime": "nisq",
+      "regime": "not-applicable",
       "layer": "software",
       "nature": "theory",
       "research_area": [
         "communication-networks",
-        "compilation-architecture"
+        "hardware-photonics"
       ],
       "application_area": [],
       "impact_field": []
@@ -43,33 +43,39 @@
       "layer": "low",
       "nature": "high"
     },
-    "summary": "The authors propose protocols that implement a conditional displacement gate between a discrete-variable qubit and a continuous-variable mode at a distant site, using a photonic mediator sent over a lossy channel with classical communication. They test the scheme through remote state preparation and the remote creation of Wigner negativity, which the abstract says survives up to 3 dB of channel loss.",
+    "summary": "The authors propose two protocols that let a discrete-variable qubit at one site and a continuous-variable oscillator at a distant site share a conditional displacement gate, using a photonic mediator sent over a lossy channel with classical communication. They calculate the resulting gate quality with Wigner-function and Heisenberg-picture methods, including cavity imperfections. The geometric-phase protocol keeps Wigner negativity of the remotely created cat states beyond the 3 dB loss limit of the squeezing-based protocol.",
     "key_facts": {
-      "main_claim": "A nonlocal conditional displacement gate between distant discrete-variable and continuous-variable systems can be synthesised with photonic mediators, and Wigner negativity survives channel losses up to 3 dB.",
-      "method": "Analytical Heisenberg-picture and Wigner-function calculations of squeezing-based and geometric-phase protocols, including cavity-QED imperfections.",
-      "platform_or_code": "Cavity-QED atom with traveling optical pulses, coupled to a continuous-variable quantum nondemolition interaction (hybrid DV-CV platform)",
+      "main_claim": "A geometric-phase protocol with two channel passes keeps Wigner negativity of remotely created cat-like states after losses beyond the 3 dB limit of the squeezing-based protocol.",
+      "method": "Remote conditional displacement gates are built from local cavity-QED interactions, quadrature-measurement coupling and a squeezed photonic mediator, and their performance is computed analytically and numerically under channel loss.",
+      "platform_or_code": "hybrid discrete-variable and continuous-variable systems linked by traveling optical pulses, with a cavity-QED conditional displacement gate",
       "headline_numbers": [
         {
           "quantity": "channel loss up to which Wigner negativity is preserved",
-          "value": "3 dB",
+          "value": ">= 3 dB",
           "section": "Abstract"
         },
         {
-          "quantity": "loss limit for the geometric-phase protocol",
-          "value": "≈ 4.2 dB",
+          "quantity": "loss limit of the geometric-phase protocol",
+          "value": "about 4.2 dB",
+          "section": "Results"
+        },
+        {
+          "quantity": "coherent amplitude used in the figures",
+          "value": "alpha = 5",
           "section": "Results"
         }
       ]
     },
     "keywords": [
-      "nonlocal Rabi gate",
-      "conditional displacement",
-      "quantum nondemolition coupling",
-      "geometric phase protocol",
+      "conditional displacement gate",
+      "hybrid DV-CV",
+      "remote Rabi gate",
+      "geometric phase",
       "Wigner negativity",
-      "remote state preparation"
+      "quantum non-demolition coupling",
+      "cat states"
     ],
-    "builds_on": "Extends the single-reflection cavity-QED conditional displacement scheme of Ref. [63], which acts locally, to a nonlocal gate between two users joined by a lossy channel, using squeezed mediators and the geometric phase effect."
+    "builds_on": "Extends the single-reflection cavity-QED conditional displacement gate of the cited double-Lambda proposal to two distant nodes, using a squeezed mediator and a geometric-phase variant that needs two channel passes."
   },
   "references": [
     {

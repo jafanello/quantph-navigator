@@ -24,17 +24,18 @@
   "fulltext_chars": 68264,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "theory",
       "research_area": [
         "quantum-simulation",
-        "hardware-spins"
+        "hardware-spins",
+        "control-characterisation"
       ],
       "application_area": [],
       "impact_field": []
@@ -44,53 +45,38 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors propose a digital-analog pulse protocol for arrays of phosphorus-donor spin clusters in silicon, in which configuration-selective electron spin resonance pulses and an exchange-coupling kickback phase generate dense many-body Ising interactions in a single block of fixed duration. Parity filtering through Walsh-Hadamard antipodal pairs selects even or odd Z-string sectors. Full lab-frame simulations of a 3+4 nuclear-spin system indicate that the parity structure survives electron spin resonance crosstalk and AC-Stark shifts.",
+    "summary": "The authors propose a way to build dense, many-body Ising interaction networks on donor-spin clusters in silicon, using pulsed electron spin resonance and a short interaction pulse instead of long chains of entangling gates. Pairing antipodal nuclear configurations filters the result into parity sectors, and one phase-kickback block takes constant time in the interaction order. Lab-frame simulations of a 3+4 spin-cluster system indicate that the parity structure survives ESR crosstalk and AC-Stark shifts.",
     "key_facts": {
-      "main_claim": "A digital-analog protocol on donor spin clusters synthesises dense, parity-filtered many-body Ising networks in a block time independent of interaction order, with an even-even inter-cluster backbone and calibrated local compensation.",
-      "method": "Dual-pulse electron spin resonance phases and a pulsed exchange interaction folded between mapping and unmapping pulses, analysed with the Walsh-Hadamard expansion and zeroth-order average Hamiltonian theory, and validated by lab-frame simulations of a 3+4 nuclear-spin system.",
-      "platform_or_code": "Phosphorus donor spin clusters in silicon (electron ancilla coupled to a nuclear-spin register)",
+      "main_claim": "A digital-analog pulse protocol on donor-spin clusters synthesises parity-filtered many-body Ising networks in a single block whose duration does not grow with the interaction order.",
+      "method": "Analytical derivation with a Walsh-Hadamard expansion of the configuration projectors, checked by full lab-frame pulse-level simulation of a 3+4 nuclear-spin cluster system.",
+      "platform_or_code": "Phosphorus donor spins in silicon (electron ancillas with nuclear spin registers)",
       "headline_numbers": [
         {
-          "quantity": "Nuclear spins in the simulated two-cluster system",
-          "value": "N_L = 3 and N_R = 4",
-          "section": "Full System Numerical Validation"
+          "quantity": "nuclear spins in the simulated clusters",
+          "value": "N_L = 3 and N_R = 4 nuclei (2^9 Hilbert space)",
+          "section": "VI Full System Numerical Validation"
         },
         {
-          "quantity": "Minimum target-branch electron detuning",
-          "value": "|Δ_eff|/2π = 96 MHz",
-          "section": "Full System Numerical Validation"
-        },
-        {
-          "quantity": "Square-pulse duration and Rabi rate",
-          "value": "T_π = 1 μs; Ω/2π = 0.5 MHz",
-          "section": "Full System Numerical Validation"
-        },
-        {
-          "quantity": "Block time",
-          "value": "T_block = 3 μs for τ = 1 μs",
-          "section": "Full System Numerical Validation"
-        },
-        {
-          "quantity": "Normalised projected-unitarity error over the J_on sweep",
+          "quantity": "normalised unitarity error of the extracted phase table during the J_on sweep",
           "value": "1.48% to 1.61%",
-          "section": "Full System Numerical Validation"
+          "section": "VI Full System Numerical Validation"
         },
         {
-          "quantity": "Largest programmed local parity-even coefficients after compensation",
-          "value": "3.9×10^-5 π and 1.3×10^-4 π",
-          "section": "Full System Numerical Validation"
+          "quantity": "minimum target-branch electron detuning",
+          "value": "|Delta_eff|/2pi = 96 MHz",
+          "section": "VI Full System Numerical Validation"
         }
       ]
     },
     "keywords": [
       "digital-analog quantum simulation",
-      "Walsh-Hadamard parity filter",
+      "parity-filtered Ising network",
       "phase kickback",
-      "configuration-selective ESR",
-      "Floquet Ising network",
-      "donor spins in silicon"
+      "donor spins in silicon",
+      "Walsh-Hadamard expansion",
+      "ESR crosstalk"
     ],
-    "builds_on": "Extends digital-analog quantum simulation, and contrasts with term-by-term digital CNOT-ladder synthesis of many-body Z-string terms, by folding an analog kickback phase between configuration-selective ESR pulses instead of computing parities onto an ancilla."
+    "builds_on": "Existing digital-analog simulation protocols, which the paper describes as tailored to two-body architectures, extended here to collective many-body Ising networks through configuration-selective ESR on donor spins."
   },
   "references": [
     {

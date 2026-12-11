@@ -26,13 +26,13 @@
   "fulltext_chars": 121999,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "not-applicable",
-      "layer": "neither",
+      "layer": "software",
       "nature": "theory",
       "research_area": [
         "complexity",
@@ -42,38 +42,34 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
-      "layer": "high",
+      "regime": "high",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The paper relates how hard it is to prepare a Choi state to how hard it is to apply the isometry that generates it. If the state can be prepared with few T gates, the isometry has bounded circuit complexity, which the authors obtain from a stabilizer-nullity compression argument. The consequence is that low-magic scrambled black hole states and python's lunch geometries are easy to decode, and that one-way permutations require super-logarithmic T-count.",
+    "summary": "The authors relate how hard it is to prepare a Choi state to how hard it is to apply the corresponding isometry, measuring the preparation cost by the number of T gates. They show that a Choi state with few T gates has an isometry of bounded circuit complexity, which implies that scrambled black hole states with low magic can be decoded efficiently. They also revisit an earlier python's lunch decoding algorithm and compare its complexity bounds with the Choi-problem view.",
     "key_facts": {
-      "main_claim": "If a Choi state on n qubits can be prepared with T-count nu, the corresponding isometry has circuit complexity at most O(n^2/log n)+O(nu 4^nu), so low-magic Choi states correspond to simple isometries.",
-      "method": "Analytic proof using the stabilizer nullity of the Choi state, which equals that of the unitary, a T-compression theorem that reduces the unitary to a Clifford-dressed small unitary, and Solovay-Kitaev synthesis, with an extension to isometries.",
+      "main_claim": "A Choi state preparable with a Clifford+T circuit of T-count nu has an isometry whose circuit complexity is bounded in terms of n and nu.",
+      "method": "The stabilizer nullity of the Choi state equals that of the isometry, and a T-compression theorem decomposes the unitary into Clifford parts and a generic unitary on at most nu qubits.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "circuit complexity bound for the isometry V from a Choi state with T-count nu",
+          "quantity": "upper bound on circuit complexity of the isometry V for an n-qubit Choi state with T-count nu",
           "value": "O(n^2/log n)+O(nu 4^nu)",
           "section": "Abstract"
-        },
-        {
-          "quantity": "T-count lower bound for computing a one-way permutation",
-          "value": "omega(log n) T gates",
-          "section": "3.2"
         }
       ]
     },
     "keywords": [
       "Choi problem",
-      "python's lunch",
-      "magic",
       "stabilizer nullity",
       "T-count",
       "black hole decoding",
-      "unitary complexity"
+      "python's lunch conjecture",
+      "unitary circuit complexity",
+      "T-compression",
+      "magic"
     ],
-    "builds_on": "The Choi (restricted versus unrestricted complexity) framing and the projective decoder of the python's lunch work (ref. [1]); this paper adds a magic-based complexity bound and compares two refoliations of the projective cost."
+    "builds_on": "Revisits the python's lunch Choi decoding algorithm of the earlier restricted versus unrestricted complexity work and the Kitaev-Yoshida decoder; differs by bounding complexity through the magic (stabilizer nullity) of the state instead of the projective cost of a refoliated tensor network."
   },
   "references": [
     {

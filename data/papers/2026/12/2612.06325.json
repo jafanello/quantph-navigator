@@ -25,43 +25,69 @@
   "fulltext_chars": 44469,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "not-applicable",
-      "layer": "neither",
+      "layer": "software",
       "nature": "theory",
       "research_area": [
-        "information-theory",
-        "quantum-machine-learning"
+        "quantum-machine-learning",
+        "information-theory"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "high",
+      "regime": "medium",
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The paper derives high-probability bounds on how well a learner trained on classical-quantum data generalizes from its training sample to fresh data. It refines the two layers of an existing framework: the classical change-of-measure step, now using general f-divergences and maximal leakage, and the quantum correction term, now using a quantum hockey-stick divergence with one-sided Chernoff concentration. Both refinements are checked on a Bell-augmented quantum classifier selection task and a synthetic randomized channel, where the combined bound is tighter.",
+    "summary": "The paper derives high-probability generalization bounds for learning from classical-quantum data, splitting the analysis into a classical change-of-measure step and a quantum reference-tail step. Both steps are refined: the classical one through data processing applied to f-divergences and maximal leakage, the quantum one through a loss-sensitive quantum hockey-stick correction. On two examples the refined bounds are tighter, and the two refinements together give the smallest radius.",
     "key_facts": {
-      "main_claim": "Sharper single-draw generalization bounds for classical-quantum learning follow from a data-processing step on f-divergences and a loss-sensitive quantum hockey-stick correction, and the two refinements are complementary.",
-      "method": "Analytical derivation using data processing on the indicator of the bad-generalization event and quantum hockey-stick divergence bounds, followed by numerical evaluation on two examples.",
+      "main_claim": "Tighter high-probability generalization bounds for classical-quantum learning follow from refining both the classical change-of-measure layer and the quantum reference-tail layer.",
+      "method": "Analytical derivation using data processing on the indicator of the bad-generalization event and quantum hockey-stick inequalities, evaluated numerically on two examples.",
       "platform_or_code": null,
-      "headline_numbers": []
+      "headline_numbers": [
+        {
+          "quantity": "generalization radius at 95% confidence, hockey-stick outer bound, Bell-augmented QNN selection",
+          "value": "0.406428",
+          "section": "IV-A Bell-Augmented QNN Selection"
+        },
+        {
+          "quantity": "generalization radius, reference-tail and classical refinements combined, Bell-augmented QNN selection",
+          "value": "0.37962",
+          "section": "VI-A Bell-Augmented QNN Selection"
+        },
+        {
+          "quantity": "generalization radius, hockey-stick outer bound, multi-tier randomized-reveal channel",
+          "value": "0.188575",
+          "section": "IV-B Multi-Tier Randomized-Reveal Channel"
+        },
+        {
+          "quantity": "generalization radius, both refinements, multi-tier channel at m=0.093",
+          "value": "0.09810",
+          "section": "VI-B Multi-Tier Randomized-Reveal Channel"
+        },
+        {
+          "quantity": "quantum correction c-star",
+          "value": "0.041628",
+          "section": "IV Examples"
+        }
+      ]
     },
     "keywords": [
-      "high-probability generalization bound",
+      "generalization bounds",
+      "classical-quantum learning",
       "f-divergence",
       "maximal leakage",
-      "Sibson-Rényi information",
       "quantum hockey-stick divergence",
-      "classical-quantum learning",
-      "Bell-augmented QNN"
+      "Sibson-Renyi information",
+      "high-probability bounds"
     ],
-    "builds_on": "Extends the classical-quantum generalization framework of Warsi et al., which uses quantum Rényi divergences and Hölder's inequality, by replacing the Hölder step with f-divergence data processing and by sharpening the quantum reference-tail bound."
+    "builds_on": "Extends the single-draw generalization framework and reference-tail estimate of Warsi et al. by replacing their Holder-inequality change of measure with data processing on f-divergences and maximal leakage, and by sharpening the quantum correction with a loss-sensitive quantum hockey-stick divergence."
   },
   "references": [
     {

@@ -29,19 +29,22 @@
   "fulltext_chars": null,
   "truncated": null,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "experiment",
       "research_area": [
         "quantum-machine-learning",
-        "error-mitigation"
+        "error-mitigation",
+        "hardware-superconducting"
       ],
-      "application_area": [],
+      "application_area": [
+        "machine-learning"
+      ],
       "impact_field": []
     },
     "confidence": {
@@ -49,47 +52,54 @@
       "layer": "medium",
       "nature": "medium"
     },
-    "summary": "The authors redesign quantum hyperdimensional computing so that bundling is compiled into a single diagonal operator, which keeps the two-qubit gate count to about a dozen on a 4-qubit register with no ancillas. They map the hypervector dimensions and gate counts that remain usable on noisy hardware. Retraining the classifier in the loop on an IBM Heron processor recovers roughly half of the accuracy lost to noise.",
+    "summary": "The paper redesigns quantum vector symbolic architectures so that bundling is compiled into one diagonal operator, which keeps the two-qubit gate count small on a 4-qubit register. It maps accuracy against hypervector dimension and gate count on noisy hardware. Retraining through the noisy IBM Heron processor recovers roughly half of the accuracy lost to noise.",
     "key_facts": {
-      "main_claim": "Symbolic phase accumulation reduces the two-qubit gate count of quantum hyperdimensional computing operations by orders of magnitude, and hardware-in-the-loop retraining on an IBM Heron processor recovers roughly half the accuracy lost to noise.",
-      "method": "Compiling bundled hypervectors into one diagonal operator, pairing it with a modulo permutation and a compute-uncompute similarity test, then sweeping dimensionality and input resolution on noisy hardware and retraining through the device.",
-      "platform_or_code": "IBM Heron processor",
+      "main_claim": "Symbolic phase accumulation needs only 12-14 two-qubit gates, and hardware-in-the-loop retraining on an IBM Heron processor recovers about half of the accuracy lost to noise.",
+      "method": "Redesign of the multiply-add-permute operations around diagonal operator compilation, followed by noisy-hardware evaluation and iterative retraining on the device.",
+      "platform_or_code": "IBM Heron processor; quantum vector symbolic architectures (QHDC)",
       "headline_numbers": [
         {
-          "quantity": "two-qubit gates used by the proposed design",
+          "quantity": "two-qubit gates used by the symbolic phase accumulation design",
           "value": "12-14",
           "section": "Abstract"
         },
         {
-          "quantity": "two-qubit gates of the LCU multiplexer at M=16",
+          "quantity": "two-qubit gates for the LCU multiplexer at M=16",
           "value": "over 36,000",
           "section": "Abstract"
         },
         {
-          "quantity": "two-qubit gates at D=512 that collapse accuracy to chance",
+          "quantity": "bundle size supported on a 4-qubit register",
+          "value": "M=128",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "two-qubit gates at D=512, where accuracy collapses to chance",
           "value": "1,020",
           "section": "Abstract"
         },
         {
-          "quantity": "held-out ROC-AUC gain from hardware-in-the-loop retraining",
+          "quantity": "gain in held-out ROC-AUC from hardware-in-the-loop retraining",
           "value": "+0.112",
           "section": "Abstract"
         },
         {
-          "quantity": "overall accuracy gain from hardware-in-the-loop retraining",
+          "quantity": "gain in overall accuracy from hardware-in-the-loop retraining",
           "value": "+0.098",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "quantum hyperdimensional computing",
+      "quantum vector symbolic architecture",
+      "QHDC",
       "symbolic phase accumulation",
-      "diagonal operator bundling",
-      "iterative retraining",
-      "NISQ operating envelope"
+      "hypervector",
+      "neuromorphic computing",
+      "hardware-in-the-loop retraining",
+      "intrinsic error mitigation"
     ],
-    "builds_on": "Redesigns earlier quantum hyperdimensional computing that bundles with linear combinations of unitaries, permutes with the quantum Fourier transform and similarity-tests with multi-controlled Hadamard tests, replacing these with classical unitary synthesis and a digital permutation."
+    "builds_on": "Replaces the conventional QHDC designs, which use linear combination of unitaries for bundling, quantum Fourier transforms for permutation and multi-controlled Hadamard tests for similarity, with a diagonal-operator bundling and a digital modulo permutation."
   },
   "references": []
 }

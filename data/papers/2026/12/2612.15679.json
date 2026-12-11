@@ -24,10 +24,10 @@
   "fulltext_chars": 53861,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -40,25 +40,25 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "low",
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors study coherent quantum learning, in which the parameters of a model evolve as a quantum register under a Hamiltonian whose potential encodes the loss, and ask how fast such training can find a low-loss region. Using the loss action, the time integral of the loss potential strength, as the cost measure, they prove that barren plateaus make coherent training as costly as hybrid training and that black-box landscapes allow at most a quadratic gain over classical sampling. They also derive a Heisenberg limit for phase learning and an exponential cost for locating low-loss regions that carry many bits of information.",
+    "summary": "The authors analyse coherent quantum learning, in which a register of model parameters evolves under a Hamiltonian whose potential encodes the loss. They define a gauge-invariant cost, the loss action, and derive lower bounds on it from barren plateaus, black-box query limits and the Heisenberg limit. The results show that the advantage over classical optimisation loops is at most quadratic for unstructured landscapes.",
     "key_facts": {
-      "main_claim": "The cost of coherent quantum learning, measured by loss action, inherits the exponential barren-plateau cost of hybrid training and gains at most a quadratic advantage on black-box landscapes.",
-      "method": "Analytic proofs for a Schrodinger-type model of parameter-register evolution with a loss Hamiltonian, relating the loss action to query complexity and to quantum speed limits, supported by numerical checks on a single-parameter needle landscape.",
+      "main_claim": "The loss action bounds the cost of coherent quantum learning: barren plateaus force it to scale with the inverse standard deviation of the loss, and on unstructured black-box landscapes the advantage over classical sampling is at most quadratic.",
+      "method": "Analytic proofs using Duhamel-type perturbation bounds on the parameter register, query-complexity lower bounds, and a Heisenberg-limit argument based on the quantum Fisher information.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "loss action for the projector driver to reach the needle target",
-          "value": "Λ = π√N/2",
-          "section": "III Barren plateaus"
+          "quantity": "loss action needed to learn I bits about an unstructured landscape",
+          "value": "order 2^{I/2}",
+          "section": "IV.2 Information-theoretic limits"
         },
         {
-          "quantity": "loss action needed to locate a low-loss region carrying I bits of information",
-          "value": "Λ = Ω(2^{I/2})",
-          "section": "IV.2 Information-theoretic limits"
+          "quantity": "value of sigma_G times the loss action on the needle landscape at the projector driver",
+          "value": "pi/2",
+          "section": "III Barren plateaus"
         }
       ]
     },
@@ -66,12 +66,11 @@
       "coherent quantum learning",
       "loss action",
       "barren plateau",
-      "query complexity",
       "Heisenberg limit",
-      "speed limit",
-      "Hamiltonian descent"
+      "quadratic ceiling",
+      "speed limit"
     ],
-    "builds_on": "Extends the coherent quantum learning protocol of Ref. [2] by proving lower bounds on its loss-action cost, where earlier analyses treated hybrid optimisation with measurement shots."
+    "builds_on": "Analyses the coherent training protocol of Ref. [2], with a Laplacian driver and a loss potential, by deriving cost limits for it rather than proposing a new protocol."
   },
   "references": [
     {

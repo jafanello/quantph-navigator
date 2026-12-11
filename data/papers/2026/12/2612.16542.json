@@ -27,10 +27,10 @@
   "fulltext_chars": 152660,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -47,44 +47,38 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The paper gives a framework that computes, exactly and without simulated trajectories, how the information-processing capacity of a reservoir is distributed over classes of input functions, sorted by memory depth, number of input times combined and nonlinearity. For state-affine systems driven by independent inputs, these graded capacities follow from covariance matrices that solve Lyapunov equations. Applied to dissipative quantum reservoirs, the framework separates computational regimes that the total capacity hides and quantifies symmetry limits and shot noise.",
+    "summary": "The authors give an analytic framework that computes how the information processing capacity of a reservoir splits across classes of input functions, using covariance matrices that obey Lyapunov equations instead of regressions on simulated trajectories. Applied to dissipative quantum reservoirs, the framework shows that regimes with the same total capacity can differ in memory and nonlinearity, and that symmetries and shot noise limit what the reservoir can compute.",
     "key_facts": {
-      "main_claim": "For state-affine systems driven by independent inputs, graded capacities of a reservoir are determined exactly by covariance matrices satisfying Lyapunov equations, to all orders in the input and at all delays.",
-      "method": "The graded capacities are written as traces involving feature covariance matrices, which are obtained from the one-step map of the reservoir by solving Lyapunov equations, with no reservoir trajectories generated.",
-      "platform_or_code": "Dissipative Ising quantum reservoir and state-reset reservoir, both treated as numerical models",
+      "main_claim": "For state-affine systems, including finite-dimensional quantum reservoirs with classical inputs, graded capacities are determined exactly by covariance matrices that satisfy Lyapunov equations, without generating trajectories.",
+      "method": "Capacities are expressed as traces of covariance matrices of the reservoir features, and these covariances are obtained from the one-step map of the state-affine dynamics by solving Lyapunov equations.",
+      "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "total capacity of the state-reset reservoir with mixed encoding",
-          "value": "R = 63",
-          "section": "Appendix I State-reset reservoir"
+          "quantity": "total capacity R of the Lindblad reservoir",
+          "value": "255",
+          "section": "Appendix I"
         },
         {
-          "quantity": "total capacity of the state-reset reservoir with pure encoding",
-          "value": "R = 191",
-          "section": "Appendix I State-reset reservoir"
+          "quantity": "total capacity R of the state-reset reservoir, mixed encoding",
+          "value": "63",
+          "section": "Appendix I"
         },
         {
-          "quantity": "total capacity of the Lindblad reservoir at its reference point",
-          "value": "R = 255",
-          "section": "Appendix I State-reset reservoir"
-        },
-        {
-          "quantity": "number of qubits in the reservoirs at the reference point",
-          "value": "n_q = 4",
-          "section": "Appendix I State-reset reservoir"
+          "quantity": "total capacity R of the state-reset reservoir, pure encoding",
+          "value": "191",
+          "section": "Appendix I"
         }
       ]
     },
     "keywords": [
       "quantum reservoir computing",
       "information processing capacity",
-      "graded capacity",
-      "Lyapunov equation",
-      "state-affine system",
-      "shot noise",
-      "dissipative Ising reservoir"
+      "graded capacities",
+      "Lyapunov equations",
+      "state-affine systems",
+      "shot noise"
     ],
-    "builds_on": "The information processing capacity framework of Dambre et al. (Ref. [18]), which summed capacities by polynomial degree; this work replaces the per-function estimates with exact sector gradings built from covariance matrices, and extends the state-affine representation of Martinez-Pena and Ortega (Ref. [52])."
+    "builds_on": "Extends the task-independent information processing capacities of Dambre et al. by grouping them into orthogonal sectors of function space, and replaces trajectory-based estimates with exact covariance-based expressions."
   },
   "references": [
     {

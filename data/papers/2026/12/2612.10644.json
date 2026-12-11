@@ -26,35 +26,41 @@
   "fulltext_chars": 68688,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
       "nature": "theory",
       "research_area": [
-        "complexity"
+        "complexity",
+        "classical-simulation"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
-      "layer": "high",
+      "regime": "high",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors prove a concentration inequality for functions on the Boolean cube that is controlled by averaged rather than worst-case certificates, extending Marton's optimal-transport proof of Talagrand's inequality with a new coupling that freezes coordinates. Applied to bounded polynomials, this gives decision trees that approximate them on most inputs with depth polylogarithmic in the confidence parameter. The result yields a strong form of an Aaronson-Ambainis conjecture and limits exponential quantum query speed-ups under near-uniform input distributions.",
+    "summary": "The authors prove a concentration inequality for bounded functions on the Boolean cube whose local certificates are controlled only on average, extending Marton's optimal-transport proof of Talagrand's inequality with a new coupling. The result implies that functions of small fractional certificate complexity can be approximated on most inputs by shallow decision trees. Applied to quantum query algorithms, this gives a strong form of the Aaronson-Ambainis conjecture and shows that exponential query speedups are impossible under the uniform distribution and nearby distributions.",
     "key_facts": {
-      "main_claim": "Bounded functions with fractional certificate complexity K can be epsilon-approximated by decision trees of depth poly(K, 1/epsilon, log(1/delta)) on all but a delta fraction of inputs.",
-      "method": "A generalised Talagrand inequality for averaged certificates, proved by extending Marton's coupling with a new coupling that keeps high-certificate coordinates fixed, using a quantitative Butterfly lemma.",
+      "main_claim": "A Talagrand-type concentration inequality holds with averaged certificates, and as a consequence bounded functions of fractional certificate complexity K are approximable by decision trees of depth poly(K, 1/epsilon, log(1/delta)) on all but a delta fraction of inputs.",
+      "method": "Extends Marton's optimal-transport coupling proof of Talagrand's inequality with a new coupling with frozen coordinates, built from a quantitative Butterfly lemma.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "depth of decision tree simulating a q-query quantum algorithm",
-          "value": "O(q^6 eps^-3 log^2(2/delta))",
-          "section": "1.1 Strong Forms of a Conjecture of Aaronson and Ambainis"
+          "quantity": "depth of the high-confidence decision tree (Theorem 1.2)",
+          "value": "O(K^3 ε^-3 log^2(2/δ))",
+          "section": "1.1 Applications to Bounded Polynomials and Quantum Speedups"
+        },
+        {
+          "quantity": "depth of the decision tree simulating a q-query quantum algorithm (Corollary 1.3)",
+          "value": "O(q^6 ε^-3 log^2(2/δ))",
+          "section": "1.1 Applications to Bounded Polynomials and Quantum Speedups"
         }
       ]
     },
@@ -62,11 +68,11 @@
       "Talagrand inequality",
       "averaged certificates",
       "optimal transport coupling",
-      "Aaronson-Ambainis conjecture",
       "decision tree approximation",
+      "Aaronson-Ambainis conjecture",
       "BPP vs BQP"
     ],
-    "builds_on": "Extends Marton's optimal-transport proof of Talagrand's inequality and the Aaronson-Ambainis conjecture; the new coupling with frozen coordinates replaces Marton's greedy coupling, which cannot enforce the global constraint needed for averaged certificates."
+    "builds_on": "Extends Talagrand's convex distance inequality and Marton's optimal-transport proof, replacing the worst-case or per-point certificate bound with a bound on averaged certificates via a new coupling in place of Marton's greedy one."
   },
   "references": [
     {

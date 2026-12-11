@@ -24,36 +24,41 @@
   "fulltext_chars": 128067,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
       "nature": "theory",
       "research_area": [
         "complexity",
-        "cryptography"
+        "quantum-algorithms"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
       "regime": "high",
-      "layer": "high",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors study constant-depth quantum circuits with unbounded-fan-in Toffoli gates and show that their power is set by the number of multi-qubit gates rather than the number of ancillae. They use this to strengthen a recent lower bound on computing parity, show that strong pseudorandom primitives are not achievable in this class, and give a clean implementation of coherent indexing on fixed address states.",
+    "summary": "The authors study constant-depth quantum circuits with Toffoli-type gates, QAC0, and show that the number of multi-qubit gates, not the number of ancilla qubits, controls their power. They use this to extend a recent lower bound on computing parity, to rule out certain pseudo-random primitives in the class, and to show that indexing on a fixed address state can be done cleanly in the class. The results are analytical proofs that sharpen the limits on how QAC0 can be separated from QAC0 with QRAM.",
     "key_facts": {
-      "main_claim": "The power of constant-depth quantum circuits with Toffoli gates is determined by the number of multi-qubit gates, and the parity lower bound extends to arbitrarily large ancilla advice.",
-      "method": "Ancilla compression of the circuit into Rosenthal's normal form using encoded reflections built from one-hot state preparation, combined with Fourier tail analysis of the parity lower bound.",
+      "main_claim": "In constant-depth QAC circuits, the number of multi-qubit gates bounds the power of the circuit, so polynomially many ancillae suffice even with arbitrarily large quantum advice.",
+      "method": "Analytical proofs using a normal form for QAC circuits, encoded reflections and a hybrid argument for the compression, plus reductions from pseudo-random primitives to Fanout.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "parity lower bound for QAC0 and QAC0[QRAM] with polynomially many ancillae",
+          "quantity": "depth lower bound for parity in QAC0 with polynomially many ancillae",
           "value": "Ω(log log log n)",
           "section": "Abstract"
+        },
+        {
+          "quantity": "depth upper bound for parity in QAC circuits cited from prior work",
+          "value": "O(log n/log log n)",
+          "section": "8 Future Work"
         }
       ]
     },
@@ -62,10 +67,11 @@
       "parity",
       "fanout",
       "ancilla compression",
-      "pseudorandom unitaries",
-      "indexing isometry"
+      "pseudo-random unitaries",
+      "QRAM indexing",
+      "circuit complexity"
     ],
-    "builds_on": "Extends the OpenAI localization proof that parity is not in QAC0, which only ruled out polynomially many ancillae, to arbitrary quantum advice bounded by circuit size."
+    "builds_on": "The Fourier-tail lower-bound proof for parity in QAC0 given by OpenAI (OAI), which the paper strengthens to bounds under arbitrary advice by counting gates instead of ancillae, and re-explains through Fourier tails."
   },
   "references": [
     {

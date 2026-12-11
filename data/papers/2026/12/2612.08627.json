@@ -24,13 +24,13 @@
   "fulltext_chars": 43014,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "not-applicable",
-      "layer": "neither",
+      "layer": "software",
       "nature": "tooling-benchmark",
       "research_area": [
         "classical-simulation",
@@ -44,49 +44,40 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "TensorMC is a JAX-based Python library for variational Monte Carlo with tensor network states, covering bosonic, fermionic and gauge-invariant PEPS and MPS on GPUs. It ships seven paper-reproduction projects, each checked against an exact or free-fermion benchmark. A worked example computes the open spin-1/2 Heisenberg chain ground state with an agent-written script and matches the Bethe-ansatz energy.",
+    "summary": "TensorMC is a GPU-oriented JAX library for variational Monte Carlo of strongly correlated lattice models, using tensor network states (MPS and PEPS) as the wavefunction ansatz with batched Markov chains. Bosonic, fermionic and gauge-invariant backends share one driver, and the library ships validated example projects. A worked one-dimensional Heisenberg chain example reproduces the exact open-chain ground-state energy within the Monte Carlo error bar.",
     "key_facts": {
-      "main_claim": "A single GPU-native VMC driver can run bosonic, fermionic and gauge-invariant tensor network ansätze, with each example validated against an independent benchmark.",
-      "method": "Amplitudes are obtained by boundary-MPS contraction, sampling uses parallel Markov chains, and natural-gradient steps use stochastic reconfiguration (full-SR or minSR) and time-dependent VMC.",
-      "platform_or_code": "TensorMC, a JAX-based Python library designed for GPUs",
+      "main_claim": "A single JAX-based VMC driver with tensor network ansätze runs natively on GPUs for bosonic, fermionic and gauge-invariant lattice models, and is validated against exact benchmarks.",
+      "method": "Sampled tensor network states: amplitudes by boundary-MPS contraction, Monte Carlo sampling of the Born distribution, and stochastic reconfiguration or time-dependent variational updates.",
+      "platform_or_code": "TensorMC, a JAX-based Python library (GPU)",
       "headline_numbers": [
         {
-          "quantity": "Ground-state energy of the open spin-1/2 Heisenberg chain (Bethe-ansatz reference)",
+          "quantity": "Ground-state energy of the L=20 open spin-1/2 Heisenberg chain (Bethe-ansatz exact value)",
           "value": "-8.6824733344",
-          "section": "6.1 Spin-1/2 Heisenberg chain"
+          "section": "6.1"
         },
         {
-          "quantity": "Heisenberg chain system size",
-          "value": "L=20 sites",
-          "section": "6.1 Spin-1/2 Heisenberg chain"
+          "quantity": "Monte Carlo samples per iteration",
+          "value": "1024",
+          "section": "6.1"
         },
         {
-          "quantity": "Monte Carlo samples per batch",
-          "value": "N_b=1024",
-          "section": "6.1 Spin-1/2 Heisenberg chain"
-        },
-        {
-          "quantity": "PEPS bond dimensions compared in the example",
-          "value": "D=10 and D=20",
-          "section": "6.1 Spin-1/2 Heisenberg chain"
-        },
-        {
-          "quantity": "Validated paper-reproduction projects shipped",
+          "quantity": "Number of validated paper-reproduction projects",
           "value": "seven",
-          "section": "5 Validated projects and benchmarks"
+          "section": "5"
         }
       ]
     },
     "keywords": [
-      "projected entangled-pair states",
+      "tensor network states",
       "variational Monte Carlo",
+      "PEPS",
       "stochastic reconfiguration",
       "minSR",
-      "time-dependent VMC",
-      "gauge-invariant PEPS",
-      "JAX"
+      "JAX",
+      "GPU",
+      "lattice gauge theory"
     ],
-    "builds_on": "Extends tensor-network sampling methods, including sequential sampling of Ref. [20] and the column update of Ref. [10], by using one JAX VMC driver across several PEPS and MPS backends."
+    "builds_on": "Extends the sequential-sampling and column-update schemes for PEPS of Refs. [20] and [10] into a GPU library with a shared driver across ansatz types."
   },
   "references": [
     {

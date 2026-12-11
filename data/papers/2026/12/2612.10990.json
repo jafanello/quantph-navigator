@@ -28,63 +28,59 @@
   "fulltext_chars": 82226,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "hardware",
       "nature": "experiment",
       "research_area": [
         "hardware-spins",
+        "control-characterisation",
         "open-systems"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "low",
-      "layer": "medium",
+      "regime": "medium",
+      "layer": "high",
       "nature": "medium"
     },
-    "summary": "The authors measure how much of a silicon double quantum dot's electron population ends up in an unintended valley state after spin initialization, using frequency-resolved Rabi measurements. They model the charge separation with a five-state open-system description that includes phonon transitions and fluctuations from the nearby charge sensor. The model reproduces the observed dependence on ramp time, qubit-sensor distance and sensor operating point.",
+    "summary": "The authors study how electrons in a silicon double quantum dot end up in unintended valley states during spin initialization by Pauli spin blockade. Frequency-resolved Rabi measurements show that this valley leakage depends on the ramp time, on the qubit-to-sensor distance and on the charge sensor operating point. A five-state charge-valley open-system model with phonon transitions and sensor-induced fluctuations reproduces the trends qualitatively.",
     "key_facts": {
-      "main_claim": "Valley leakage during Pauli spin blockade initialization depends on ramp time, qubit-sensor separation and sensor operating point, and sensor-induced valley fluctuations can explain part of the trends.",
-      "method": "Frequency-resolved Rabi measurements on a gate-defined double quantum dot, compared with a five-state singlet charge-valley model with phonon transitions and a two-state sensor fluctuator.",
-      "platform_or_code": "Gate-defined 28Si/SiGe double quantum dot with rf-reflectometry charge sensor",
+      "main_claim": "Valley leakage during Pauli spin blockade initialization depends on ramp time, qubit-sensor separation and sensor operating point, and sensor-induced valley fluctuations can reproduce these trends.",
+      "method": "Frequency-resolved Rabi measurements in a 28Si/SiGe double quantum dot, compared with a multivalley open-system model that includes coherent evolution, finite-temperature phonon transitions and a two-state charge sensor.",
+      "platform_or_code": "Gate-defined 28Si/SiGe double quantum dot (silicon spin qubits)",
       "headline_numbers": [
         {
-          "quantity": "extracted valley leakage population in the sensor-voltage sweep",
+          "quantity": "extracted valley leakage population in the sensor-voltage sweep, range",
           "value": "0.30 to 0.45",
           "section": "IV.2.3 Experimental sensor-voltage sweep"
         },
         {
-          "quantity": "sensor plunger voltage range of the sweep",
-          "value": "410 to 425 mV",
-          "section": "IV.2.3 Experimental sensor-voltage sweep"
+          "quantity": "upper bound on residual exchange coupling",
+          "value": "of order 10 kHz",
+          "section": "II.2 Rabi-chevron measurements of the leakage population"
         },
         {
-          "quantity": "ramp time of the sensor-voltage sweep",
-          "value": "200 ns",
-          "section": "IV.2.3 Experimental sensor-voltage sweep"
-        },
-        {
-          "quantity": "wait time before the microwave pulse in the model",
-          "value": "100 µs",
-          "section": "III.3 Initialization sequence and valley leakage population"
+          "quantity": "total sensor switching rate for the operating-point map",
+          "value": "2.69 GHz",
+          "section": "IV.2.2 Predicted control through the sensor operating point"
         }
       ]
     },
     "keywords": [
-      "valley leakage",
       "Pauli spin blockade",
+      "valley leakage",
       "silicon spin qubit",
-      "valley splitting",
+      "Rabi chevron",
       "charge sensor backaction",
-      "stochastic Liouville equation"
+      "valley splitting"
     ],
-    "builds_on": "Extends the charge-separation analysis of Ref. [6], which shows that (4,0) to (3,1) transfer can populate several valley configurations, by adding phonon transitions and sensor-induced valley fluctuations."
+    "builds_on": "Extends the valley-resolved charge-separation theory the paper cites as [6] by adding sensor-induced fluctuations of the local valley coupling and finite-temperature phonon transitions."
   },
   "references": [
     {

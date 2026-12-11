@@ -30,17 +30,17 @@
   "fulltext_chars": 40807,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "tooling-benchmark",
       "research_area": [
-        "quantum-algorithms",
-        "hardware-superconducting"
+        "hardware-superconducting",
+        "other"
       ],
       "application_area": [
         "optimisation"
@@ -48,40 +48,35 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "high",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors build a benchmarking framework that compares solvers for QUBO (MaxCut) problems across an spiking neural network solver on HPC, the same solver on SpiNNaker2 neuromorphic hardware, and D-Wave quantum annealers. The framework combines a suite of about 2,200 graphs of varied size and density with a multi-site execution workflow in a shared container environment. Results show that quantum annealers do best on small sparse graphs, while the neuromorphic solver is better on large dense graphs, and that the SpiNNaker2 port has memory limits for very dense graphs.",
+    "summary": "The authors present a framework and a suite of 2,202 weighted graph instances for comparing QUBO solvers across HPC, neuromorphic and quantum annealing hardware. They run a spiking neural network MaxCut solver in the NEST simulator and on SpiNNaker2, and compare it with D-Wave Advantage and Advantage2 annealers. Quantum annealers give better cuts on small sparse graphs, while the spiking solver does better on large dense graphs, with SpiNNaker2 memory limiting the largest dense instances.",
     "key_facts": {
-      "main_claim": "No single QUBO solver platform performs best across all graph types: D-Wave annealers lead on sparse graphs while the spiking solvers lead on dense graphs.",
-      "method": "Solution quality of a stochastic LIF neural-sampling MaxCut solver on NEST/HPC and SpiNNaker2 is compared with D-Wave Advantage and Advantage2 annealing, using a new suite of 2,202 weighted graph instances and paired statistical tests.",
-      "platform_or_code": "SpiNNaker2 neuromorphic hardware, NEST simulator, D-Wave Advantage and Advantage2 quantum annealers, Apptainer containers",
+      "main_claim": "No single substrate is best across all graph types: the D-Wave annealers perform best on sparse graphs, and the spiking solvers perform better on dense graphs.",
+      "method": "A benchmark suite of Erdős–Rényi and literature MaxCut graphs was solved by a stochastic leaky integrate-and-fire solver on NEST and SpiNNaker2 and by D-Wave annealers, and solution quality was compared with reference cuts.",
+      "platform_or_code": "D-Wave Advantage and Advantage2 quantum annealers, SpiNNaker2 neuromorphic platform, NEST simulator",
       "headline_numbers": [
         {
-          "quantity": "number of weighted graph instances in the benchmark suite",
+          "quantity": "instances in the benchmark suite",
           "value": "2,202",
-          "section": "II-G Benchmark suite"
+          "section": "I Introduction"
         },
         {
-          "quantity": "active qubits on Advantage2 system",
-          "value": "4,500-4,506",
-          "section": "II-E Implementation on D-Wave Advantage quantum annealer"
-        },
-        {
-          "quantity": "mean solution quality of QPU on ER degree graphs",
+          "quantity": "mean solution quality of the QPU on ER degree graphs",
           "value": "95.9 %",
-          "section": "III Results, RQ1"
+          "section": "III Results"
         },
         {
-          "quantity": "mean solution quality of SNL solvers on ER degree and complete WMC graphs",
-          "value": "above 99.4 %",
-          "section": "III Results, RQ1"
+          "quantity": "lead of SNL (SpiNNaker2) over the QPU on complete graphs",
+          "value": "up to 8.8 %",
+          "section": "III Results"
         },
         {
-          "quantity": "largest G-set graph size solved on SpiNNaker2",
-          "value": "10,000 vertices",
-          "section": "III Results, RQ4"
+          "quantity": "G-set graphs with valid SNL (SpiNNaker2) results",
+          "value": "65 of 69",
+          "section": "III Results"
         }
       ]
     },
@@ -89,13 +84,12 @@
       "QUBO",
       "MaxCut",
       "spiking neural network",
-      "neural sampling",
+      "neuromorphic computing",
       "SpiNNaker2",
       "D-Wave annealer",
-      "benchmark suite",
-      "Apptainer"
+      "benchmark suite"
     ],
-    "builds_on": "Extends the stochastic LIF spiking QUBO solvers of Theilman et al. [8] by porting the same neural-sampling model from NEST to SpiNNaker2 and comparing it with quantum annealers in one common benchmark, rather than on a single substrate."
+    "builds_on": "The stochastic spiking QUBO solvers of earlier neuromorphic studies (e.g. Theilman et al.), which the paper ports from NEST to SpiNNaker2 and benchmarks against quantum annealers on a larger and more varied instance set."
   },
   "references": [
     {

@@ -26,16 +26,17 @@
   "fulltext_chars": 22749,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
       "nature": "theory",
       "research_area": [
-        "classical-simulation"
+        "other",
+        "mathematical-physics"
       ],
       "application_area": [],
       "impact_field": []
@@ -43,42 +44,37 @@
     "confidence": {
       "regime": "high",
       "layer": "high",
-      "nature": "medium"
+      "nature": "high"
     },
-    "summary": "The authors present a numerical method for nuclear reactions in which the scattering problem is cast in a complex momentum basis with Coulomb functions, which removes the divergent Coulomb kernel. Diagonalising the resulting matrix gives the scattering matrix and its resonance poles in one calculation. Results for alpha scattering on 28Si and 113In agree with published Numerov and optical-model calculations and with measured angular distributions.",
+    "summary": "The authors present a numerical method for nuclear scattering in which the momentum integration contour is bent into the complex plane and discretised with Gauss-Legendre quadrature. The basis uses regular Coulomb functions with contour-dependent Sommerfeld parameters, so the point-Coulomb part of the Hamiltonian is diagonal and the divergent Coulomb kernel does not appear. For alpha scattering on 28Si and 113In the method reproduces the reference amplitudes and angular distributions, and one diagonalisation yields the resonance poles of all partial waves.",
     "key_facts": {
-      "main_claim": "A kernel-free complex momentum representation with complex optical potentials reproduces alpha-nucleus elastic scattering and yields all partial-wave S-matrix resonance poles from a single diagonalisation.",
-      "method": "The momentum contour is discretised by Gauss-Legendre quadrature with regular Coulomb basis functions and contour-dependent Sommerfeld parameters, so the point-Coulomb Hamiltonian is diagonal; amplitudes follow from a Born decomposition solved by LU or spectral decomposition.",
+      "main_claim": "A complex-momentum Coulomb basis with contour-dependent Sommerfeld parameters gives nuclear scattering amplitudes and resonance poles from a single diagonalisation, with no divergent Coulomb kernel.",
+      "method": "Gauss-Legendre discretisation of a complex momentum contour with regular Coulomb basis functions; scattering amplitudes from a Born decomposition solved by LU factorisation or by spectral decomposition.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "Gauss-Legendre nodes in the contour for the 30 MeV alpha+28Si benchmark",
-          "value": "450 in total",
-          "section": "III Numerical details and results"
+          "quantity": "agreement between the two solution routes in scattering amplitude",
+          "value": "10^-11",
+          "section": "Abstract"
         },
         {
-          "quantity": "agreement between the LU and spectral solution paths",
-          "value": "better than 10^-11",
-          "section": "II Formalism"
-        },
-        {
-          "quantity": "partial-wave S-matrix poles from one diagonalisation",
+          "quantity": "number of partial-wave S-matrix poles from one diagonalisation",
           "value": "25",
           "section": "Abstract"
         },
         {
-          "quantity": "residual of the independent Jost-function search",
-          "value": "10^-13",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "alpha laboratory energy range for 113In elastic scattering",
+          "quantity": "energy range of the alpha plus 113In calculations",
           "value": "16.1-32 MeV",
           "section": "Abstract"
         },
         {
-          "quantity": "maximum S-matrix difference from the Numerov benchmark for l = 11-15",
-          "value": "1.1×10^-4",
+          "quantity": "Gauss-Legendre nodes in the contour for the alpha plus 28Si benchmark",
+          "value": "450",
+          "section": "III Numerical details and results"
+        },
+        {
+          "quantity": "residual of the independent Jost-function search",
+          "value": "2.9×10^-13",
           "section": "III Numerical details and results"
         }
       ]
@@ -88,11 +84,12 @@
       "complex optical potential",
       "Coulomb basis",
       "Sommerfeld parameter",
+      "S-matrix poles",
       "resonance poles",
-      "alpha-nucleus scattering",
-      "Berggren contour"
+      "Gauss-Legendre quadrature",
+      "alpha scattering"
     ],
-    "builds_on": "The complex-scaling and complex-momentum (Gamow shell model) approaches of Hagen et al., extended here to nuclear reactions with complex optical potentials through a point-Coulomb basis that avoids the divergent Coulomb kernel."
+    "builds_on": "Extends the complex momentum representation of Hagen et al. and the Gamow shell model to nuclear reactions with complex optical potentials, using a Coulomb basis in place of the divergent Coulomb kernel, and benchmarks against the Numerov results of Ref. [11]."
   },
   "references": [
     {

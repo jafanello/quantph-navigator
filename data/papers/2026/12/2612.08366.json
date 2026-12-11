@@ -22,10 +22,10 @@
   "fulltext_chars": 66236,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -39,43 +39,43 @@
     },
     "confidence": {
       "regime": "medium",
-      "layer": "low",
+      "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors use a hybrid continuous-variable quantum neural network to detect entanglement in two-mode bosonic states, feeding it statistics from mutually unbiased measurements of tunable sharpness instead of full informationally complete readouts. They derive contraction bounds on outcome distinguishability and test the classifier with finite-shot simulations that include photon loss, dephasing and out-of-distribution bound-entangled states. The classifier stays accurate where classical models on the same measurement data fail, and noise-aware training keeps it robust to photon loss.",
+    "summary": "The author trains a shallow two-mode bosonic quantum neural network to detect entanglement from finite-shot measurements made with mutually unbiased measurements of tunable purity. Analytical bounds on outcome distinguishability explain why the quantum preprocessing helps most near the maximally mixed limit. Numerical simulations with photon loss show that noise-aware training keeps accuracy high, with the learned purity shifting under loss.",
     "key_facts": {
-      "main_claim": "Coherent preprocessing by a CV-QNN of sub-informationally-complete, unsharp mutually unbiased measurement statistics classifies entanglement accurately where classical classifiers on the same data do not.",
-      "method": "Analytic contraction bounds and sample-complexity lemmas, followed by numerical training of a two-layer bosonic CV-QNN with an MLP head using finite-shot simulations and photon-loss, dephasing and detector-loss models.",
-      "platform_or_code": "Fock-truncated bosonic continuous-variable quantum neural network (d=3); the paper discusses implementation on circuit QED and trapped-ion platforms.",
+      "main_claim": "Coherent continuous-variable preprocessing overcomes the limits of classical classifiers on sub-informationally complete, unsharp measurements, and it stays accurate under photon loss.",
+      "method": "A variational two-mode bosonic circuit followed by a classical MLP head is trained on simulated finite-shot histograms, with analytic contraction bounds and a purity regulariser.",
+      "platform_or_code": "Simulated two-mode continuous-variable quantum neural network with Fock truncation d=3",
       "headline_numbers": [
         {
-          "quantity": "test accuracy of the CV-QNN on the sub-IC Kernel Trap",
+          "quantity": "Test accuracy on the sub-IC Kernel Trap, CV-QNN with MUM",
           "value": "99.88%",
           "section": "Abstract"
         },
         {
-          "quantity": "accuracy of the no-QNN multilayer perceptron on the sub-IC Kernel Trap",
+          "quantity": "Test accuracy on the sub-IC Kernel Trap, no-QNN MLP",
           "value": "50.12%",
           "section": "Abstract"
         },
         {
-          "quantity": "accuracy of the CV-QNN at kappa = 0.38",
+          "quantity": "Accuracy at purity kappa = 0.38, coherent preprocessing",
           "value": "72.50%",
           "section": "Abstract"
         },
         {
-          "quantity": "Coherence Trap accuracy at 20% photon loss per layer under noise-aware training",
-          "value": "99.2%",
+          "quantity": "Accuracy at purity kappa = 0.38, no-QNN MLP",
+          "value": "53.05%",
           "section": "Abstract"
         },
         {
-          "quantity": "learned measurement purity kappa* without and with photon loss",
+          "quantity": "Learned purity kappa* under photon loss",
           "value": "0.636 to 0.687",
           "section": "Abstract"
         },
         {
-          "quantity": "shots per measurement setting",
-          "value": "1000",
+          "quantity": "Coherence Trap accuracy at 20% loss per layer",
+          "value": "99.2%",
           "section": "Abstract"
         }
       ]
@@ -83,13 +83,13 @@
     "keywords": [
       "entanglement detection",
       "mutually unbiased measurements",
-      "continuous-variable quantum neural network",
-      "unsharp measurements",
-      "photon loss",
       "sub-informationally complete readout",
-      "Kernel Trap"
+      "continuous-variable quantum neural network",
+      "photon loss",
+      "Kernel Trap",
+      "unsharp measurement"
     ],
-    "builds_on": "Extends the CV-QNN entanglement classifier of Rezaei Shokouh and Davoodi Yeganeh, which assumed abstract informationally complete POVMs and ideal projective detectors, by using commuting arbitrary-purity mutually unbiased measurements of Salehi et al. and adding photon-loss and dephasing models."
+    "builds_on": "Extends the hybrid CV-QNN entanglement classifier of Rezaei Shokouh and Davoodi Yeganeh by replacing their abstract informationally complete POVM with commuting arbitrary-purity mutually unbiased measurements of Salehi et al."
   },
   "references": [
     {

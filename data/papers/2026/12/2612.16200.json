@@ -30,16 +30,17 @@
   "fulltext_chars": 180141,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "fault-tolerant",
-      "layer": "software",
+      "layer": "both",
       "nature": "theory",
       "research_area": [
-        "error-correction"
+        "error-correction",
+        "hardware-superconducting"
       ],
       "application_area": [],
       "impact_field": []
@@ -49,25 +50,20 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors build a framework that adapts quantum error correction codes to biased, spatially non-uniform and correlated Pauli noise, using three search approaches: a repeating patch deformation, a global Clifford deformation and direct code search. The cost function is the decoded logical error rate, evaluated for code-capacity and circuit-level noise on surface, colour and bivariate bicycle codes. The cheapest approach still gives large gains, and the patch improves the largest codes studied by 30-90x under strong bias.",
+    "summary": "The authors present a framework that tailors quantum error correction codes to biased, spatially non-uniform and correlated Pauli noise, using single-qubit Clifford deformations applied either to a small repeating patch or globally, or a direct code search. Costs are set by decoded logical error rates, and the framework is tested on surface, color and bivariate bicycle codes. The patch approach gives large gains at low cost, reaching 30 to 90 times lower logical error for the largest codes under strong bias, provided the noise model is accurate.",
     "key_facts": {
-      "main_claim": "Tailoring QEC codes to the characterised noise of a device, at least with a small repeating patch, is a low-cost way to improve logical performance.",
-      "method": "Clifford deformation (patch and global) and direct code search, with each candidate scored by decoded logical error rate using exhaustive search or a genetic algorithm.",
-      "platform_or_code": "Rotated surface code, 6.6.6 colour code and weight-5 bivariate bicycle codes, with a noise model derived from Willow calibration data",
+      "main_claim": "Tailoring QEC codes to a characterised noise model, with a cheap patch-based Clifford deformation, substantially improves logical performance over the original codes.",
+      "method": "Numerical optimisation of Clifford deformations (exhaustive search for patches, genetic algorithm for larger spaces) and direct code search, with the cost function computed from decoded logical error rates in code-capacity and circuit-level simulations.",
+      "platform_or_code": "Rotated surface code, 6.6.6 color code and weight-5 bivariate bicycle codes; noise model partly derived from Google Willow calibration data",
       "headline_numbers": [
         {
-          "quantity": "logical performance improvement of the patch deformation for the largest codes under strong bias",
+          "quantity": "logical performance improvement of the patch deformation for the largest codes studied under strong bias",
           "value": "30-90×",
           "section": "Abstract"
         },
         {
-          "quantity": "improvement of global deformation for the smallest codes under strong bias",
-          "value": "about 3-4.5×",
-          "section": "I Introduction"
-        },
-        {
-          "quantity": "improvement of the patch for the largest surface code under mildly biased Willow noise",
-          "value": "about 1.75×",
+          "quantity": "logical performance improvement of the patch deformation for the largest surface code under mildly biased Willow noise",
+          "value": "1.75×",
           "section": "I Introduction"
         }
       ]
@@ -76,11 +72,12 @@
       "Clifford deformation",
       "patch deformation",
       "biased Pauli noise",
-      "direct code search",
-      "logical error rate",
-      "bivariate bicycle code"
+      "spatially correlated noise",
+      "bivariate bicycle code",
+      "color code",
+      "Willow calibration noise"
     ],
-    "builds_on": "Extends the global Clifford deformation of the Chameleon framework (Ref. [14]) and the EBBI framework (Ref. [22]) by optimising a small repeating patch, and compares it with direct code search across three code families at both code-capacity and circuit level."
+    "builds_on": "Extends the Clifford-deformation work of Chameleon (Ref. 14) and the EBBI framework (Ref. 22), and the code-search approach of Ref. 23; here a repeating patch is optimised against decoded logical error rates for three code families, at both code-capacity and circuit level, including non-identical and correlated noise."
   },
   "references": [
     {

@@ -28,10 +28,10 @@
   "fulltext_chars": 64147,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "hardware",
@@ -48,44 +48,53 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors control a flux-tunable superconducting transmon through a single shared microwave and flux line, using a spiral inductor and an on-chip low-pass filter to limit decay into the line. Measurements on a three-qubit flip-chip device show single-qubit gate errors and coherence comparable to conventionally wired qubits, with lower flux crosstalk. The approach halves the number of control lines per qubit without new room-temperature electronics.",
+    "summary": "The authors show that one coaxial line can deliver both the microwave drive and the flux bias of a flux-tunable superconducting transmon. A spiral inductor couples the line strongly to the qubit's SQUID, which reduces the bias current and heat load, while an on-chip low-pass filter keeps the qubit from decaying into the line. In a three-qubit flip-chip device, the qubit reaches single-qubit gate errors near 6 x 10^-4 with coherence and flux noise comparable to two-line qubits, and with lower flux crosstalk.",
     "key_facts": {
-      "main_claim": "A single combined drive and flux line can fully control a flux-tunable transmon with gate errors, coherence and flux noise comparable to two-line wiring and lower flux crosstalk.",
-      "method": "A spiral inductor with large mutual inductance to the SQUID and an inverse Chebyshev on-chip low-pass filter are used in a flip-chip device, and the qubit is driven within the filter stop band and characterised with randomised benchmarking, coherence and crosstalk measurements.",
-      "platform_or_code": "3D-integrated flip-chip superconducting transmon qubits",
+      "main_claim": "A single line carrying both drive and flux signals controls a flux-tunable transmon with gate errors and coherence comparable to conventionally wired qubits.",
+      "method": "A spiral inductor on a carrier chip, flip-chip bonded to the qubit, sets the coupling and is part of an inverse Chebyshev on-chip filter; the qubit was then characterised by spectroscopy, randomized benchmarking, coherence and crosstalk measurements.",
+      "platform_or_code": "flux-tunable superconducting transmon in a 3D-integrated flip-chip device",
       "headline_numbers": [
         {
-          "quantity": "average error per single-qubit gate",
-          "value": "6.0(4)x10^-4",
+          "quantity": "average error per single-qubit gate (randomized benchmarking)",
+          "value": "6.0(4) x 10^-4",
           "section": "IV Qubit device"
         },
         {
-          "quantity": "DC flux crosstalk of QB2 from line of QB3",
-          "value": "2.69(26)x10^-4",
-          "section": "IV Qubit device"
-        },
-        {
-          "quantity": "measured mutual inductance between line and SQUID",
+          "quantity": "mutual inductance between the XYZ line and the SQUID",
           "value": "62.6 pH",
           "section": "IV Qubit device"
         },
         {
-          "quantity": "median T1 at lower flux-insensitive point",
-          "value": "47.4 us",
+          "quantity": "median T1 at the minimum qubit frequency",
+          "value": "47.4 µs",
+          "section": "IV Qubit device"
+        },
+        {
+          "quantity": "total attenuation of the line from room temperature to the sample at 5 GHz",
+          "value": "66 dB",
+          "section": "IV Qubit device"
+        },
+        {
+          "quantity": "DC flux crosstalk of QB2 from the line of QB3",
+          "value": "2.69(26) x 10^-4",
+          "section": "IV Qubit device"
+        },
+        {
+          "quantity": "flux noise amplitude at 1 Hz from Ramsey measurements",
+          "value": "6.9(2) µΦ0/√Hz",
           "section": "IV Qubit device"
         }
       ]
     },
     "keywords": [
       "XYZ line",
-      "flux-tunable transmon",
       "spiral inductor",
       "on-chip low-pass filter",
-      "flip-chip",
+      "flip-chip transmon",
       "flux crosstalk",
-      "control line reduction"
+      "single control line"
     ],
-    "builds_on": "Extends the conventional two-line flux and drive wiring of Ref. 43 and the room-temperature combined XYZ lines of Refs. 36, 90 and 24, which carry more heat, by using a larger mutual inductance and an on-chip filter."
+    "builds_on": "Replaces the separate drive and flux lines of conventionally wired flux-tunable transmons (for example the 3D-integrated device of Ref. 18 and the line of Ref. 43) and extends earlier XYZ-line processors (Refs. 36, 90, 24) by strengthening the flux coupling with a spiral inductor and driving through the filter stop band."
   },
   "references": [
     {

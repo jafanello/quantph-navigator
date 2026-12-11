@@ -22,14 +22,14 @@
   "fulltext_chars": null,
   "truncated": null,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
-      "nature": "tooling-benchmark",
+      "nature": "theory",
       "research_area": [
         "error-correction"
       ],
@@ -39,41 +39,42 @@
     "confidence": {
       "regime": "high",
       "layer": "high",
-      "nature": "low"
+      "nature": "medium"
     },
-    "summary": "Frontier decoding of quantum LDPC memories sums the probabilities of partial error patterns, and the open question is which partial states to keep under a memory limit. This work scores partial states with a belief-propagation estimate of how likely the remaining faults are to complete them, and uses that score to prune. On three qLDPC codes a single CPU configuration is reported to give lower logical error rates than two leading iterative decoders at comparable CPU time.",
+    "summary": "The paper proposes Guided Frontier, a decoder for quantum LDPC memory codes that uses belief propagation to score partial error patterns and prune the state space of the Frontier sweep. The decoder is compared on several qLDPC codes against two leading iterative decoders. The authors report lower logical error rates at comparable or lower single-core CPU time.",
     "key_facts": {
-      "main_claim": "Guided Frontier, a CPU decoder whose pruning is guided by belief propagation, achieves lower logical error rates than PriorTilt and Relay-BP on the Gross, BB288 and Mitten codes at comparable or lower single-core CPU time.",
-      "method": "The Frontier sweep over fault locations, with partial states pruned using a belief-propagation estimate of how likely the remaining faults satisfy small blocks of checks.",
-      "platform_or_code": "qLDPC codes: Gross [[144,12,12]], BB288 [[288,12,18]], Mitten [[300,60,14]]",
+      "main_claim": "A single fixed configuration of Guided Frontier gives lower logical error rates than published high-budget settings of PriorTilt and Relay-BP on the Gross, BB288 and Mitten codes, at comparable or lower CPU time.",
+      "method": "Belief propagation estimates how likely remaining faults are to satisfy small blocks of checks, and this score guides pruning in the Frontier decoder sweep.",
+      "platform_or_code": "qLDPC memory codes: Gross code, BB288 code and Mitten code",
       "headline_numbers": [
         {
-          "quantity": "parameters [[n,k,d]] of the Gross code",
+          "quantity": "code parameters of the Gross code",
           "value": "[[144,12,12]]",
           "section": "Abstract"
         },
         {
-          "quantity": "parameters [[n,k,d]] of the BB288 code",
+          "quantity": "code parameters of the BB288 code",
           "value": "[[288,12,18]]",
           "section": "Abstract"
         },
         {
-          "quantity": "parameters [[n,k,d]] of the Mitten code",
+          "quantity": "code parameters of the Mitten code",
           "value": "[[300,60,14]]",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
+      "Guided Frontier",
       "Frontier decoder",
       "belief propagation",
       "qLDPC codes",
-      "state pruning",
       "Relay-BP",
       "PriorTilt",
-      "logical error rate"
+      "logical error rate",
+      "CPU decoder"
     ],
-    "builds_on": "Extends the Frontier decoder by replacing its state-pruning rule with a belief-propagation score, and is compared against the PriorTilt and Relay-BP iterative decoders."
+    "builds_on": "Extends the Frontier decoder, which sums probabilities of merged partial error patterns, by replacing its heuristic state pruning with a belief-propagation score."
   },
   "references": []
 }

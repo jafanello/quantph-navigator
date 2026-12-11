@@ -27,10 +27,10 @@
   "fulltext_chars": 97743,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
@@ -39,52 +39,58 @@
         "quantum-machine-learning",
         "hardware-superconducting"
       ],
-      "application_area": [],
+      "application_area": [
+        "machine-learning"
+      ],
       "impact_field": []
     },
     "confidence": {
       "regime": "high",
       "layer": "medium",
-      "nature": "medium"
+      "nature": "low"
     },
-    "summary": "The authors train ensembles of shallow IQP circuits as generative models, fitting each new member with a closed-form squared-MMD objective that depends only on classically estimable Pauli-Z moments, so training never runs the quantum circuit. Ensembles of sparse shallow circuits beat compute-matched single circuits on 20-qubit targets, and the method is also run on a 54-qubit superconducting processor where it improves mode coverage.",
+    "summary": "Ensembles of shallow instantaneous quantum polynomial-time circuits are trained as generative models by boosting, with each new component fitted to an exact quadratic maximum mean discrepancy residual instead of the degenerate first-order linearisation. Training uses classically estimated Pauli-Z moments, so no quantum sampling is needed during training. On 20-qubit benchmarks the fully corrective ensemble lowers the exact total variation distance by up to 83 percent against compute-matched single circuits, and on a 54-qubit processor it improves mode coverage.",
     "key_facts": {
-      "main_claim": "Boosting IQP circuit Born machines with an exact quadratic squared-MMD residual, trained classically, gives ensembles of shallow circuits that markedly outperform single circuits on 20-qubit targets and improve mode coverage on a 54-qubit processor.",
-      "method": "Each boosting component is trained on a dual-MMD loss computed from Pauli-Z moments estimated classically, and the mixture weights are then refit with a fully corrective quadratic program.",
-      "platform_or_code": "54-qubit superconducting quantum processor (square-lattice connectivity of the IQM Crystal architecture); iqpopt library",
+      "main_claim": "Boosted ensembles of sparse shallow IQP circuit Born machines, trained with an exact quadratic MMD residual, reduce the exact total variation distance by up to 83 percent relative to compute-matched single-circuit baselines on 20-qubit targets.",
+      "method": "Each new IQP component is trained classically on Pauli-Z moments under a dual-MMD loss at a scheduled mixing weight, and the mixture weights are then refitted by a fully corrective quadratic program.",
+      "platform_or_code": "IQP circuits with square-lattice (IQM Crystal) and heavy-hex connectivity on a 54-qubit quantum processor, implemented on the iqpopt library",
       "headline_numbers": [
         {
-          "quantity": "reduction in exact total variation distance relative to compute-matched single-circuit baselines (20-qubit benchmarks)",
+          "quantity": "reduction in exact total variation distance relative to compute-matched single-circuit baselines",
           "value": "up to 83%",
           "section": "Abstract"
         },
         {
-          "quantity": "qubits in the quantum processor experiment",
+          "quantity": "qubits in the tractable benchmarks with exact evaluation",
+          "value": "20 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "qubits in the quantum processor run",
           "value": "54 qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "mean Hamming distance to nearest target mode, first component",
+          "quantity": "mean Hamming distance to nearest target mode, first component on the 54-qubit processor",
           "value": "19.53",
           "section": "I Introduction"
         },
         {
-          "quantity": "mean Hamming distance to nearest target mode, fully corrective ensemble",
+          "quantity": "mean Hamming distance to nearest target mode, fully corrective ensemble on the 54-qubit processor",
           "value": "10.56",
           "section": "I Introduction"
         }
       ]
     },
     "keywords": [
-      "IQP circuits",
-      "circuit Born machine",
-      "squared MMD",
-      "Frank-Wolfe boosting",
-      "fully corrective weights",
-      "Pauli-Z moments",
-      "mode coverage"
+      "iqp circuit born machine",
+      "maximum mean discrepancy",
+      "fully corrective frank-wolfe",
+      "functional boosting",
+      "pauli-z moments",
+      "heavy-hex"
     ],
-    "builds_on": "Extends first-order Frank-Wolfe functional boosting for MMD-trained ensembles, which the paper shows collapses to point masses, by keeping the exact quadratic residual of the squared MMD instead of linearizing it."
+    "builds_on": "Extends first-order Frank-Wolfe functional boosting [11], whose linear oracle gives point-mass solutions for the squared MMD, by keeping the exact quadratic residual; the classical training relies on the iqpopt Pauli-moment method [32]."
   },
   "references": [
     {

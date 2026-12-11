@@ -22,17 +22,18 @@
   "fulltext_chars": 260065,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
       "nature": "theory",
       "research_area": [
         "communication-networks",
-        "quantum-machine-learning"
+        "quantum-machine-learning",
+        "information-theory"
       ],
       "application_area": [],
       "impact_field": []
@@ -40,35 +41,25 @@
     "confidence": {
       "regime": "low",
       "layer": "medium",
-      "nature": "high"
+      "nature": "medium"
     },
-    "summary": "This PhD thesis uses complex-network tools to study how finite and imperfect resources affect quantum information tasks. It shows that classical entanglement percolation over links with unequal entanglement behaves like a homogeneous network with the average link value, while quantum preprocessing loses its advantage. It also introduces Online Training, which removes the error floor caused by finite measurement shots in quantum reservoir and extreme-learning readouts, and a quantum Gini coefficient that measures how heterogeneous reservoir correlations are.",
+    "summary": "The thesis treats quantum networks, quantum learning and correlation networks as graphs, using them to test whether quantum advantages survive finite and imperfect resources. It shows that classical entanglement percolation over heterogeneous links behaves like a homogeneous network with average link quality, and that quantum preprocessing loses its advantage under such heterogeneity. It also introduces an Online Training method that removes the finite-shot error plateau of pseudoinverse readout training for quantum extreme learning machines and reservoir computing.",
     "key_facts": {
-      "main_claim": "Classical entanglement percolation over heterogeneous links behaves like a homogeneous network at the average singlet-conversion probability, and quantum preprocessing loses its advantage once link entanglement is heterogeneous.",
-      "method": "Analytical and numerical network percolation analysis, plus a detector-tomography-inspired training method for fixed quantum dynamics evaluated under finite shots, and mutual information networks of reservoir final states.",
-      "platform_or_code": "photonic quantum networks (polarization-dependent loss model)",
-      "headline_numbers": [
-        {
-          "quantity": "input images in the image classification benchmark",
-          "value": "70 000",
-          "section": "18.3 Reservoir Performance"
-        },
-        {
-          "quantity": "reservoir realizations per reservoir class",
-          "value": "15",
-          "section": "18.3 Reservoir Performance"
-        }
-      ]
+      "main_claim": "Classical entanglement percolation with heterogeneous link entanglement behaves like a homogeneous network at the average singlet-conversion probability, and quantum preprocessing can lose its advantage under heterogeneity.",
+      "method": "Analytical and numerical study using complex-network tools (percolation, mutual information networks) together with a detector-tomography-inspired training method for fixed-dynamics quantum learning models.",
+      "platform_or_code": null,
+      "headline_numbers": []
     },
     "keywords": [
       "entanglement percolation",
       "heterogeneous quantum networks",
-      "online training",
+      "Online Training",
       "quantum extreme learning machine",
-      "quantum Gini coefficient",
-      "mutual information networks"
+      "quantum reservoir computing",
+      "mutual information networks",
+      "quantum Gini coefficient"
     ],
-    "builds_on": "Extends the entanglement percolation protocols of the author's earlier work [236, 238] from identical links to heterogeneous link entanglement, and replaces standard pseudoinverse training of quantum linear regression with Online Training."
+    "builds_on": "Extends the standard pseudoinverse training of quantum linear regression, which keeps a systematic bias at finite shot number, by reconstructing the effective measurement from the known input states as in detector tomography."
   },
   "references": [
     {

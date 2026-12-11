@@ -28,10 +28,10 @@
   "fulltext_chars": 153365,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
@@ -45,47 +45,57 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
+      "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors compute real-time spin correlations in two-dimensional quantum magnets, which set the excitation spectra that neutron scattering measures. They evolve the spin operator with Pauli propagation while a fixed, trained neural network represents the ground state, and join the two with a Monte Carlo average over sampled configurations. The method matches published results on sign-problem-free models and gives spectra for a frustrated model on lattices too large for exact diagonalization.",
+    "summary": "The authors compute real-time spin correlations of two-dimensional quantum magnets by propagating the spin operator with Pauli propagation while keeping the ground state fixed as a neural quantum state, sampled by Monte Carlo. The resulting dynamical structure factors reproduce published quantum Monte Carlo and neural-network results on lattices up to 900 spins and give excitation energies for a frustrated J1-J2 model beyond exact diagonalization.",
     "key_facts": {
-      "main_claim": "Combining Pauli propagation of the operator with a fixed neural quantum state gives real-time correlations and excitation energies for 2D quantum magnets, including frustrated models with a sign problem.",
-      "method": "A Monte Carlo average over ratios of neural-network amplitudes weights the Pauli strings of the propagated operator, and two-line Prony fits extract the lowest excitation energies from short real-time signals.",
-      "platform_or_code": "Restricted Boltzmann machine neural quantum state with Pauli propagation (PauliOperators.jl)",
+      "main_claim": "Pauli propagation of the spin operator combined with a fixed neural quantum state gives real-time spin correlations and excitation spectra of 2D quantum magnets, including frustrated cases where quantum Monte Carlo has a sign problem.",
+      "method": "The operator is evolved as a sum of Pauli strings, and the neural quantum state, trained once by variational Monte Carlo, is evaluated through Monte Carlo averages of amplitude ratios; short-time signals are fitted with a two-line PSD-Prony extraction.",
+      "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "system size, critical transverse-field Ising model",
+          "quantity": "lattice size of the sign-problem-free models",
           "value": "up to 900 spins",
           "section": "Abstract"
         },
         {
-          "quantity": "largest J1-J2 lattice with a gap at M",
-          "value": "10x10 lattice",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "gap at Gamma, transverse-field Ising model on 24x24 lattice",
+          "quantity": "gap at Gamma, critical TFIM on 24x24 lattice",
           "value": "0.208(7)",
-          "section": "Critical transverse-field Ising model"
+          "section": "III.2.1"
         },
         {
-          "quantity": "ratio omega(pi,0)/omega(pi/2,pi/2), square-lattice Heisenberg model on 8x8 lattice",
+          "quantity": "excitation energy at X=(pi,0), 8x8 lattice, J2/J1=0",
+          "value": "2.41(2) J",
+          "section": "III.3"
+        },
+        {
+          "quantity": "excitation energy at M=(pi,pi), 6x6 lattice, J2/J1=0.5",
+          "value": "0.48(1) J",
+          "section": "III.3"
+        },
+        {
+          "quantity": "ratio omega(pi,0)/omega(pi/2,pi/2), 8x8 Heisenberg lattice",
           "value": "0.935(7)",
-          "section": "Square-lattice Heisenberg model"
+          "section": "III.2.2"
+        },
+        {
+          "quantity": "size of the bilayer lattice",
+          "value": "200 spins",
+          "section": "III.2.3"
         }
       ]
     },
     "keywords": [
-      "PP-NQS",
-      "Pauli propagation",
       "neural quantum states",
+      "Pauli propagation",
       "real-time correlations",
       "dynamical structure factor",
       "J1-J2 model",
-      "sign problem"
+      "sign problem",
+      "Heisenberg antiferromagnet"
     ],
-    "builds_on": "Extends sparse Pauli dynamics (Pauli propagation) by pairing it with a fixed neural quantum state instead of the TDVP time evolution of the neural state used in earlier work, so the state is never evolved and errors do not accumulate in time."
+    "builds_on": "Time-dependent variational principle evolution of neural quantum states (Refs. 18-20), which this work replaces by evolving the operator with Pauli propagation and keeping the state fixed."
   },
   "references": [
     {

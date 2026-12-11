@@ -24,16 +24,17 @@
   "fulltext_chars": 56025,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "tooling-benchmark",
       "research_area": [
-        "compilation-architecture"
+        "compilation-architecture",
+        "control-characterisation"
       ],
       "application_area": [],
       "impact_field": []
@@ -43,48 +44,53 @@
       "layer": "medium",
       "nature": "medium"
     },
-    "summary": "The authors propose a five-step protocol for measuring whether a circuit optimizer improves the share of correct answers on real hardware, rather than only gate counts. They apply it to a commercial optimizer on small circuits run on several superconducting processors, in the same jobs as Qiskit presets. The optimizer's programs gave higher success rates than Qiskit's highest optimization level in all 25 comparisons on IBM hardware, and a per-gate error model fitted to Qiskit's programs predicted the gain.",
+    "summary": "The authors propose VQuEST, a five-step protocol for judging a quantum circuit optimizer on real hardware. Each output is checked for equivalence, gate counts are compared with open tools, and the programs run in the same jobs as the provider's preset, with the gain split by stage and a per-gate error model fitted to the baseline and tested. Applied to a commercial AI-based optimizer on IBM Heron processors, its programs returned the correct answer more often than Qiskit's highest preset in all 25 comparisons, and the error model predicted most of the gain from the removed two-qubit gates.",
     "key_facts": {
-      "main_claim": "The optimizer's programs returned the correct answer more often than Qiskit optimization level 3 in all 25 IBM comparisons, by 38.8 percentage points on average, and this gain is accounted for to first order by the two-qubit gates removed.",
-      "method": "A five-step same-job hardware benchmark: each output is checked against the original unitary, gate counts are compared with open tools, programs are run on IBM processors beside Qiskit presets, the gain is split by stage, and a per-gate error model fitted to Qiskit's programs is tested.",
-      "platform_or_code": "IBM Heron 156-qubit processors, with Qiskit optimization presets; QuantufAi QoreIQ optimizer",
+      "main_claim": "The optimizer's programs gave higher success rates than Qiskit optimization Level 3 in all 25 hardware comparisons, by 38.8 percentage points on average, and a per-gate error model fitted to Qiskit's programs alone predicted the gain.",
+      "method": "Seven compiled programs per circuit were run in the same hardware jobs on four IBM processors, with equivalence checks, gate counts against open-source tools and a per-gate error fit to the baseline.",
+      "platform_or_code": "Four 156-qubit IBM Heron processors with Qiskit; Rigetti Cepheus-1-108Q and IQM Emerald as additional hardware",
       "headline_numbers": [
         {
-          "quantity": "mean success-rate gain over Qiskit level 3 across 25 IBM comparisons",
+          "quantity": "Mean gain in success rate over Qiskit Level 3, all 25 cases",
           "value": "38.8 percentage points",
           "section": "Abstract"
         },
         {
-          "quantity": "effective error per two-qubit gate",
+          "quantity": "Effective error per two-qubit gate fitted to Qiskit's programs",
           "value": "0.29-0.56%",
           "section": "Abstract"
         },
         {
-          "quantity": "median observed-to-predicted ratio of the per-gate error model",
+          "quantity": "Median observed-to-predicted ratio of success",
           "value": "0.97",
           "section": "Abstract"
         },
         {
-          "quantity": "two-qubit gates removed relative to the benchmark",
-          "value": "48-98%",
-          "section": "I Introduction"
-        },
-        {
-          "quantity": "success-rate gain over Qiskit level 3 on Rigetti Cepheus-1-108Q",
+          "quantity": "Gain on Rigetti Cepheus-1-108Q",
           "value": "36.8 percentage points",
           "section": "Abstract"
+        },
+        {
+          "quantity": "Gain on IQM Emerald",
+          "value": "48.4 percentage points",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Two-qubit gate reduction against Qiskit Level 3 on C4",
+          "value": "98.4% fewer",
+          "section": "III.1 Steps 1 and 2: checked outputs and two-qubit gates removed"
         }
       ]
     },
     "keywords": [
+      "circuit optimization",
+      "calibration drift",
       "same-job benchmarking",
-      "QoreIQ",
       "Qiskit optimization level 3",
       "per-gate error model",
-      "two-qubit gate count",
-      "IBM Heron"
+      "qubit placement"
     ],
-    "builds_on": "Extends gate-count comparisons of circuit optimizers, such as the reinforcement-learning optimizer of Li et al. and the benchmark set of Nam et al., by measuring success rates on hardware against Qiskit presets in the same jobs."
+    "builds_on": "Extends gate-count optimizer comparisons, such as Nam et al., by measuring success on hardware in the same jobs against Qiskit's Level 3 preset, which is also the baseline."
   },
   "references": [
     {

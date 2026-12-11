@@ -29,10 +29,10 @@
   "fulltext_chars": 58967,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -49,43 +49,53 @@
       ]
     },
     "confidence": {
-      "regime": "low",
-      "layer": "low",
-      "nature": "high"
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
     },
-    "summary": "The authors benchmark two quantum linear system algorithms, HHL and an optimised phase-estimation variant called LuGo, inside a hybrid loop that solves a 1D supersonic nozzle flow governed by the Euler equations. Simulations on statevector and finite-shot backends show that HHL needs about 100k shots for 2% error, and that LuGo gives 28 to 56 times faster end-to-end runs. The circuits remain too deep for current hardware even after a further structured rewrite.",
+    "summary": "The authors benchmark two quantum linear system algorithms, HHL and an optimised phase-estimation variant called LuGo, inside a hybrid quantum-classical Newton loop that solves a 1D supersonic nozzle flow governed by the Euler equations. The runs use ideal statevector and finite-shot simulators, and they check accuracy, shot noise and circuit cost. LuGo gives 28 to 56 times end-to-end speed-up over baseline HHL, but its circuits are still too deep for current quantum hardware.",
     "key_facts": {
-      "main_claim": "LuGo speeds up end-to-end HHL-based CFD solves 28 to 56 times without loss of accuracy, but the circuits are still too deep for current quantum hardware.",
-      "method": "Hybrid quantum-classical Newton loop for a 1D nozzle Euler problem, with HHL and LuGo solves run on ideal statevector and finite-shot simulators and transpiled to IBM device models.",
-      "platform_or_code": "Qiskit implementations of HHL and LuGo",
+      "main_claim": "LuGo reduces the end-to-end cost of HHL by 28 to 56 times on the 1D nozzle benchmark without loss of accuracy, but the resulting circuits remain too deep for current quantum hardware.",
+      "method": "HHL and LuGo are embedded in a hybrid quantum-classical Newton CFD loop for a 1D nozzle and run on statevector and finite-shot simulators over repeated trials.",
+      "platform_or_code": "Qiskit implementations of HHL and LuGo, run on simulators and IBM device models",
       "headline_numbers": [
-        {
-          "quantity": "shots needed for 2% relative error with HHL",
-          "value": "about 100k",
-          "section": "Abstract"
-        },
         {
           "quantity": "end-to-end speed-up of LuGo over baseline HHL",
           "value": "28-56x",
           "section": "Abstract"
         },
         {
-          "quantity": "qubits in the HHL circuit",
-          "value": "approximately 14",
-          "section": "4.2.1 Simulation on idealized simulators"
+          "quantity": "shots needed for 2% relative error with HHL",
+          "value": "about 100k",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "transpiled gate count of the baseline HHL circuit",
+          "value": "~700k gates",
+          "section": "4.2.2"
+        },
+        {
+          "quantity": "total qubit count of the HHL circuit for the nozzle case",
+          "value": "~14",
+          "section": "4.2.1"
+        },
+        {
+          "quantity": "CNOT count of the uniformly controlled RY in the rewrite",
+          "value": "256 CNOTs instead of 2,176",
+          "section": "4.5"
         }
       ]
     },
     "keywords": [
+      "quantum linear system algorithm",
       "HHL",
       "LuGo",
-      "quantum linear system algorithm",
-      "Euler equations",
-      "Newton iteration",
-      "Qiskit transpilation",
-      "NISQ"
+      "quantum phase estimation",
+      "computational fluid dynamics",
+      "1D nozzle",
+      "Qiskit"
     ],
-    "builds_on": "Extends the LuGo QPE construction of Lu et al. to a CFD workflow and adds an exact real-basis circuit rewrite that the original LuGo work did not include."
+    "builds_on": "Extends the LuGo QPE construction of Lu et al. and the baseline HHL algorithm by benchmarking both inside a CFD Newton loop and adding a structured rewrite of the LuGo circuit."
   },
   "references": [
     {

@@ -23,10 +23,10 @@
   "fulltext_chars": 175066,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -40,41 +40,42 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
+      "layer": "high",
       "nature": "high"
     },
-    "summary": "The paper studies how many communication rounds a fair quantum weak coin flipping protocol needs to reach a given cheating bias. It builds explicit finite protocols using point games and a new polynomial profile for the redistribution of weight. The round count grows as exp of a constant times the inverse square root of the bias, which matches a known lower bound, and the honest parties need only logarithmically many qubits.",
+    "summary": "The authors study how many communication rounds a two-party quantum weak coin flipping protocol needs to reach a given cheating bias. They construct explicit finite point games with a new polynomial profile and a sparse register compilation, so that the honest parties need only logarithmically many qubits. The result is that the optimal round count scales as exp of a constant times the inverse square root of the bias, matching a known lower bound.",
     "key_facts": {
-      "main_claim": "The optimal round complexity of stand-alone quantum weak coin flipping is exp(Theta(eps^-1/2)) in the bias eps.",
-      "method": "Explicit finite time-independent point games are constructed, reduced to admissible matrices and compiled into fixed-register protocols with catalytic scheduling.",
+      "main_claim": "The optimal round complexity of stand-alone quantum weak coin flipping is exp(Theta(epsilon^{-1/2})), and protocols achieving it use logarithmically many qubits of honest memory.",
+      "method": "Point-game framework with time-independent point games, a fourth-power Chebyshev-Jackson concentration profile, truncation to finite matrices, and catalytic scheduling compiled onto fixed registers.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "honest peak quantum memory",
+          "quantity": "optimal round complexity exponent",
+          "value": "R(epsilon) = exp(Theta(epsilon^{-1/2}))",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "honest quantum memory",
           "value": "(7/2) log2(1/epsilon) + O(1) qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "optimal round complexity",
-          "value": "exp(Theta(epsilon^-1/2)) rounds",
-          "section": "Abstract"
-        },
-        {
           "quantity": "optimal bias for at most T rounds",
-          "value": "Theta((ln T)^-2)",
+          "value": "epsilon_opt(T) = Theta((ln T)^{-2})",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
       "weak coin flipping",
-      "round complexity",
       "point games",
-      "Chebyshev-Jackson profile",
-      "logarithmic quantum memory",
+      "round complexity",
+      "logarithmic space",
+      "chebyshev-jackson profile",
+      "catalytic scheduling",
       "cheating bias"
     ],
-    "builds_on": "The beta-ladder point-game constructions of Mochon and of Aharonov et al., which give an exp(O(eps^-1 ln(1/eps))) round bound; this work replaces the beta profile with a fourth-power Chebyshev-Jackson profile and matches Miller's exp(Omega(eps^-1/2)) lower bound."
+    "builds_on": "Extends the point-game constructions of Aharonov et al., which reached exp(O(epsilon^{-1} ln(1/epsilon))) rounds with logarithmic memory, and closes the gap to Miller's exp(Omega(epsilon^{-1/2})) lower bound by replacing beta-ladder profiles with a fourth-power Chebyshev-Jackson profile."
   },
   "references": [
     {

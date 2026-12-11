@@ -29,17 +29,18 @@
   "fulltext_chars": null,
   "truncated": null,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "experiment",
       "research_area": [
         "quantum-simulation",
-        "hardware-superconducting"
+        "hardware-superconducting",
+        "field-theory-gravity"
       ],
       "application_area": [
         "high-energy-nuclear"
@@ -47,29 +48,29 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "low",
-      "layer": "low",
+      "regime": "medium",
+      "layer": "medium",
       "nature": "medium"
     },
-    "summary": "Real-time correlators are computed for a one-dimensional analogue of nucleon effective field theory with a bound deuteron, using Trotterized time evolution on IBM quantum hardware with up to 109 qubits. Fourier-transformed correlators yield scattering amplitudes, which are checked against analytic and classical calculations on the same discretized theory. The hardware results agree with continuum values in the kinematic region where discretization and Trotter errors are expected to stay within 25%.",
+    "summary": "The authors run real-time estimators for scattering observables on IBM quantum hardware for a one-dimensional analog of pionless nucleon effective field theory with a bound deuteron-like state. They Trotterize the time evolution on a discretized periodic lattice, Fourier transform the real-time correlators and extract scattering amplitudes from the ratio of their real and imaginary parts. Runs on up to 109 qubits agree with continuum results where discretization and Trotter errors are expected to stay within 25%.",
     "key_facts": {
-      "main_claim": "Real-time estimators for scattering observables can be implemented on quantum hardware, and their results agree with continuum values in a stated kinematic region.",
-      "method": "Trotterized real-time evolution of a discretized periodic 1+1D model is run on IBM hardware; the spacetime correlators are Fourier transformed, averaged over three total momenta, and converted to amplitudes from their real and imaginary parts.",
-      "platform_or_code": "IBM quantum computer; discretized 1+1D pionless effective field theory in a periodic finite volume",
+      "main_claim": "Real-time correlators measured on IBM hardware give physical scattering amplitudes for a 1+1D nucleon-like model that agree with continuum results within the expected discretization and Trotter error in the stated kinematic region.",
+      "method": "Trotterized real-time evolution of the discretized Hamiltonian is run on the device, the spacetime correlators are Fourier transformed and averaged over three total momenta, and the amplitudes are read from the ratio of real and imaginary parts.",
+      "platform_or_code": "IBM quantum computer; discretized 1+1D pionless effective field theory Hamiltonian; RESO method",
       "headline_numbers": [
         {
-          "quantity": "largest number of qubits used across volumes",
-          "value": "109 qubits",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "agreement with continuum results in the kinematic region where errors are expected",
-          "value": "within 25%",
+          "quantity": "qubits used in the largest volume",
+          "value": "up to 109 qubits",
           "section": "Abstract"
         },
         {
           "quantity": "total momenta averaged after Fourier transform",
           "value": "three",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "error band within which hardware results agree with continuum results",
+          "value": "25%",
           "section": "Abstract"
         }
       ]
@@ -79,9 +80,10 @@
       "pionless effective field theory",
       "Trotterized real-time evolution",
       "deuteron bound state",
-      "scattering amplitudes from correlators"
+      "1+1D lattice model",
+      "IBM quantum hardware"
     ],
-    "builds_on": "Extends the earlier report of the same hardware results in Ref. arXiv:2609.31889 with the full methodology and benchmarks."
+    "builds_on": "The earlier short report of the same real-time scattering estimators on quantum hardware (Ref. arXiv:2609.31889); this paper gives the full account and the multi-volume hardware runs."
   },
   "references": []
 }

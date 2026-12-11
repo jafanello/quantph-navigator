@@ -27,16 +27,17 @@
   "fulltext_chars": 55701,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
       "nature": "theory",
       "research_area": [
-        "quantum-machine-learning"
+        "quantum-machine-learning",
+        "quantum-algorithms"
       ],
       "application_area": [
         "machine-learning"
@@ -46,26 +47,26 @@
     "confidence": {
       "regime": "medium",
       "layer": "high",
-      "nature": "low"
+      "nature": "high"
     },
-    "summary": "The authors extend a spectral method for parameter-efficient fine-tuning of large language models by splitting the leading singular directions of each frozen weight into independent blocks. Their quantum variant replaces each block's dense orthogonal transform with a pair of small parameterized quantum circuits, and all results come from classical simulation. The adapters compare favourably with classical and quantum-assisted baselines on several metrics, while the quantum version uses the fewest trainable parameters of all methods tested.",
+    "summary": "The authors propose a parameter-efficient fine-tuning method for large language models that splits the leading singular directions of frozen weight matrices into independently adapted blocks, plus a quantum variant that builds each block from two small fixed-depth parameterized circuits. Both methods are evaluated by classical simulation on two dialogue and math datasets against seven baselines. The quantum variant needs far fewer trainable parameters than the classical multi-block adapter and keeps perplexity close to the second-best method, while the classical variant scores best on most text and answer metrics.",
     "key_facts": {
-      "main_claim": "A quantum-circuit spectral adapter reaches competitive fine-tuning quality with the fewest trainable parameters among the evaluated methods.",
-      "method": "Singular-value blocks of frozen pretrained weights are transformed by two paired 4-qubit parameterized circuits, simulated classically and trained by automatic differentiation.",
-      "platform_or_code": null,
+      "main_claim": "Circuit-parameterized spectral blocks can adapt a pretrained language model with far fewer trainable parameters than a classical multi-block adapter, at a small cost in perplexity.",
+      "method": "The frozen singular-value blocks of each adapted weight are transformed by two parameterized quantum circuits, with initialization compensation, and the fine-tuning is run by classical simulation of those circuits.",
+      "platform_or_code": "Classically simulated 4-qubit parameterized quantum circuits on Qwen-family 7B backbones",
       "headline_numbers": [
         {
-          "quantity": "reduction in trainable parameters, QSA relative to MBSA",
+          "quantity": "reduction in trainable parameters of QSA relative to MBSA at matched spectral coverage",
           "value": "92.19%",
           "section": "Abstract"
         },
         {
-          "quantity": "reduction in trainable parameters, QSA relative to LoRA",
+          "quantity": "reduction in trainable parameters of QSA relative to LoRA",
           "value": "92.54%",
           "section": "I Introduction"
         },
         {
-          "quantity": "trainable parameters of QSA",
+          "quantity": "trainable parameters used by QSA",
           "value": "94,080",
           "section": "IV.2 Results"
         },
@@ -73,28 +74,19 @@
           "quantity": "BLEU-4 gain of QSA over the best baseline on CPsyCoun",
           "value": "1.59 points",
           "section": "I Introduction"
-        },
-        {
-          "quantity": "spectral blocks per adapted projection",
-          "value": "12 blocks of width 16",
-          "section": "IV.1 Settings"
-        },
-        {
-          "quantity": "qubits per PQC in each QSA block",
-          "value": "4 qubits",
-          "section": "IV.1 Settings"
         }
       ]
     },
     "keywords": [
       "parameter-efficient fine-tuning",
       "spectral adaptation",
-      "Cayley parameterization",
       "parameterized quantum circuits",
+      "Cayley parameterization",
       "Hadamard test",
-      "singular-value blocks"
+      "large language models",
+      "initialization compensation"
     ],
-    "builds_on": "Spectral AdapterR [65], which adapts the leading singular subspace with one dense orthogonal transform; MBSA splits that subspace into independent blocks and QSA replaces the dense block parameters with quantum-circuit angles."
+    "builds_on": "Extends Spectral AdapterR [65] by partitioning the leading singular directions into independent blocks, and differs from the quantum-assisted QPA and HPQS adapters by applying circuits to the frozen singular values instead of using them as parameter generators."
   },
   "references": [
     {

@@ -25,10 +25,10 @@
   "fulltext_chars": 189310,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -42,36 +42,46 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "high",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors ask how tightly a classical algorithm can bound the exact quantum query complexity of a Boolean function from its explicit description. They give a polynomial-time method that returns an interval whose width is set by interpolation degrees of the label classes, and for symmetric partial functions they show the complexity is linear in a bounded exact degree. They also prove that estimating this complexity for symmetric total functions to within a fraction of n is NP-hard.",
+    "summary": "The authors study how well a classical algorithm can bound the exact quantum query complexity of a Boolean function from its explicit description. For explicit tables they give a polynomial-time interval whose width is set by an interpolation degree, and for symmetric partial functions they show the complexity is within a linear factor of a bounded exact degree. They also prove that computing a sufficiently tight interval for symmetric total functions given as circuits is NP-hard.",
     "key_facts": {
-      "main_claim": "For symmetric partial Boolean functions the exact quantum query complexity is Theta(d) for a bounded exact degree d, and returning an integer interval of width (1/2 - epsilon) n for symmetric total functions is NP-hard.",
-      "method": "Gram-matrix characterisation of query algorithms, interpolation degrees over label classes, and a rational semidefinite feasibility test inside a binary search over query counts.",
+      "main_claim": "For symmetric partial Boolean functions the exact quantum query complexity is Theta(d), where d is the bounded exact degree, and tight-width interval estimation for circuit-specified symmetric total functions is NP-hard.",
+      "method": "Analytical proofs using Gram-matrix characterisations of phase-query algorithms, interpolation degree of label classes, and an ellipsoid-based rational feasibility test.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "minimum exact quantum query complexity among nonconstant symmetric total Boolean functions",
-          "value": "\\lceil n/2\\rceil",
+          "quantity": "width of the returned interval for a nonempty explicit table",
+          "value": "at most t+1",
           "section": "Abstract"
         },
         {
-          "quantity": "maximum exact quantum query complexity among nonconstant symmetric total Boolean functions",
-          "value": "n",
+          "quantity": "upper bound on the interpolation degree",
+          "value": "floor(log2 m), where m is the size of the largest label class",
           "section": "Abstract"
+        },
+        {
+          "quantity": "bounds on exact query complexity of the eleven-bit example",
+          "value": "7 <= Q_E(f) <= 9",
+          "section": "1 Introduction"
+        },
+        {
+          "quantity": "constant in the general upper bound for symmetric partial functions",
+          "value": "2^28 d",
+          "section": "1 Introduction"
         }
       ]
     },
     "keywords": [
       "exact quantum query complexity",
-      "symmetric Boolean functions",
       "bounded exact degree",
-      "semidefinite programming",
-      "NP-hardness",
-      "interpolation degree"
+      "interpolation degree",
+      "Gram matrix feasibility",
+      "symmetric Boolean functions",
+      "NP-hardness"
     ],
-    "builds_on": "Extends the Podder, Yao and Ye bound Q_E = O(d^2) for symmetric partial functions to a linear bound in the same bounded exact degree d, and refines the known bounds on exact query complexity of symmetric functions."
+    "builds_on": "Improves the quadratic upper bound Q_E = O(d^2) of Podder, Yao and Ye for the bounded exact degree to a linear bound in d."
   },
   "references": [
     {

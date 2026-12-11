@@ -30,10 +30,10 @@
   "fulltext_chars": 62907,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "both",
@@ -44,48 +44,57 @@
       ],
       "application_area": [],
       "impact_field": [
-        "cybersecurity",
-        "telecommunications"
+        "cybersecurity"
       ]
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
+      "layer": "low",
       "nature": "high"
     },
-    "summary": "The authors propose a one-way direct communication scheme in which Gaussian-modulated squeezed light sent over a passive channel leaves an eavesdropper with no information, so no key or eavesdropping detection is needed. Sender and receiver then exchange only index positions over a public channel, with forward error correction recovering the message. The scheme is demonstrated experimentally at channel losses up to 27.1 dB.",
+    "summary": "The authors propose a direct quantum communication scheme in which the message itself, not a key, is sent one way over a channel that leaks no information to a passive eavesdropper, using Gaussian-modulated squeezed light. Alice's measurements are used to select index positions in correlated data, and a forward error-corrected message is recovered by Bob but not by Eve. A tabletop demonstration at 1550 nm delivered a 308-bit message through channel losses up to 27.1 dB.",
     "key_facts": {
-      "main_claim": "Squeezed states over a passive channel give zero information leakage, enabling one-way secure direct message transmission at up to 27.1 dB channel loss.",
-      "method": "Experimental Gaussian-modulated squeezed-light transmission over a variable passive-loss channel, with sign-binned records, public index exchange and forward error correction.",
-      "platform_or_code": "continuous-variable squeezed-light source at 1550 nm with homodyne detection",
+      "main_claim": "One-way secure direct communication over a passive channel with squeezed light stays reliable and leak-free up to 27.1 dB of channel loss, beyond earlier QSDC demonstrations.",
+      "method": "Gaussian-modulated squeezed states are measured by homodyne detection, then sign-binned, index-encoded and forward error corrected, and the information leakage to an eavesdropper is measured directly.",
+      "platform_or_code": "Continuous-variable squeezed-light source at 1550 nm with homodyne detection; repetition and Raptor forward error-correction codes",
       "headline_numbers": [
         {
-          "quantity": "maximum channel loss for the demonstration",
+          "quantity": "channel loss of the complete message demonstration",
           "value": "27.1 dB",
           "section": "Abstract"
         },
         {
           "quantity": "effective communication rate at 27.1 dB loss",
           "value": "7.5×10^-6 bits per channel use",
-          "section": "Main section"
+          "section": "Conclusion"
+        },
+        {
+          "quantity": "previous experimental state-of-the-art channel loss",
+          "value": "15.8 dB",
+          "section": "Discussion"
         },
         {
           "quantity": "information rate with Raptor code at 10.0 dB loss",
           "value": "0.052 bits per channel use",
+          "section": "Methods"
+        },
+        {
+          "quantity": "Alice-Bob binary-channel capacity at 27.1 dB loss",
+          "value": "4.25×10^-4 bits per channel use",
           "section": "Main section"
         }
       ]
     },
     "keywords": [
       "quantum secure direct communication",
-      "squeezed states",
+      "squeezed light",
       "zero information leakage",
-      "Gaussian modulation",
-      "sign binning",
-      "repetition code",
-      "Raptor code"
+      "passive channel",
+      "homodyne detection",
+      "Raptor code",
+      "continuous variable"
     ],
-    "builds_on": "Implements the zero-information-leakage squeezed-state protocol of Jacobsen et al. [1] as a complete one-way message protocol with forward error correction, exceeding the previous experimental QSDC loss of 15.8 dB reported in Ref. [16]."
+    "builds_on": "The zero-information-leakage squeezed-state protocol of Jacobsen et al., extended to a one-way direct-message scheme with forward error correction; unlike earlier QSDC protocols it needs no two-way communication, secrecy estimation or quantum memories."
   },
   "references": [
     {

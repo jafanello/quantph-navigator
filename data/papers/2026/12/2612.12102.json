@@ -24,49 +24,53 @@
   "fulltext_chars": 131494,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
-      "regime": "nisq",
-      "layer": "software",
+      "regime": "not-applicable",
+      "layer": "neither",
       "nature": "theory",
       "research_area": [
-        "quantum-machine-learning",
-        "information-theory"
+        "information-theory",
+        "quantum-machine-learning"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "low",
-      "layer": "medium",
+      "regime": "medium",
+      "layer": "low",
       "nature": "high"
     },
-    "summary": "The paper treats quantum classification as a single measurement shot on quantum data and analyses it as state discrimination. Certainty is possible only when the opposite-class states have orthogonal supports, and attaching a classical-index record register restores it. Where the records are incomplete, the optimal error has a closed form, and block-diagonal readouts fall short of the coherent optimum by a dephasing gap.",
+    "summary": "The authors give an exact one-shot theory of classifying two classes of quantum data from a single measurement outcome. They show that a sharp decision requires the opposite-class states to have orthogonal supports, that attaching a physical record register can restore certainty otherwise, and that closed-form error bounds hold for any protocol and can be tested with finitely many calibration copies.",
     "key_facts": {
-      "main_claim": "Deterministic one-shot classification is possible exactly when opposite-class supports are orthogonal, and physical record registers can restore that certainty.",
-      "method": "Exact analysis with the Helstrom bound, purification and record registers, checked numerically on synthetic ensembles and on a simulated readout circuit.",
+      "main_claim": "Deterministic one-shot classification of two classes of quantum states is possible if and only if their supports are orthogonal, and a physical record register can supply the missing orthogonality.",
+      "method": "Analytical derivation from quantum state discrimination (Helstrom bound, fidelity monotonicity and purification), checked numerically on synthetic ensembles and a simulated readout circuit.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "elementary gates of the compiled readout circuit",
-          "value": "62",
+          "quantity": "elementary gates of the readout circuit that reproduces the target measurement",
+          "value": "sixty-two elementary gates",
           "section": "I Introduction"
+        },
+        {
+          "quantity": "overlap s^2 of the witness test pair",
+          "value": "0.81",
+          "section": "Appendix F"
         }
       ]
     },
     "keywords": [
       "one-shot classification",
-      "state discrimination",
-      "Helstrom error",
       "record register",
-      "purification",
+      "support orthogonality",
+      "Helstrom measurement",
       "dephasing gap",
       "Deutsch-Jozsa promise problem"
     ],
-    "builds_on": "Builds on the single-shot classifier framework of Ref. [35], which bounds classifier self-consistency; this paper instead computes the true-label error of one shot exactly against the optimum of the declared input."
+    "builds_on": "The single-shot framework for quantum classifiers of the recent work [35], which bounds near-determinism through multi-hypothesis testing; this paper instead computes the true-label error of one shot exactly against the optimum of the declared input."
   },
   "references": [
     {

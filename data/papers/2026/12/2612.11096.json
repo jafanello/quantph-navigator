@@ -26,59 +26,58 @@
   "fulltext_chars": 177542,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
       "nature": "theory",
       "research_area": [
         "control-characterisation",
-        "quantum-algorithms"
+        "information-theory"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
-      "layer": "high",
+      "regime": "low",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors study how many coherent queries to an unknown d-dimensional unitary are needed to learn it to a given diamond-distance accuracy when the experiments are nonadaptive and the quantum memory is limited. They give an ancilla-free algorithm that reaches Heisenberg scaling in precision with a sqrt(d) overhead over the known optimum, together with a matching-up-to-logarithms lower bound. They also show that a large ancilla register lets a sequential circuit reproduce the optimal parallel algorithm.",
+    "summary": "The authors study how many coherent queries to an unknown d-dimensional unitary are needed to learn it to a given diamond-norm error without ancilla or feedback. They give a nonadaptive ancilla-free algorithm with a dimension-dependent query overhead at high precision, and a matching lower bound up to logarithmic factors. They also show that enough ancillary memory restores the optimal query count by compressing a parallel algorithm into a sequential one.",
     "key_facts": {
-      "main_claim": "A nonadaptive, ancilla-free algorithm learns a d-dimensional unitary with O(min{d^2/eps^2, d^(5/2)/eps}) queries, and any nonadaptive algorithm with polynomial ancilla needs nearly this many queries, so a quantum memory advantage exists.",
-      "method": "Nonadaptive experiments interleave a fixed number of coherent queries with a Haar-random control, and classical post-processing refines the estimate with an amplified error signal; the lower bound compares the information per experiment against Holevo and sensitivity bounds.",
+      "main_claim": "Without ancillary memory or feedback, nonadaptive unitary tomography at high precision has a query overhead of order d^(1/2) over the optimum, and the overhead is unavoidable up to logarithmic factors in d, while the optimum needs exponentially large ancillary dimension.",
+      "method": "Nonadaptive experiments with Haar-random control unitaries and varying query depths, followed by classical refinement of the unitary estimate; lower bounds from a Gaussian family of unitaries using Holevo and sensitivity bounds.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "query complexity of the ancilla-free nonadaptive algorithm",
+          "quantity": "Query complexity of the ancilla-free nonadaptive algorithm",
           "value": "O(min{d^2/eps^2, d^(5/2)/eps}) queries",
           "section": "Abstract"
         },
         {
-          "quantity": "ancillary dimension needed for optimal query complexity without feedback",
-          "value": "exp[Omega(d)]",
+          "quantity": "Query overhead relative to the optimum at eps = O(d^(-1/2))",
+          "value": "O(d^(1/2))",
           "section": "Abstract"
         },
         {
-          "quantity": "optimal query complexity of unitary tomography",
-          "value": "Theta(d^2/eps)",
-          "section": "Introduction"
+          "quantity": "Ancillary dimension needed to attain the optimum without feedback",
+          "value": "exp[Omega(d)]",
+          "section": "Abstract"
         }
       ]
     },
     "keywords": [
       "unitary tomography",
-      "diamond distance",
       "nonadaptive algorithm",
       "Heisenberg scaling",
-      "ancilla-free",
+      "diamond distance",
       "quantum memory advantage",
-      "coherent queries"
+      "ancilla-free"
     ],
-    "builds_on": "The adaptive ancilla-free algorithm of Haah, Kothari, O'Donnell and Tang (FOCS 2023), which needs feedback, and the parallel algorithm of He, Li and Yang, which needs substantial quantum memory; this work asks whether nonadaptive coherent sequences with limited memory reach the same optimum."
+    "builds_on": "Extends Haah et al. (FOCS 2023), whose optimal adaptive ancilla-free algorithm uses feedback, and He, Li and Yang (arXiv 2026), whose parallel algorithm needs substantial quantum memory; here coherent queries are nonadaptive and ancilla-free."
   },
   "references": [
     {

@@ -25,13 +25,13 @@
   "fulltext_chars": 160180,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "not-applicable",
-      "layer": "software",
+      "layer": "neither",
       "nature": "theory",
       "research_area": [
         "information-theory",
@@ -42,31 +42,25 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
+      "layer": "high",
       "nature": "high"
     },
-    "summary": "The paper studies quantum channel simulation when the shared entanglement and the second quantum link may be missing, while the transmitter does not know which case holds. A single encoder must give a guaranteed reconstruction without the resources and an extended one with them, using sequential decoding built from blind source compression and state redistribution. The results are one-shot achievability bounds and regularized inner and outer bounds on the asymptotic rate region.",
+    "summary": "The paper studies how to simulate a quantum channel when the entanglement and the extra quantum link that help may be missing. The transmitter uses one encoding without knowing whether these resources exist, while the receiver knows and decodes accordingly. The authors give one-shot and regularised asymptotic rate bounds, built from blind source compression followed by state redistribution, and show that the scheme works for arbitrary input states.",
     "key_facts": {
-      "main_claim": "A single encoder can serve both a guaranteed and an extended channel reconstruction, depending on whether unreliable resources are available, with inner and outer bounds on the communication rate region.",
-      "method": "One-shot achievability bounds and regularized asymptotic inner and outer bounds, obtained with sequential decoding using blind quantum source compression and quantum state redistribution.",
+      "main_claim": "Channel simulation with unreliable entanglement and link resources has a regularised inner and outer bound on the quantum communication rate region, with a common encoder that serves both availability cases.",
+      "method": "A sequential decoder first reconstructs the guaranteed output by blind quantum source compression, then uses state redistribution with the receiver's entanglement share as side information, with universality obtained by post-selection.",
       "platform_or_code": null,
-      "headline_numbers": [
-        {
-          "quantity": "reliable communication rate for simulating the qubit depolarizing channel by teleportation",
-          "value": "Q = 2 qubits per channel use",
-          "section": "I-D Main Contributions"
-        }
-      ]
+      "headline_numbers": []
     },
     "keywords": [
-      "unreliable entanglement",
       "quantum channel simulation",
       "reverse Shannon theorem",
-      "blind quantum source compression",
+      "unreliable entanglement",
+      "blind source compression",
       "quantum state redistribution",
-      "universal state transfer"
+      "universal simulation"
     ],
-    "builds_on": "The quantum reverse Shannon theorem [2] and channel coding with unreliable entanglement assistance [19]; this work moves the unreliable-resource idea from channel coding to channel simulation, where one encoder must serve both reconstruction requirements."
+    "builds_on": "Extends the channel coding with unreliable entanglement assistance of reference [19] from channel coding to channel simulation, and uses the universal reverse Shannon framework of Berta, Christandl and Renner [8]."
   },
   "references": [
     {

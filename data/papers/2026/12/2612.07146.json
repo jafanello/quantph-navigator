@@ -25,10 +25,10 @@
   "fulltext_chars": 97303,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -45,28 +45,28 @@
     "confidence": {
       "regime": "high",
       "layer": "high",
-      "nature": "medium"
+      "nature": "high"
     },
-    "summary": "The authors design a quantum phase estimation algorithm that reads the polaritonic energies of a molecule coupled to an optical cavity from the momentum of a single ancillary qumode. They give an explicit circuit decomposition of the controlled Pauli-Fierz evolution with a first-order Trotter formula, and show that squeezing the ancilla acts as a rescaling of the simulation time. Numerical emulations for H2 in a cavity resolve the Rabi splitting, within 0.05 mHa of the reference result.",
+    "summary": "The authors adapt single-ancilla quantum phase estimation to molecules coupled to an optical cavity, using one bosonic ancillary mode to read out polaritonic energies. They give an explicit circuit for the controlled light-matter evolution, built from elementary hybrid qubit-qumode gates with a first-order Trotter formula, and show that squeezing the ancilla acts as a dilation of the simulation time. Numerical emulations for H2 in a cavity resolve the polaritonic Rabi splitting to within 0.05 mHa of the reference.",
     "key_facts": {
-      "main_claim": "A single-qumode phase estimation circuit resolves the polaritonic Rabi splitting of a molecule in a cavity, and ancilla squeezing reduces the required circuit depth at fixed resolution.",
-      "method": "A hybrid qubit-qumode phase estimation protocol with a first-order Trotter decomposition of the controlled Pauli-Fierz evolution, analysed analytically and tested by numerical emulation for H2.",
-      "platform_or_code": "Hybrid qubit-qumode architectures; Pauli-Fierz Hamiltonian for H2 in a single-mode optical cavity",
+      "main_claim": "A hybrid qubit-qumode phase estimation protocol resolves the polaritonic Rabi splitting of a molecule in a cavity, and ancilla squeezing reduces the circuit depth needed for a given resolution.",
+      "method": "Quantum phase estimation with one ancillary qumode, a Trotterized controlled Pauli-Fierz evolution decomposed into elementary hybrid gates, and numerical emulations for H2 benchmarked against QED-FCI.",
+      "platform_or_code": "Hybrid qubit-qumode platforms; Pauli-Fierz Hamiltonian for H2 in an optical cavity",
       "headline_numbers": [
         {
-          "quantity": "accuracy of the recovered Rabi splitting",
-          "value": "within 0.05 mHa of the QED-FCI reference",
+          "quantity": "Accuracy of the recovered Rabi splitting relative to the QED-FCI reference",
+          "value": "within 0.05 mHa",
           "section": "Abstract"
         },
         {
-          "quantity": "squeezing factor of the ancilla (superconducting)",
-          "value": "e^r ≃ 3.6 (r ≃ 1.28)",
-          "section": "II.1 Registers and Phase Estimation Protocol"
+          "quantity": "Light-matter coupling strength in the H2 cavity benchmark",
+          "value": "lambda=0.08",
+          "section": "I Polaritonic Spectroscopy"
         },
         {
-          "quantity": "squeezing factor of the ancilla (optical)",
-          "value": "e^r ≃ 5.6 (r ≃ 1.73)",
-          "section": "II.1 Registers and Phase Estimation Protocol"
+          "quantity": "Number of qubits encoding the molecular spin-orbitals",
+          "value": "Four qubits",
+          "section": "I Polaritonic Spectroscopy"
         }
       ]
     },
@@ -75,11 +75,11 @@
       "qubit-qumode",
       "Pauli-Fierz Hamiltonian",
       "polaritonic Rabi splitting",
-      "Trotter formula",
-      "ancilla squeezing",
+      "squeezed ancilla",
+      "Trotterization",
       "QED-FCI"
     ],
-    "builds_on": "Adapts the single-qumode phase estimation of Liu and co-workers, which assumed the qumode-controlled evolution as an exact operation, by giving an explicit Trotterised circuit decomposition."
+    "builds_on": "The single-qumode phase estimation of Liu et al. (Ref. [52]), which assumed the controlled evolution as an exact global operation; here that evolution is decomposed explicitly into hybrid gates for cavity QED."
   },
   "references": [
     {

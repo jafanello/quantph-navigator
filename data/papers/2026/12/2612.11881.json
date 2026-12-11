@@ -24,47 +24,42 @@
   "fulltext_chars": 111568,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
-      "layer": "neither",
+      "layer": "software",
       "nature": "theory",
       "research_area": [
         "many-body-physics",
-        "control-characterisation",
-        "quantum-machine-learning"
+        "quantum-machine-learning",
+        "information-theory"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "low",
-      "layer": "high",
+      "regime": "medium",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The paper formalises finding the operator with the largest variance in a local operator set as an unsupervised learning task on a many-body state. It gives matching sample-complexity bounds for detecting and finding this dominant fluctuation from randomized single-site measurements, and shows that third-order versions are computationally hard. Numerical tests on spin chains and a comparison with a recurrent neural network support the scaling picture.",
+    "summary": "The paper defines the dominant fluctuation, the operator with the largest variance inside a chosen set of local operators, and asks how many copies of a many-body state are needed to learn it. Using randomized single-site Pauli measurements, the authors give protocols whose sample complexity matches lower bounds up to logarithmic factors. Numerical tests on spin chains show that the protocol recovers the dominant fluctuation, that a recurrent neural network does better on some states, and that the third-order version is computationally hard.",
     "key_facts": {
-      "main_claim": "The dominant fluctuation of a many-body state can be detected and learned with sample complexity Theta(n^(1-gamma)) up to log factors, so local order (gamma = 1) needs O(1) copies.",
-      "method": "Randomized single-site Pauli measurements are used to build an unbiased estimator of the correlation matrix, whose top eigenvalue and eigenvector are concentrated using matrix concentration bounds; lower bounds come from indistinguishable state pairs.",
+      "main_claim": "The dominant fluctuation of a many-body state can be learned from randomized local measurements with sample complexity that is optimal up to log factors.",
+      "method": "The correlation matrix is estimated from randomized Pauli measurement outcomes and its leading eigenvector is taken, with matrix concentration bounds for the upper bounds and information-theoretic arguments for the lower bounds.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "copies of the state needed to reach discovery loss 0.1 in the ferromagnetic transverse-field Ising model",
-          "value": "about 10^2 copies",
-          "section": "Numerical results"
+          "quantity": "sample complexity for detecting long-range order (SSB)",
+          "value": "O(1) copies",
+          "section": "Abstract"
         },
         {
-          "quantity": "increase of the dominant variance from the ordinary to the disordered transverse-field Ising model at g=2, n=128",
-          "value": "approximately 2.24",
-          "section": "Numerical results"
-        },
-        {
-          "quantity": "copies needed to reach loss 0.1 at g=2, n=128, ordinary versus disordered chain",
-          "value": "from approximately 4.47 x 10^4 to 1.03 x 10^4",
-          "section": "Numerical results"
+          "quantity": "sample complexity of learning the dominant fluctuation",
+          "value": "O(n^(1-gamma)) copies, optimal up to log factors",
+          "section": "Abstract"
         }
       ]
     },
@@ -73,10 +68,10 @@
       "correlation matrix",
       "randomized Pauli measurements",
       "sample complexity",
-      "transverse-field Ising model",
-      "order parameter learning"
+      "spontaneous symmetry breaking",
+      "transverse-field Ising model"
     ],
-    "builds_on": "Builds on correlation-matrix analyses of order parameters and on randomized-measurement PCA of phase transitions (Ref. [26]), giving them a learning-theoretic formulation with optimal sample-complexity guarantees."
+    "builds_on": "Extends the PCA-based identification of quantum phase transitions from randomized single-qubit measurements of ref. [26] with learning-theoretic upper and lower bounds on the sample complexity."
   },
   "references": [
     {

@@ -24,10 +24,10 @@
   "fulltext_chars": 28596,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -40,51 +40,57 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "high",
+      "layer": "medium",
       "nature": "medium"
     },
-    "summary": "Two streaming decoders for rotated surface-code syndromes are compared on one CPU, measuring both decoding time per round and the delay from the final round until a controller receives the logical result. Both keep pace with a 1 MHz syndrome stream at distances 13 to 17, and both agree with a full-graph matching reference on every logical bit over 100 million simulated trajectories.",
+    "summary": "The paper compares two streaming decoders for surface-code syndromes, exact fusion and sliding-window matching, both built on the Beyond Blossom engine and run on a single CPU. Both keep pace with a 1 MHz syndrome stream at distances 13 to 17, and with two cores the feedback delay at distance 15 stays in the microsecond range. Across 100 million simulated trajectories, both reproduce a full-graph reference on every logical bit and matching weight.",
     "key_facts": {
-      "main_claim": "Two streaming matching decoders run on a single CPU keep up with a 1 MHz syndrome stream and reproduce the full-graph reference's logical bits and matching weights.",
-      "method": "Exact fusion and sliding-window decoders built on the Beyond Blossom matching engine, timed on Stim-simulated rotated surface-code memory circuits.",
-      "platform_or_code": "Rotated surface code decoded on a classical CPU",
+      "main_claim": "Two streaming decoders on one CPU core keep up with a 1 MHz syndrome stream, and with two cores the mean feedback delay at distance 15 is below 8 µs.",
+      "method": "Timed replays of Stim-sampled rotated surface-code memory circuits measure decoder throughput and feedback delay, and logical bits and matching weights are checked against a full-graph decoder.",
+      "platform_or_code": "Rotated surface-code memory circuits, decoded on a CPU with the Beyond Blossom matching engine",
       "headline_numbers": [
         {
-          "quantity": "Decoding time per round on one core",
-          "value": "less than 1 μs",
+          "quantity": "decoding time per round on one core, both decoders",
+          "value": "less than 1 µs",
           "section": "Abstract"
         },
         {
-          "quantity": "Syndrome stream rate the decoders keep pace with",
+          "quantity": "mean feedback delay, two cores, distance 15",
+          "value": "below 8 µs",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "syndrome stream rate the decoders keep pace with",
           "value": "1 MHz",
           "section": "Abstract"
         },
         {
-          "quantity": "Mean delay from scheduled final round to result delivery, two cores at distance 15",
-          "value": "below 8 μs",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "Simulated trajectories checked for agreement",
+          "quantity": "trajectories compared for logical agreement",
           "value": "100 million 10,000-round trajectories",
           "section": "Abstract"
         },
         {
-          "quantity": "Circuit noise rate",
-          "value": "p = 0.1%",
-          "section": "Abstract"
+          "quantity": "mean feedback delay, distance 15, exact fusion",
+          "value": "7.67 µs",
+          "section": "When does a controller receive the result?"
+        },
+        {
+          "quantity": "mean feedback delay, distance 15, sliding window",
+          "value": "6.95 µs",
+          "section": "When does a controller receive the result?"
         }
       ]
     },
     "keywords": [
-      "streaming decoding",
-      "exact fusion",
-      "sliding window",
-      "Beyond Blossom",
+      "streaming decoder",
       "minimum-weight perfect matching",
-      "feedback latency"
+      "Beyond Blossom",
+      "sliding window",
+      "exact fusion",
+      "feedback latency",
+      "single CPU"
     ],
-    "builds_on": "The Sparse Blossom, Fusion Blossom and Micro Blossom decoders of the earlier work it cites; this paper compares a CPU-only exact fusion and a sliding window using the Beyond Blossom engine and times feedback delay to a software receiver."
+    "builds_on": "Extends the fusion-blossom approach of Wu and Zhong and the sliding-window decoders to CPU-only streaming with measured feedback delay; Micro Blossom reported feedback delay using a CPU and an FPGA instead."
   },
   "references": [
     {

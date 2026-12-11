@@ -25,10 +25,10 @@
   "fulltext_chars": 99707,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -43,29 +43,29 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "high",
+      "regime": "medium",
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors introduce a quantum search that returns, for many disjoint key intervals at once, a random or extreme point from each interval, using a shared set of Grover trials. They also give a transfer lemma that turns randomized classical algorithms with batched input access into quantum algorithms. Applied to planar maxima and convex hulls for input in arbitrary order, the approach gives output-sensitive query bounds that match known lower bounds up to polylogarithmic factors.",
+    "summary": "The authors introduce batched Grover search, which returns a random or extremal marked point for each of several interleaved key intervals in one shared query round, using about sqrt(nk) input queries instead of k separate searches. A transfer lemma converts randomized classical algorithms that use such batches into quantum algorithms. Applied to planar maxima and convex hulls of points in arbitrary order, this gives query bounds that no longer need sorted input.",
     "key_facts": {
-      "main_claim": "Batched Grover search answers k interval queries with O(sqrt(nk) log(n/delta)) input queries, which yields planar maxima and convex hulls for arbitrary-order input with query bounds that are optimal up to polylogarithmic factors.",
-      "method": "Epochs of k parallel Grover trials over the union of marked records, with interval descriptions assigned to each lane by a reversible sorting network and a single scan, combined with a transfer lemma for randomized classical algorithms.",
+      "main_claim": "Batched Grover search answers k interval queries with O(sqrt(nk) log(n/δ)) input queries, and this yields planar maxima and convex hulls for arbitrary-order input with query bounds O(sqrt(nh)) up to polylogarithmic factors.",
+      "method": "Each batch runs k capped, independent Grover trials over the marked records, with interval descriptions assigned by a reversible sorting network and one scan, and a transfer lemma simulates a randomized classical algorithm with batched queries.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "input queries for batched Grover search",
-          "value": "O(sqrt(nk) log(n/delta))",
+          "quantity": "input queries for batched Grover search over k intervals",
+          "value": "O(sqrt(nk) log(n/δ)) input queries",
           "section": "Abstract"
         },
         {
-          "quantity": "input queries for planar maxima",
-          "value": "O(sqrt(nh) log^2(n/delta))",
+          "quantity": "input queries for planar maxima in arbitrary order",
+          "value": "O(sqrt(nh) log^2(n/δ)) input queries",
           "section": "Abstract"
         },
         {
-          "quantity": "input queries for planar convex hull",
-          "value": "O(sqrt(nh) log^4(n/delta))",
+          "quantity": "input queries for planar convex hull in arbitrary order",
+          "value": "O(sqrt(nh) log^4(n/δ)) input queries",
           "section": "Abstract"
         }
       ]
@@ -73,12 +73,13 @@
     "keywords": [
       "batched Grover search",
       "transfer lemma",
-      "output-sensitive algorithms",
-      "planar convex hull",
       "planar maxima",
-      "computational geometry"
+      "convex hull",
+      "output-sensitive algorithms",
+      "computational geometry",
+      "reversible sorting network"
     ],
-    "builds_on": "The Grover-based output-sensitive maxima and hull algorithms of Fukuzawa, Goodrich and Irani (SoCG 2025), which need lexicographically sorted input; here the same bounds hold for arbitrary input order using batched queries."
+    "builds_on": "Extends the sorted-input quantum convex hull and maxima bounds of Fukuzawa, Goodrich, and Irani (SoCG 2025) to arbitrary input order, and generalises the Dürr et al. find-the-optimum-of-each-type bound by adding a sampling query with independent uniform answers."
   },
   "references": [
     {

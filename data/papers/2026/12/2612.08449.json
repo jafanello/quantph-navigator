@@ -24,10 +24,10 @@
   "fulltext_chars": 46924,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
@@ -40,35 +40,30 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "high",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors build a quasiparticle ansatz for neural quantum states, using a vision transformer encoder with a string bond state head, to compute spectral functions of localized excitations in two-dimensional spin models. The excitation energies and weights come from a generalized eigenvalue problem in a tangent space built around the optimized ground state. The method reproduces known results for the square lattice Heisenberg model and is applied to the triangular lattice, where the magnon at the Y1 point is argued to lie above the continuum edge.",
+    "summary": "The authors extend neural quantum state ground-state ansatze with a quasiparticle tangent-space construction, so that spectral functions of localized excitations follow from a generalized eigenvalue problem solved with variational Monte Carlo samples. Applied to the square and triangular lattice Heisenberg models, it reproduces known square-lattice results and suggests that the triangular-lattice magnon at Y1 lies inside the two-magnon continuum and may decay.",
     "key_facts": {
-      "main_claim": "The quasiparticle neural quantum state ansatz gives dynamical structure factors of large two-dimensional spin systems and argues that the magnon at the Y1 point of the triangular lattice Heisenberg model lies above the continuum edge and so decays.",
-      "method": "Variational Monte Carlo ground state of a vision transformer with string bond state head, followed by projection of the Hamiltonian onto the tangent space of one head tensor and solution of a linear eigenvalue problem.",
-      "platform_or_code": null,
+      "main_claim": "The quasiparticle neural quantum state method gives dynamical structure factors of large two-dimensional spin systems, and the triangular-lattice magnon at the Y1 point lies above the continuum edge, suggesting its decay.",
+      "method": "A quasiparticle ansatz built on a tangent space of a Vision Transformer with String Bond State head ground state, with energies and weights obtained from a linear eigenvalue problem estimated by sampling.",
+      "platform_or_code": "NetKet with JAX and Flax; Vision Transformer with String Bond State head neural quantum state; spin-1/2 Heisenberg models on square and triangular lattices",
       "headline_numbers": [
         {
-          "quantity": "Largest square lattice Heisenberg system with computed dynamical structure factor",
+          "quantity": "system size of square-lattice Heisenberg DSF calculation",
           "value": "48×48 sites",
           "section": "Abstract"
         },
         {
-          "quantity": "Largest triangular lattice system computed",
+          "quantity": "system size of triangular-lattice Heisenberg calculation",
           "value": "N=1728 spins",
           "section": "Abstract"
         },
         {
-          "quantity": "Quasiparticle weight at the X and Y points of the square lattice",
-          "value": "S^zz≈0.72",
+          "quantity": "quasiparticle weight at X and Y points of square lattice",
+          "value": "S^{zz}≈0.72",
           "section": "Square lattice Heisenberg model"
-        },
-        {
-          "quantity": "Ground-state search cost for the L=24 triangular lattice calculation",
-          "value": "about 900 GPU-hours on 16×H200",
-          "section": "Computational cost"
         }
       ]
     },
@@ -78,9 +73,10 @@
       "dynamical structure factor",
       "string bond state",
       "vision transformer",
-      "triangular lattice Heisenberg model"
+      "triangular lattice Heisenberg model",
+      "magnon decay"
     ],
-    "builds_on": "The tensor network quasiparticle tangent-space ansatz of Refs. [28, 6, 30], extended from tensor networks to a neural quantum state with an SBS head, and generalising Feynman's single mode approximation."
+    "builds_on": "Tensor-network quasiparticle tangent-space methods (refs 28, 6, 30), extended here to neural quantum states by replacing the last layer of a Vision Transformer with a String Bond State head."
   },
   "references": [
     {

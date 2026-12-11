@@ -28,10 +28,10 @@
   "fulltext_chars": 90356,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -46,13 +46,13 @@
     "confidence": {
       "regime": "high",
       "layer": "medium",
-      "nature": "high"
+      "nature": "medium"
     },
-    "summary": "The authors present a logical compiler that takes Clifford+T circuits to Pauli-based computation on QLDPC codes. It groups commuting non-Clifford measurements into batches that fit the supply of magic states, then rewrites each batch in a different Pauli basis to cut the surgery space cost. Benchmarks on QASMBench and Hamiltonian-simulation circuits show shorter logical depth and lower space overhead than a greedy baseline.",
+    "summary": "The authors build a compiler that turns a fault-tolerant circuit into Pauli product measurements for QLDPC codes, grouping commuting non-Clifford operations into batches that fit the supply rate of magic-state factories. Idle time between factory deliveries is used to lower the Pauli weight of each batch, which reduces the code-surgery space needed. Across benchmark circuits the compiler cuts logical depth by 30 to 70 percent against a greedy baseline, and it reduces space overhead by 18.6 to 25.0 percent for one factory and code setting.",
     "key_facts": {
-      "main_claim": "A graph-based scheduler with Clifford canonicalization for QLDPC Pauli-based computation reduces logical depth and surgery space relative to a greedy parallelizer and a pre-canonicalization baseline.",
-      "method": "Dependency DAG of T-like Pauli product rotations, a modified Kahn topological sort under a periodic magic-state factory supply model, and greedy row and column canonicalization of each measured clique, benchmarked on QASMBench and FTCircuitBench circuits.",
-      "platform_or_code": "QLDPC codes with generalized code surgery, using Pauli-based computation as the logical instruction set",
+      "main_claim": "A magic-state-aware compiler for QLDPC codes reduces logical depth and code-surgery space overhead relative to a greedy parallelizer and a canonicalization-free baseline.",
+      "method": "Graph-based scheduling of commuting T-like rotations via topological sorting under a magic-state supply model, followed by greedy Clifford canonicalization in the idle time, evaluated by compiling benchmark circuits.",
+      "platform_or_code": "QLDPC codes with generalized code surgery, Pauli-based computation with magic-state factories",
       "headline_numbers": [
         {
           "quantity": "QASMBench circuits benchmarked",
@@ -81,11 +81,11 @@
       "QLDPC codes",
       "generalized code surgery",
       "magic-state factory",
-      "topological sort scheduling",
-      "Clifford canonicalization",
+      "canonicalization",
+      "logical compiler",
       "Lean 4 verification"
     ],
-    "builds_on": "Extends the Pauli-based compilation of Litinski and the QLDPC surgery cost model of Cowtan et al. by co-optimizing the schedule and the Pauli representation under magic-state supply constraints."
+    "builds_on": "Litinski's Pauli-based compilation with surface-code lattice surgery, extended to QLDPC codes with generalized code surgery and the Cowtan et al. surgery cost model; it differs by co-optimizing the schedule and the Pauli representation under magic-state supply constraints."
   },
   "references": [
     {

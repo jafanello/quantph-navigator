@@ -29,18 +29,18 @@
   "fulltext_chars": 134627,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
-      "regime": "nisq",
-      "layer": "software",
+      "regime": "both",
+      "layer": "both",
       "nature": "tooling-benchmark",
       "research_area": [
         "quantum-simulation",
-        "error-mitigation",
-        "classical-simulation"
+        "classical-simulation",
+        "error-mitigation"
       ],
       "application_area": [
         "materials"
@@ -48,58 +48,53 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "low",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "QuantumBenchPhase is an open-source Python library that runs the whole workflow for phase diagrams of lattice Hamiltonians, from model definition through VQE, IQPE and DMRG runs to error mitigation and HamLib input. On Haldane and Hubbard models, VQE tracks the analytic landscape with a mean error of 0.90 against 0.011 for DMRG, and error mitigation on IQM Garnet lowers mean energy error from 2.08 to 0.79. The aim is to test whether a method reproduces the shape of a whole parameter family rather than single circuits.",
+    "summary": "QuantumBenchPhase is an open-source Python library that configures a whole parameter sweep of a lattice Hamiltonian as one workflow, so that a benchmark checks whether a method reproduces the shape of a phase diagram rather than a single circuit. It includes VQE, iterative phase estimation and DMRG, built-in Haldane and Hubbard models, HamLib Hamiltonians, open and periodic boundaries and error mitigation. The reported tests compare these methods against exact diagonalization and DMRG, including runs on an IQM device.",
     "key_facts": {
-      "main_claim": "Phase diagrams organize Hamiltonian benchmarks, and one modular library can configure the full benchmarking workflow for quantum and classical methods.",
-      "method": "A modular Python workflow combines lattice models, VQE, IQPE, DMRG, fermion-to-qubit mappings and error mitigation (dynamical decoupling, zero-noise extrapolation, M3), with checks against exact diagonalization.",
-      "platform_or_code": "QuantumBenchPhase Python library (Qiskit, Qiskit Nature, ITensor DMRG); IQM Garnet hardware; HamLib Hamiltonians",
+      "main_claim": "Phase diagrams organize Hamiltonian benchmarks, and a single configurable library can run VQE, iterative phase estimation and DMRG over whole parameter families and check them against classical references.",
+      "method": "A modular Python library runs parameter scans of lattice models with VQE, iterative quantum phase estimation and DMRG, and compares the results with analytic diagonalization and DMRG.",
+      "platform_or_code": "QuantumBenchPhase (Qiskit, Qiskit Nature, ITensor via Julia); IQM Garnet device; HamLib Hamiltonians",
       "headline_numbers": [
         {
-          "quantity": "mean absolute error of VQE on the Haldane energy landscape",
-          "value": "0.90",
+          "quantity": "mean absolute error of VQE against the analytic Haldane energy landscape",
+          "value": "0.90 (DMRG: 0.011)",
           "section": "Abstract"
         },
         {
-          "quantity": "mean absolute error of DMRG on the Haldane energy landscape",
-          "value": "0.011",
+          "quantity": "mean error in a noisy single-qubit band-structure run, VQE vs IQPE",
+          "value": "0.013 (VQE) vs 0.036 (IQPE)",
           "section": "Abstract"
         },
         {
-          "quantity": "mean error of VQE in a noisy single-qubit band-structure run",
-          "value": "0.013",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "mean error of IQPE in a noisy single-qubit band-structure run",
-          "value": "0.036",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "mean energy error on IQM Garnet, before and after error mitigation",
+          "quantity": "mean energy error on IQM Garnet with error mitigation",
           "value": "2.08 to 0.79",
           "section": "Abstract"
         },
         {
-          "quantity": "agreement of 3-SAT scan on hardware with the exact instance family",
-          "value": "0.10 clauses",
+          "quantity": "resolution of the 3-SAT scan on hardware",
+          "value": "within 0.10 clauses",
           "section": "Abstract"
+        },
+        {
+          "quantity": "DMRG mean absolute error on the Haldane-Hubbard phase diagram under periodic boundaries",
+          "value": "0.051",
+          "section": "Appendix B"
         }
       ]
     },
     "keywords": [
       "phase diagram benchmarking",
+      "HamLib",
       "Haldane model",
       "Hubbard model",
-      "IQPE",
-      "DMRG",
-      "HamLib",
+      "iterative quantum phase estimation",
+      "M3 readout correction",
       "dynamical decoupling"
     ],
-    "builds_on": "Builds on the HamPerf framework and the HamLib Hamiltonian dataset, which benchmark individual Hamiltonians; this library instead organizes benchmarks as parameter scans over phase diagrams."
+    "builds_on": "The HamPerf framework and the earlier partial benchmarking libraries for HamLib cited in the paper; here the whole workflow is organized as phase diagrams across arbitrary HamLib Hamiltonians."
   },
   "references": [
     {

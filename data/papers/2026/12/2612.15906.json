@@ -25,10 +25,10 @@
   "fulltext_chars": 41402,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -46,44 +46,44 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors add one auxiliary vertex to the QAOA phase separator, coupled to every original vertex, while the objective is still the original MaxCut value. They derive a closed-form depth-1 expectation and show that on star graphs with an even number of leaves one layer reaches the optimal cut, against a ratio of 3/4 for standard QAOA. Simulations of 12-node random graphs with learned couplings reach ratio 1 at depth 1, which the authors attribute to the couplings encoding the solution rather than to quantum advantage.",
+    "summary": "The authors add one auxiliary vertex, coupled to every vertex of the problem graph, to the QAOA phase separator while keeping the original MaxCut objective for scoring. They derive a closed-form depth-1 expectation and show an exact gain over standard QAOA on star graphs with an even number of leaves. In noiseless statevector simulations, learned nonuniform couplings reach approximation ratio 1 on small random graphs at depths 1 to 3, but uniform couplings give no general improvement.",
     "key_facts": {
-      "main_claim": "Phantom-vertex QAOA gives an exact depth-1 separation from standard QAOA on star graphs with an even number of leaves, with learned phantom weights reaching approximation ratio 1 on the tested random graphs.",
-      "method": "Analytical depth-1 expectation value via a Pauli-solver calculation, followed by noiseless statevector simulation with JuliQAOA and L-BFGS optimisation of the angles and phantom weights.",
-      "platform_or_code": null,
+      "main_claim": "A phantom vertex with tunable couplings to the original graph raises the depth-1 approximation ratio of QAOA on star graphs with an even number of leaves from 3/4 to 1, and learned phantom-edge weights reach ratio 1 on the tested random graphs.",
+      "method": "Analytical depth-1 expectation values derived with a Pauli-propagation argument, followed by noiseless statevector simulations with JuliQAOA and gradient-based optimisation of the angles and phantom weights.",
+      "platform_or_code": "JuliQAOA statevector simulation",
       "headline_numbers": [
         {
-          "quantity": "graph instances in learned-weight simulations",
-          "value": "20 connected 12-node Erdős–Rényi graphs",
+          "quantity": "Number of random graph instances in the numerical study",
+          "value": "20 connected Erdős–Rényi graphs with 12 nodes",
           "section": "Abstract"
         },
         {
-          "quantity": "approximation ratio of learned-weight PV-QAOA at depth 1",
+          "quantity": "Approximation ratio of learned-weight PV-QAOA at depth 1",
           "value": "1",
           "section": "Abstract"
         },
         {
-          "quantity": "approximation ratio of standard QAOA on star graphs",
+          "quantity": "Optimal approximation ratio of standard QAOA at depth 1 on stars with r >= 4 leaves",
           "value": "3/4",
-          "section": "IV.2.1 Standard QAOA on Star Graphs"
+          "section": "IV.2.1"
         },
         {
-          "quantity": "nodes in the star graph example",
-          "value": "16-node",
-          "section": "IV.2.2 Phantom-Vertex QAOA on Star Graphs"
+          "quantity": "Number of leaves in the star graph of the energy landscape figure",
+          "value": "r=15 (16-node star graph)",
+          "section": "IV.2.2"
         }
       ]
     },
     "keywords": [
-      "phantom vertex",
-      "QAOA",
+      "phantom-vertex QAOA",
       "MaxCut",
+      "phase Hamiltonian",
       "star graphs",
-      "approximation ratio",
+      "learned phantom-edge weights",
       "multi-angle QAOA",
-      "learned phantom-edge weights"
+      "depth-1 analysis"
     ],
-    "builds_on": "Extends the phantom-edge QAOA of Ref. [9] and the modified phase operators of Wilkie et al. [14]; here all added interactions share one auxiliary vertex rather than joining original vertices."
+    "builds_on": "Extends the phantom-edge QAOA of Ref. [9] and the modified phase operators of Wilkie et al. [14]; instead of adding weighted edges between original vertices, all added interactions share one auxiliary vertex, and the measured objective is unchanged."
   },
   "references": [
     {

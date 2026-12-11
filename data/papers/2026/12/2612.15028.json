@@ -28,10 +28,10 @@
   "fulltext_chars": 35443,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
@@ -50,45 +50,49 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors apply a full-cell GW plus dynamical mean-field theory method to the infinite-layer nickelate LaNiO2, using a DMRG active-space solver. They test whether the choice of localized orbitals still changes the mass enhancement once the correlated space is not truncated to a downfolded low-energy model. The variation across four localization schemes is small when the active space spans the bonding valence orbitals, and the remaining dependence is traced to active-space truncation.",
+    "summary": "The authors compute the mass enhancement of the infinite-layer nickelate LaNiO2 with a full-cell GW plus dynamical mean-field method, which avoids a downfolded low-energy model. They compare four ways of localizing the orbitals and solve the impurity problem with a DMRG active-space solver. Once the active space spans the Ni 3d and O 2p valence orbitals, the correlation contribution varies by only 4 to 11 percent across the schemes, and the remaining dependence comes from a too-small active space.",
     "key_facts": {
-      "main_claim": "In full-cell DMFT the correlation contribution to the mass enhancement of the Ni 3d x^2-y^2 band varies by only 4-11% across four localization schemes, and the residual dependence comes from truncating the active space.",
-      "method": "Full-cell GW+DMFT with a DMRG active-space impurity solver, comparing four localization schemes (MLWF, SLWF, IAO, meta-Lowdin) and several active-space sizes.",
-      "platform_or_code": "LaNiO2 infinite-layer nickelate; PySCF, Block2 and fcdmft software",
+      "main_claim": "The orbital-localization dependence seen in downfolded DFT+DMFT largely disappears in full-cell GW+DMFT once the active space spans the valence orbitals, so it mostly originates from truncating the correlated space.",
+      "method": "Full-cell GW+DMFT with a DMRG active-space impurity solver, compared across four localization schemes (MLWF, SLWF, IAO, meta-Lowdin) and active spaces of 10 to 24 orbitals.",
+      "platform_or_code": "Infinite-layer nickelate LaNiO2 (material); fcdmft and Block2 DMRG",
       "headline_numbers": [
         {
-          "quantity": "Variation of correlation contribution to mass enhancement across localization schemes",
+          "quantity": "Variation of the correlation contribution to the mass enhancement across localization schemes",
           "value": "4-11%",
           "section": "Abstract"
         },
         {
-          "quantity": "Correlation contribution m*/m-1 at X with 16-orbital active space",
+          "quantity": "Correlation contribution m*/m-1 at X with a 16-orbital active space",
           "value": "between 2.40 (IAO) and 2.60 (SLWF)",
-          "section": "III.2"
+          "section": "III.2 Localization dependence of the mass enhancement"
         },
         {
           "quantity": "Impurity orbitals excluding core orbitals",
           "value": "85",
-          "section": "II.4"
+          "section": "II.4 Computational details"
         },
         {
-          "quantity": "Maximum bond dimension",
-          "value": "up to 3000 for the ground state and 1500 for the dynamical calculations",
-          "section": "II.4"
+          "quantity": "Maximum bond dimension, ground state",
+          "value": "3000",
+          "section": "II.4 Computational details"
+        },
+        {
+          "quantity": "Active space size in the main calculations",
+          "value": "16 orbitals (16 electrons)",
+          "section": "II.4 Computational details"
         }
       ]
     },
     "keywords": [
-      "full-cell DMFT",
-      "GW+DMFT",
+      "dynamical mean-field theory",
+      "full-cell GW+DMFT",
+      "orbital localization",
+      "DMRG impurity solver",
       "infinite-layer nickelate",
-      "LaNiO2",
-      "localization dependence",
-      "active-space truncation",
       "mass enhancement",
-      "DMRG impurity solver"
+      "active space"
     ],
-    "builds_on": "The downfolded DFT+DMFT localization study of NdNiO2 by Karp et al. [18], which found mass enhancements that change by about a factor of two with the localization scheme; here a full-cell formulation with no low-energy model or fitted interaction is used instead."
+    "builds_on": "Revisits the downfolded DFT+DMFT localization study of NdNiO2 by Karp et al. (ref. 18); here no low-energy model is built and the impurity contains all cell orbitals with the bare Coulomb interaction."
   },
   "references": [
     {

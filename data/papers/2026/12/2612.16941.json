@@ -23,14 +23,14 @@
   "fulltext_chars": 90651,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
-      "nature": "application",
+      "nature": "theory",
       "research_area": [
         "quantum-algorithms"
       ],
@@ -47,43 +47,48 @@
       "layer": "high",
       "nature": "medium"
     },
-    "summary": "The authors recast a classical semidefinite bound on the price of a multi-asset best-of option as a density-matrix feasibility problem solved by the Hamiltonian Updates method. They simulate the ideal algorithm classically, add a symmetry-based recovery of a feasible financial matrix, and compare the result with a numerical SDP solver on a three-asset benchmark.",
+    "summary": "The authors rewrite the Boyle-Lin semidefinite bound for a European best-of option, which uses only the first and second moments of the terminal asset values, as a density-matrix feasibility problem solved with the Hamiltonian Updates method. A symmetry-based recovery step maps the approximate quantum-style output back to a feasible financial matrix. Ideal-oracle classical simulations for a three-asset, five-strike benchmark agree with a MOSEK reference to within one cent, and a small portfolio selection problem is also cast as a QUBO.",
     "key_facts": {
-      "main_claim": "A moment-based upper bound on a European best-of option can be obtained with the Hamiltonian Updates framework, and its symmetric recovery agrees with a classical SDP solver to within one cent for the three-asset benchmark.",
-      "method": "Congruence and trace normalization map the Boyle-Lin SDP to density-matrix feasibility, which is solved by ideal Gibbs-state updates in dense linear algebra, followed by financial recovery exploiting permutation symmetry.",
-      "platform_or_code": "MATLAB ideal-oracle simulation (no quantum hardware)",
+      "main_claim": "The Boyle-Lin option bound can be solved with Hamiltonian Updates, and a permutation-symmetric recovery gives financial values within one cent of the MOSEK reference in ideal simulations.",
+      "method": "The SDP is whitened by an exact congruence, cast as density-matrix feasibility with a catalogue of separating observables, solved by Gibbs-state updates with a threshold bisection, and then recovered to a feasible matrix using permutation symmetry.",
+      "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "agreement with the MOSEK reference for the symmetric recovery",
+          "quantity": "agreement with MOSEK reference under symmetric recovery",
           "value": "within one cent",
           "section": "Abstract"
         },
         {
-          "quantity": "density matrix size for the three-asset instance",
-          "value": "17×17",
-          "section": "3.3 Positive semidefinite blocks and trace normalization"
+          "quantity": "option strikes simulated",
+          "value": "five",
+          "section": "1.3 Contribution and computational scope"
         },
         {
-          "quantity": "number of inequalities for the three-asset instance",
-          "value": "61",
+          "quantity": "density-matrix dimension for the three-asset instance",
+          "value": "N=17",
           "section": "3.3 Positive semidefinite blocks and trace normalization"
         },
         {
           "quantity": "state qubits for the three-asset instance",
           "value": "five",
           "section": "3.3 Positive semidefinite blocks and trace normalization"
+        },
+        {
+          "quantity": "scalar inequalities in the three-asset problem",
+          "value": "61",
+          "section": "3.3 Positive semidefinite blocks and trace normalization"
         }
       ]
     },
     "keywords": [
-      "Hamiltonian Updates",
+      "Hamiltonian updates",
       "Boyle-Lin bound",
       "best-of option",
-      "density-matrix feasibility",
-      "permutation symmetry",
+      "symmetric recovery",
+      "quantum SDP",
       "QUBO portfolio"
     ],
-    "builds_on": "Recasts the Boyle-Lin semidefinite upper bound for multi-asset options (Boyle and Lin 1997) as a quantum SDP solved by the Hamiltonian Updates method of Brandão, Kueng and Stilck França, and adds a symmetry-based financial recovery step that the original formulation does not include."
+    "builds_on": "The Boyle-Lin moment-based SDP bound for multi-asset options, recast as a quantum SDP with the Hamiltonian Updates method of Brandao, Kueng and Stilck Franca, adding a financial recovery step under permutation symmetry."
   },
   "references": [
     {

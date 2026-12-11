@@ -27,10 +27,10 @@
   "fulltext_chars": 90764,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
@@ -41,61 +41,64 @@
       "application_area": [
         "machine-learning"
       ],
-      "impact_field": []
+      "impact_field": [
+        "other"
+      ]
     },
     "confidence": {
       "regime": "medium",
-      "layer": "medium",
+      "layer": "high",
       "nature": "medium"
     },
-    "summary": "The authors ask how accurately physiological parameters, such as glottal timing, heart-rate intervals and neural-mass constants, can be read back after biosignal descriptors are encoded into a few qubits. Using synthetic voice, ECG, PPG and EEG signals whose generating parameters are known, they simulate five quantum encoders and compare them with classical controls of matched dimension. Half-range product encoding keeps most of the raw recovery, while angle encoding after PCA loses much more, and clinical prediction changes follow the same ordering.",
+    "summary": "The authors compare five quantum encoders that load classical features of voice, ECG, PPG and EEG signals into a few qubits, against classical maps of matched size. Using synthetic signals whose 33 generating parameters are known, they measure how much of each parameter survives encoding. Half-range product encoding keeps most of the raw recovery, angle encoding after PCA keeps much less, and controlled-Z gates lower recovery only under the standard measurements.",
     "key_facts": {
-      "main_claim": "The rotation range, the qubit allocation and the measured observables all change how much physiological information survives a few-qubit encoding, and half-range product encoding keeps most of the raw recovery.",
-      "method": "Synthetic biosignals with 33 known generating parameters were encoded by simulated circuits with noise models, read out with ridge and kernel-ridge probes, and compared with classical controls on held-out items and on four clinical datasets.",
-      "platform_or_code": null,
+      "main_claim": "At 12 qubits, half-range product encoding keeps most of the physiological information recoverable from raw descriptors, and rotation range, qubit allocation and readout choice strongly change that recovery.",
+      "method": "Synthetic signals with known generator parameters are encoded into small circuits, read out with Pauli expectations and decoded by ridge and kernel-ridge probes, and the recovery is compared with raw descriptors using paired bootstrap intervals.",
+      "platform_or_code": "simulated few-qubit encoding circuits, no hardware platform named",
       "headline_numbers": [
         {
-          "quantity": "raw-descriptor recovery kept by half-range product encoding, voice",
+          "quantity": "voice recovery kept by half-range product encoding",
           "value": "85%",
           "section": "Abstract"
         },
         {
-          "quantity": "raw-descriptor recovery kept by half-range product encoding, ECG, PPG and EEG",
+          "quantity": "ECG, PPG and EEG recovery kept by half-range product encoding",
           "value": "at least 95%",
           "section": "Abstract"
         },
         {
-          "quantity": "loss of recovery for PCA matched to the product-state dimension bound",
+          "quantity": "recovery lost by classical PCA matched to the product-state dimension",
           "value": "at most 6%",
           "section": "Abstract"
         },
         {
-          "quantity": "raw-descriptor recovery kept by angle encoding after PCA",
-          "value": "33-80%",
+          "quantity": "recovery kept by angle encoding after PCA",
+          "value": "33–80%",
           "section": "Abstract"
         },
         {
-          "quantity": "known generating parameters in the synthetic benchmark",
-          "value": "33",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "qubit budget of the main benchmark",
+          "quantity": "qubit count of the nominal budget",
           "value": "12 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "change in clinical breathiness R2 under half-range product encoding",
+          "value": "-0.049",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "quantum machine learning",
-      "data encoding",
-      "angle encoding",
+      "quantum encoding",
+      "angle-PCA",
       "product encoding",
+      "physiological read-back",
       "biosignals",
-      "kernel ridge read-back",
-      "controlled-Z ablation"
+      "controlled-Z ablation",
+      "rotation range",
+      "healthcare"
     ],
-    "builds_on": "End-to-end quantum biosignal classifiers that report task performance (Table 5, including the speech models of Rajapakshe et al. and HQTN-SER); this work instead measures how well named physiological parameters are recovered from the encoded circuit."
+    "builds_on": "The end-to-end quantum biosignal classifiers of prior studies (Table 5), which report task accuracy, whereas this work measures how well named physiological parameters can be recovered after encoding."
   },
   "references": [
     {

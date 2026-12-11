@@ -24,10 +24,10 @@
   "fulltext_chars": 92279,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
@@ -44,29 +44,38 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors study how fast a chain of interacting qubits subject to Lindblad noise relaxes to its stationary state. They extend a hypocoercivity argument to allow Hamiltonian motion inside the undamped sector and bound the trace distance using a modified energy functional. For chains with repeating noisy pairs the mixing-time bound grows polynomially with chain length, and a single boundary reservoir gives a weaker but explicit bound.",
+    "summary": "The authors study how quickly a chain of interacting qubits with Lindblad noise on selected sites relaxes to its stationary state. They extend a hypocoercive energy method so that Hamiltonian motion inside the undamped sector is allowed, and they use a coupling operator averaged over time to control the decay. For repeated patterns of noisy pairs they obtain a mixing-time bound that grows polynomially with chain length, and for a single boundary reservoir they give an explicit but faster-growing bound.",
     "key_facts": {
-      "main_claim": "For a Heisenberg spin chain with repeated noisy pairs, the mixing time to the stationary state is bounded by a quantity that grows polynomially with chain length at fixed local noise and interaction strengths.",
-      "method": "A resolvent-modified energy functional built from a time-averaged coupling operator, under observability and damping conditions in the GNS inner product of the stationary state.",
+      "main_claim": "Under observability and damping conditions, the trace distance to the stationary state decays exponentially, and for a repeated noisy-pair geometry the mixing time grows polynomially with chain length.",
+      "method": "Resolvent-modified energy functional with a time-averaged coupling operator, combined with local Pauli calculations for the isotropic Heisenberg chain.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "order of the mixing-time upper bound at fixed local rate ratio g",
+          "quantity": "mixing-time scaling for the repeated three-spin geometry at fixed local rate ratio",
           "value": "N^3/J",
           "section": "Conclusion"
+        },
+        {
+          "quantity": "mixing-time scaling for the repeated three-spin geometry at fixed total rate ratio",
+          "value": "N^4/J",
+          "section": "Conclusion"
+        },
+        {
+          "quantity": "noisy-site density approached by the repeated geometry",
+          "value": "2/5",
+          "section": "Physical examples"
         }
       ]
     },
     "keywords": [
       "Lindblad dynamics",
       "hypocoercivity",
-      "observation depth",
       "mixing time",
+      "observation depth",
       "Heisenberg spin chain",
-      "noise placement",
-      "GNS inner product"
+      "noise placement"
     ],
-    "builds_on": "Extends the hypocoercive framework of Fang, Lu and Tong, which assumes no Hamiltonian motion within the undamped sector; here that motion is allowed through a time-averaged coupling operator."
+    "builds_on": "Extends the hypocoercive framework of Fang, Lu, and Tong, which assumes no Hamiltonian motion within the undamped sector; here that internal motion is allowed."
   },
   "references": [
     {

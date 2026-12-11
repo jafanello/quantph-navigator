@@ -24,10 +24,10 @@
   "fulltext_chars": 55254,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -45,48 +45,44 @@
       "layer": "low",
       "nature": "high"
     },
-    "summary": "Proposes switching the parameter-dependent Hamiltonian on and off in step with dynamical-decoupling pulses, so that environmental noise is suppressed without averaging away the signal to be estimated. The author proves that a binary on or off pattern gives the highest quantum Fisher information in this periodic framework, and that adding Hamiltonian control restores Heisenberg scaling. A fast iterative search for the switch sequence is given, with examples on field strength, field direction and coupling direction.",
+    "summary": "The authors address a conflict in which dynamical decoupling pulses also average out the parameter-dependent Hamiltonian that a metrology protocol needs. They propose switching the parameter-dependent Hamiltonian on and off in step with the decoupling pulses, prove that a binary on-off pattern is optimal within this periodic framework, and show that adding optimal Hamiltonian control restores Heisenberg scaling. Examples on spin-1/2 and three-qubit systems illustrate the optimal switch sequences.",
     "key_facts": {
-      "main_claim": "Binary on/off switching of the parameter Hamiltonian, synchronised with decoupling pulses, is the optimal periodic driving pattern, and with optimal Hamiltonian control it restores Heisenberg scaling for estimation precision.",
-      "method": "Quantum Fisher information of the averaged effective generator is maximised over switch sequences; convexity of the squared spectral width shows intermediate switching cannot do better, and an iterative bit-flip search finds good sequences.",
+      "main_claim": "Synchronising the switching of the system Hamiltonian with bang-bang dynamical decoupling pulses preserves parameter encoding and suppresses non-Markovian noise, and the binary on-off modulation is optimal within the periodic framework.",
+      "method": "Analytical derivation of the quantum Fisher information for periodically switched Hamiltonians, a convexity argument for the binary optimality, and a fast iterative search over switch sequences.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "quantum Fisher information of the optimal switch sequence, field-strength example",
-          "value": "t^2",
-          "section": "IV.1"
+          "quantity": "decoupling operators in the three-qubit example",
+          "value": "64",
+          "section": "IV.3 Estimation of coupling direction"
         },
         {
-          "quantity": "brute-force enumerations for the 64-operator decoupling set",
+          "quantity": "maximum spectral width found for the three-qubit example",
+          "value": "sqrt(3)/2",
+          "section": "IV.3 Estimation of coupling direction"
+        },
+        {
+          "quantity": "brute-force enumerations avoided by the search algorithm",
           "value": "2^64 ≈ 1.8×10^19",
-          "section": "IV.3"
-        },
-        {
-          "quantity": "random initializations in the search",
-          "value": "1000 initializations",
-          "section": "IV.3"
+          "section": "IV.3 Estimation of coupling direction"
         },
         {
           "quantity": "fraction of initializations reaching the best spectral width",
           "value": "0.839",
-          "section": "IV.3"
-        },
-        {
-          "quantity": "best spectral width found, three-qubit coupling example",
-          "value": "sqrt(3)/2",
-          "section": "IV.3"
+          "section": "IV.3 Estimation of coupling direction"
         }
       ]
     },
     "keywords": [
-      "periodic Hamiltonian driving",
-      "bang-bang decoupling",
-      "switch sequence",
-      "Heisenberg scaling",
+      "dynamical decoupling",
+      "bang-bang modulation",
       "quantum Fisher information",
-      "non-Markovian noise"
+      "Heisenberg scaling",
+      "Hamiltonian control",
+      "non-Markovian noise",
+      "switch sequence search"
     ],
-    "builds_on": "Extends bang-bang dynamical decoupling and the Hamiltonian control scheme of Refs. [28, 29]; here the signal Hamiltonian is switched between pulses so that it is not averaged out by the decoupling."
+    "builds_on": "Extends bang-bang dynamical decoupling and optimal Hamiltonian control for metrology by switching the parameter-dependent Hamiltonian with the decoupling pulses, which avoids the averaging-out of the signal that standard decoupling causes."
   },
   "references": [
     {

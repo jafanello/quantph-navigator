@@ -25,17 +25,17 @@
   "fulltext_chars": 61698,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
-      "nature": "theory",
+      "nature": "tooling-benchmark",
       "research_area": [
         "quantum-algorithms",
-        "quantum-simulation"
+        "control-characterisation"
       ],
       "application_area": [
         "chemistry"
@@ -43,45 +43,45 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
-      "layer": "high",
+      "regime": "high",
+      "layer": "medium",
       "nature": "medium"
     },
-    "summary": "The authors analyse why the ShadowGrouping protocol needs few shots to estimate Pauli-basis expectation values with single-qubit measurement bases, and attribute its efficiency to adaptive group generation and near-optimal shot allocation. They introduce a variant that stops generating groups shot by shot once the group distribution reaches a steady state, which cuts classical preprocessing from hours to minutes. Numerical benchmarks on molecular Hamiltonians up to 30 qubits lead to an extrapolated shot-count estimate for 40 qubits.",
+    "summary": "The authors analyse why the ShadowGrouping protocol needs few shots to estimate molecular energies from single-qubit Pauli measurements. They find that its adaptively generated groups give lower noise than static groupings and that its greedy shot allocation is close to a global optimum at large budgets. A stopping rule that halts the shot-by-shot group generation once the group statistics stabilise cuts classical preprocessing from hours to minutes and allows benchmarks up to 30 qubits.",
     "key_facts": {
-      "main_claim": "Adaptive group generation gives lower shot noise than static groupings, and a steady-state variant reduces ShadowGrouping preprocessing time by more than an order of magnitude while keeping precision.",
-      "method": "Numerical simulations on standard molecular Pauli Hamiltonians, comparing measurement-group pools under a convex shot-allocation optimisation, with extrapolation of shot counts.",
-      "platform_or_code": "ShadowGrouping 1.1 measurement protocol (software; no specific device)",
+      "main_claim": "Adaptive measurement-group generation explains the shot efficiency of ShadowGrouping, and a steady-state stopping rule makes its classical preprocessing scale to 30-qubit molecular Hamiltonians.",
+      "method": "Comparison of measurement-group pools under a common convex shot-allocation optimization, a global allocation benchmark, and numerical RMSE simulations on standard molecular Hamiltonians with a window-based convergence test for group generation.",
+      "platform_or_code": "ShadowGrouping protocol (versions 1.0, 1.1 and 2.0) for Pauli-basis measurements on NISQ devices",
       "headline_numbers": [
         {
-          "quantity": "Molecular Hamiltonian size in benchmarks",
+          "quantity": "Qubit count of the largest molecular Hamiltonians benchmarked",
           "value": "up to 30 qubits",
           "section": "Abstract"
         },
         {
-          "quantity": "Preprocessing time reduction",
-          "value": "more than an order of magnitude",
+          "quantity": "Samples predicted to reach chemical precision for 40-qubit molecular Hamiltonians",
+          "value": "about 10^9 samples",
           "section": "Abstract"
         },
         {
-          "quantity": "Preprocessing time for largest standard benchmark",
-          "value": "from hours to minutes",
-          "section": "Abstract"
+          "quantity": "Shots for CO2 exact ground-state RMSE to reach 1.6 mHa",
+          "value": "2x10^8 shots",
+          "section": "Extended benchmark"
         },
         {
-          "quantity": "Extrapolated samples for chemical precision",
-          "value": "about 10^9 samples for 40-qubit molecular Hamiltonians (STO-3G)",
-          "section": "Abstract"
+          "quantity": "Chemical precision target",
+          "value": "1.6 mHa",
+          "section": "Steady-state group generation"
         },
         {
-          "quantity": "Qubit count of standard benchmark Hamiltonians",
-          "value": "12, 14, 14, 16 qubits (LiH, BeH2, H2O, NH3)",
-          "section": "III.B Hamiltonian benchmark sets"
+          "quantity": "Preprocessing runtime of ShadowGrouping 1.1 for H2O",
+          "value": "approximately 30 seconds",
+          "section": "Steady-state group generation"
         },
         {
-          "quantity": "Pauli strings in NH3 Hamiltonian",
-          "value": "3056 Pauli strings",
-          "section": "III.B Hamiltonian benchmark sets"
+          "quantity": "Preprocessing runtime of ShadowGrouping 1.1 for NH3",
+          "value": "approximately 3 minutes",
+          "section": "Steady-state group generation"
         }
       ]
     },
@@ -89,12 +89,12 @@
       "ShadowGrouping",
       "Pauli measurement grouping",
       "shot allocation",
-      "qubit-wise commutativity",
-      "chemical precision",
-      "STO-3G Hamiltonians",
-      "steady-state group generation"
+      "qubit-wise commuting groups",
+      "steady-state group generation",
+      "molecular Hamiltonian",
+      "STO-3G"
     ],
-    "builds_on": "Extends the ShadowGrouping 1.0 protocol of the same authors (Ref. 28) by stopping its explicit shot-by-shot group generation once the group histogram reaches a steady state, and compares it with static grouping protocols such as SI, OGM and LDF."
+    "builds_on": "Extends ShadowGrouping 1.0 of Ref. [28] (two of the authors) by replacing shot-by-shot group generation with a steady-state stopping rule, and compares it with static grouping protocols and DeRP."
   },
   "references": [
     {

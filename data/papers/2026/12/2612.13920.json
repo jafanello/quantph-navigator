@@ -25,34 +25,34 @@
   "fulltext_chars": 177238,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "nisq",
-      "layer": "software",
+      "layer": "both",
       "nature": "theory",
       "research_area": [
-        "compilation-architecture",
-        "communication-networks"
+        "communication-networks",
+        "compilation-architecture"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
       "regime": "medium",
-      "layer": "low",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "Spin networks made of identical XX chains joined to a common hub are designed so that an excitation placed on any end returns to the ends, leaving the interior empty. Solving the inverse spectral problem with Hahn polynomials, the authors show that interleaving these revivals with single-qubit phase gates gives every unitary on the end qubits when there are three or more arms. A single revival can share an excitation equally over at most four ends, and the proposed three-arm junction is predicted to prepare a W state in 50 ns with a mean fidelity of 0.977 under 5% static disorder.",
+    "summary": "The paper studies star-shaped networks of spin chains, called junctions, in which an excitation placed at the end of any arm returns to the ends with no residual population in the interior. Interleaving these revivals with local phase gates on the ends turns the junction into a programmable multiport that can implement any single-excitation unitary on the ends once there are at least three arms. A single revival yields a balanced W state only for up to four arms, a limit that the interleaved phase gates overcome.",
     "key_facts": {
-      "main_claim": "Junctions of identical XX spin chains on a common hub act as a permutation-invariant multiport at each revival, and interleaving revivals with local phase gates makes them fully programmable for three or more arms.",
-      "method": "The revival condition is reduced to two effective Jacobi chains whose inverse spectral problem is solved in closed form with Hahn polynomials, then combined with symmetry and unitarity arguments and numerical checks.",
-      "platform_or_code": "XX spin-chain junctions with a common hub",
+      "main_claim": "Interleaving revivals of a spin-chain junction with local phase gates makes it a programmable multiport that implements any single-excitation unitary on its ends for three or more arms.",
+      "method": "Symmetry reduces the junction to two effective chains, whose inverse spectral problem is solved in closed form with Hahn polynomials; phase-gate sequences are then derived and checked numerically.",
+      "platform_or_code": "permanently coupled XX spin-chain junctions (spin networks)",
       "headline_numbers": [
         {
-          "quantity": "W-state preparation time for a three-arm junction",
+          "quantity": "W-state preparation time",
           "value": "50 ns",
           "section": "Abstract"
         },
@@ -63,7 +63,17 @@
         },
         {
           "quantity": "mean fidelity under static disorder",
-          "value": "0.977 under 5% static disorder",
+          "value": "0.977",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "static disorder level",
+          "value": "5%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "number of arms for a balanced W state in one period",
+          "value": "m ≤ 4",
           "section": "Abstract"
         }
       ]
@@ -71,13 +81,13 @@
     "keywords": [
       "fractional revival",
       "spin junction",
-      "Hahn polynomials",
-      "W state",
       "programmable multiport",
-      "phase gates",
-      "inverse spectral problem"
+      "W state preparation",
+      "Hahn polynomials",
+      "inverse spectral problem",
+      "phase gates"
     ],
-    "builds_on": "Extends the branched spin-chain construction of D'Amico, Lovett and Spiller, which needs a designated input site, to a hub whose ports all act as inputs and outputs, with interleaved phase gates to go beyond the one-period limit."
+    "builds_on": "The branched chain of D'Amico, Lovett and Spiller and the fractional-revival chains of earlier perfect-state-transfer work; this extends them to junctions with a hub and to programmable multiports that use interleaved phase gates."
   },
   "references": [
     {

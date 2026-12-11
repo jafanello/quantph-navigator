@@ -23,17 +23,16 @@
   "fulltext_chars": 45716,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
       "nature": "theory",
       "research_area": [
         "many-body-physics",
-        "open-systems",
         "quantum-optics-amo"
       ],
       "application_area": [],
@@ -44,11 +43,11 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors simulate a chain of two-level atoms with strong nearest-neighbour hopping that spontaneously emits light into free space. Sampling a classical rate equation for collective photon emission between free-fermion configurations, backed by a kinetic description of the fermion modes, shows that about 90 percent of the photons leave within two to three atomic lifetimes. The later subradiant decay is approximately a power law whose exponent varies non-monotonically in time.",
+    "summary": "The author simulates a periodic chain of two-level atoms that emit collectively into free space, with strong nearest-neighbour hopping between the atoms. The decay proceeds in two stages: a first stage in which about 90% of the photons are emitted after roughly two to three atom lifetimes, nearly independently of the array spacing, followed by an algebraic tail. The exponent of that tail varies non-monotonically, starting near 0.42 and drifting toward 1/2 at late times.",
     "key_facts": {
-      "main_claim": "In the strong-hopping regime, about 0.89N photons are emitted after 2 to 2.6 atomic lifetimes, followed by a many-body subradiant tail whose decay exponent starts near 0.42 and drifts non-monotonically towards 1/2.",
-      "method": "Configuration sampling of a rate equation for collective quantum jumps between Slater determinants of Jordan-Wigner fermion modes, cross-checked against a generalized Gibbs ensemble kinetic equation.",
-      "platform_or_code": null,
+      "main_claim": "With strong nearest-neighbour hopping, the chain emits about 0.89N photons within 2 to 2.6 atom lifetimes regardless of array period, followed by an approximately algebraic decay whose exponent drifts non-monotonically towards 1/2.",
+      "method": "Kinetic Monte Carlo sampling of many-body configurations of a free-fermion rate equation, checked against the full master equation for small chains and supported by a generalized Gibbs ensemble kinetic equation and an analytical pair-loss description.",
+      "platform_or_code": "Periodic subwavelength chains of two-level atoms emitting into free space (model system)",
       "headline_numbers": [
         {
           "quantity": "photons emitted after about 2 to 2.6 atom lifetimes",
@@ -56,31 +55,32 @@
           "section": "Abstract"
         },
         {
-          "quantity": "initial subradiant decay exponent alpha",
-          "value": "0.42±0.05",
+          "quantity": "time after which the photons are emitted",
+          "value": "2-2.6 atom lifetimes 1/Γ0",
           "section": "Abstract"
         },
         {
-          "quantity": "number of atoms in the simulated chain",
-          "value": "N=96",
-          "section": "Main text"
+          "quantity": "starting value of the algebraic decay exponent",
+          "value": "α=0.42±0.05",
+          "section": "Abstract"
         },
         {
-          "quantity": "crossing time tau* for correlated loss",
-          "value": "2.56",
-          "section": "End Matter"
+          "quantity": "number of atoms in the chain for the main numerical results",
+          "value": "N=96",
+          "section": "Numerical results for the many-body decay dynamics"
         }
       ]
     },
     "keywords": [
       "subradiance",
-      "collective dissipation",
-      "atom chain",
+      "superradiance",
+      "strong nearest-neighbour hopping",
       "Jordan-Wigner fermions",
       "generalized Gibbs ensemble",
+      "configuration sampling",
       "kinetic Monte Carlo"
     ],
-    "builds_on": "Extends the fermionized pair-loss kinetic equations and the correlated-loss results of Ref. [32] and Ref. [31] to fully collective free-space loss, which the paper states has not been discussed in the literature before."
+    "builds_on": "The correlated nearest-neighbour loss studied in the fermionic loss literature (the kinetic equation of Ref. [32] and the exact solution of Ref. [31]), extended here to fully collective free-space emission over all atoms."
   },
   "references": [
     {

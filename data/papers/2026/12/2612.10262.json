@@ -25,16 +25,17 @@
   "fulltext_chars": 85028,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "hardware",
       "nature": "theory",
       "research_area": [
         "hardware-photonics",
+        "control-characterisation",
         "quantum-machine-learning"
       ],
       "application_area": [],
@@ -45,43 +46,53 @@
       "layer": "high",
       "nature": "medium"
     },
-    "summary": "A photonic controlled-phase gate based on quantum Zeno blockade in a lithium niobate microring can leave the two photons entangled in time unless the input pulses are chosen carefully. The authors combine exact two-photon simulations with a machine-learning surrogate, refined by active learning, to search pulse shapes, widths and delays. The best design uses an exponentially rising pump and gives a high single-gate score with the photons left nearly unentangled.",
+    "summary": "A quantum Zeno blockade controlled-phase gate between single photons in a lithium niobate microring is only clean for some input pulse shapes and timings. A design algorithm trains a machine-learning surrogate on exact two-photon simulations, refines it by active learning, and then verifies candidates with the exact simulator. For the microring it selects an exponentially rising pump and gives pulse rules in units of the cavity lifetimes.",
     "key_facts": {
-      "main_claim": "A design algorithm finds input pulse profiles that make the quantum Zeno blockade photonic C-phase gate deterministic in a lithium niobate microring, and an exponentially rising pump is the best choice within the pulse library.",
-      "method": "A tree-ensemble surrogate trained on exact two-photon simulations and refined by active learning proposes candidates, which are then verified and converged with the exact simulator.",
-      "platform_or_code": "Lithium niobate chi(2) microring resonator",
+      "main_claim": "Pulse shapes, widths and delay can be chosen so that a quantum Zeno blockade photonic gate acts deterministically, with no heralding or post-selection and no temporal-mode entanglement between the photons.",
+      "method": "A tree-ensemble surrogate trained on exact two-photon simulations and refined by active learning screens the parameter space, and the shortlisted gates are verified and converged with the exact simulator.",
+      "platform_or_code": "lithium niobate microring chi(2) resonator, quantum Zeno blockade controlled-phase gate",
       "headline_numbers": [
         {
-          "quantity": "exact simulations used compared with exhaustive search",
+          "quantity": "exact two-photon simulations used by the search and fine local sweep",
+          "value": "13,169",
+          "section": "IV Design Algorithm"
+        },
+        {
+          "quantity": "reduction in exact simulations relative to exhaustive simulation",
           "value": "23 times fewer",
           "section": "Abstract"
         },
         {
-          "quantity": "computation compared with exhaustive simulation",
+          "quantity": "reduction in computation relative to exhaustive simulation",
           "value": "30 times less",
           "section": "Abstract"
         },
         {
           "quantity": "single-gate score G1 of the best gate",
-          "value": "0.895 ± 0.003",
+          "value": "0.895 +/- 0.003",
           "section": "V Results"
         },
         {
-          "quantity": "Schmidt weight |a1|^2 of the best gate",
-          "value": "0.958",
-          "section": "V Results"
+          "quantity": "signal fidelity of the designed gates",
+          "value": "0.976 to 0.997",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "held-out R^2 of the surrogate for G1",
+          "value": "0.83",
+          "section": "IV Design Algorithm"
         }
       ]
     },
     "keywords": [
       "quantum Zeno blockade",
-      "C-phase gate",
-      "chi(2) microring",
-      "temporal-mode entanglement",
+      "controlled-phase gate",
+      "photonic quantum computing",
+      "lithium niobate microring",
       "active learning surrogate",
-      "exponentially rising pump"
+      "Schmidt decomposition"
     ],
-    "builds_on": "Sun et al. proposed the quantum Zeno blockade C-phase gate in a chi(2) microresonator using Gaussian pulses, which give entangled output; this work searches pulse shapes, widths and delays for deterministic operating points."
+    "builds_on": "The quantum Zeno blockade C-phase gate of Sun et al. [26], which is studied there with a Gaussian and an exponentially rising pulse; this work searches a library of eleven pulse shapes, widths and delays for deterministic operating points."
   },
   "references": [
     {

@@ -25,10 +25,10 @@
   "fulltext_chars": 30802,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -40,25 +40,26 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "low",
-      "layer": "high",
+      "regime": "medium",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The paper shows that the operational semantics for quantum-controlled measurement proposed by Barsse et al. describes a family of semantics that includes the Kraus-decomposition semantics of earlier work. It then tests the idempotent law, which says that a quantum if on one qubit with identical branches equals the branch alone, and finds that the law fails in general for those semantics. It holds only in special cases, such as unitary branches or a control qubit that is discarded.",
+    "summary": "Quantum programming languages can offer an if-statement whose condition is a qubit, so that its branches run in superposition, and combining that with measurement has been modelled by several competing semantics. The authors show that an operational semantics proposed earlier covers a whole family of semantics as special cases, including the Kraus-based denotational one, depending on the chosen parameters. They also show that the idempotent law, under which a conditional with identical branches equals the branch alone, fails in general, which corrects a published claim.",
     "key_facts": {
-      "main_claim": "The idempotent law for quantum-controlled measurement does not hold in general for the Kraus-operator semantics, contrary to published results, and the operational semantics generalises earlier denotational semantics.",
-      "method": "Analytical: a family of operational semantics is parameterised by four coefficients, and the law is checked with a counterexample using a Bell state, followed by proofs of the special cases.",
+      "main_claim": "The idempotent law for quantum-controlled measurement does not hold in general, and the operational semantics of Barsse et al. generalises the earlier denotational semantics.",
+      "method": "Formal reasoning on a common syntax, with structural induction for the equivalence proofs and an explicit counterexample to the law.",
       "platform_or_code": null,
       "headline_numbers": []
     },
     "keywords": [
       "quantum-controlled measurement",
       "Kraus decomposition",
-      "operational semantics",
       "idempotent law",
-      "quantum programming languages"
+      "operational semantics",
+      "denotational semantics",
+      "quantum programming language semantics"
     ],
-    "builds_on": "The operational semantics and coherent-operation semantics of Barsse et al., the Kraus-decomposition semantics of Bădescu and Panangaden, and Ying's algebraic laws; this work shows the operational semantics generalises the earlier ones and that the idempotent law from published results does not hold in general."
+    "builds_on": "The operational semantics of Barsse et al., shown here to generalise the Kraus-decomposition semantics of Bădescu and Panangaden and Ying, and the idempotent law that Ying claims for QuGCL, which this paper shows does not hold in general."
   },
   "references": [
     {

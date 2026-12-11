@@ -26,68 +26,56 @@
   "fulltext_chars": 95143,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
       "nature": "theory",
       "research_area": [
         "cryptography",
-        "communication-networks"
+        "communication-networks",
+        "information-theory"
       ],
       "application_area": [],
-      "impact_field": []
+      "impact_field": [
+        "cybersecurity"
+      ]
     },
     "confidence": {
       "regime": "high",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The work asks whether adding nearby test rounds to a three-party routed Bell test lets a device-independent conference key survive channel loss at the remote receivers. Analytic bounds give an ideal remote detection threshold near 61.8 percent, and a verified certificate shows positive key under nonideal noise where remote-only data does not.",
+    "summary": "The paper analyses device-independent conference key agreement among three users, where a public switch sends the two receivers' systems either to nearby test stations or to lossy remote stations. For the ideal protocols under collective attacks and one-way post-processing from Alice, the exact key rate gives a remote detection threshold near 61.8%. With source noise and imperfect detection, an explicit attack leaves no key from the remote data alone, while adding the nearby data certifies a positive key.",
     "key_facts": {
-      "main_claim": "In the ideal limit, the exact conference-key rate of the phase and hybrid routed protocols is positive only when the symmetric remote detection efficiency exceeds about 61.8 percent.",
-      "method": "Analytic derivation with a noisy GHZ target model and an explicit receiver-simulating attack, plus Level-2 BFF-NPA semidefinite bounds certified by exact sum-of-squares dual certificates.",
+      "main_claim": "Routed tripartite Bell tests give a conference key rate with a remote detection threshold near 61.8%, and nearby data certify a positive key where remote data alone do not.",
+      "method": "Exact key-rate derivation for ideal GHZ correlations, explicit receiver-simulating attacks, and Level-2 BFF-NPA semidefinite bounds with exact sum-of-squares certificates.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "symmetric remote detection threshold for positive ideal key rate",
+          "quantity": "symmetric remote detection threshold for the exact fixed-record one-way key rate",
           "value": "near 61.8%",
           "section": "Abstract"
         },
         {
-          "quantity": "crossover efficiency above which direct tripartite routing beats bipartite time-sharing",
-          "value": "1/√2 ≈ 70.7%",
-          "section": "III.2 Exact ideal conference-key rate"
-        },
-        {
-          "quantity": "certified conference-key rate at nonideal reference point S1",
+          "quantity": "certified key rate at the nonideal reference point S1",
           "value": "> 0.077 bits per attempted remote key round",
           "section": "IV.1 Security separation from nearby tests"
-        },
-        {
-          "quantity": "remote detection efficiency at S1",
-          "value": "0.78",
-          "section": "IV.1 Security separation from nearby tests"
-        },
-        {
-          "quantity": "lifted-CHSH ratio for the attacked remote behavior",
-          "value": "≃ 1.0838",
-          "section": "E.2 Remote Bell nonlocality"
         }
       ]
     },
     "keywords": [
-      "routed Bell tests",
-      "conference key agreement",
-      "device-independent cryptography",
-      "noisy GHZ state",
+      "device-independent conference key agreement",
+      "routed Bell test",
+      "GHZ correlations",
       "short-range quantum correlations",
-      "BFF dual bounds"
+      "erasure recording",
+      "Brown-Fawzi-Fawzi dual bounds"
     ],
-    "builds_on": "Extends the bipartite routed DIQKD analyses of Le Roy-Deloison et al. and the short-range quantum correlations of Lobo et al. to three-party conference key agreement, adding joint phase tests and independent decoding at both receivers."
+    "builds_on": "Extends the bipartite routed DIQKD analyses of Chaturvedi et al., Lobo et al. and Le Roy-Deloison et al. to three receivers with a joint parity test, and shows that nearby data are needed to certify a key."
   },
   "references": [
     {

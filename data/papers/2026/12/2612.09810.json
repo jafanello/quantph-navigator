@@ -24,10 +24,10 @@
   "fulltext_chars": 50740,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
@@ -41,18 +41,18 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "high",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors study how distributing loss unevenly between the phase-encoding arm and the reference arm of a two-mode Gaussian interferometer affects phase sensitivity at fixed photon number. They compare a passive design (coherent state with squeezed vacuum on a beam splitter) with an active design (parametric amplifier), using the quantum Fisher information from covariance matrices. Protecting the phase arm helps the passive scheme monotonically, while the active scheme shows interior optima and a crossover with the passive one.",
+    "summary": "The authors study how splitting photon loss between the phase-encoding arm and the reference arm of a two-mode interferometer changes phase sensitivity, at a fixed total photon number. They compute the phase quantum Fisher information in closed form for a passive beam-splitter scheme and for an active scheme based on a parametric amplifier. Protecting the phase arm helps the passive scheme, while the active scheme shows an interior optimum, and a crossover between the two schemes is located at a specific loss allocation.",
     "key_facts": {
-      "main_claim": "For passive mixing, shifting transmissivity toward the phase-encoding arm monotonically increases phase quantum Fisher information at fixed energy, whereas active mixing has interior optima and crosses the passive scheme at tau of about -0.107.",
-      "method": "Analytical derivation of the phase quantum Fisher information from covariance matrices and displacement vectors of Gaussian states with loss, followed by comparison of passive and active schemes at fixed total mean photon number.",
+      "main_claim": "At fixed mean photon number, phase information depends on how loss is allocated between the two arms, and protecting the phase-encoding arm increases the QFI in the passive scheme while the active scheme has a crossover with the passive one.",
+      "method": "The phase quantum Fisher information is derived analytically from the covariance matrix and displacement vector of Gaussian states after mixing, phase encoding and loss, then evaluated across loss asymmetry at fixed total photon number.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "crossover between passive and active schemes in loss asymmetry tau",
-          "value": "approximately -0.107",
+          "quantity": "crossover between passive and active schemes in loss asymmetry",
+          "value": "tau approx. -0.107",
           "section": "VI.2 Results"
         },
         {
@@ -61,26 +61,27 @@
           "section": "VI.2 Results"
         },
         {
-          "quantity": "largest additional mean loss keeping at least 5% enhancement (reference 0.7)",
-          "value": "0.245",
-          "section": "V.2 Exploiting asymmetry"
+          "quantity": "total mean photon number N used in the phase plots",
+          "value": "N = 4",
+          "section": "V.1 Phase QFI and Sensitivity Bounds vs Loss"
         },
         {
-          "quantity": "total mean photon number fixed in the comparison",
-          "value": "N=4",
-          "section": "V.1 Phase QFI and Sensitivity Bounds vs Loss"
+          "quantity": "largest additional mean loss with at least 5% enhancement, reference mean transmissivity 0.7",
+          "value": "0.245",
+          "section": "V.2 Exploiting asymmetry"
         }
       ]
     },
     "keywords": [
-      "quantum fisher information",
-      "asymmetric loss",
+      "quantum Fisher information",
+      "loss asymmetry",
       "passive interferometer",
       "active interferometer",
       "parametric amplifier",
-      "squeezed vacuum"
+      "squeezed vacuum",
+      "Gaussian states"
     ],
-    "builds_on": "Extends Gaussian-state phase estimation bounds for single-mode loss, such as those of Pinel et al. and the multimode Gaussian QFI results of Šafránek, by treating the allocation of loss between the two arms as a separate variable at fixed energy."
+    "builds_on": "Extends the Gaussian-state QFI formalism of Chang et al. and the loss-limited phase bounds of Pinel et al. to two-mode passive and active interferometers, adding the allocation of transmissivity between the two arms at fixed energy."
   },
   "references": [
     {

@@ -24,10 +24,10 @@
   "fulltext_chars": 57081,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -46,49 +46,49 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors propose a convolutional quantum layer whose intermediate features stay as amplitudes between layers, so no measure-and-re-encode step is needed at layer boundaries. All image patches are convolved with all kernels in one block-diagonal operation, and a global post-selection supplies the normalisation. Numerical emulation and a six-qubit statevector check on small MNIST tasks show a principal-channel success probability near 0.8 and no measurable accuracy loss.",
+    "summary": "The authors propose a quantum neural layer in which image patches are amplitude-encoded together with an index register, so that all patch-kernel responses are kept as amplitudes of one state and no intermediate features are measured. The layer's post-selection success probability is analysed as a spectral property of the data and shown numerically to stay near 0.8 per layer on smoothed synthetic images. The work is supported by statevector emulation, a six-qubit simulation and a query-complexity separation.",
     "key_facts": {
-      "main_claim": "A block-diagonal quantum layer keeps all patch-kernel responses as amplitudes of one state, so features can pass to the next layer without classical readout.",
-      "method": "Amplitude encoding of patches with an index register and a data-independent kernel-basis change, checked by amplitude-level emulation and a six-qubit pyqpanda statevector run.",
+      "main_claim": "A block-diagonal quantum convolutional layer keeps its feature map as amplitude-encoded quantum data across layer boundaries, with post-selection success probability fixed by the data spectrum.",
+      "method": "Amplitude encoding of patches with an index register, one block-diagonal kernel-basis change per query, global post-selection on the channel register, and analytic bounds backed by noiseless amplitude-level emulation.",
       "platform_or_code": "pyqpanda statevector simulation",
       "headline_numbers": [
         {
-          "quantity": "qubits in the pyqpanda layer demonstration",
-          "value": "6 qubits",
-          "section": "VI Numerical experiments"
+          "quantity": "principal-channel post-selection probability P1 (200 held-out 8x8 images)",
+          "value": "0.790 +/- 0.071",
+          "section": "Numerical experiments"
         },
         {
-          "quantity": "nonzero convolution amplitudes in the output state",
-          "value": "16",
-          "section": "VI Numerical experiments"
+          "quantity": "second-layer post-selection probability P2",
+          "value": "0.834 +/- 0.070",
+          "section": "Numerical experiments"
         },
         {
-          "quantity": "principal-channel post-selection probability P1 on 8x8 smoothed images",
-          "value": "0.790 ± 0.071",
-          "section": "VI Numerical experiments"
+          "quantity": "six-qubit statevector length",
+          "value": "64",
+          "section": "Numerical experiments"
         },
         {
-          "quantity": "joint post-selection overhead 1/(P1 P2) mean in two-layer chaining",
-          "value": "1.55",
-          "section": "VI Numerical experiments"
-        },
-        {
-          "quantity": "fidelity of the pyqpanda statevector against the amplitude-level tensor",
+          "quantity": "fidelity of six-qubit output with amplitude-level tensor",
           "value": "1.000000000000",
-          "section": "VI Numerical experiments"
+          "section": "Numerical experiments"
+        },
+        {
+          "quantity": "principal-channel post-selection probability (smoothed synthetic images)",
+          "value": "approximately 0.8",
+          "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "block-diagonal kernel layer",
-      "amplitude-encoded feature map",
+      "quantum convolutional neural network",
+      "block-diagonal layer",
+      "amplitude encoding",
       "index register",
+      "post-selection",
       "dephasing gap",
-      "post-selection normalization",
-      "QPCNN",
-      "pyqpanda"
+      "query separation"
     ],
-    "builds_on": "Builds on the index-register framework for one-shot classification and the dephasing-gap theory of readout of the same authors; unlike the coherent quantum convolutions of Refs. [6-8], it keeps the layer output coherent across boundaries and is not a variational QCNN in the sense of Cong, Choi and Lukin."
+    "builds_on": "Extends the index-register framework for one-shot quantum classification (ref. [9]) and the dephasing-gap theory (ref. [10]) to a convolutional layer whose feature map stays coherent, instead of measuring and re-encoding features as in the hybrid quantum convolution works of Refs. [6-8]."
   },
   "references": [
     {

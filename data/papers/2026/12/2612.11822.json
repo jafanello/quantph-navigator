@@ -22,75 +22,70 @@
   "fulltext_chars": 720006,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "fault-tolerant",
-      "layer": "both",
-      "nature": "theory",
+      "layer": "software",
+      "nature": "experiment",
       "research_area": [
         "error-correction",
         "compilation-architecture",
-        "resource-estimation"
+        "hardware-superconducting"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
-      "nature": "low"
+      "layer": "low",
+      "nature": "medium"
     },
-    "summary": "The paper builds universal fault-tolerant computation on three-dimensional layer codes, using only nearest-neighbour operations on a lattice. Logical operators are placed on flat one-layer slabs, and a thick local grid of ancillas measures them while keeping the full code distance, which a thin connection cannot do. A threshold theorem, a resource count and small circuit-level simulations and superconducting-processor runs support the construction, and the concrete space-time cost at physical error rate 10^-3 is far above surface-code layouts because of distillation.",
+    "summary": "The paper studies layer codes, three-dimensional stacks of surface-code sheets built from good quantum LDPC codes, and asks whether logical measurements can be done with nearest-neighbour operations without losing code distance. The authors show that a thick local grid of ancillas measures these logical operators at full distance, and prove a threshold theorem for universal fault-tolerant computation on this architecture. Their concrete estimate shows that distillation makes the space-time cost far larger than surface-code layouts at a physical error rate of 10^-3, while small two-block tests on superconducting processors support the measurement mechanism.",
     "key_facts": {
-      "main_claim": "Layer codes built from good CSS LDPC codes support universal fault-tolerant computation with nearest-neighbour operations in three dimensions, with logical measurements that keep the static code distance.",
-      "method": "An explicit layer-code lattice realization with slab representatives of logical operators, local three-dimensional gauging grids for measurements, distillation of resource states, and a threshold proof with resource counting.",
-      "platform_or_code": "Layer codes built from good CSS LDPC codes, with small repetition-code blocks run on IQM and IBM superconducting processors",
+      "main_claim": "Universal fault-tolerant computation is possible on three-dimensional layer codes with nearest-neighbour operations only, with logical measurements keeping the full static distance under local-stochastic noise below a constant threshold.",
+      "method": "Logical operators are shown to have representatives on single layers, which a thick local ancilla grid with relative expansion at least one measures at full distance; combined with encoded resource transfer and distillation this gives a threshold theorem, checked by circuit-level simulations and small hardware runs.",
+      "platform_or_code": "Layer codes built from good CSS LDPC codes; small repetition-code blocks on IQM and IBM superconducting processors",
       "headline_numbers": [
         {
-          "quantity": "Space-time cost excess over benchmarked surface-code layouts, in a concrete estimate",
+          "quantity": "Qubits per logical qubit for W = Ω(√f)",
+          "value": "Θ(f)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Space-time cost excess over benchmarked surface-code layouts at physical error rate 10^-3",
           "value": "4.8 to 6.3 orders of magnitude",
           "section": "Abstract"
         },
         {
-          "quantity": "Physical error rate of the concrete estimate",
-          "value": "10^{-3}",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "Qubits per logical qubit for W = Omega(sqrt(f)), compared with surface-code patches",
-          "value": "Theta(f) qubits per logical qubit, compared with Theta(f^2)",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "Grid size for two blocks of the [[4,2,2]] code at the same circuit fault distance",
-          "value": "107 qubits (compressed grid) replaces 369 qubits",
-          "section": "I Introduction"
-        },
-        {
-          "quantity": "Reduction of joint-measurement error when widening the connection from one edge to two, on IQM",
+          "quantity": "Reduction in joint-measurement error from widening the connection, IQM",
           "value": "35-fold",
-          "section": "I Introduction"
+          "section": "Evidence at finite size"
         },
         {
-          "quantity": "Reduction of joint-measurement error when widening the connection from one edge to two, on IBM",
+          "quantity": "Reduction in joint-measurement error from widening the connection, IBM",
           "value": "9.7-fold",
-          "section": "I Introduction"
+          "section": "Evidence at finite size"
+        },
+        {
+          "quantity": "Ancilla-grid size for two [[4,2,2]] blocks, compressed versus standard grid",
+          "value": "107 qubits vs 369",
+          "section": "Further results"
         }
       ]
     },
     "keywords": [
       "layer codes",
-      "gauging measurement",
+      "logical measurement",
+      "local gauging",
       "relative expansion",
-      "slab representatives",
       "threshold theorem",
       "magic-state distillation",
-      "Bravyi-Poulin-Terhal bound"
+      "fault distance"
     ],
-    "builds_on": "Extends the layer codes of Williamson and Baspin, adding logical measurements that keep full distance through thick local three-dimensional gauging grids, where gauging and lattice-surgery methods need expansion unavailable in three dimensions or cost Theta(d^2) qubits."
+    "builds_on": "Builds on the layer codes of Williamson and Baspin and the gauging measurement of Williamson and Yoder; the difference is an explicit layer-code realisation in which a local three-dimensional grid keeps full distance, which the cited lattice-surgery and gauging methods do not provide for layer codes."
   },
   "references": [
     {

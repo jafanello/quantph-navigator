@@ -26,18 +26,17 @@
   "fulltext_chars": 221761,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
-      "regime": "not-applicable",
+      "regime": "fault-tolerant",
       "layer": "neither",
       "nature": "theory",
       "research_area": [
         "many-body-physics",
-        "quantum-simulation",
-        "mathematical-physics"
+        "quantum-simulation"
       ],
       "application_area": [],
       "impact_field": []
@@ -47,10 +46,10 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors study how fast local disturbances spread in lattice phi^4 systems, where onsite energies are unbounded and the standard Lieb-Robinson argument fails. By tracking moments of the onsite energy instead of a boson number, they prove a polynomial light cone for general states and an almost-linear one for stationary states. They also use the bounds to give a digital simulation whose gate count is quasilinear in system size.",
+    "summary": "The authors study how fast a local disturbance spreads in lattice phi^4 systems, where both the on-site energy and the bond terms are unbounded, so the standard Lieb-Robinson argument does not apply. They replace the boson-number control used for Bose-Hubbard models with a bound on the moments of the on-site energy, and prove that the region needed to approximate the dynamics grows polynomially in time, almost linearly for stationary states. The same bounds are used to give a digital simulation circuit whose gate count is quasilinear in the system size.",
     "key_facts": {
-      "main_claim": "Local perturbations in lattice phi^4 systems spread with a polynomial light cone for general initial states and an almost-linear light cone for stationary states.",
-      "method": "Moment bounds on the onsite energy, with a local energy calculus and field cutoffs, feed into the standard Lieb-Robinson argument.",
+      "main_claim": "Local perturbations in lattice phi^4 systems are approximated by a subset Hamiltonian on a region whose radius grows as O(t^3) for general initial states, and as O(t log^2(t/epsilon)) for stationary states.",
+      "method": "Moment bounds on the on-site energy, propagated with an energy-counting operator inequality, followed by a field cutoff and the standard Lieb-Robinson argument.",
       "platform_or_code": null,
       "headline_numbers": [
         {
@@ -60,19 +59,20 @@
         },
         {
           "quantity": "light-cone radius for stationary states",
-          "value": "O(t log^2(t/ε))",
+          "value": "O(t log^2(t/epsilon))",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "lattice phi^4 model",
       "Lieb-Robinson bound",
-      "onsite energy moments",
+      "lattice phi^4 model",
+      "unbounded onsite energy",
       "light cone",
-      "digital quantum simulation"
+      "digital quantum simulation",
+      "interacting bosons"
     ],
-    "builds_on": "The Lieb-Robinson framework for Bose-Hubbard-type models of Refs. [40, 42], which assume low boson density; here the onsite energy replaces the boson number because the quartic term does not conserve it."
+    "builds_on": "The Lieb-Robinson framework for Bose-Hubbard-type models of Refs. [40, 42], with the onsite energy in place of the boson number as the controlled quantity."
   },
   "references": [
     {

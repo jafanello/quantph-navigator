@@ -27,17 +27,17 @@
   "fulltext_chars": 191494,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "software",
       "nature": "theory",
       "research_area": [
-        "complexity",
-        "quantum-algorithms"
+        "quantum-algorithms",
+        "complexity"
       ],
       "application_area": [
         "optimisation"
@@ -46,13 +46,13 @@
     },
     "confidence": {
       "regime": "low",
-      "layer": "medium",
+      "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors compare shallow QAOA on the ring of disagrees (MaxCut on a cycle) with classical rules in which each vertex sees only its radius-p neighbourhood of random seeds. They prove that spin-flip-odd classical rules can at best match the QAOA cut fraction, and they give explicit non-odd rules that cut more edges than QAOA at every radius from two upwards.",
+    "summary": "The paper asks whether a classical algorithm that gives every vertex of a ring only a fixed-radius window of independent random seeds can cut more edges than the best level-p QAOA. It shows that rules respecting a spin-flip symmetry cannot beat QAOA, but relaxing that symmetry yields explicit parameter-free rules that do, with an upper bound showing how little room is left.",
     "key_facts": {
-      "main_claim": "Explicit classical local rules beat level-p QAOA on the ring of disagrees for every p of at least 2, while spin-flip-odd rules can only match it.",
-      "method": "Analytic proofs using a parity argument on auxiliary odd cycles, explicit construction of top-k rank rules and a sign correction, and exact finite enumeration of cut probabilities for small radius.",
+      "main_claim": "Classical local rules of radius p can exceed the optimal expected cut fraction of level-p QAOA on the ring of disagrees once spin-flip oddness is relaxed, while odd rules only match QAOA.",
+      "method": "Analytical proofs: a parity argument on an auxiliary path gives the odd optimum, explicit rules are constructed and compared with a universal upper bound on an auxiliary odd cycle.",
       "platform_or_code": null,
       "headline_numbers": [
         {
@@ -61,36 +61,27 @@
           "section": "Abstract"
         },
         {
-          "quantity": "exact one-bit optimum cut fraction at radius two",
-          "value": "27/32",
-          "section": "I Introduction"
-        },
-        {
-          "quantity": "exact one-bit optimum cut fraction at radius three",
-          "value": "113/128",
-          "section": "I Introduction"
-        },
-        {
           "quantity": "expected cut fraction of the top-three rule at radius two",
           "value": "38/45",
           "section": "I Introduction"
         },
         {
-          "quantity": "expected cut fraction of the full rule at radius three",
-          "value": "1117/1260",
-          "section": "E.5 Summing the Gains and Finding the Last Useful Rank"
+          "quantity": "expected cut fraction of level-2 QAOA on the ring",
+          "value": "5/6",
+          "section": "I Introduction"
         }
       ]
     },
     "keywords": [
       "ring of disagrees",
-      "MaxCut on cycles",
+      "MaxCut on a cycle",
+      "QAOA",
       "classical local algorithms",
       "spin-flip odd rules",
-      "top-k rank rules",
-      "block factor of i.i.d. randomness"
+      "seed windows",
+      "top-k rules"
     ],
-    "builds_on": "Extends the QAOA ring-of-disagrees benchmark (2p+1)/(2p+2) of Farhi, Goldstone and Gutmann, now proved by Marwaha and by Kol et al., by comparing it with classical local rules of the same radius rather than with global classical algorithms."
+    "builds_on": "Extends the conjectured QAOA optimum on the ring of disagrees of Farhi, Goldstone and Gutmann, now proved by Marwaha and by Kol et al., by asking whether classical local rules with the same radius can do better, and shows they can once spin-flip oddness is dropped."
   },
   "references": [
     {

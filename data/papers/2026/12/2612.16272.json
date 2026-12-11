@@ -23,10 +23,10 @@
   "fulltext_chars": 5589,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -45,15 +45,15 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The paper asks whether a supplied product of two integer matrices is correct, when only individual bits of the entries can be read. A quantum walk algorithm finds a mismatch with a cost that depends on how many output entries are wrong, and a matching lower bound is shown for a sparse family. A second part verifies a product of time evolutions for sparse Pauli Hamiltonians by learning the coefficients and then using Grover search.",
+    "summary": "The paper gives quantum algorithms that check whether a supplied matrix product equals a given matrix, both for integer matrices read one bit at a time and for products of time-evolution unitaries. For sparse inputs, a quantum walk search finds wrong entries at a query cost that falls as the number of wrong entries grows, and a sparse family is shown to need a lower bound of queries. The Hamiltonian version learns the Pauli coefficients and then uses Grover search to check the coefficient relation.",
     "key_facts": {
-      "main_claim": "For AB different from C, the quantum walk algorithm has one-sided error and expected bit query complexity O~(n sqrt(d) + nd/sqrt(h(W))), and for sparse families a lower bound of Omega(n sqrt(d/ceil(t_C/(nd)))) bit queries holds.",
-      "method": "A quantum walk search over the matrix entries with the cost analysed in terms of the number of incorrect entries; the lower bound is proved for a sparse family of inputs; the Hamiltonian part learns Pauli coefficients by time evolution and then runs Grover search.",
+      "main_claim": "A quantum walk algorithm verifies a sparse integer matrix product with an expected bit query cost that shrinks as the number of wrong entries grows, and a sparse family has a lower bound on queries.",
+      "method": "Quantum walk search over the bit-query model for the matrix product, and Grover search after learning Pauli coefficients for the Hamiltonian product.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "expected bit query complexity of matrix product verification",
-          "value": "O~(n sqrt(d) + nd/sqrt(h(W)))",
+          "quantity": "bit query complexity for AB not equal to C, with |W| incorrect entries",
+          "value": "O~(n sqrt(d) + nd / sqrt(h(W)))",
           "section": "Abstract"
         },
         {
@@ -62,26 +62,27 @@
           "section": "Abstract"
         },
         {
-          "quantity": "expected evolution time for learning Pauli coefficients",
+          "quantity": "expected total evolution time to learn the Hamiltonian coefficients",
           "value": "O~(M/Delta)",
           "section": "Abstract"
         },
         {
-          "quantity": "Grover search time for coefficient relation",
+          "quantity": "Grover search time to verify the coefficient relation",
           "value": "O~(sqrt(M))",
           "section": "Abstract"
         }
       ]
     },
     "keywords": [
-      "matrix multiplication verification",
-      "quantum walk",
-      "bit query model",
+      "matrix product verification",
+      "quantum walk search",
+      "bit query complexity",
       "sparse matrices",
-      "Pauli Hamiltonian verification",
-      "Grover search"
+      "Pauli coefficients",
+      "Grover search",
+      "Hamiltonian verification"
     ],
-    "builds_on": "Extends the quantum matrix-product verification algorithm of Buhrman et al. (integral domain, O(n^(5/3)) worst case) to sparse inputs with unknown nonzero positions and bit-level queries."
+    "builds_on": "The worst-case O(n^{5/3}) quantum algorithm for matrix product verification of Buhrman et al., extended here to sparse inputs in the bit-query model with a cost that depends on the number of wrong entries."
   },
   "references": []
 }

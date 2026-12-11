@@ -24,14 +24,14 @@
   "fulltext_chars": 90198,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
-      "nature": "tooling-benchmark",
+      "nature": "experiment",
       "research_area": [
         "quantum-simulation",
         "open-systems",
@@ -45,54 +45,54 @@
       "layer": "medium",
       "nature": "medium"
     },
-    "summary": "Digital circuits that prepare steady states of boundary-driven open spin chains are benchmarked against exact covariance results. A randomized single-boundary-jump Trotter step needs fewer two-qubit gates and resets than coherent or dynamic constructions, and an offline warped-cosine time-step schedule cuts the number of steps by over 80%. Ten-site runs on an IBM superconducting processor, with error mitigation, show the trade-off between circuit compression and sampling cost.",
+    "summary": "The authors benchmark digital quantum circuits that prepare steady states of boundary-driven spin chains and compare three ways of implementing the dissipation. Sampling one compensated boundary jump per Trotter step gives a circuit with fewer two-qubit gates and resets, and a warped-cosine schedule of time steps reduces the number of steps needed. Ten-site runs on an IBM superconducting processor show the trade-off between circuit compression, sampling overhead and error mitigation.",
     "key_facts": {
-      "main_claim": "A randomized single-jump Lie-Trotter circuit and a warped-cosine time-step schedule reduce the gate and step cost of preparing stationary populations and currents in boundary-driven XX chains.",
-      "method": "Exact covariance propagation is used to select time-step schedules offline; the circuits are compiled for and run on IBM hardware with zero-noise extrapolation and SPAM correction.",
-      "platform_or_code": "IBM ibm_phoenix superconducting processor",
+      "main_claim": "Randomly sampling one boundary jump per Lie-Trotter step gives an endpoint-local N+2-qubit circuit with lower gate and reset overhead, and a nonuniform time-step schedule reduces the preparation steps for the driven steady state.",
+      "method": "Digital circuits are compared with exact covariance propagation as reference, compiled for an IBM device, and tested on ten-site hardware runs with zero-noise extrapolation.",
+      "platform_or_code": "IBM ibm_phoenix superconducting processor; Qiskit",
       "headline_numbers": [
         {
-          "quantity": "reduction in stationary-bias-cutting step count from the warped-cosine schedule",
-          "value": "over 80%",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "maximum reduction in step count, at N=100",
-          "value": "85.6%",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "CZ gates in one Model 1 step, coherent baseline",
-          "value": "81",
+          "quantity": "CZ gates per step, coherent shared-label circuit, Model 1",
+          "value": "81 CZ gates",
           "section": "III.5 Reproducible one-step compilation"
         },
         {
-          "quantity": "CZ gates in one Model 1 step, randomized branch",
-          "value": "20",
+          "quantity": "CZ gates per step, randomized branch, Model 1",
+          "value": "20 CZ gates",
           "section": "III.5 Reproducible one-step compilation"
         },
         {
-          "quantity": "preparation steps at ten sites for Model 3, scheduled vs searched constant",
-          "value": "72 vs 371",
+          "quantity": "preparation steps at ten sites, scheduled vs searched constant step, Model 3",
+          "value": "72 vs 371 steps",
           "section": "V.1 Preparation-step scaling"
         },
         {
-          "quantity": "system sizes in the resource scaling study, largest",
-          "value": "N=100",
-          "section": "Abstract"
+          "quantity": "preparation steps at N=100, scheduled vs searched constant step, Model 3",
+          "value": "422 vs 2939 steps",
+          "section": "V.1 Preparation-step scaling"
+        },
+        {
+          "quantity": "reduction in preparation steps at N=100, Model 3",
+          "value": "85.6%",
+          "section": "V.1 Preparation-step scaling"
+        },
+        {
+          "quantity": "same-path current mean absolute error, unmitigated to ZNE with SPAM correction",
+          "value": "0.1891 to 0.0601",
+          "section": "VIII Conclusions"
         }
       ]
     },
     "keywords": [
-      "boundary-driven XX chain",
-      "randomized Lindblad dissipation",
+      "open quantum systems",
+      "Lindblad dynamics",
+      "randomized Lie-Trotter",
       "warped-cosine time-step schedule",
-      "covariance propagation",
-      "Lie-Trotter circuit",
-      "zero-noise extrapolation",
-      "ibm_phoenix"
+      "boundary-driven XX chain",
+      "ibm_phoenix",
+      "zero-noise extrapolation"
     ],
-    "builds_on": "Extends the randomized Lindblad-simulation approach of Chen et al. and Kato et al. [9, 28] and the collision-model algorithms of Garg et al. [20]; here the nonuniform step schedule is optimized offline and tested on hardware."
+    "builds_on": "The randomized Lindblad simulation of Chen et al. and Kato et al. and the collision-model circuits of Garg et al.; here one boundary jump is sampled per step for a boundary-driven XX chain and the time steps are scheduled nonuniformly."
   },
   "references": [
     {

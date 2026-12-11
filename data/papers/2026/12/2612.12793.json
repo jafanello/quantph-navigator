@@ -28,10 +28,10 @@
   "fulltext_chars": 25732,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:53+00:00",
+    "classified_at": "2026-12-11T21:51:26+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "hardware",
@@ -42,6 +42,7 @@
       ],
       "application_area": [],
       "impact_field": [
+        "cybersecurity",
         "telecommunications"
       ]
     },
@@ -50,19 +51,19 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors run an entanglement-based quantum key distribution link over 29.5 km of deployed metropolitan fibre that also carries a bidirectional classical data channel at 1550 nm. Photon pairs at 586 nm and 1310 nm are detected with commercial avalanche photodiodes, polarization drift is compensated actively, and timing is synchronised from the photon pairs without an external reference. Over nine days the link averaged 60 bits/s of secret key at a 6.7% bit error rate.",
+    "summary": "The authors run an entanglement-based quantum key distribution link using the BBM92 protocol over 29.5 km of deployed metropolitan fibre that also carries a bidirectional classical channel at 1550 nm. Photon pairs at 586 nm and 1310 nm are detected with commercial avalanche photodiodes, and polarization drift is compensated actively. Over nine days the link averaged 60 bits/s of secret key at a 6.7% quantum bit error rate.",
     "key_facts": {
-      "main_claim": "Entanglement-based BBM92 QKD runs over 29.5 km of deployed fibre alongside a co-propagating classical channel, with an average secret key rate of 60 bits/s over a nine-day field deployment.",
-      "method": "A wavelength-asymmetric polarization-entangled photon-pair source feeds local silicon and remote InGaAs avalanche photodiodes, with motorized polarization control and photon-correlation-based timing and frequency correction.",
-      "platform_or_code": "Deployed metropolitan telecom fibre with an SPDC polarization-entangled photon-pair source, running the BBM92 protocol.",
+      "main_claim": "Entanglement-based QKD runs over a deployed 29.5 km metropolitan fibre shared with a classical channel, giving an average secret key rate of 60 bits/s over nine days.",
+      "method": "A wavelength-asymmetric polarization-entangled pair source is used with silicon and InGaAs avalanche photodiodes; Raman noise from the classical channel is filtered, polarization is actively compensated, and timing is synchronised from photon-pair correlations.",
+      "platform_or_code": "Wavelength-asymmetric SPDC photon-pair source (586 nm and 1310 nm) on deployed fibre; qcrypto and QKDServer software",
       "headline_numbers": [
         {
-          "quantity": "deployed fibre length",
+          "quantity": "fibre length of the deployed link",
           "value": "29.5 km",
           "section": "Abstract"
         },
         {
-          "quantity": "average secret key rate",
+          "quantity": "average secret key rate over nine-day deployment",
           "value": "60 bits/s",
           "section": "Abstract"
         },
@@ -73,30 +74,21 @@
         },
         {
           "quantity": "field deployment duration",
-          "value": "nine-day",
+          "value": "nine days",
           "section": "Abstract"
-        },
-        {
-          "quantity": "forward Raman scattering rate from the 1550 nm classical channel",
-          "value": "3.29(1)×10^3 counts/s/mW",
-          "section": "III Classical Co-propagation"
-        },
-        {
-          "quantity": "lowest observed QBER",
-          "value": "4.3%",
-          "section": "II Experimental Setup"
         }
       ]
     },
     "keywords": [
       "BBM92",
+      "O-band",
+      "polarization entanglement",
       "co-propagating classical channel",
       "Raman scattering",
-      "O-band quantum channel",
       "polarization compensation",
       "reference-free synchronisation"
     ],
-    "builds_on": "Extends earlier deployed-fibre QKD demonstrations in Singapore (cited as [36]) and the authors' own wavelength-asymmetric pair source [18]; here the quantum channel is in the O-band with a C-band classical channel on the same fibre, using commercial APDs."
+    "builds_on": "The BBM92 protocol and the authors' earlier wavelength-asymmetric pair source [18], moved from the laboratory to a deployed fibre link that carries a 1550 nm classical channel."
   },
   "references": [
     {

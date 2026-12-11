@@ -24,10 +24,10 @@
   "fulltext_chars": 53560,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -41,14 +41,14 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
-      "nature": "high"
+      "layer": "high",
+      "nature": "medium"
     },
-    "summary": "The authors show that staggering the timing of syndrome-extraction checks, without adding qubits or checks, can raise the distance of some quantum LDPC memory codes. They build such timing defects, called time vortices, for hypergraph-product and bivariate bicycle codes by optimising delay assignments and searching for the best configurations. The resulting distance gains of one to three translate into lower logical error rates under circuit-level noise, by up to 8×.",
+    "summary": "Quantum error-correcting codes are usually measured with all checks at once, but staggering the timing of the syndrome-extraction checks can add a timing twist that lengthens some logical errors. The authors build such time vortices for hypergraph-product and bivariate bicycle qLDPC codes through delay assignments on the Tanner graph. Several codes gain one to three units of distance under phenomenological noise with no extra qubits, and circuit-level simulations show logical error rates lower by up to 8 times at p = 1e-3.",
     "key_facts": {
-      "main_claim": "Changing only the timing of the syndrome-extraction schedule through time vortices raises the distance of several hypergraph-product and bivariate bicycle qLDPC codes.",
-      "method": "Delays are assigned on the Tanner graph with winding numbers chosen by a linear program and mixed-integer programming searches, then checked under phenomenological and circuit-level noise.",
-      "platform_or_code": "Hypergraph-product and bivariate bicycle qLDPC codes",
+      "main_claim": "Time vortices, which stagger the syndrome-extraction schedule, raise the distance of several hypergraph-product and bivariate bicycle qLDPC codes without adding qubits or checks.",
+      "method": "Delay assignments on the Tanner graph chosen by linear programming and mixed-integer programming for minimum-weight undetectable faults, with circuit-level memory simulations decoded by the telescoping decoder.",
+      "platform_or_code": "hypergraph product and bivariate bicycle qLDPC codes",
       "headline_numbers": [
         {
           "quantity": "reduction in logical error rate under circuit-level noise",
@@ -56,26 +56,32 @@
           "section": "Abstract"
         },
         {
-          "quantity": "distance of the [[108,8,10]] BB code under phenomenological noise after a vortex",
-          "value": "from 10 to 13",
-          "section": "1 Introduction"
+          "quantity": "physical error rate of the circuit-level simulations",
+          "value": "p = 1×10^-3",
+          "section": "Abstract"
         },
         {
-          "quantity": "circuit-level distance of the [[225,9,6]] HGP code with vortices",
+          "quantity": "phenomenological distance of the [[108,8,10]] BB code",
+          "value": "from 10 to 13",
+          "section": "Introduction"
+        },
+        {
+          "quantity": "circuit-level distance of the [[225,9,6]] HGP code",
           "value": "from 6 to 7",
-          "section": "3 Hypergraph-product codes"
+          "section": "3"
         }
       ]
     },
     "keywords": [
       "time vortex",
       "syndrome-extraction schedule",
-      "hypergraph product code",
-      "bivariate bicycle code",
+      "qLDPC codes",
+      "hypergraph product",
+      "bivariate bicycle",
       "circuit-level distance",
       "holonomy"
     ],
-    "builds_on": "The time vortices of Ref. [10], which raised the circuit distance of toric and Floquet honeycomb codes; here they are extended to qLDPC codes, where logical operators lack a simple topological structure."
+    "builds_on": "Extends the time-vortex construction of Ref. [10], previously applied to the toric and Floquet honeycomb codes, to qLDPC codes using per-factor vortices for hypergraph-product codes and a 4D torus picture for bivariate bicycle codes."
   },
   "references": [
     {

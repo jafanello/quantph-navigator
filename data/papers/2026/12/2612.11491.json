@@ -24,10 +24,10 @@
   "fulltext_chars": 70181,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
@@ -44,10 +44,10 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "Two qubits with equal bare frequencies but unequal couplings to one cavity cannot share a single excitation equally, because their dispersive shifts differ. The authors tune the bare frequency offset to cancel this mismatch and show, in an effective model and in full qubit-cavity simulations, that a window of offsets then allows equal sharing and a half-exchange gate. In a pulsed simulation of two transmons, the compensated offset raises the three-level average logical gate fidelity from 0.9523 to 0.9967.",
+    "summary": "The authors show that two qubits with equal bare frequencies but unequal couplings to a shared cavity can be brought into exchange resonance by offsetting their bare frequencies. They derive the offset and a window of equal-sharing frequencies from a dispersive model, then check it in full qubit-cavity simulations and in a pulsed design for two tunable transmons. Under weak loss the simulated three-level average gate fidelity rises from 0.9523 to 0.9967 with the offset.",
     "key_facts": {
-      "main_claim": "Tuning the bare frequency offset between two qubits with unequal couplings to a common cavity restores exchange resonance and enables equal-sharing Bell states and half-exchange gates.",
-      "method": "An effective dispersive model gives the compensation frequency and equal-sharing window, which is then checked with full qubit-cavity dynamics and a pulsed two-transmon simulation.",
+      "main_claim": "Offsetting the bare qubit frequencies cancels the mismatch from unequal cavity couplings and gives a higher-fidelity entangling gate.",
+      "method": "Analytic dispersive (Schrieffer-Wolff) model for the compensation frequency and window, checked by full qubit-cavity master-equation simulation and by a pulsed two-transmon simulation with population-calibrated durations.",
       "platform_or_code": "Two tunable transmons coupled through fixed capacitors to a common microwave resonator",
       "headline_numbers": [
         {
@@ -56,27 +56,37 @@
           "section": "Abstract"
         },
         {
-          "quantity": "three-level average logical gate fidelity with detuning compensation",
+          "quantity": "three-level average logical gate fidelity with compensation",
           "value": "0.9967",
           "section": "Abstract"
         },
         {
-          "quantity": "coupling strengths (g1, g2) divided by 2pi of the proposed circuit",
-          "value": "(100,20) MHz",
+          "quantity": "bus frequency of the proposed circuit",
+          "value": "5.00 GHz",
+          "section": "VI.1 Two-level circuit and timing from populations"
+        },
+        {
+          "quantity": "couplings of the two qubits to the bus",
+          "value": "(g1, g2)/2π = (100, 20) MHz",
+          "section": "VI.1 Two-level circuit and timing from populations"
+        },
+        {
+          "quantity": "static estimate of gate duration at the compensated plateau",
+          "value": "62.50 ns",
           "section": "VI.1 Two-level circuit and timing from populations"
         }
       ]
     },
     "keywords": [
       "detuning compensation",
-      "dispersive shift",
-      "half-exchange gate",
-      "Bell-state preparation",
-      "transmon",
       "unequal couplings",
-      "Schrieffer-Wolff"
+      "common cavity",
+      "half-exchange gate",
+      "dispersive shift",
+      "transmon",
+      "gate fidelity"
     ],
-    "builds_on": "Extends Dey's equal-frequency coupling threshold of sqrt(2)-1 and the dressed-frequency matching of Wei et al. by tuning the bare frequency difference to cancel the unequal dispersive shifts."
+    "builds_on": "The equal-sharing coupling threshold of Dey (Ref. [8]) and the dressed-frequency matching of Wei et al. (Ref. [9]); here the bare frequency difference is tuned analytically to cancel the unequal shifts for a fixed-coupling entangling gate."
   },
   "references": [
     {

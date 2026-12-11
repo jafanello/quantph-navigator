@@ -23,10 +23,10 @@
   "fulltext_chars": 36130,
   "truncated": false,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:54+00:00",
+    "classified_at": "2026-12-11T21:51:28+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -36,17 +36,19 @@
         "communication-networks"
       ],
       "application_area": [],
-      "impact_field": []
+      "impact_field": [
+        "cybersecurity"
+      ]
     },
     "confidence": {
       "regime": "high",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors show that two quantum channels, each with zero private classical capacity on its own, can together transmit a secret message when the sender prepares every qubit locally, with no entanglement in the inputs. The construction pairs a correlated two-qubit Pauli channel with a four-dimensional erasure channel and gives a positive private rate for every erasure probability from one half up to one. They also bound the one-use advantage by the one-sided discord of the complete encoding.",
+    "summary": "The authors show that two quantum channels, each with zero private classical capacity on its own, can together transmit a secret message when the sender prepares every qubit as a product state with no entanglement. They give an explicit binary encoding for a correlated Pauli channel paired with a four-dimensional erasure channel, and prove a positive private rate for every erasure probability from one half up to one. The analysis also links the one-use advantage to the quantum discord of the encoding, and the achievable rate is very small.",
     "key_facts": {
-      "main_claim": "Private-capacity superactivation is possible with fully separable codewords, so entanglement in the inputs is not required, while nonzero encoding discord is necessary for a positive one-use private advantage in the considered channel class.",
-      "method": "Analytic construction of an equiprobable binary encoding with local preparations, a secrecy and rate calculation using a spectral and curvature analysis of Bob's and Eve's Holevo informations, and a discord bound on the complete encoding.",
+      "main_claim": "Two channels with zero private capacity each can jointly support a positive private rate when the encoder uses only fully separable inputs.",
+      "method": "An explicit binary encoding on a correlated two-qubit Pauli channel and a four-dimensional erasure helper, analysed with Holevo information bounds and a discord bound on the one-use advantage.",
       "platform_or_code": null,
       "headline_numbers": [
         {
@@ -55,21 +57,22 @@
           "section": "II.3 A positive private rate with fully separable inputs"
         },
         {
-          "quantity": "encoding discord at the half-erasure optimum",
-          "value": "0.395751 bit",
-          "section": "III.2 Evaluation for the equal-prior encoding"
+          "quantity": "direct rate of the earlier entangled Pauli encoding",
+          "value": "3.38974×10^-3 bits per paired use",
+          "section": "II.3 A positive private rate with fully separable inputs"
         }
       ]
     },
     "keywords": [
-      "private capacity",
+      "private classical capacity",
       "superactivation",
       "fully separable inputs",
+      "quantum discord",
       "erasure channel",
       "Pauli channel",
-      "quantum discord"
+      "one-use private information"
     ],
-    "builds_on": "Extends the entangled-input activation at half erasure of Uthirakalyani G, Halder, and Elkouss, which uses a six-Pauli channel with a qubit helper; here the encoding is fully separable and the helper is a four-dimensional erasure channel."
+    "builds_on": "Extends the entangled-encoding superactivation of Uthirakalyani G, Halder, and Elkouss, which uses an active qubit helper, to fully separable encodings with a two-qubit helper, following the weak-signal mechanism of Zhu and Wang."
   },
   "references": [
     {

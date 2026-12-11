@@ -24,10 +24,10 @@
   "fulltext_chars": 130725,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -41,40 +41,45 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "low",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors propose a protocol that learns the Pauli terms, static coefficients, modulation amplitudes and frequencies of a periodically driven Hamiltonian. It combines randomised Bell sampling, Hamiltonian reshaping, Ramsey estimation and a quantum signal processing search with amplitude amplification for the frequencies. Numerical simulations on one- and three-qubit examples show that the procedure recovers the parameters, with a quadratic query speed-up for the frequency search, but the total sensing overhead is not shown to be Heisenberg-limited.",
+    "summary": "The authors give a protocol that learns which Pauli terms appear in a periodically driven qubit Hamiltonian, and estimates their static and modulation coefficients and their frequencies. The frequency step combines quantum signal processing with amplitude amplification, which the authors show reduces oracle queries quadratically relative to scanning candidate frequencies one by one. The checks are numerical simulations of one- and three-qubit systems, with the total sensing cost left open.",
     "key_facts": {
-      "main_claim": "A unified protocol learns periodically modulated Pauli Hamiltonians, and its frequency search gives a quadratic speed-up in oracle query complexity over sequential scanning, though this does not carry over to total physical cost.",
-      "method": "Randomised short-time Bell sampling identifies the support, reshaping and Ramsey measurements estimate the coefficients, and QSP combined with BBHT search finds the modulation frequencies, followed by refinement; the results are checked by numerical simulation.",
+      "main_claim": "A protocol learns the full structure and parameters of a periodically modulated Pauli Hamiltonian, with a quadratic speed-up in oracle queries for the frequency search.",
+      "method": "Randomised Bell sampling identifies the Pauli support, Hamiltonian reshaping isolates each term, Ramsey measurements with Richardson extrapolation give coarse coefficients, and QSP-BBHT search finds the frequencies, all checked by numerical simulation.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "speed-up in oracle query complexity of the frequency search",
-          "value": "quadratic",
-          "section": "Abstract"
+          "quantity": "Estimated modulation frequency, single-qubit example",
+          "value": "9.730",
+          "section": "V Numerical examples"
         },
         {
-          "quantity": "qubits in the numerical examples",
-          "value": "single- and three-qubit systems",
-          "section": "Abstract"
-        },
-        {
-          "quantity": "candidate frequencies searched in the single-qubit example",
-          "value": "64",
+          "quantity": "ESU queries used by BBHT frequency search, single-qubit example",
+          "value": "204 ESU queries",
           "section": "V.1 Single-qubit Hamiltonian"
         },
         {
-          "quantity": "ESU queries used by the single-qubit frequency search",
-          "value": "204",
+          "quantity": "Candidate frequencies searched, single-qubit example",
+          "value": "64 frequency candidates",
           "section": "V.1 Single-qubit Hamiltonian"
         },
         {
-          "quantity": "trials recovering the complete Pauli support in the three-qubit example",
-          "value": "499 of 500",
+          "quantity": "Trials in which the support {X,Z} was recovered, single-qubit example",
+          "value": "500 Monte Carlo trials",
+          "section": "V.1 Single-qubit Hamiltonian"
+        },
+        {
+          "quantity": "Trials in which the full three-qubit support was recovered, single-pass baseline",
+          "value": "499 of 500 Monte Carlo trials",
           "section": "V.2 Three-qubit example"
+        },
+        {
+          "quantity": "Simulated shots per Ramsey quadrature",
+          "value": "10^9 simulated shots",
+          "section": "V Numerical examples"
         }
       ]
     },
@@ -82,12 +87,11 @@
       "Hamiltonian learning",
       "periodically driven Hamiltonian",
       "Bell sampling",
-      "Hamiltonian reshaping",
       "quantum signal processing",
       "BBHT search",
-      "frequency estimation"
+      "Hamiltonian reshaping"
     ],
-    "builds_on": "Extends prior algorithmic quantum sensing protocols that apply quantum search to signal spectroscopy [1, 28] to an end-to-end learning of time-dependent Pauli Hamiltonians, including a support-learning stage and coefficient refinement."
+    "builds_on": "Extends the algorithmic quantum sensing protocols that apply quantum search to signal spectroscopy (ref. [1]), by embedding the coherent frequency search in an end-to-end procedure for time-dependent Pauli Hamiltonians."
   },
   "references": [
     {

@@ -24,16 +24,16 @@
   "fulltext_chars": 88646,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "experiment",
       "research_area": [
-        "other",
+        "quantum-algorithms",
         "hardware-neutral-atoms"
       ],
       "application_area": [
@@ -42,47 +42,48 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "low",
+      "regime": "medium",
       "layer": "medium",
       "nature": "low"
     },
-    "summary": "The paper recasts stemma reconstruction in textual criticism as a maximum-weight independent set problem over shared readings, solved exactly. It adds bootstrap stability and an evidence map that show, for each family, the readings that support or conflict with it. Applied to a benchmark tradition and to several critical editions, the method separates well-supported branches from those resting on editorial judgement. Small unweighted instances were also sampled on a neutral-atom processor, with weighted cases checked in emulation.",
+    "summary": "The paper recasts reconstruction of a manuscript family tree (stemma) as a maximum-weight independent set problem, solved exactly on the shared readings of each text. The resulting trees come with an evidence map that shows which branches the readings support and how stable they are under resampling. Small unweighted instances were also sampled on a neutral-atom quantum processor, with weighted instances checked in emulation.",
     "key_facts": {
-      "main_claim": "Exact maximum-weight compatibility over shared readings gives a stemma with a certificate of optimality and an evidence map that shows which branches the readings establish.",
-      "method": "Collation of readings into candidate families, exact MWIS solved with a cutting-plane loop for fragmentary witnesses, and bootstrap resampling for stability; neutral-atom sampling of small conflict graphs.",
-      "platform_or_code": "Pasqal Ruby neutral-atom processor, with Pulser emulation",
+      "main_claim": "Stemma reconstruction is an exact maximum-weight compatibility problem, and small instances of its conflict graph can be solved by sampling on a neutral-atom processor.",
+      "method": "Shared readings propose weighted families of witnesses; exact MWIS selects the heaviest compatible set, with cutting planes for fragmentary witnesses and bootstrap stabilities; the conflict graphs are run on the Pasqal Ruby processor and emulated with weights.",
+      "platform_or_code": "Pasqal Ruby neutral-atom processor (analogue, up to 100 atoms)",
       "headline_numbers": [
         {
-          "quantity": "Witnesses in the Donatus of Arezzo apparatus matrix",
-          "value": "54",
-          "section": "3.1 Benchmarks"
+          "quantity": "atoms on the neutral-atom processor",
+          "value": "up to 100 atoms",
+          "section": "1 Introduction"
         },
         {
-          "quantity": "Units in the Donatus of Arezzo apparatus matrix",
-          "value": "1,253",
-          "section": "3.1 Benchmarks"
+          "quantity": "atoms in the Lai register",
+          "value": "56 atoms",
+          "section": "Appendix D Quantum runs"
         },
         {
-          "quantity": "Atoms in the Priscus neutral-atom register",
-          "value": "45 atoms",
-          "section": "Appendix D"
-        },
-        {
-          "quantity": "Shots in the Priscus neutral-atom run",
+          "quantity": "shots for the Priscus instance",
           "value": "3,500 shots",
-          "section": "Appendix D"
+          "section": "Appendix D Quantum runs"
+        },
+        {
+          "quantity": "witnesses in the Donatus matrix",
+          "value": "54 witnesses",
+          "section": "2.2"
         }
       ]
     },
     "keywords": [
       "stemmatology",
       "maximum-weight independent set",
-      "compatibility method",
-      "bootstrap stability",
+      "Rydberg blockade",
+      "neutral-atom processor",
       "evidence map",
-      "Rydberg blockade"
+      "textual criticism",
+      "bootstrap stability"
     ],
-    "builds_on": "The compatibility method of numerical taxonomy (Le Quesne 1969; Estabrook et al. 1976) and the cladistic reading of the genealogical method (Platnick and Cameron 1977), extended here to a global exact optimum over a whole manuscript tradition with fragmentary witnesses."
+    "builds_on": "The compatibility method of numerical taxonomy (Le Quesne 1969; Estabrook et al. 1976) and the clique-based method of Cherry (2017), extended to a global exact optimum over whole manuscript traditions with fragmentary witnesses."
   },
   "references": [
     {

@@ -26,38 +26,44 @@
   "fulltext_chars": null,
   "truncated": null,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
       "nature": "theory",
       "research_area": [
-        "error-correction"
+        "error-correction",
+        "control-characterisation"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
-      "layer": "high",
+      "regime": "high",
+      "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors study how to verify logical Bell states encoded in quantum error-correcting codes when destructive measurements reveal only partial syndrome information. They derive the optimal verification gap under the stated readout limits and examine the trade-off between that gap and error suppression for the Steane code. The main finding is that a larger gap can come at the cost of linear rather than higher-order logical failure probability.",
+    "summary": "The authors study verification of logical Bell states encoded in a quantum error-correcting code when destructive measurements reveal only partial syndrome information. They find that the best achievable verification gap is 1/2 for the three destructive Pauli settings, rising to 2/3 when all three parities can be inferred. For the Steane code, two maximum-likelihood decoders reach the same single-block success probability but give different gaps, and requiring all three parities can force the logical failure probability to scale linearly with the physical error probability.",
     "key_facts": {
-      "main_claim": "Within the three destructive Pauli settings the optimal verification gap is 1/2, or 2/3 when all three parities are inferable, and a larger gap can reduce the code's error suppression.",
-      "method": "Analytical derivation of the optimal verification gap and the decoder-dependent logical failure probability for two identical blocks, applied to the Steane code.",
+      "main_claim": "Within the three destructive Pauli settings, the optimal verification gap is 1/2, or 2/3 when all three parities are inferable.",
+      "method": "Analytical optimisation of verifier designs over destructive single-copy measurements and comparison of maximum-likelihood decoders for the Steane code.",
       "platform_or_code": "Steane code",
       "headline_numbers": [
         {
-          "quantity": "optimal verification gap in the three destructive Pauli settings",
-          "value": "1/2, or 2/3 when all three parities are inferable",
+          "quantity": "optimal verification gap",
+          "value": "1/2",
           "section": "Abstract"
         },
         {
-          "quantity": "verification gap for the two maximum-likelihood decoders on the Steane code",
+          "quantity": "optimal verification gap when all three parities are inferable",
+          "value": "2/3",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "verification gaps of the two Steane-code maximum-likelihood decoders",
           "value": "0 and 1/2",
           "section": "Abstract"
         }
@@ -65,11 +71,12 @@
     },
     "keywords": [
       "logical Bell state",
-      "syndrome-limited verification",
+      "verification gap",
+      "syndrome information",
+      "parity test",
       "Steane code",
       "maximum-likelihood decoder",
-      "verification gap",
-      "Pauli recovery"
+      "destructive measurement"
     ],
     "builds_on": null
   },

@@ -28,15 +28,16 @@
   "fulltext_chars": 85972,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "tooling-benchmark",
       "research_area": [
+        "quantum-algorithms",
         "compilation-architecture",
         "hardware-superconducting"
       ],
@@ -52,11 +53,11 @@
       "layer": "medium",
       "nature": "medium"
     },
-    "summary": "The authors benchmark a D-Wave quantum annealer against classical solvers on a simplified two-stage aircraft container loading problem. They compare QUBO encodings, minor-embedding heuristics, penalty-setting rules and forward or reverse annealing, and release a dataset of about 842,900 problem-instance records. Classical solvers remain stronger overall, although the annealer beats a greedy baseline on smaller instances, and domain-wall encodings give the best feasibility.",
+    "summary": "The authors study how to encode an aircraft container loading problem as a QUBO and run it on a D-Wave quantum annealer, varying the encoding, minor embedding, penalty strengths and annealing mode. Domain-wall encodings and clique embeddings give better feasibility and quality, but classical solvers remain stronger overall. The work also releases a large dataset of problem-instance records.",
     "key_facts": {
-      "main_claim": "Domain-wall encodings and clique-initialised embeddings improve D-Wave annealer performance on aircraft container loading, but classical solvers remain stronger overall.",
-      "method": "A large benchmark of QUBO formulations, embedding methods, penalty-setting rules and annealing modes, run on a D-Wave Advantage QPU and compared with greedy and Pyomo classical solvers.",
-      "platform_or_code": "D-Wave Advantage_system6 quantum annealer (Pegasus P16 working graph)",
+      "main_claim": "Domain-wall encodings improve annealer performance on the aircraft loading QUBO, giving feasible solutions more often and of better quality, but classical solvers remain stronger overall.",
+      "method": "A large-scale benchmark of encoding, embedding, penalty-setting and reverse-annealing choices on the D-Wave Advantage_system6 device, compared with greedy and exact classical solvers.",
+      "platform_or_code": "D-Wave Advantage_system6 quantum annealer (Pegasus P16)",
       "headline_numbers": [
         {
           "quantity": "problem-instance records in the released dataset",
@@ -74,22 +75,27 @@
           "section": "Abstract"
         },
         {
-          "quantity": "working qubits of the calibrated QPU",
-          "value": "5612",
-          "section": "6.1 Annealing devices and settings"
+          "quantity": "forward annealing schedule duration",
+          "value": "20 μs",
+          "section": "6 Quantum solvers"
+        },
+        {
+          "quantity": "phase-2 clique-embedded rows",
+          "value": "156,000",
+          "section": "4.2 Clique initialised heuristic"
         }
       ]
     },
     "keywords": [
+      "aircraft container loading",
+      "QUBO",
       "domain-wall encoding",
       "minor embedding",
       "clique embedding",
-      "penalty strength",
       "reverse annealing",
-      "ULD selection",
-      "aircraft container loading"
+      "penalty setting"
     ],
-    "builds_on": "Extends the aircraft-loading QUBO formulations of Pilon et al. and Gatti et al. by using payload mass as a proxy for value and by benchmarking encoding and embedding choices on hardware, rather than introducing a new loading problem."
+    "builds_on": "The aircraft loading QUBO formulations of Pilon et al. and Gatti et al.; this work uses a simplified mass-and-moment version as a testbed for formulation and embedding choices, without the shear-force and centre-of-gravity constraints of those papers."
   },
   "references": [
     {

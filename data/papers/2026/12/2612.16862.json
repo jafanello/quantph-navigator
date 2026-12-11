@@ -24,51 +24,61 @@
   "fulltext_chars": 1022218,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "not-applicable",
-      "layer": "software",
+      "layer": "neither",
       "nature": "theory",
       "research_area": [
         "classical-simulation",
-        "complexity",
-        "many-body-physics"
+        "many-body-physics",
+        "complexity"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "low",
-      "layer": "medium",
+      "regime": "medium",
+      "layer": "high",
       "nature": "high"
     },
-    "summary": "The author gives a deterministic classical algorithm that estimates local observables and two-point correlations in random projected entangled pair states on a square torus, using the locality induced by unmeasured physical legs. The same analysis shows that the virtual-index norm expansion has an exponentially small average sign, so unbiased importance sampling of those terms needs exponentially many samples. The paper also treats noiseless full projection and binary readout noise as separate cases.",
+    "summary": "The paper gives a deterministic classical algorithm that estimates local observables and two-point correlations in random projected entangled pair states on a square torus, for several sets of bond and physical dimensions. It also shows that a sampling approach based on the virtual-index norm expansion needs exponentially many samples because of sign cancellation, while noiseless full projection and readout noise change which regimes are tractable.",
     "key_facts": {
-      "main_claim": "Local observables of random PEPS can be estimated in polynomial time, while the paired virtual-index norm expansion retains an exponentially small sign on the same inputs.",
-      "method": "Cavity telescoping reduces the squared norm to single-site cavity ratios, with decay bounds from bath-induced locality; the sign behaviour is analysed for the paired norm expansion.",
+      "main_claim": "For i.i.d. complex Gaussian random PEPS on the torus, local observables and connected correlations can be estimated in polynomial arithmetic time for the stated bond dimensions.",
+      "method": "Bath-induced locality is used to telescope the norm into cavity ratios that are truncated and contracted locally, with a separate sign-expansion analysis for importance sampling.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "lowest bond dimension for p = 2 in the deterministic algorithm",
-          "value": "D ≥ 5",
+          "quantity": "bond dimension D for p=2 in the local-observable guarantee",
+          "value": "D≥5",
           "section": "Abstract"
         },
         {
-          "quantity": "lowest bond dimension for p = 3 in the deterministic algorithm",
-          "value": "D ≥ 3",
+          "quantity": "bond dimension D for p=3 in the local-observable guarantee",
+          "value": "D≥3",
           "section": "Abstract"
         },
         {
-          "quantity": "lowest bond dimension for p ≥ 4 in the deterministic algorithm",
-          "value": "D ≥ 2",
+          "quantity": "bond dimension D for p≥4 in the local-observable guarantee",
+          "value": "D≥2",
           "section": "Abstract"
         },
         {
-          "quantity": "bond dimension for checkerboard adaptive sampling on even tori",
-          "value": "D ≥ 6",
+          "quantity": "bond dimension D for checkerboard adaptive sampling on even tori",
+          "value": "D≥6",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "bit-flip readout error rate q range",
+          "value": "0<q≤1/2",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "additive error of estimated local observable",
+          "value": "ε‖O‖",
           "section": "Abstract"
         }
       ]
@@ -76,12 +86,13 @@
     "keywords": [
       "projected entangled pair states",
       "random tensor networks",
-      "sign problem",
       "bath-induced locality",
-      "cavity telescoping",
-      "readout-noise sampling"
+      "sign problem",
+      "importance sampling",
+      "readout noise",
+      "classical simulability"
     ],
-    "builds_on": "The average-case hardness of exact contraction of Gaussian PEPS shown by Haferkamp et al. and the boundary-MPS and belief-propagation contraction schemes; this work gives a polynomial-time estimator for local observables and tests sign cancellation on the same inputs."
+    "builds_on": "Extends the average-case hardness of exact PEPS contraction for Gaussian tensors shown by Haferkamp et al. by identifying regimes, bond dimensions and sampling schemes in which the same random ensemble is classically tractable."
   },
   "references": [
     {

@@ -25,19 +25,22 @@
   "fulltext_chars": 152455,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:51+00:00",
+    "classified_at": "2026-12-11T21:51:23+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
       "nature": "theory",
       "research_area": [
         "quantum-machine-learning",
-        "information-theory"
+        "information-theory",
+        "quantum-algorithms"
       ],
-      "application_area": [],
+      "application_area": [
+        "machine-learning"
+      ],
       "impact_field": []
     },
     "confidence": {
@@ -45,44 +48,45 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors compute exactly how much information a proper learner must extract from a finite sample of noiseless cyclic-threshold labels to reach a prescribed test error, and how far its training and test errors differ. They show the excess information cost over a learner that knows the target falls as the inverse square of the sample size. They then build a quantum learner that decodes discrete logarithms with Shor's algorithm and attains this statistical benchmark on encoded inputs.",
+    "summary": "The authors compute exactly how much information a proper learner must extract from a finite sample of noiseless cyclic-threshold labels to reach a given prediction error, and how the training-test gap then behaves. They show that the excess information cost over a learner that knows the target falls off as the inverse square of the sample size. They also build a quantum learner that uses Shor's algorithm to decode discrete-logarithm encoded inputs and attains this benchmark within any chosen tolerance.",
     "key_facts": {
-      "main_claim": "The exact finite-sample information optimum for proper learners of cyclic thresholds is attained, to any tolerance, by a quantum learner that decodes encoded inputs, and the excess information cost decays as m^-2.",
-      "method": "Analytical evaluation of a Gibbs-type rate-distortion optimum with symmetry and posterior-variance arguments, followed by a quantum decoder built on Shor's algorithm and classical numerical and circuit simulations.",
-      "platform_or_code": "Simulations with Aer statevectors and PennyLane for the decoding circuits",
+      "main_claim": "For cyclic thresholds under uniform inputs, the excess information cost of learning the target decays as the inverse square of the sample size, and a quantum learner on discrete-logarithm encoded examples attains the exact minimax benchmark for proper learners.",
+      "method": "Analytic derivation using rate-distortion and Gibbs variational identities, with asymptotic and finite-sample bounds, followed by classical simulation of the learner and its decoding circuits.",
+      "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "Prime used in the classical simulation",
-          "value": "p=131",
+          "quantity": "prime p used in the classical simulation",
+          "value": "131",
           "section": "Abstract"
         },
         {
-          "quantity": "Quantum learner expected test error budget range",
-          "value": "between 8/m and 1/4",
-          "section": "Abstract"
+          "quantity": "gate error budget per decoding run",
+          "value": "2^-11",
+          "section": "4.2 Quantum attainment"
         },
         {
-          "quantity": "Normalized excess cost of the fine experiment",
-          "value": "1.004 [0.995, 1.012]",
-          "section": "Numerical results"
+          "quantity": "cost saving of the optimum over the calibrated midpoint",
+          "value": "0.000871% to 0.0180%",
+          "section": "5 Numerical results"
         },
         {
-          "quantity": "Gate error budget per decoding run",
-          "value": "2^{-11}",
-          "section": "Quantum attainment"
+          "quantity": "normalized excess cost of the simulated learner",
+          "value": "1.004",
+          "section": "5 Numerical results"
         }
       ]
     },
     "keywords": [
       "cyclic thresholds",
       "information cost",
-      "rate-distortion",
+      "proper learners",
       "discrete logarithm",
       "Shor's algorithm",
+      "rate-distortion",
       "generalization gap",
-      "Gibbs posterior"
+      "noisy midpoint"
     ],
-    "builds_on": "Extends the encoded cyclic-threshold learning problem of Liu, Arunachalam and Temme (2021), which the paper uses as its quantum-advantage setting, by computing the exact information-risk optimum and a quantum learner that reaches it."
+    "builds_on": "Extends the encoded cyclic-threshold learning problem of Liu et al. (2021) with an exact finite-sample information benchmark and generalization gap for proper learners."
   },
   "references": [
     {

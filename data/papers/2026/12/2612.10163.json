@@ -32,75 +32,75 @@
   "fulltext_chars": 200110,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "nisq",
       "layer": "both",
       "nature": "experiment",
       "research_area": [
-        "complexity",
+        "many-body-physics",
         "hardware-trapped-ions",
-        "quantum-simulation"
+        "classical-simulation"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "high",
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors show that a U(1) charge-conservation law keeps the fourth-order out-of-time-ordered correlator, a measure of how local perturbations spread through many-body dynamics, at order one away from half filling. They run one such circuit on a 64-qubit trapped-ion processor and compare the result with exact, Pauli-path and tensor-network classical estimates. The classical methods cannot reproduce the measured value in the middle charge band, though the authors present this as a heuristic advantage rather than a proven one.",
+    "summary": "The authors measure out-of-time-ordered correlators of charge-conserving random circuits on 64 qubits of a 98-qubit trapped-ion processor. A U(1) charge conservation law keeps the late-time signal of order one away from half filling, which makes the measurement feasible with far fewer shots. The fourth-order correlator at a charge where exact and classical methods struggle is measured and compared with exact values at small and large charges and with Pauli-path and tensor-network estimates.",
     "key_facts": {
-      "main_claim": "A charge-conserving circuit gives a fourth-order OTOC of order one away from half filling, and its value at the advantage charge q=50 on the trapped-ion processor lies outside the reach of the classical methods tested.",
-      "method": "Sector-wise Haar averages give closed-form late-time values, and the OTOC is measured with a single circuit per initial charge on Helios, calibrated by exactly solvable sectors through a one-parameter error mitigation.",
-      "platform_or_code": "Quantinuum Helios trapped-ion processor (98 qubits, 64 used)",
+      "main_claim": "A U(1) conservation law removes the signal decay of OTOCs, and the fourth-order OTOC measured on a 64-qubit trapped-ion circuit lies beyond the classical methods tested.",
+      "method": "Late-time values are derived in closed form from sector-wise Haar averages, and a 64-qubit circuit is run on the Helios processor, with a one-parameter offset calibrated on exactly solvable charge sectors.",
+      "platform_or_code": "Quantinuum Helios trapped-ion processor (98 qubits)",
       "headline_numbers": [
         {
-          "quantity": "Qubits of the Helios processor",
-          "value": "98 qubits",
-          "section": "Abstract"
+          "quantity": "qubits used in the experiment",
+          "value": "64",
+          "section": "Section 1"
         },
         {
-          "quantity": "Gain in shot efficiency from the conservation law",
+          "quantity": "two-qubit R_ZZ gates in the experimental circuit",
+          "value": "1683",
+          "section": "Section 4"
+        },
+        {
+          "quantity": "mitigated fourth-order OTOC at q = 50",
+          "value": "-0.058 +/- 0.043",
+          "section": "Section 4"
+        },
+        {
+          "quantity": "best Pauli-path estimate at q = 50",
+          "value": "-0.248",
+          "section": "Section 4"
+        },
+        {
+          "quantity": "shot-efficiency gain from the conservation law",
           "value": "about 1000 times",
           "section": "Abstract"
         },
         {
-          "quantity": "Qubits used in the experiment",
-          "value": "64 qubits",
-          "section": "1 Introduction"
-        },
-        {
-          "quantity": "Two-qubit R_ZZ gates in the experimental circuit",
-          "value": "1683",
-          "section": "4 Fourth-order OTOC of a 64-qubit circuit"
-        },
-        {
-          "quantity": "Mitigated fourth-order OTOC at initial charge q=50",
-          "value": "-0.058 ± 0.043",
-          "section": "4 Fourth-order OTOC of a 64-qubit circuit"
-        },
-        {
-          "quantity": "Shots per initial charge",
-          "value": "600 to 1800",
-          "section": "4 Fourth-order OTOC of a 64-qubit circuit"
+          "quantity": "duration of one shot of the circuit",
+          "value": "about 1.7 s",
+          "section": "Section 1"
         }
       ]
     },
     "keywords": [
       "out-of-time-ordered correlator",
-      "charge-conserving circuits",
-      "heuristic quantum advantage",
+      "U(1) charge conservation",
+      "trapped-ion processor",
       "Pauli-path simulation",
-      "tensor-network state",
-      "one-parameter error mitigation",
-      "Helios"
+      "tensor-network simulation",
+      "quantum advantage",
+      "charge-sector simulation"
     ],
-    "builds_on": "Extends the 65-qubit superconducting fourth-order OTOC measurement of Ref. [2]; here a conserved charge keeps the signal large instead of relying on Pauli-string subtraction."
+    "builds_on": "The 65-qubit superconducting OTOC measurement of Ref. [2], where scrambling erodes the signal with depth; here a U(1) conservation law keeps the late-time signal of order one away from half filling."
   },
   "references": [
     {

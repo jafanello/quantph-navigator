@@ -25,10 +25,10 @@
   "fulltext_chars": null,
   "truncated": null,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:52+00:00",
+    "classified_at": "2026-12-11T21:51:25+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -41,28 +41,28 @@
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "low",
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors give quantum algorithms for the pigeonhole equal subset sum problem, where two distinct subsets of a list of positive integers must share a sum. Their excess sampling method uses a factorised Fourier transform to draw a repeatedly attained sum with constant probability, and classical tables then recover the two subsets. The stated time bounds beat the best known classical bound with either ordinary classical memory or quantum random-access classical memory.",
+    "summary": "The Pigeonhole Equal Subset Sum problem asks for two different subsets of positive integers that share a sum, and the best known classical method takes about 2^(n/3) time. The authors introduce excess sampling, which reduces the Fourier-transform coefficients to a product over independent parts, so a quantum sampler can draw a repeated sum value with constant probability. Classical tables then recover the two subsets, giving exponents of 0.281n with ordinary memory and 0.22n with quantum random-access memory.",
     "key_facts": {
-      "main_claim": "Pigeonhole equal subset sum is solved in time O*(2^{0.281n}) with ordinary classical memory and in O*(2^{0.22n}) with quantum random-access classical memory.",
-      "method": "Excess sampling: subtracting one from each count removes the singly attained values, so the Fourier coefficients factorise over the parts; a quantum sampler draws a multiply attained value and classical tables recover two inputs with that value.",
+      "main_claim": "Pigeonhole Equal Subset Sum can be solved faster than the best classical bound, with a running-time exponent of 0.281 using ordinary classical memory and 0.22 using quantum random-access classical memory.",
+      "method": "Excess sampling: subtracting one from each count leaves a Fourier-transform factorisation over independent parts, which a quantum sampler uses to draw a multiply attained value, after which classical tables recover two inputs.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "time bound for PESS with ordinary classical memory",
+          "quantity": "running-time exponent with ordinary classical memory and polynomially many qubits",
           "value": "O*(2^{0.281n})",
           "section": "Abstract"
         },
         {
-          "quantity": "time bound for PESS with quantum random-access classical memory",
+          "quantity": "running-time exponent with quantum random-access classical memory",
           "value": "O*(2^{0.22n})",
           "section": "Abstract"
         },
         {
-          "quantity": "best known classical time bound for PESS",
+          "quantity": "best known classical running time",
           "value": "O*(2^{n/3})",
           "section": "Abstract"
         }
@@ -71,12 +71,11 @@
     "keywords": [
       "pigeonhole equal subset sum",
       "excess sampling",
-      "Fourier coefficients of count distributions",
-      "quantum random-access classical memory",
-      "modular PESS",
-      "subset sum"
+      "Fourier transform sampler",
+      "quantum random-access memory",
+      "modular subset sum"
     ],
-    "builds_on": "Improves the best known classical O*(2^{n/3}) algorithm for PESS by excess sampling, a quantum sampler over sums of independent parts."
+    "builds_on": "The best known classical O*(2^(n/3)) algorithm for Pigeonhole Equal Subset Sum; the quantum sampler lowers the exponent by exploiting the factorised Fourier transform of sums of independent parts (the abstract names no specific prior author)."
   },
   "references": []
 }

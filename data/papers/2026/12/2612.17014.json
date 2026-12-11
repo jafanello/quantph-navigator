@@ -29,10 +29,10 @@
   "fulltext_chars": 121343,
   "truncated": true,
   "classification": {
-    "taxonomy_version": "1.0.0",
+    "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T14:05:55+00:00",
+    "classified_at": "2026-12-11T21:51:29+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "both",
@@ -50,48 +50,55 @@
       "layer": "medium",
       "nature": "high"
     },
-    "summary": "The authors introduce ASCEND, a feed-forward convolutional neural decoder for surface codes that is grown from distance 3 to 19 and runs causally, round by round. It is trained on simulated shots that include atom loss, and an added output head estimates per-site vacancies to steer mid-circuit atom replacement. In simulation it lowers the logical error rate relative to envelope matching and the closed-loop replacement policy needs fewer replacements than the best periodic schedule.",
+    "summary": "The authors present ASCEND, a feed-forward convolutional neural decoder for surface-code memory experiments that also suffer atom loss. It is grown from distance 3 to 19, decodes streams of arbitrary length without recurrent memory, and adds an output head that decides when to replace lost atoms in a simulated neutral-atom closed loop. Its logical error rate at distance 19 is lower than that of envelope matching, and the closed-loop policy needs fewer atom replacements than the best periodic schedule.",
     "key_facts": {
-      "main_claim": "A single causal multi-scale convolutional decoder handles atom loss on surface codes, outperforms envelope matching and its correlated variant at distance 19, streams indefinitely with a stable per-round error, and can drive closed-loop atom replacement.",
-      "method": "Progressive growth of a causal convolutional network across code distances, trained on fresh simulated shots under circuit-level noise with atom-loss flags as an input channel; a vacancy head calibrated with Platt scaling sets the replacement requests.",
-      "platform_or_code": "Rotated surface codes on neutral-atom arrays; projected rubidium and ytterbium noise parameter sets with the Mid-SWAP replacement circuit",
+      "main_claim": "A single causal multi-scale convolutional decoder lowers the logical error rate of envelope matching at distance 19 under circuit-level noise, and the same network can drive mid-circuit atom replacement for neutral-atom surface codes.",
+      "method": "Neural decoder trained progressively by function-preserving growth on online simulated shots, with causal temporal convolutions for streaming and a per-site vacancy head calibrated by Platt scaling for closed-loop replacement decisions, evaluated against envelope matching and related decoders.",
+      "platform_or_code": "Rotated surface codes on neutral-atom arrays, with a Mid-SWAP replacement circuit and projected rubidium noise models",
       "headline_numbers": [
         {
-          "quantity": "logical error rate at distance 19, ASCEND relative to envelope matching",
+          "quantity": "logical error rate at distance 19 relative to envelope matching",
           "value": "0.15 times",
           "section": "Abstract"
         },
         {
-          "quantity": "logical error rate at distance 19, ASCEND relative to envelope correlated matching",
+          "quantity": "logical error rate at distance 19 relative to envelope correlated matching",
           "value": "0.44 times",
           "section": "Abstract"
         },
         {
-          "quantity": "streaming run length at distance 9 with stable logical error per round",
+          "quantity": "rounds over which the logical error per round stays stable in streaming mode at distance 9",
           "value": "1,025 rounds",
           "section": "Abstract"
         },
         {
-          "quantity": "replacements of the closed-loop controller relative to the best periodic schedule",
+          "quantity": "atom replacements of the closed-loop policy relative to the best periodic schedule",
           "value": "about one-sixth as many",
           "section": "Abstract"
         },
         {
-          "quantity": "error-suppression factor Lambda for ASCEND over d=5 to 19 at p=0.003",
+          "quantity": "error-suppression factor Lambda for ASCEND from distance 5 to 19 at p=0.003",
           "value": "3.25",
-          "section": "III.3 Results"
+          "section": "III.3"
+        },
+        {
+          "quantity": "effective loss distance of ASCEND at distance 7 with final-readout flags",
+          "value": "6.2",
+          "section": "III.3"
         }
       ]
     },
     "keywords": [
-      "ASCEND",
       "neural decoder",
       "atom loss",
+      "ASCEND",
       "surface code",
+      "Mid-SWAP",
       "streaming decoding",
-      "closed-loop atom replacement"
+      "vacancy head",
+      "loss-aware decoding"
     ],
-    "builds_on": "Extends the envelope matching decoder of Liu et al. (ref. 34) for atom loss and the window-parity decomposition of ref. 67 for streaming; unlike the Cascade decoder (ref. 24), its depth grows logarithmically with distance through a multi-scale backbone and it carries no recurrent state."
+    "builds_on": "Extends the envelope matching decoder and Mid-SWAP replacement circuit of Liu et al. (ref. [34]) and the convolutional neural decoder Cascade (ref. [24]), with a multi-scale backbone whose depth grows with log d and a streaming mode without recurrent state."
   },
   "references": [
     {

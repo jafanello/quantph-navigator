@@ -160,6 +160,21 @@ def test_record_schema_accepts_assembled_record_and_rejects_bad_tag(good_record)
     assert list(validator.iter_errors(record))
 
 
+def test_stored_record_keeps_an_older_taxonomy_version(validator, good_record):
+    from pipeline.schema import record_schema
+
+    older = "1.0.0"
+    assert older != TAXONOMY["version"]
+    stale = copy.deepcopy(good_record)
+    stale["taxonomy_version"] = older
+    assert validate_record(stale, validator)  # new classifier output must carry the current version
+
+    properties = record_schema(TAXONOMY)["properties"]["classification"]["properties"]
+    stored = Draft202012Validator(properties["taxonomy_version"])
+    assert list(stored.iter_errors(older)) == []  # a record already in the archive keeps its version
+    assert list(stored.iter_errors("latest"))
+
+
 def test_every_value_except_catch_alls_has_an_example():
     for name, facet in TAXONOMY["facets"].items():
         for v in facet["values"]:

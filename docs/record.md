@@ -23,7 +23,7 @@ A record holds arXiv metadata, our own tags and summary, and the reference list.
 
 | Field | Content |
 |---|---|
-| `taxonomy_version` | Taxonomy the tags belong to. A record with another version is rejected. |
+| `taxonomy_version` | Taxonomy version the tags were given under. New classifier output must carry the current version; a record already in the archive keeps the version it was tagged with. |
 | `model`, `effort`, `classified_at` | Which model wrote it, at what reasoning effort, and when. |
 | `tags` | One value for `regime`, `layer`, `nature`; lists for `research_area` (1 to 3), `application_area`, `impact_field`. Only values from `taxonomy.yaml` pass. |
 | `confidence` | `high`, `medium` or `low` for each single-value facet. |

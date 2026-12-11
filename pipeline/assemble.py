@@ -4,9 +4,17 @@ A record is written only when the classifier output passes validation; it is
 never published half-valid. Papers without a valid output go to the failure
 list, and the coverage of the listing is reported.
 
-Usage:  python -m pipeline.assemble LISTING.json --model MODEL [--out DIR] [--ids a,b]
-Writes: <out>/YYYY/MM/<id>.json  (default out: WORK/records until the taxonomy
-        is approved; data/papers afterwards) and WORK/coverage/<date>.json
+A paper that has no new classifier output but already has a record in the
+output folder keeps that record and counts as covered. This is what makes a
+retry of yesterday's failures possible: only the failed papers are classified
+again, and the day's coverage is recomputed over the whole listing. A failure
+entry carries the paper's listing metadata so that the listing can be rebuilt
+later without asking arXiv (see pipeline/pending.py).
+
+Usage:  python -m pipeline.assemble LISTING.json --model MODEL [--out DIR] [--coverage DIR] [--ids a,b]
+Writes: <out>/YYYY/MM/<id>.json and <coverage>/<date>.json
+        (defaults: WORK/records and WORK/coverage; the daily run passes
+        data/papers and data/coverage)
 """
 
 from __future__ import annotations
@@ -51,6 +59,7 @@ def main() -> None:
     ap.add_argument("--model", required=True, help="model that produced the classifications")
     ap.add_argument("--effort", help="reasoning effort the model ran at")
     ap.add_argument("--out", type=Path, default=WORK / "records")
+    ap.add_argument("--coverage", type=Path, default=WORK / "coverage", help="folder for the day's coverage file")
     ap.add_argument("--ids", help="comma-separated subset; coverage is then reported against it")
     args = ap.parse_args()
 
@@ -64,24 +73,30 @@ def main() -> None:
     validator = Draft202012Validator(model_output_schema(taxonomy))
     record_validator = Draft202012Validator(record_schema(taxonomy))
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    done, failures = [], []
+    done, failures, sources, kept = [], [], [], 0
     for paper in papers:
         pid = paper["id"]
+        yy, mm = paper["announced"][:4], paper["announced"][5:7]
+        path = args.out / yy / mm / f"{pid}.json"
+        if not (MODEL_OUT / f"{pid}.json").exists() and path.exists():
+            sources.append(json.loads(path.read_text()).get("source"))  # already published: keep it
+            done.append(pid)
+            kept += 1
+            continue
         errors = validate_file(MODEL_OUT / f"{pid}.json", validator)
         if errors:
-            failures.append({"id": pid, "errors": errors})
+            failures.append({"id": pid, "errors": errors, "paper": paper})
             continue
         refs_path = WORK / "refs" / f"{pid}.json"
         refs = json.loads(refs_path.read_text()) if refs_path.exists() else {}
         record = build_record(paper, json.loads((MODEL_OUT / f"{pid}.json").read_text()), refs, args.model, args.effort, now)
         record_errors = [e.message for e in record_validator.iter_errors(record)]
         if record_errors:
-            failures.append({"id": pid, "errors": record_errors})
+            failures.append({"id": pid, "errors": record_errors, "paper": paper})
             continue
-        yy, mm = paper["announced"][:4], paper["announced"][5:7]
-        path = args.out / yy / mm / f"{pid}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
+        sources.append(record["source"])
         done.append(pid)
 
     coverage = {
@@ -89,18 +104,15 @@ def main() -> None:
         "listed": len(papers),
         "valid": len(done),
         "coverage": round(len(done) / len(papers), 4) if papers else None,
-        "fulltext": sum(
-            json.loads((WORK / "refs" / f"{pid}.json").read_text()).get("source") == "fulltext"
-            for pid in done if (WORK / "refs" / f"{pid}.json").exists()
-        ),
+        "fulltext": sources.count("fulltext"),
         "failures": failures,
         "model": args.model,
         "run_at": now,
     }
-    cov_path = WORK / "coverage" / f"{listing['date']}.json"
+    cov_path = args.coverage / f"{listing['date']}.json"
     cov_path.parent.mkdir(parents=True, exist_ok=True)
-    cov_path.write_text(json.dumps(coverage, indent=2) + "\n")
-    print(json.dumps({k: v for k, v in coverage.items() if k != "failures"}))
+    cov_path.write_text(json.dumps(coverage, indent=2, ensure_ascii=False) + "\n")
+    print(json.dumps({**{k: v for k, v in coverage.items() if k != "failures"}, "kept_existing": kept}))
     for f in failures:
         print(f"FAILED {f['id']}: {f['errors'][0]}")
 

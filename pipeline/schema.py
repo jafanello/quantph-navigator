@@ -150,7 +150,8 @@ def record_schema(taxonomy: dict) -> dict:
                     "tags", "confidence", "summary", "key_facts", "keywords", "builds_on",
                 ],
                 "properties": {
-                    "taxonomy_version": out["taxonomy_version"],
+                    # A stored record keeps the version it was tagged with, so older versions stay valid here.
+                    "taxonomy_version": {"type": "string", "pattern": r"^\d+\.\d+\.\d+$"},
                     "model": string,
                     "effort": _nullable(string),
                     "classified_at": string,

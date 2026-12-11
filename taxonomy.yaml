@@ -1,6 +1,8 @@
 # quant-ph Navigator taxonomy
 #
 # STATUS: APPROVED on 2026-12-11 as version 1.0.0.
+# 1.0.1, approved on 2026-12-11: sharper impact_field rules; the drug-design
+# definition no longer covers medical applications. No value was added or removed.
 # Changes after approval need the maintainer's agreement and a new version.
 #
 # How this file is used
@@ -12,7 +14,7 @@
 # - Any change to this file bumps `version`; every record stores the version it
 #   was tagged with.
 
-version: "1.0.0"
+version: "1.0.1"
 
 facets:
 
@@ -287,12 +289,16 @@ facets:
     type: multi
     question: Which sector outside quantum science would benefit if the work succeeds? Empty unless the paper says so.
     rules:
-      - Tag only when the paper itself names the sector as a motivation or target. Do not infer it from the method.
+      - "Tag a sector only when the paper ties its result to it: the abstract or the conclusions state that use, or the system, data set or problem instance studied comes from that sector. Do not infer it from the method."
+      - A mention in the introduction alone does not count. Neither do the authors' affiliation or funding, or a textbook or toy model.
+      - "A field of basic science is not a sector: a paper aimed at gravitational-wave astronomy, neuroscience or particle physics gets no impact field. Use other only for an economic or societal sector that is missing from the list."
+      - A paper whose subject is a protocol for keeping communication or data secure (key distribution, secure direct communication, quantum-safe cryptography) gets cybersecurity, including theory and security proofs. Add telecommunications only when the paper deals with deployment on real links or networks.
+      - Clinical and healthcare uses go under other, with "healthcare" in the keywords. Medical imaging stays under navigation-sensing. drug-design is for pharmaceutical chemistry and biomolecules.
       - An empty list is the normal answer for most papers.
     values:
       - id: drug-design
         label: Drug design and life sciences
-        definition: Pharmaceutical chemistry, biomolecules, enzymes, medical applications.
+        definition: Pharmaceutical chemistry, biomolecules, enzymes.
         example: {id: "2202.01244", title: "Reliably assessing the electronic structure of cytochrome P450 on today's classical computers and tomorrow's quantum computers"}
       - id: batteries-energy
         label: Batteries and energy

@@ -49,7 +49,18 @@ Do not use the web, and do not read any file other than the ones named here.
 
 ## Rules for each field
 
-**Tags.** Apply the definitions and `rules` in `taxonomy.yaml` literally. For single-value facets choose the value that fits the paper's main contribution; use `not-applicable`, `neither` or `other` whenever the facet does not apply, rather than the nearest-sounding value. For `research_area`, list only areas the paper contributes to, not every topic it mentions. For `application_area` and `impact_field`, an empty list is the normal answer for most papers: tag an impact field only when the paper itself names that sector as a motivation or target.
+**Tags.** Apply the definitions and `rules` in `taxonomy.yaml` literally. For single-value facets choose the value that fits the paper's main contribution; use `not-applicable`, `neither` or `other` whenever the facet does not apply, rather than the nearest-sounding value. For `research_area`, list only areas the paper contributes to, not every topic it mentions. For `application_area` and `impact_field`, an empty list is the normal answer for most papers.
+
+**Impact field.** The `impact_field` rules in `taxonomy.yaml` decide; this is how to apply them. Tag a sector only when the paper itself ties its result to it, in one of two ways:
+- the abstract or the conclusions say the work is meant for it (a seismic survey, an industrial catalyst, clinical use); or
+- the system, data set or problem instance that the paper studies is taken from it (patient recordings, a deployed fibre network, a commercial battery material).
+
+The paper does not have to use the taxonomy's word for the sector. Do not tag a field for any of these: a sentence of background motivation in the introduction that the abstract and the conclusions never return to; the authors' affiliation or funding; a textbook or toy model; a use that you would infer from the method yourself.
+
+Three cases come up often:
+- **Basic science is not a sector.** A paper aimed at gravitational-wave detection, astronomy, neuroscience or particle physics gets no impact field, not `other`.
+- **Security protocols.** A paper whose subject is a protocol that keeps communication or data secure (quantum key distribution, secure direct communication, quantum-safe cryptography) gets `cybersecurity`, also when it is pure theory or a security proof. Add `telecommunications` only when the paper deals with deployment on real fibre, free-space or satellite links or networks; a tabletop experiment or a theoretical key rate does not count.
+- **Healthcare.** A clinical or healthcare use gets `other`, with "healthcare" among the keywords, not `drug-design`. Medical imaging is `navigation-sensing`. Use `other` only for an economic or societal sector that is missing from the list, and name it in the keywords.
 
 **Confidence.** `high`: the paper states it or it is unambiguous. `medium`: inferred from context. `low`: a judgement call between two values, or the input was abstract-only and the abstract does not settle it.
 

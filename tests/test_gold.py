@@ -4,7 +4,7 @@ import csv
 
 import pytest
 
-from pipeline.gold import COLUMNS, pick_sample, read_gold
+from pipeline.gold import COLUMNS, import_sheet, pick_sample, read_gold
 from pipeline.list_day import parse_pastweek_page
 from pipeline.schema import load_taxonomy
 from score import score
@@ -95,3 +95,39 @@ def test_pastweek_page_gives_one_listing_per_day():
     assert days[0]["papers"][1]["is_cross_list"] and days[0]["papers"][1]["primary_category"] == "hep-th"
     with pytest.raises(ValueError):
         parse_pastweek_page(PASTWEEK.replace("showing 2 of 2", "showing 2 of 9"))
+
+
+def test_sheet_saved_from_a_spreadsheet_program_is_restored(tmp_path):
+    drafts = tmp_path / "draft.csv"
+    base = {c: "" for c in COLUMNS}
+    rows = [
+        base | {"id": "2612.06471", "title": "Středa relation", "url": "https://arxiv.org/abs/2612.06471",
+                "announced": "2026-12-07", "regime": "nisq", "layer": "software", "nature": "theory",
+                "research_area": "quantum-algorithms; error-mitigation"},
+        base | {"id": "2612.10250", "title": "B", "url": "https://arxiv.org/abs/2612.10250",
+                "announced": "2026-12-09", "regime": "nisq", "layer": "software", "nature": "application",
+                "research_area": "quantum-machine-learning", "impact_field": "drug-design"},
+    ]
+    with drafts.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=COLUMNS)
+        writer.writeheader()
+        writer.writerows(rows)
+    sheet = tmp_path / "sheet.csv"
+    sheet.write_text(
+        "\ufeff" + ";".join(COLUMNS) + "\r\n"
+        "261.206.471;St≈ôeda relation;https://arxiv.org/abs/2612.06471;07/12/2026;;both;software;theory;"
+        "\"quantum-algorithms;error-mitigation\";;;;;\"fine; kept\"\r\n"
+        "261.210.250;B;https://arxiv.org/abs/2612.10250;09/12/2026;;nisq;software;application;"
+        "quantum-machine-learning;;;;AB;not drug design\r\n",
+        encoding="utf-8",
+    )
+    merged = {r["id"]: r for r in import_sheet(sheet, drafts, reviewed_by="team")}
+    first, second = merged["2612.06471"], merged["2612.10250"]
+    assert first["title"] == "Středa relation" and first["announced"] == "2026-12-07"
+    assert first["regime"] == "both" and first["research_area"] == "quantum-algorithms; error-mitigation"
+    assert first["reviewed_by"] == "team" and first["reviewer_comment"] == "fine; kept"
+    assert second["impact_field"] == "" and second["reviewed_by"] == "AB"
+
+    sheet.write_text(sheet.read_text(encoding="utf-8").replace("2612.10250", "2612.99999"), encoding="utf-8")
+    with pytest.raises(ValueError, match="does not match the sample"):
+        import_sheet(sheet, drafts)

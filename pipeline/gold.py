@@ -11,6 +11,10 @@ Usage:
       reads the drafts in WORK/gold_out/, writes gold/draft.csv (kept as drafted)
       and, if it does not exist yet, gold/gold.csv (the copy to correct)
 
+  python -m pipeline.gold import SHEET.csv [--reviewed-by LABEL]
+      takes a corrected sheet saved from a spreadsheet program (any delimiter,
+      reformatted IDs and dates) and rewrites gold/gold.csv in the standard form
+
 In gold.csv, correct the tag columns in place and put your initials in
 `reviewed_by`. Lists are separated by "; ". Only reviewed rows are scored.
 """
@@ -108,6 +112,42 @@ def read_gold(path: Path, taxonomy: dict) -> dict[str, dict]:
     return out
 
 
+def import_sheet(sheet: Path, drafts: Path, reviewed_by: str | None = None) -> list[dict]:
+    """Merge a corrected sheet saved from a spreadsheet program into standard rows.
+
+    Spreadsheet programs change the delimiter, the IDs (2612.06471 can come back as
+    261.206.471), the dates and accented letters. Rows are therefore matched on the
+    arXiv ID inside the `url` column, and only the tag columns, `reviewed_by` and
+    `reviewer_comment` are taken from the sheet; everything else comes from the drafts.
+    `reviewed_by`, if given, fills that column where the sheet left it empty.
+    """
+    text = sheet.read_text(encoding="utf-8-sig")
+    delimiter = max(";,\t", key=text.splitlines()[0].count)
+    corrected = {}
+    for row in csv.DictReader(text.splitlines(keepends=True), delimiter=delimiter):
+        pid = (row.get("url") or "").strip().rsplit("/", 1)[-1]
+        if pid in corrected:
+            raise ValueError(f"{pid} appears twice in {sheet.name}")
+        corrected[pid] = row
+    with drafts.open(newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    unknown = sorted(set(corrected) - {r["id"] for r in rows})
+    absent = [r["id"] for r in rows if r["id"] not in corrected]
+    if unknown or absent:
+        raise ValueError(f"{sheet.name} does not match the sample: unknown {unknown}, absent {absent}")
+    taken = ["regime", "layer", "nature", "research_area", "application_area", "impact_field",
+             "reviewed_by", "reviewer_comment"]
+    for row in rows:
+        for column in taken:
+            value = (corrected[row["id"]].get(column) or "").strip()
+            if column in ("research_area", "application_area", "impact_field"):
+                value = SEP.join(v.strip() for v in value.split(";") if v.strip())
+            row[column] = value
+        if reviewed_by and not row["reviewed_by"]:
+            row["reviewed_by"] = reviewed_by
+    return rows
+
+
 def _write_csv(path: Path, rows: list[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as fh:
@@ -124,8 +164,18 @@ def main() -> None:
     s.add_argument("--n", type=int, default=100)
     s.add_argument("--seed", type=int, default=20261211)
     sub.add_parser("export")
+    i = sub.add_parser("import")
+    i.add_argument("sheet", type=Path)
+    i.add_argument("--reviewed-by", help="label for rows whose reviewed_by is empty in the sheet")
     args = ap.parse_args()
     sample_path = GOLD_DIR / "sample.json"
+
+    if args.command == "import":
+        rows = import_sheet(args.sheet, GOLD_DIR / "draft.csv", args.reviewed_by)
+        _write_csv(GOLD_DIR / "gold.csv", rows)
+        sheet = read_gold(GOLD_DIR / "gold.csv", load_taxonomy())  # rejects values outside the taxonomy
+        print(f"{len(rows)} rows -> gold/gold.csv, {sum(r['reviewed'] for r in sheet.values())} marked reviewed")
+        return
 
     if args.command == "sample":
         papers = [p for path in args.listings for p in json.loads(path.read_text())["papers"]]

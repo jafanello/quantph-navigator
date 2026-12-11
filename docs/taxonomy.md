@@ -1,6 +1,6 @@
 # Taxonomy
 
-Version `1.0.0`. Generated from `taxonomy.yaml` by `python -m pipeline.schema --write`; edit that file, not this one.
+Version `1.0.1`. Generated from `taxonomy.yaml` by `python -m pipeline.schema --write`; edit that file, not this one.
 
 ## Regime (`regime`, one value)
 
@@ -113,12 +113,16 @@ Which computational problem class does the work apply quantum methods to? Empty 
 
 Which sector outside quantum science would benefit if the work succeeds? Empty unless the paper says so.
 
-- Tag only when the paper itself names the sector as a motivation or target. Do not infer it from the method.
+- Tag a sector only when the paper ties its result to it: the abstract or the conclusions state that use, or the system, data set or problem instance studied comes from that sector. Do not infer it from the method.
+- A mention in the introduction alone does not count. Neither do the authors' affiliation or funding, or a textbook or toy model.
+- A field of basic science is not a sector: a paper aimed at gravitational-wave astronomy, neuroscience or particle physics gets no impact field. Use other only for an economic or societal sector that is missing from the list.
+- A paper whose subject is a protocol for keeping communication or data secure (key distribution, secure direct communication, quantum-safe cryptography) gets cybersecurity, including theory and security proofs. Add telecommunications only when the paper deals with deployment on real links or networks.
+- Clinical and healthcare uses go under other, with "healthcare" in the keywords. Medical imaging stays under navigation-sensing. drug-design is for pharmaceutical chemistry and biomolecules.
 - An empty list is the normal answer for most papers.
 
 | Value | Definition | Example paper |
 |---|---|---|
-| **Drug design and life sciences** `drug-design` | Pharmaceutical chemistry, biomolecules, enzymes, medical applications. | [Reliably assessing the electronic structure of cytochrome P450 on today's classical computers and tomorrow's quantum computers](https://arxiv.org/abs/2202.01244) |
+| **Drug design and life sciences** `drug-design` | Pharmaceutical chemistry, biomolecules, enzymes. | [Reliably assessing the electronic structure of cytochrome P450 on today's classical computers and tomorrow's quantum computers](https://arxiv.org/abs/2202.01244) |
 | **Batteries and energy** `batteries-energy` | Battery materials, catalysis for energy, photovoltaics, fusion, power grids. | [Simulating key properties of lithium-ion batteries with a fault-tolerant quantum computer](https://arxiv.org/abs/2204.11890) |
 | **Materials and chemicals industry** `materials-industry` | Industrial catalysts, fertilisers, polymers, alloys, superconductors for technology. | [Quantum computing enhanced computational catalysis](https://arxiv.org/abs/2007.14460) |
 | **Cybersecurity** `cybersecurity` | Security of communications and data, migration to quantum-safe cryptography. | [Advances in Quantum Cryptography](https://arxiv.org/abs/1906.01645) |

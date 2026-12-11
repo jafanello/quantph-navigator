@@ -74,6 +74,8 @@ Every single-label facet needs an explicit "not applicable" value so the model i
 
 **Status: approved as version 1.0.0 on 2026-12-11**, together with the record schema. The approved text is `taxonomy.yaml`; `docs/taxonomy.md` and `docs/record.md` are the readable versions. Beyond the lists above, the approved file adds tie-break rules per facet, a "tooling / benchmark over experiment only when the tool is the contribution" precedence for Nature, one to three research areas per paper, and two research areas (molecular and chemical physics; field theory and gravity). Each record stores the arXiv abstract and the citation strings of the reference list.
 
+**Version 1.0.1, approved on 2026-12-11.** Only the Impact field changed, and no value was added or removed. A sector is tagged only when the abstract or the conclusions state that use, or when the system, data set or problem instance studied comes from it; a mention in the introduction alone does not count. Basic science (gravitational-wave astronomy, neuroscience, particle physics) is not a sector. A paper about a protocol for secure communication or data gets cybersecurity, including theory and security proofs, and telecommunications only when it deals with deployment on real links or networks. Clinical and healthcare uses go under other with "healthcare" in the keywords, and the drug-design definition no longer covers medical applications. A record stores the version it was tagged with; records tagged under 1.0.0 stay valid until they are re-run.
+
 ## The pipeline
 
 Split the work so that everything deterministic is a script and only judgement goes to the model.
@@ -97,6 +99,8 @@ Split the work so that everything deterministic is a script and only judgement g
 Reading and classifying the papers uses the cheapest current Haiku model (Haiku 5.5) at the lowest reasoning effort (`low`). This is fixed in `.claude/agents/paper-classifier.md`, which the daily run and the backfill must use for every paper; no paper is read by a more expensive model. (Changed on 2026-12-11 after checkpoint 1: the seat is billed in dollars, and Sonnet 5.5 measured about $13–18 per day. The earlier plan was to start with Sonnet 5.5 and switch to Haiku only if it scored within 3 points.)
 
 Batches hold at most three papers and at most 130,000 characters of input per subagent (`pipeline/batch.py`), so each request stays under 100,000 tokens, where Haiku's lower price tier applies. Measured on 2026-12-11 with the lean agent: about half a cent to one cent per paper, so roughly $0.6 to $1.2 for a day of 120 papers.
+
+Model choice, confirmed on 2026-12-11 at checkpoint 4: Haiku 5.5 at effort `low` stays. Under taxonomy 1.0.1 it scores, against the corrected gold set of 100 papers: regime 0.89, layer 0.89, nature 0.99 (agreement); research area 0.86, application area 0.87, impact field 1.00 (F1). The impact-field figure rests on 8 gold tags, and its rules were written after reading those same papers, so it overstates the accuracy on unseen papers. Re-reading all 581 backfill papers cost about $4, which matches the earlier estimate of under one cent per paper.
 
 Draft the gold set with the strongest model available in the session. The gold set then scores the Haiku classifier against the acceptance bar. If it misses the bar, improve the prompt and the taxonomy definitions first; moving to a more expensive model or a higher effort needs my approval.
 
@@ -143,9 +147,9 @@ Static, no server, hosted on GitHub Pages. Choose the frontend stack yourself an
 
 ## Acceptance criteria
 
-- [x] taxonomy.yaml approved by me before any paper is classified. (Version 1.0.0, 2026-12-11.)
-- [ ] Gold set of 100 papers exists, corrected by my team; score.py reports agreement per facet.
-- [ ] Proposed bar, to confirm with me once we see first scores: at least 85% agreement on each single-label facet and F1 of at least 0.80 on each multi-label facet.
+- [x] taxonomy.yaml approved by me before any paper is classified. (Version 1.0.0, 2026-12-11; impact_field rules revised as 1.0.1 on the same day.)
+- [x] Gold set of 100 papers exists, corrected by my team; score.py reports agreement per facet. (`gold/gold.csv`; scored on 2026-12-11.)
+- [x] Proposed bar, to confirm with me once we see first scores: at least 85% agreement on each single-label facet and F1 of at least 0.80 on each multi-label facet. (Confirmed on 2026-12-11.)
 - [ ] For five consecutive working days the scheduled run finishes by 07:00 CET without my involvement.
 - [ ] Coverage: at least 98% of the day's listed IDs have a valid record; the rest appear on the status page and are retried next run.
 - [ ] Every published record passes schema validation; a test proves an out-of-list tag is rejected.

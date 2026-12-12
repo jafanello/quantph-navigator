@@ -1,5 +1,7 @@
 # quant-ph Navigator
 
+**Site: https://jafanello.github.io/quantph-navigator/**
+
 A static website that shows each working day's new arXiv quant-ph papers already read, summarised and tagged, so that a quantum computing scientist can decide in about five minutes what is worth opening.
 
 Every paper gets tags from a fixed taxonomy (regime, layer, nature, research area, application area, impact field), a summary of two or three sentences, key facts with the section each number came from, keywords, and a note on what it builds on. The site offers filters on every tag, search over the archive, and several views: the day's summaries, a key-facts table, a shortlist ranked by a profile that stays in the reader's browser, and trends over time.

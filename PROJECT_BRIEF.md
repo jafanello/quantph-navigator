@@ -32,7 +32,7 @@ Nothing found does this. Use these as inspiration, not as dependencies:
 | Decision | Choice | Why |
 |---|---|---|
 | Primary job | Daily triage | Useful from day one, needs no historical backfill |
-| Visibility | A private repository on the maintainer's GitHub account while the project is being built; public repo and public site at checkpoint 6 (changed on 2026-12-11) | Only public arXiv data and derived tags are involved, so going public later needs no clean-up |
+| Visibility | A private repository on the maintainer's GitHub account while the project is being built; public repo and public site at checkpoint 6 (changed on 2026-12-11). Public since 2026-12-12: the repository is `jafanello/quantph-navigator` and the site is https://jafanello.github.io/quantph-navigator/ | Only public arXiv data and derived tags are involved, so going public later needs no clean-up |
 | Working folder | The repository stays in its current synced folder for now; temporary working files go outside it through the `QPN_WORK` setting (decided on 2026-12-11) | Writing many small files into a synced folder timed out during checkpoint 1 |
 | LLM access | A scheduled Claude Code agent on the maintainer's subscription. No API key anywhere. | The project has no API key and should not need one to be managed |
 | Reading depth | Full text from arXiv's HTML version for every paper; title and abstract as fallback when no HTML exists | Tags such as fault-tolerant vs NISQ are often only clear from the body, and the reference list comes for free |
@@ -127,6 +127,8 @@ Whichever mechanism runs, the daily task prompt lives in the repo as a file, so 
 
 Mechanism in use, set up on 2026-12-12: the cloud scheduled task (option 1). It runs on weekdays at 03:30 Europe/Rome in a cloud environment whose network access is limited to the package managers plus `arxiv.org` and `*.arxiv.org`. The orchestrating session uses Sonnet 5.5; papers are read by Haiku 5.5 at low effort. No connectors are attached. A smoke test in that environment passed on 2026-12-12 (clone, tests, listing, three full texts, one classifier batch, dry-run push); the cloud commits as `Claude <noreply@anthropic.com>`. Not yet shown: a real push and a full day, first due on 2026-12-14.
 
+Publishing, in use since 2026-12-12: `.github/workflows/site.yml` runs the tests and the gold-set score on every push to `main`, then builds the site and deploys it to GitHub Pages. The repository variable `PUBLISH_SITE` switches the deployment on. The scheduled run's push therefore updates the site without a further step.
+
 ## The site
 
 Static, no server, hosted on GitHub Pages. The frontend stack is the agent's choice, with the reason stated; it must stay fast with a year of data (about 30,000 papers). In use: plain HTML, CSS and one JavaScript module, with no framework and no build step.
@@ -157,10 +159,10 @@ Static, no server, hosted on GitHub Pages. The frontend stack is the agent's cho
 - [x] Bar, proposed before the first scores and then confirmed: at least 85% agreement on each single-label facet and F1 of at least 0.80 on each multi-label facet. (Confirmed on 2026-12-11.)
 - [ ] For five consecutive working days the scheduled run finishes by 07:00 CET without human involvement.
 - [ ] Coverage: at least 98% of the day's listed IDs have a valid record; the rest appear on the status page and are retried next run.
-- [ ] Every published record passes schema validation; a test proves an out-of-list tag is rejected.
-- [ ] On the site a reader can combine filters on three facets, copy the URL, open it in another browser and see the same result.
-- [ ] The three views work and the shortlist profile survives a page reload.
-- [ ] A search of the repo finds no full text, no secrets and no internal information.
+- [x] Every published record passes schema validation; a test proves an out-of-list tag is rejected. (All 581 records valid on 2026-12-12; `test_out_of_list_single_tag_rejected` and `test_out_of_list_multi_tag_rejected` in `tests/test_pipeline.py`. To be re-checked on the first scheduled runs.)
+- [ ] On the site a reader can combine filters on three facets, copy the URL, open it in another browser and see the same result. (On 2026-12-12 a three-facet link reopened in a fresh page showed the same 13 papers as a direct count from the records; a second browser is still to be tried.)
+- [x] The three views work and the shortlist profile survives a page reload. (Checked on the public site on 2026-12-12.)
+- [x] A search of the repo finds no full text, no secrets and no internal information. (Files and history searched on 2026-12-12, before the repository was made public.)
 - [ ] One full daily run's share of the plan's usage allowance is measured and reported to the maintainer.
 
 ## Working agreement
@@ -176,7 +178,7 @@ Checkpoints, in order. Work stops at each and the result is shown to the maintai
 3. Ten-day backfill classified; gold-set drafts ready for correction by hand.
 4. Scores against the corrected gold set; model choice.
 5. Site running locally with real data.
-6. Repository public, Pages live, schedule on.
+6. Repository public, Pages live, schedule on. (Reached on 2026-12-12.)
 
 ## Risks and fallbacks
 

@@ -9,11 +9,13 @@ hand-written pages in site/ and writes the derived data the pages load:
                             papers and the authors' other archived papers
   data/ids/YYMM.json        paper id -> announcement day (for paper pages)
   data/search/YYYY-MM.json  slim rows for keyword search, one file per month
+  data/people/YYYY-MM.json  slimmer rows (no summary, no keywords) for the affiliations page
   data/trends.json          papers per tag per day
   data/status.json          coverage reports and what the archive was built with
 
 Nothing here is canonical: every file can be regenerated from the records.
-Only metadata, our own summaries and tags, and identifiers are written.
+Only metadata, our own summaries and tags, identifiers, and the affiliations that
+the arXiv HTML author block marks (see pipeline/affiliations.py) are written.
 
 Usage:
   python -m pipeline.build_site [--out _site] [--records data/papers]
@@ -30,11 +32,13 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .affiliations import site_affiliations
 from .schema import ROOT, load_taxonomy
 
 SITE_SRC = ROOT / "site"
 MAX_AUTHOR_PAPERS = 8   # other archived papers listed per author
 MAX_AUTHORS_LINKED = 25  # authors of one paper for which other papers are listed
+PEOPLE_FIELDS = ("id", "d", "t", "a", "f", "g", "x")  # what the affiliations page needs from a search row
 TREND_FACETS = ("regime", "layer", "nature", "research_area", "application_area", "impact_field")
 
 
@@ -60,6 +64,7 @@ def day_entry(rec: dict) -> dict:
         "v": rec["version"],
         "title": rec["title"],
         "authors": rec["authors"],
+        "aff": site_affiliations(rec),
         "abstract": rec["abstract"],
         "cats": rec["categories"],
         "primary": rec["primary_category"],
@@ -90,6 +95,7 @@ def search_row(rec: dict) -> dict:
         "d": rec["announced"],
         "t": rec["title"],
         "a": rec["authors"],
+        "f": site_affiliations(rec),
         "k": c["keywords"],
         "s": c["summary"],
         "g": c["tags"],
@@ -227,6 +233,7 @@ def build(records: list[dict], coverage_dir: Path, taxonomy: dict, out: Path, no
         write(data / "ids" / f"{prefix}.json", table)
     for month, rows in months.items():
         write(data / "search" / f"{month}.json", rows)
+        write(data / "people" / f"{month}.json", [{k: r[k] for k in PEOPLE_FIELDS} for r in rows])
     write(data / "trends.json", trends(by_day, taxonomy))
     write(data / "status.json", status(records, coverage_dir, taxonomy, now))
     meta = {

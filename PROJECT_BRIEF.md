@@ -40,6 +40,8 @@ Nothing found does this. Use these as inspiration, not as dependencies:
 | Accuracy check | Gold set of 100 papers: drafted by the strongest available model, corrected by hand by scientists in the field, then used to score the pipeline per facet | About one hour of reviewing time; gives a number to compare prompts and models |
 | Connections | Light links in v1: cited papers resolved to arXiv IDs, a one-line "builds on / differs from" note, and the authors' other papers in the archive. Stored as paper, author and citation tables. | Author clusters computed on a few weeks of data are noise; the tables are already a queryable graph |
 | Views | The site lets the reader switch between three views: key facts, shortlist, trends | See "The site" below |
+| Author groups and affiliations | Author groups (authors joined by chains of shared papers within the selected dates; papers with more than 30 authors do not link authors) and institution partners are in scope. Community detection and an interactive graph view stay out. This revises the version 1 non-goal on author clustering (decided on 2026-12-12) | Added at the maintainer's request. Computed in the browser from the monthly search files, so no new kind of data file is loaded |
+| Affiliations source | Taken from the author block of each paper's arXiv HTML version, only where it marks affiliations or addresses explicitly, copied as written; e-mail addresses and other text are never stored, and notes marked as affiliations ("Equal contributions.", "Corresponding author") are dropped (decided on 2026-12-12) | arXiv metadata carries none; a sample of 100 papers had none |
 | Licence | MIT for the code, CC0 1.0 for the data, the taxonomy and the generated summaries and tags (decided on 2026-12-12) | The code stays free to reuse, and the data carries the same terms as the arXiv metadata it is built on |
 
 ## Scope
@@ -47,20 +49,20 @@ Nothing found does this. Use these as inspiration, not as dependencies:
 ### In (version 1)
 
 - Intake: each announcement day's quant-ph new submissions and cross-lists. Cross-lists carry a flag and their primary category.
-- Per paper: tags on every facet, a summary of two or three sentences in the model's own words, structured key facts, keywords, extracted references, the "builds on" note.
-- Site: daily page, the three views, facet filters, keyword search over the archive, a status page.
+- Per paper: tags on every facet, a summary of two or three sentences in the model's own words, structured key facts, keywords, extracted references, the "builds on" note, and the affiliations marked in the HTML author block.
+- Site: daily page, select-dates page, affiliations page, the three views, facet filters, keyword search over the archive, a status page.
 - A backfill of the last 10 working days, which also supplies the gold-set papers.
 
 ### Out (non-goals for version 1)
 
 - Replacements and later versions of a paper.
-- Author clustering, community detection, an interactive graph view.
+- Community detection and an interactive graph view. Author groups and institution partners were added to scope (decided on 2026-12-12).
 - Backfill beyond 10 working days.
 - Accounts, logins, comments, voting, any server or database service.
 - Email or chat digests.
 - Categories other than quant-ph.
 
-Design the data so the first three can be added later without re-reading papers.
+Design the data so replacements and a longer backfill can be added later without re-reading papers.
 
 ## Taxonomy
 
@@ -86,10 +88,11 @@ Split the work so that everything deterministic is a script and only judgement g
 ### Scripts (Python, tested)
 
 - List the day's new and cross-listed IDs with metadata from arXiv. The day's IDs come from the listing page `arxiv.org/list/quant-ph/new`, which is ready hours before the RSS feed; the rest of the metadata comes from the API (decided on 2026-12-11; the RSS feed stays available as a fallback).
-- Download each paper's HTML full text, strip it to clean text, extract the bibliography and resolve references to arXiv IDs or DOIs where they are explicit.
+- Download each paper's HTML full text, strip it to clean text, extract the bibliography and resolve references to arXiv IDs or DOIs where they are explicit, and take the affiliations that the author block marks explicitly.
 - Validate every model-written record against a JSON Schema generated from taxonomy.yaml. Reject values outside the closed lists.
 - Compare processed IDs against the listing and report coverage.
 - Build the site data and search index.
+- Affiliations (`pipeline/affiliations.py`): the daily download takes them from the HTML page it already fetches, so it makes no extra request. Older records were backfilled with `fetch` (one HTML request every 15 seconds, resumable; about 2.5 hours for 581 papers) and `apply`. Records gain the optional field `affiliations`; the record schema version stays 1 because the field is optional (decided on 2026-12-12).
 
 ### Model work (the scheduled agent and its subagents)
 
@@ -140,14 +143,16 @@ Static, no server, hosted on GitHub Pages. The frontend stack is the agent's cho
   - Key facts: per paper, a compact table of main claim, method, hardware platform or code family, and headline numbers (for example qubit or gate counts) with the section they came from. A number that is not stated in the paper is left empty, never estimated.
   - Shortlist: a ranked "most relevant" list for the day. Rank in the browser from the tags, using a profile of facet weights and keywords that each reader sets and that is stored only in their browser. Ship a neutral default profile. This keeps every reader's interests out of the public repo.
   - Trends: papers per tag over time. Show it from the start; label it as preliminary until there are four weeks of data.
-- Paper page: everything above plus cited papers (linked when they are in the archive) and the authors' other archived papers.
+- Paper page: everything above plus cited papers (linked when they are in the archive), the authors' other archived papers, and the affiliations listed with numbers after author names.
+- Select dates (added on 2026-12-12 at the maintainer's request): a page, linked from the top navigation next to "Daily", and a button on the daily page. It shows several announcement days or a date range together, with the same three views and filters. Papers are grouped under day headings, newest day first, 50 at a time with "Show more". The selection lives in the URL parameter `days`, for example `?days=2026-12-07..2026-12-09,2026-12-11`. Up to 31 announcement days are listed together. The search box and the affiliations page accept any selection, and search is limited to the selected dates when `days` is in the URL.
+- Affiliations (added on 2026-12-12 at the maintainer's request): a page (`?page=people`) to find papers by institution, place or author name. Each institution has a page with its papers, the ways its affiliation is written, its authors and the institutions on the same papers. Each author has a page with their papers, affiliations, co-authors and author group. An author group is the set of authors joined by chains of shared papers within the selected dates; papers with more than 30 authors do not link authors, so one large collaboration does not merge everyone. Institutions come from the part of each affiliation that names the university, institute, laboratory or company. Authors are tied to affiliations by name, only when the match is unambiguous. Everything is computed in the browser from the monthly search files. Paper cards show the institutions under the authors.
 - Status page: last run time, coverage, failures, taxonomy version, model used.
 - State on the site that summaries and tags are AI-generated and may be wrong, with a link to report an error (a prefilled GitHub issue).
 
 ## Constraints
 
 - No secrets in the repo, and no API key in the design.
-- Do not republish full text. Store and show only metadata (arXiv metadata is CC0), the project's own summaries and tags, and links back to arxiv.org. Downloaded full text is a temporary working file and is never committed.
+- Do not republish full text. Store and show only metadata (arXiv metadata is CC0), the project's own summaries and tags, the affiliations as marked in the arXiv HTML author block (decided on 2026-12-12), and links back to arxiv.org. Downloaded full text is a temporary working file and is never committed.
 - Be a polite arXiv client: use the API or OAI-PMH for metadata, no more than one request every three seconds on a single connection, a descriptive user agent without personal details. Read arXiv's API terms of use first. Pages on arxiv.org itself (the listing page and the HTML full text) are fetched at most once every 15 seconds, as its robots.txt asks; that is about 30 minutes for a day's papers (decided on 2026-12-11).
 - Nothing internal in the repo: no employer name, no team member names beyond commit authorship, no description of internal projects or priorities.
 - Summaries are written in the model's own words and never copy sentences from the paper.
@@ -189,6 +194,7 @@ Checkpoints, in order. Work stops at each and the result is shown to the maintai
 - **Plausible but wrong tags.** The gold-set score, the per-facet confidence flag, the "report an error" link and re-scoring after every prompt or model change are the defences.
 - **Reference extraction is messy.** Resolve only explicit arXiv IDs and DOIs in version 1. The raw reference strings are not stored: they are the papers' own wording, and the decision on 2026-12-12, before publication, was to keep only the identifiers.
 - **Billing and publication.** The Claude seat used for the project is metered in dollars against a monthly limit, so costs are reported in dollars. The conditions for publishing the project openly were confirmed by the maintainer before checkpoint 6.
+- **Affiliation coverage.** Affiliations come only from the author block of the arXiv HTML version, and only where it marks them explicitly. Coverage depends on how authors wrote their LaTeX, so some papers show none. Names written two ways count as two institutions. The backfill of the 581 papers published before 12 December 2026 was under way on that day; records gain the field as it completes, and a record without the field shows no affiliations.
 
 ## First steps
 

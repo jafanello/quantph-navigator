@@ -11,6 +11,7 @@ A record holds arXiv metadata, our own tags and summary, and the identifiers of 
 | `schema_version` | Version of this record layout (now `1`). | pipeline |
 | `id`, `version` | arXiv identifier and the version that was read. | arXiv |
 | `title`, `authors`, `abstract` | As listed on arXiv. | arXiv metadata (CC0) |
+| `affiliations` | Optional. A list of `{"name", "affiliations"}`, one entry per author of the HTML author block that has at least one affiliation. `[]` when the HTML marks none; `null` when there is no HTML version. Absent in records written before it was added. | arXiv HTML author block, explicit affiliation markup only |
 | `categories`, `primary_category`, `is_cross_list` | arXiv categories; whether quant-ph is a cross-list. | arXiv metadata |
 | `announced` | Day the paper appeared in the quant-ph listing. | arXiv listing |
 | `submitted`, `license`, `comment`, `journal_ref`, `doi` | Optional arXiv metadata; `null` when absent. | arXiv metadata |
@@ -18,6 +19,8 @@ A record holds arXiv metadata, our own tags and summary, and the identifiers of 
 | `fulltext_chars`, `truncated` | Length of the stripped text, and whether it was cut to fit the reading limit. | pipeline |
 | `classification` | Everything the model wrote; see below. | model |
 | `references` | One entry per cited work, holding the arXiv identifiers and DOIs found in the citation. Both lists are empty when the citation names neither. The citation text is not stored. | extracted by script |
+
+Affiliations are copied as written, with white space tidied, and only where the HTML marks them explicitly as an affiliation or address. E-mail addresses and any other text of the author block are never stored. Notes that some sources put under the affiliation command although they are not one ("Equal contributions.", "Corresponding author") are dropped. arXiv's own metadata (listing page and API) carries no affiliations. To fill in records that were written earlier, run `python -m pipeline.affiliations fetch` and then `python -m pipeline.affiliations apply`.
 
 ## Inside `classification`
 

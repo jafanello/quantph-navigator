@@ -6,6 +6,8 @@ const LISTING = { label: 'Listing', values: [{ id: 'new', label: 'New submission
 const VIEWS = [['summaries', 'Summaries'], ['facts', 'Key facts'], ['shortlist', 'Shortlist']];
 const PROFILE_KEY = 'qpn.profile.v1';
 const PAGE_SIZE = 50;
+const MAX_DAYS = 31;          // announcement days listed together; Search and Affiliations accept any selection
+const GROUP_MAX_AUTHORS = 30; // papers with more authors do not link co-authors or author groups
 
 const main = document.getElementById('main');
 const tipBox = document.getElementById('tip');
@@ -75,7 +77,7 @@ async function load(path) {
 }
 
 // ---------- URL state ----------
-const PARAM_ORDER = ['paper', 'page', 'q', 'day', 'view', 'facet', 'mode', 'as', ...FACETS, 'listing', 'n'];
+const PARAM_ORDER = ['paper', 'page', 'q', 'who', 'inst', 'author', 'group', 'day', 'days', 'view', 'facet', 'mode', 'as', ...FACETS, 'listing', 'n'];
 function readState() {
   const p = new URLSearchParams(location.search);
   const sel = {};
@@ -86,6 +88,8 @@ function readState() {
   }
   return {
     paper: p.get('paper'), page: p.get('page'), q: (p.get('q') || '').trim(), day: p.get('day'),
+    days: parseDays(p.get('days')), who: (p.get('who') || '').trim(),
+    inst: p.get('inst'), author: p.get('author'), group: p.get('group'),
     view: VIEWS.some(([v]) => v === p.get('view')) ? p.get('view') : 'summaries',
     facet: FACETS.includes(p.get('facet')) ? p.get('facet') : 'research_area',
     mode: p.get('mode') === 'share' ? 'share' : 'count', as: p.get('as') === 'table' ? 'table' : 'charts',
@@ -106,6 +110,13 @@ function href(changes, fresh = false) {
   return parts.length ? '?' + parts.join('&') : './';
 }
 const paperHref = (id) => href({ paper: id }, true);
+// Links to the affiliations page keep the date selection, if there is one.
+const scopeHref = (changes) => href({ ...changes, days: new URLSearchParams(location.search).get('days') }, true);
+const instKey = (s) => fold(s).replace(/\s+/g, ' ').trim();
+const instHref = (name) => scopeHref({ page: 'people', inst: name });
+const authorHref = (name) => scopeHref({ page: 'people', author: name });
+const moreLink = (total, shown, st) => (total > shown
+  ? `<p class="more"><a class="btn" href="${href({ n: st.n + PAGE_SIZE })}" data-keep>Show ${Math.min(PAGE_SIZE, total - shown)} more</a></p>` : '');
 const searchHref = (q) => href({ q }, true);
 function toggleHref(st, f, v) {
   const set = new Set(st.sel[f] || []);
@@ -176,10 +187,25 @@ function tagChips(p, st) {
   }
   return `<div class="tags">${out.join('')}</div>`;
 }
-function authorsHtml(authors, max = 8, terms) {
-  const shown = authors.slice(0, max).map((a) => `<a href="${searchHref('"' + a + '"')}">${mark(a, terms)}</a>`);
+function authorsHtml(authors, max = 8, terms, aff) {
+  const shown = authors.slice(0, max).map((a, i) => `<a href="${authorHref(a)}" title="Papers, affiliations and co-authors of ${esc(a)}">${mark(a, terms)}</a>${
+    aff?.by?.[i] ? `<sup>${aff.by[i].map((j) => j + 1).join(',')}</sup>` : ''}`);
   const more = authors.length - shown.length;
   return `<p class="authors">${shown.join(', ')}${more > 0 ? ` and ${more} more` : ''}</p>`;
+}
+// One line of institutions under the authors; the full affiliation text is in the tooltip.
+function affHtml(p, max = 4) {
+  const a = p.aff;
+  if (!a?.list?.length) return '';
+  const seen = new Map();
+  a.inst.forEach((name, i) => {
+    const k = instKey(name);
+    if (!seen.has(k)) seen.set(k, [name, []]);
+    seen.get(k)[1].push(a.list[i]);
+  });
+  const items = [...seen.values()];
+  const shown = items.slice(0, max).map(([name, texts]) => `<a href="${instHref(name)}" title="${esc(texts.join('\n'))}">${esc(name)}</a>`);
+  return `<p class="affs">${shown.join(' · ')}${items.length > max ? ` and ${items.length - max} more` : ''}</p>`;
 }
 function badges(p) {
   let b = '';
@@ -202,15 +228,15 @@ function linksHtml(p) {
     <a href="${paperHref(p.id)}">Details</a>
     <a href="${issueUrl(p)}" target="_blank" rel="noopener">Report an error</a></p>`;
 }
-function summaryCard(p, st, terms) {
+function summaryCard(p, st, terms, showDate = true) {
   return `<article class="paper">
     <h3><a href="${paperHref(p.id)}">${mark(p.title, terms)}</a>${badges(p)}</h3>
-    ${authorsHtml(p.authors, 8, terms)}
+    ${authorsHtml(p.authors, 8, terms)}${affHtml(p)}
     ${tagChips(p, st)}
-    <p class="summary">${mark(p.summary, terms)}</p>
+    ${p.summary ? `<p class="summary">${mark(p.summary, terms)}</p>` : ''}
     ${p.keywords?.length ? `<p class="kw">Keywords: ${p.keywords.map((k) => mark(k, terms)).join(' · ')}</p>` : ''}
     ${p.abstract ? `<details class="abs"><summary>Authors' abstract</summary><p>${tex(p.abstract)}</p></details>` : ''}
-    ${p.date ? `<p class="kw">Announced ${esc(shortDate(p.date))} ${p.date.slice(0, 4)}</p>` : ''}
+    ${p.date && showDate ? `<p class="kw">Announced ${esc(shortDate(p.date))} ${p.date.slice(0, 4)}</p>` : ''}
     ${linksHtml(p)}</article>`;
 }
 function factsTable(p) {
@@ -227,7 +253,7 @@ function factsTable(p) {
 function factsCard(p, st) {
   return `<article class="paper">
     <h3><a href="${paperHref(p.id)}">${tex(p.title)}</a>${badges(p)}</h3>
-    ${authorsHtml(p.authors, 4)}${tagChips(p, st)}${factsTable(p)}${linksHtml(p)}</article>`;
+    ${authorsHtml(p.authors, 4)}${affHtml(p)}${tagChips(p, st)}${factsTable(p)}${linksHtml(p)}</article>`;
 }
 
 // ---------- shortlist profile (kept only in this browser) ----------
@@ -291,23 +317,26 @@ function profileHtml(pr) {
       <label class="btn">Import<input type="file" id="profile-import" accept="application/json,.json" hidden></label></div>
   </details>`;
 }
-function shortlistHtml(papers, st) {
+function shortlistHtml(papers, st, limit = Infinity) {
   const pr = loadProfile();
   if (profileEmpty(pr)) {
+    const page = papers.slice(0, limit);
     return profileHtml(pr) + `<p class="count-line">The neutral profile gives every paper the same score, so the list is in arXiv's order. Set a few weights or keywords above to rank it.</p>`
-      + papers.map((p) => summaryCard(p, st)).join('');
+      + page.map((p) => summaryCard(p, st)).join('') + moreLink(papers.length, page.length, st);
   }
   const scored = papers.map((p, i) => ({ p, i, ...scorePaper(p, pr) })).sort((a, b) => b.score - a.score || a.i - b.i);
   const top = scored.filter((s) => s.score > 0);
   const rest = scored.filter((s) => s.score <= 0);
   const row = (s, n) => `<article class="paper rank"><div class="score"><b>${signed(s.score)}</b><span>${n ? '#' + n : 'score'}</span></div><div class="body">
-    <h3><a href="${paperHref(s.p.id)}">${tex(s.p.title)}</a>${badges(s.p)}</h3>${authorsHtml(s.p.authors, 4)}${tagChips(s.p, st)}
+    <h3><a href="${paperHref(s.p.id)}">${tex(s.p.title)}</a>${badges(s.p)}</h3>${authorsHtml(s.p.authors, 4)}${affHtml(s.p)}${tagChips(s.p, st)}
     <p class="summary">${tex(s.p.summary)}</p>
+    ${s.p.date ? `<p class="kw">Announced ${esc(shortDate(s.p.date))} ${s.p.date.slice(0, 4)}</p>` : ''}
     ${s.why.length ? `<p class="why">Why: ${s.why.map(([l, w]) => `${esc(l)} ${signed(w)}`).join(', ')}</p>` : ''}${linksHtml(s.p)}</div></article>`;
   return profileHtml(pr)
     + `<p class="count-line">${plural(top.length, 'paper')} with a positive score, most relevant first.</p>`
-    + top.map((s, i) => row(s, i + 1)).join('')
-    + (rest.length ? `<details class="more"><summary class="divider">${plural(rest.length, 'other paper')} with a score of zero or less</summary>${rest.map((s) => row(s, 0)).join('')}</details>` : '');
+    + top.slice(0, limit).map((s, i) => row(s, i + 1)).join('') + moreLink(top.length, Math.min(top.length, limit), st)
+    + (rest.length ? `<details class="more"><summary class="divider">${plural(rest.length, 'other paper')} with a score of zero or less</summary>${rest.slice(0, limit).map((s) => row(s, 0)).join('')}${
+      rest.length > limit ? `<p class="small muted">The first ${limit} are shown.</p>` : ''}</details>` : '');
 }
 function profileAction(act, el) {
   const pr = loadProfile();
@@ -345,7 +374,10 @@ function listLayout(papers, st, head, body) {
     <div class="layout">${filtersHtml(papers, st)}<section>${activeFiltersHtml(st)}${body}</section></div>`;
 }
 
+const viewTabs = (st) => `<nav class="tabs" aria-label="Views">${VIEWS.map(([v, label]) => `<a href="${href({ view: v === 'summaries' ? null : v, n: null })}" ${st.view === v ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`;
+
 async function dayPage(st, alive) {
+  if (st.days) return multiDayPage(st, alive);
   setTab('day');
   const days = META.days;
   if (!days.length) { main.innerHTML = '<p class="empty">No papers have been published yet.</p>'; return; }
@@ -367,8 +399,9 @@ async function dayPage(st, alive) {
   const head = `<div class="daybar"><h1>${esc(longDate(date))}</h1>
       <a class="btn" href="${prev ? href({ day: prev.date, n: null }) : '#'}" aria-disabled="${!prev}" title="Previous announcement day">← Previous</a>
       <a class="btn" href="${next ? href({ day: next.date === days[days.length - 1].date ? null : next.date, n: null }) : '#'}" aria-disabled="${!next}" title="Next announcement day">Next →</a>
-      <select class="btn" id="day-select" aria-label="Go to day">${options}</select></div>
-    <nav class="tabs" aria-label="Views">${VIEWS.map(([v, label]) => `<a href="${href({ view: v === 'summaries' ? null : v })}" ${st.view === v ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`;
+      <select class="btn" id="day-select" aria-label="Go to day">${options}</select>
+      <a class="btn" href="${href({ page: 'dates', n: null })}" title="Show several days or a date range together">Select dates</a></div>
+    ${viewTabs(st)}`;
   const cross = shown.filter((p) => p.cross).length;
   const count = `<p class="count-line">${shown.length === papers.length ? plural(papers.length, 'paper') : `${shown.length} of ${plural(papers.length, 'paper')}`}: ${shown.length - cross} new, ${cross} cross-listed.</p>`;
   let body;
@@ -392,24 +425,29 @@ async function searchPage(st, alive) {
   setTitle(`Search: ${st.q}`);
   document.getElementById('q').value = st.q;
   const terms = parseQuery(st.q);
-  const months = META.months;
+  const scope = st.days;
+  const inScope = scope ? new Set(scope) : null;
+  const months = scope ? META.months.filter((m) => scope.some((d) => d.startsWith(m))) : META.months;
+  const within = scope?.length ? ` Within ${esc(daysLabel(scope))} (<a href="${href({ days: null, n: null })}">search all dates</a>).` : '';
   let hits = [];
   const draw = (done) => {
     const shown = hits.filter((h) => matches(h.p, st.sel));
     const page = shown.slice(0, st.n);
     const progress = done < months.length ? ` Searching… ${done} of ${plural(months.length, 'month')} so far.` : '';
-    const head = `<h1>Search results</h1><p class="count-line">${plural(shown.length, 'paper')} for <b>${esc(st.q)}</b> in titles, summaries, keywords and authors.${progress}</p>`;
+    const head = `<h1>Search results</h1><p class="count-line">${plural(shown.length, 'paper')} for <b>${esc(st.q)}</b> in titles, summaries, keywords and authors.${within}${progress}</p>`;
     const more = shown.length > page.length ? `<p class="more"><a class="btn" href="${href({ n: st.n + PAGE_SIZE })}" data-keep>Show ${Math.min(PAGE_SIZE, shown.length - page.length)} more</a></p>` : '';
     const body = page.length ? page.map((h) => summaryCard(h.p, st, terms)).join('') + more
       : (done < months.length ? '' : '<p class="empty">Nothing found. All words must match; put a phrase in "quotes" to match it exactly.</p>');
     main.innerHTML = listLayout(hits.map((h) => h.p), st, head, body);
   };
   if (!terms.length) { main.innerHTML = '<p class="empty">Type one or more words to search.</p>'; return; }
+  if (scope && !scope.length) { main.innerHTML = noDays(); return; }
   main.innerHTML = '<p class="loading">Searching…</p>';
   for (let i = 0; i < months.length; i++) {
     const rows = await load(`search/${months[i]}.json`);
     if (!alive()) return;
     for (const r of rows) {
+      if (inScope && !inScope.has(r.d)) continue;
       const f = r._f || (r._f = [fold(r.t), fold(r.k.join(' | ')), fold(r.a.join(' | ')), fold(r.s)]);
       let score = 0;
       for (const t of terms) {
@@ -417,11 +455,22 @@ async function searchPage(st, alive) {
         if (!s) { score = 0; break; }
         score += s;
       }
-      if (score) hits.push({ score, p: { id: r.id, date: r.d, title: r.t, authors: r.a, keywords: r.k, summary: r.s, tags: r.g, cross: r.x } });
+      if (score) hits.push({ score, p: { id: r.id, date: r.d, title: r.t, authors: r.a, keywords: r.k, summary: r.s, tags: r.g, cross: r.x, aff: r.f } });
     }
     hits.sort((a, b) => b.score - a.score || (a.p.date < b.p.date ? 1 : a.p.date > b.p.date ? -1 : 0) || (a.p.id < b.p.id ? 1 : -1));
     draw(i + 1);
   }
+  if (!months.length) draw(0);
+}
+
+function affSection(p) {
+  const a = p.aff;
+  if (!a) return `<h2>Affiliations</h2><p class="small muted">None shown: affiliations are read from the paper's arXiv HTML version, and none has been read for this paper.</p>`;
+  if (!a.list?.length) return `<h2>Affiliations</h2><p class="small muted">The paper's arXiv HTML version marks no affiliations.</p>`;
+  const unmatched = a.by.filter((x) => !x).length;
+  return `<h2>Affiliations</h2><ol class="afflist">${a.list.map((t, i) => `<li>${esc(t)} <a class="small" href="${instHref(a.inst[i])}" title="All papers listing ${esc(a.inst[i])}">${esc(a.inst[i])} →</a></li>`).join('')}</ol>
+    <p class="small muted">As marked in the paper's arXiv HTML version (arXiv's metadata has no affiliations). The numbers after the author names tie authors to these entries by name${
+      unmatched ? `; ${plural(unmatched, 'author')} could not be tied to an entry` : ''}.</p>`;
 }
 
 async function paperPage(st, alive) {
@@ -452,7 +501,7 @@ async function paperPage(st, alive) {
   main.innerHTML = `<a class="back" href="${href({ day: date }, true)}">← ${esc(longDate(date))}</a>
   <article class="paper-page">
     <h1>${tex(p.title)}${badges(p)}</h1>
-    ${authorsHtml(p.authors, 60)}
+    ${authorsHtml(p.authors, 60, null, p.aff)}
     <p class="meta">${meta}</p>
     ${p.comment ? `<p class="meta">Comment: ${tex(p.comment)}</p>` : ''}
     ${p.journal_ref ? `<p class="meta">Journal reference: ${esc(p.journal_ref)}</p>` : ''}
@@ -460,6 +509,7 @@ async function paperPage(st, alive) {
     <p class="links"><a class="btn primary" href="https://arxiv.org/abs/${esc(p.id)}" target="_blank" rel="noopener">Abstract on arXiv</a>
       <a class="btn" href="https://arxiv.org/pdf/${esc(p.id)}" target="_blank" rel="noopener">PDF</a>
       <a class="btn" href="${issueUrl(p)}" target="_blank" rel="noopener">Report an error</a></p>
+    ${affSection(p)}
     <h2>Tags</h2>${tagChips(p, null)}
     <p class="small muted">Model confidence: ${esc(conf)}. Tags marked “?” are low confidence.</p>
     <h2>Summary</h2><p>${tex(p.summary)}</p>
@@ -474,7 +524,7 @@ async function paperPage(st, alive) {
     ${cites.dois.length ? `<details class="abs"><summary>${plural(cites.dois.length, 'reference')} with a DOI only</summary><p class="idlist">${cites.dois.map((d) => `<a href="https://doi.org/${esc(d)}" target="_blank" rel="noopener">${esc(d)}</a>`).join('')}</p></details>` : ''}
     ${x.cited_by.length ? `<h2>Cited by, in this archive</h2><ul class="reflist">${x.cited_by.map(titled).join('')}</ul>` : ''}
     <h2>Other archived papers by these authors</h2>
-    ${others.length ? others.map(([name, ids]) => `<h3 class="small">${esc(name)}</h3><ul class="reflist">${ids.map(titled).join('')}</ul>`).join('') + '<p class="small muted">Matched by name only, so different people with the same name are not told apart.</p>' : '<p class="muted">None yet.</p>'}
+    ${others.length ? others.map(([name, ids]) => `<h3 class="small"><a href="${authorHref(name)}">${esc(name)}</a></h3><ul class="reflist">${ids.map(titled).join('')}</ul>`).join('') + '<p class="small muted">Matched by name only, so different people with the same name are not told apart.</p>' : '<p class="muted">None yet.</p>'}
     <h2>How this entry was made</h2>
     <p class="small muted">Read from ${p.source === 'fulltext' ? `the HTML full text${p.truncated ? ' (long paper: the middle was skipped)' : ''}` : 'the abstract only'}
       by ${esc(p.model)}${p.effort ? ` at ${esc(p.effort)} effort` : ''}, taxonomy ${esc(p.taxonomy)}. The summary, tags and key facts are AI-generated and may be wrong.</p>
@@ -612,12 +662,358 @@ function aboutPage() {
     <h2>Views</h2>
     <p><b>Summaries</b> is the day's listing. <b>Key facts</b> shows the main claim, method, platform and headline numbers of each paper.
       <b>Shortlist</b> ranks the day with a profile of tag weights and keywords that you set; the profile stays in your browser.
+      <b>Select dates</b> shows several announcement days, or a date range, together with the same views and filters.
+      <b>Affiliations</b> finds papers by institution or author, with the institutions that appear on the same papers and the groups of authors linked by shared papers.
       <b>Trends</b> counts papers per tag over time. Filters and search terms are kept in the address bar, so any view can be bookmarked or shared.</p>
+    <h2>Affiliations</h2>
+    <p>arXiv's metadata has no affiliations. They are taken from the author block of each paper's HTML version on arXiv, and only where that block marks them as affiliations;
+      the text is shown as written. Papers without an HTML version, or whose HTML marks no affiliation, show none.
+      To group papers by institution, the part of each affiliation that names the university, institute, laboratory or company is used; the full text stays on the paper page.
+      Authors are tied to affiliations by name, and different people with the same name are not told apart.</p>
     <h2>Taxonomy, version ${esc(t.version)}</h2>
     <p>Tags come from a fixed list; the model cannot invent new ones.</p>
     ${FACETS.map((f) => `<h3><span class="dot" style="--c:var(--f-${f})"></span> ${esc(t.facets[f].label)} <span class="muted small">(${t.facets[f].type === 'single' ? 'exactly one' : 'zero or more'})</span></h3>
       <p class="small muted">${esc(t.facets[f].question)}</p><dl>${t.facets[f].values.map((v) => `<dt>${esc(v.label)}</dt><dd>${esc(v.definition)}</dd>`).join('')}</dl>`).join('')}
     <p class="small muted">Source code and data: <a href="https://github.com/${esc(META.repo)}" target="_blank" rel="noopener">github.com/${esc(META.repo)}</a>.</p></div>`;
+}
+
+// ---------- several days ----------
+// The selection lives in the URL as `days`: dates and ranges of announcement days,
+// e.g. days=2026-12-07..2026-12-09,2026-12-11. Only days in the archive count.
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+function parseDays(raw) {
+  if (!raw) return null;
+  const all = META.days.map((d) => d.date);
+  const pick = new Set();
+  for (const part of raw.split(',')) {
+    const [a, b = a, extra] = part.trim().split('..');
+    if (extra !== undefined || !ISO_DAY.test(a) || !ISO_DAY.test(b)) continue;
+    const [lo, hi] = a <= b ? [a, b] : [b, a];
+    for (const d of all) if (d >= lo && d <= hi) pick.add(d);
+  }
+  return all.filter((d) => pick.has(d));
+}
+// The shortest form: runs of consecutive announcement days become ranges.
+function daysParam(list) {
+  const pick = new Set(list);
+  const runs = [];
+  let run = null;
+  for (const { date } of META.days) {
+    if (!pick.has(date)) { run = null; continue; }
+    if (run) run[1] = date; else runs.push(run = [date, date]);
+  }
+  return runs.map(([a, b]) => (a === b ? a : `${a}..${b}`)).join(',');
+}
+function daysLabel(list) {
+  if (list.length === 1) return longDate(list[0]);
+  const all = META.days.map((d) => d.date);
+  const at = all.indexOf(list[0]);
+  const together = all.slice(at, at + list.length).join() === list.join();
+  const first = list[0], last = list[list.length - 1];
+  const range = `${shortDate(first)}${first.slice(0, 4) !== last.slice(0, 4) ? ' ' + first.slice(0, 4) : ''} to ${shortDate(last)} ${last.slice(0, 4)}`;
+  return together ? range : `${list.length} days, ${range.replace(' to ', ' … ')}`;
+}
+function datesPicker(selected) {
+  const days = META.days;
+  if (!days.length) return '<p class="empty">No papers have been published yet.</p>';
+  const pick = new Set(selected || []);
+  const first = days[0].date, last = days[days.length - 1].date;
+  const leaving = new URLSearchParams(location.search).get('page') === 'dates' ? { page: null } : {};
+  const to = (list) => href({ days: daysParam(list), day: null, n: null, ...leaving });
+  const months = new Map();
+  for (const d of days) {
+    const m = d.date.slice(0, 7);
+    months.has(m) ? months.get(m).push(d) : months.set(m, [d]);
+  }
+  const quick = [];
+  if (days.length > 1) quick.push([`Last ${Math.min(5, days.length)} days`, days.slice(-5)]);
+  if (days.length > 5) quick.push([`Last ${Math.min(10, days.length)} days`, days.slice(-10)]);
+  for (const [m, list] of [...months].reverse().slice(0, 3)) quick.push([fmtDate(m + '-01', { month: 'long', year: 'numeric' }), list]);
+  const groups = [...months].reverse().map(([m, list]) => `<fieldset class="month"><legend>${esc(fmtDate(m + '-01', { month: 'long', year: 'numeric' }))}
+      <button type="button" class="linkish" data-act="dates-month">tick or untick all</button></legend>
+      ${list.map((d) => `<label><input type="checkbox" name="d" value="${d.date}" ${pick.has(d.date) ? 'checked' : ''}>
+        <span>${esc(fmtDate(d.date, { weekday: 'short', day: 'numeric' }))}</span><span class="n">${d.n}</span></label>`).join('')}</fieldset>`).join('');
+  const from = selected?.length ? selected[0] : days[Math.max(0, days.length - 5)].date;
+  const until = selected?.length ? selected[selected.length - 1] : last;
+  return `<form id="datepick" class="datepick" autocomplete="off">
+    <div class="row"><label>From <input type="date" name="from" min="${first}" max="${last}" value="${from}" required></label>
+      <label>to <input type="date" name="to" min="${first}" max="${last}" value="${until}" required></label>
+      <button type="button" class="btn primary" data-act="dates-range">Show this range</button></div>
+    <div class="row quick"><span class="muted small">Quick choice:</span>${quick.map(([label, list]) => `<a class="btn" href="${to(list.map((d) => d.date))}">${esc(label)}</a>`).join('')}</div>
+    <p class="muted small">Or tick single days (the number is the papers announced that day):</p>
+    <div class="months">${groups}</div>
+    <div class="row"><button type="button" class="btn primary" data-act="dates-pick">Show the ticked days</button>
+      <button type="button" class="btn" data-act="dates-none">Untick all</button>
+      <span class="datemsg" role="status"></span></div>
+    <p class="muted small">The archive runs from ${esc(longDate(first))} to ${esc(longDate(last))}. Up to ${MAX_DAYS} days are listed together;
+      search and the Affiliations page accept any selection.</p>
+  </form>`;
+}
+function datesAction(act, el) {
+  const form = el.closest('form');
+  const boxes = (root) => [...root.querySelectorAll('input[name="d"]')];
+  if (act === 'dates-month') {
+    const list = boxes(el.closest('fieldset'));
+    const on = list.some((b) => !b.checked);
+    list.forEach((b) => { b.checked = on; });
+    return;
+  }
+  if (act === 'dates-none') { boxes(form).forEach((b) => { b.checked = false; }); return; }
+  let list;
+  if (act === 'dates-range') {
+    const { from, to } = form.elements;
+    list = from.value && to.value ? parseDays(`${from.value}..${to.value}`) : [];
+  } else list = boxes(form).filter((b) => b.checked).map((b) => b.value);
+  if (!list.length) {
+    form.querySelector('.datemsg').textContent = act === 'dates-range' ? 'No announcement day in the archive falls in that range.' : 'Tick at least one day.';
+    return;
+  }
+  const leaving = new URLSearchParams(location.search).get('page') === 'dates' ? { page: null } : {};
+  go(href({ days: daysParam(list), day: null, n: null, ...leaving }));
+}
+function datesPage(st) {
+  setTab('dates');
+  setTitle('Select dates');
+  main.innerHTML = `<h1>Select dates</h1>
+    <p class="count-line">See several announcement days, or a date range, on one page, with the same views and filters as the daily page.</p>
+    ${datesPicker(st.days || [])}`;
+}
+const noDays = () => `<p class="empty">None of the dates in the address is an announcement day in the archive. <a href="${href({ days: null, n: null })}">Use all dates</a>.</p>`;
+const datePanel = (list) => `<details class="datepanel"><summary class="btn">${list ? 'Change dates' : 'Select dates'}</summary>${datesPicker(list)}</details>`;
+
+async function multiDayPage(st, alive) {
+  setTab('dates');
+  const list = st.days;
+  if (!list.length || list.length > MAX_DAYS) {
+    setTitle('Select dates');
+    main.innerHTML = `<h1>Select dates</h1><p class="empty">${list.length
+      ? `That selection holds ${list.length} announcement days; up to ${MAX_DAYS} are listed together, to keep the page fast. Pick fewer days, or use the search box or the <a href="${href({ page: 'people', n: null })}">Affiliations</a> page, which accept any selection.`
+      : 'None of the chosen dates is an announcement day in the archive.'}</p>${datesPicker(list)}`;
+    return;
+  }
+  const loaded = await Promise.all(list.map((d) => load(`day/${d}.json`)));
+  if (!alive()) return;
+  setTitle(daysLabel(list));
+  const papers = [];
+  for (const day of loaded.slice().reverse()) for (const p of day.papers) papers.push({ ...p, date: day.date });
+  const shown = papers.filter((p) => matches(p, st.sel));
+  const perDay = new Map();
+  for (const p of shown) perDay.set(p.date, (perDay.get(p.date) || 0) + 1);
+  const latest = META.days[META.days.length - 1].date;
+  const dayLinks = list.slice().reverse().map((d) => `<a href="${href({ days: null, day: d === latest ? null : d, n: null })}" title="Open ${esc(longDate(d))} on its own">${esc(shortDate(d))} <span class="n">${perDay.get(d) || 0}</span></a>`).join('');
+  const head = `<div class="daybar"><h1>${esc(daysLabel(list))}</h1><a class="btn" href="${href({ days: null, n: null })}">Latest day</a></div>
+    ${datePanel(list)}${viewTabs(st)}`;
+  const cross = shown.filter((p) => p.cross).length;
+  const count = `<p class="count-line">${shown.length === papers.length ? plural(papers.length, 'paper') : `${shown.length} of ${plural(papers.length, 'paper')}`}
+    over ${plural(list.length, 'announcement day')}: ${shown.length - cross} new, ${cross} cross-listed. Newest day first.</p>
+    <p class="daylinks">${dayLinks}</p>`;
+  let body;
+  if (!shown.length) body = count + '<p class="empty">No paper on these days matches these filters.</p>';
+  else if (st.view === 'shortlist') body = count + shortlistHtml(shown, st, st.n);
+  else {
+    const page = shown.slice(0, st.n);
+    let html = '';
+    let last = null;
+    for (const p of page) {
+      if (p.date !== last) {
+        last = p.date;
+        html += `<h2 class="dayhead">${esc(longDate(p.date))} <span class="muted small">${plural(perDay.get(p.date), 'paper')}</span></h2>`;
+      }
+      html += st.view === 'facts' ? factsCard(p, st) : summaryCard(p, st, null, false);
+    }
+    body = count + html + moreLink(shown.length, page.length, st);
+  }
+  main.innerHTML = listLayout(papers, st, head, body);
+}
+
+// ---------- affiliations and author groups ----------
+// Built in the browser from the monthly search files of the selected dates (all dates by default).
+let peopleCache = { key: null, index: null };
+const bump = (m, k, n = 1) => m.set(k, (m.get(k) || 0) + n);
+const topOf = (m, k = Infinity) => [...m].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]))).slice(0, k);
+function buildPeople(rows) {
+  const papers = rows.map((r) => ({ id: r.id, date: r.d, title: r.t, authors: r.a, tags: r.g, cross: r.x, aff: r.f }))
+    .sort((a, b) => b.date.localeCompare(a.date) || a.cross - b.cross || a.id.localeCompare(b.id));
+  const insts = new Map();
+  const authors = new Map();
+  const parent = new Map();
+  const find = (x) => {
+    while (parent.get(x) !== x) { parent.set(x, parent.get(parent.get(x))); x = parent.get(x); }
+    return x;
+  };
+  let withAff = 0;
+  papers.forEach((p, i) => {
+    for (const name of new Set(p.authors)) {
+      if (!authors.has(name)) {
+        authors.set(name, { name, papers: [], insts: new Map(), coauthors: new Map() });
+        parent.set(name, name);
+      }
+      authors.get(name).papers.push(i);
+    }
+    p.instKeys = [];
+    const a = p.aff;
+    if (a?.list?.length) {
+      withAff++;
+      a.list.forEach((text, j) => {
+        const k = instKey(a.inst[j]);
+        if (!insts.has(k)) insts.set(k, { key: k, names: new Map(), texts: new Map(), papers: [], authors: new Map(), partners: new Map() });
+        const e = insts.get(k);
+        bump(e.names, a.inst[j]);
+        bump(e.texts, text);
+        if (!p.instKeys.includes(k)) { p.instKeys.push(k); e.papers.push(i); }
+      });
+      for (const k of p.instKeys) for (const o of p.instKeys) if (o !== k) bump(insts.get(k).partners, o);
+      const counted = new Set();
+      p.authors.forEach((name, n) => {
+        if (counted.has(name)) return;
+        counted.add(name);
+        for (const k of new Set((a.by[n] || []).map((j) => instKey(a.inst[j])))) {
+          bump(insts.get(k).authors, name);
+          bump(authors.get(name).insts, k);
+        }
+      });
+    }
+    const names = [...new Set(p.authors)];
+    if (names.length > 1 && names.length <= GROUP_MAX_AUTHORS) {
+      for (const name of names.slice(1)) {
+        const r = find(name), r0 = find(names[0]);
+        if (r !== r0) parent.set(r, r0);
+      }
+      for (const x of names) for (const y of names) if (x !== y) bump(authors.get(x).coauthors, y);
+    }
+  });
+  for (const e of insts.values()) e.name = topOf(e.names, 1)[0][0];
+  const groups = new Map();
+  for (const name of authors.keys()) {
+    const r = find(name);
+    if (!groups.has(r)) groups.set(r, { members: [], papers: new Set() });
+    groups.get(r).members.push(name);
+    authors.get(name).group = groups.get(r);
+  }
+  const byPapers = (x, y) => authors.get(y).papers.length - authors.get(x).papers.length || x.localeCompare(y);
+  for (const g of groups.values()) {
+    for (const m of g.members) for (const i of authors.get(m).papers) g.papers.add(i);
+    g.members.sort(byPapers);
+  }
+  return { papers, insts, authors, groups: [...groups.values()], withAff };
+}
+const chip = (url, label, n, title) => `<a class="chip" href="${url}"${title ? ` title="${esc(title)}"` : ''}>${esc(label)}${n === undefined ? '' : ` <span class="n">${n}</span>`}</a>`;
+const chips = (items, max) => `<p class="chips">${items.slice(0, max).join('')}${items.length > max ? `<span class="muted small">and ${items.length - max} more</span>` : ''}</p>`;
+function groupInsts(ix, g) {
+  const m = new Map();
+  for (const i of g.papers) for (const k of ix.papers[i].instKeys) bump(m, k);
+  return m;
+}
+function paperList(papers, st, head) {
+  const shown = papers.filter((p) => matches(p, st.sel));
+  const page = shown.slice(0, st.n);
+  const body = `<p class="count-line">${shown.length === papers.length ? plural(papers.length, 'paper') : `${shown.length} of ${plural(papers.length, 'paper')}`}, newest first. Open a paper for its summary and key facts.</p>`
+    + (page.length ? page.map((p) => summaryCard(p, st)).join('') : '<p class="empty">No paper matches these filters.</p>')
+    + moreLink(shown.length, page.length, st);
+  return listLayout(papers, st, head, body);
+}
+async function peoplePage(st, alive) {
+  setTab('people');
+  const scope = st.days;
+  const key = scope ? scope.join() : '*';
+  if (scope && !scope.length) { setTitle('Affiliations'); main.innerHTML = '<h1>Affiliations and author groups</h1>' + noDays(); return; }
+  if (peopleCache.key !== key) {
+    // One month at a time, newest first, from the slim files (no summaries or keywords).
+    const months = scope ? META.months.filter((m) => scope.some((d) => d.startsWith(m))) : META.months;
+    const inScope = scope ? new Set(scope) : null;
+    const rows = [];
+    for (let i = 0; i < months.length; i++) {
+      main.innerHTML = `<p class="loading">Loading affiliations… ${i} of ${plural(months.length, 'month')}.</p>`;
+      const file = await load(`people/${months[i]}.json`);
+      if (!alive()) return;
+      for (const r of file) if (!inScope || inScope.has(r.d)) rows.push(r);
+    }
+    peopleCache = { key, index: buildPeople(rows) };
+  }
+  const ix = peopleCache.index;
+  const scopeLine = `<p class="count-line">${scope
+    ? `${esc(daysLabel(scope))}: ${plural(ix.papers.length, 'paper')}` : `All ${plural(META.days.length, 'announcement day')}: ${plural(ix.papers.length, 'paper')}`};
+    affiliations are marked in the arXiv HTML of ${ix.withAff}.${scope ? ` <a href="${href({ days: null, n: null })}">Use all dates</a>.` : ''}</p>`;
+  const form = `<form id="people-search" class="people-search" role="search" autocomplete="off">
+    <input name="who" type="search" value="${esc(st.who)}" placeholder="Institution, place or author, e.g. Kansas" aria-label="Institution, place or author">
+    <button class="btn primary">Find</button></form>`;
+  const top = `${form}${datePanel(scope)}${scopeLine}`;
+  const back = `<a class="back" href="${href({ inst: null, author: null, group: null, n: null })}">← ${st.who ? `Results for “${esc(st.who)}”` : 'Affiliations'}</a>`;
+  const note = '<p class="small muted">Names and affiliations are matched as written, so one person or institution written two ways counts twice, and two people with the same name count once.</p>';
+
+  if (st.inst) {
+    const e = ix.insts.get(instKey(st.inst));
+    setTitle(e ? e.name : st.inst);
+    if (!e) { main.innerHTML = `${back}${top}<p class="empty">No paper in this selection lists “${esc(st.inst)}”.</p>`; return; }
+    const head = `${back}<h1>${esc(e.name)}</h1>${top}
+      <details class="abs"><summary>${plural(e.texts.size, 'way')} this affiliation is written in the papers</summary>
+        <ul class="reflist">${topOf(e.texts).map(([t, n]) => `<li>${esc(t)} <span class="muted small">(${plural(n, 'time')})</span></li>`).join('')}</ul></details>
+      <h2>Authors listed with this affiliation</h2>
+      ${e.authors.size ? chips(topOf(e.authors).map(([a, n]) => chip(authorHref(a), a, n)), 40) : '<p class="small muted">No author could be tied to it by name.</p>'}
+      <h2>Institutions on the same papers</h2>
+      ${e.partners.size ? chips(topOf(e.partners).map(([k, n]) => chip(instHref(ix.insts.get(k).name), ix.insts.get(k).name, n, 'Papers in common')), 30) : '<p class="small muted">None: no paper here lists another institution.</p>'}
+      ${note}<h2>Papers</h2>`;
+    main.innerHTML = paperList(e.papers.map((i) => ix.papers[i]), st, head);
+    return;
+  }
+  if (st.author || st.group) {
+    const name = st.author || st.group;
+    const a = ix.authors.get(name);
+    setTitle(st.group ? `Author group of ${name}` : name);
+    if (!a) { main.innerHTML = `${back}${top}<p class="empty">No paper in this selection has an author written exactly “${esc(name)}”. Try part of the name in the box above.</p>`; return; }
+    const g = a.group;
+    const gInsts = groupInsts(ix, g);
+    const groupHtml = g.members.length > 1
+      ? `<p class="small">${plural(g.members.length, 'author')} and ${plural(g.papers.size, 'paper')}, linked through shared papers.
+          ${st.group ? '' : `<a href="${scopeHref({ page: 'people', group: name })}">All papers of the group →</a>`}</p>
+        ${chips(g.members.map((m) => chip(authorHref(m), m, ix.authors.get(m).papers.length)), st.group ? 300 : 40)}
+        ${gInsts.size ? `<h3 class="small">Institutions of the group</h3>${chips(topOf(gInsts).map(([k, n]) => chip(instHref(ix.insts.get(k).name), ix.insts.get(k).name, n)), 30)}` : ''}`
+      : `<p class="small muted">None: no co-author on a paper with up to ${GROUP_MAX_AUTHORS} authors in this selection.</p>`;
+    const groupNote = `<p class="small muted">An author group is everyone joined to this author by a chain of shared papers in the selected dates. Papers with more than ${GROUP_MAX_AUTHORS} authors do not join a group, so that one large collaboration does not merge everyone.</p>`;
+    let head;
+    if (st.group) {
+      head = `${back}<h1>Author group of ${esc(name)}</h1>${top}<h2>Authors</h2>${groupHtml}${groupNote}${note}<h2>Papers</h2>`;
+      main.innerHTML = paperList([...g.papers].sort((x, y) => x - y).map((i) => ix.papers[i]), st, head);
+      return;
+    }
+    head = `${back}<h1>${esc(name)}</h1>${top}
+      <h2>Affiliations</h2>
+      ${a.insts.size ? chips(topOf(a.insts).map(([k, n]) => chip(instHref(ix.insts.get(k).name), ix.insts.get(k).name, n, 'Papers with this affiliation')), 20)
+        : '<p class="small muted">None tied to this name: the papers mark no affiliation, or the name could not be matched to one.</p>'}
+      <h2>Co-authors</h2>
+      ${a.coauthors.size ? chips(topOf(a.coauthors).map(([c, n]) => chip(authorHref(c), c, n, 'Papers together')), 40) : `<p class="small muted">None on papers with up to ${GROUP_MAX_AUTHORS} authors.</p>`}
+      <h2>Author group</h2>${groupHtml}${groupNote}${note}<h2>Papers</h2>`;
+    main.innerHTML = paperList(a.papers.map((i) => ix.papers[i]), st, head);
+    return;
+  }
+
+  // overview, or the results of a search
+  setTitle(st.who ? `Affiliations: ${st.who}` : 'Affiliations');
+  const terms = instKey(st.who).split(' ').filter(Boolean);
+  const hit = (s) => { const f = instKey(s); return terms.every((t) => f.includes(t)); };
+  let insts = [...ix.insts.values()];
+  if (terms.length) insts = insts.filter((e) => hit(e.name) || [...e.texts.keys()].some(hit));
+  insts.sort((x, y) => y.papers.length - x.papers.length || x.name.localeCompare(y.name));
+  const instRows = insts.slice(0, terms.length ? 100 : 30).map((e) => `<tr><td><a href="${instHref(e.name)}">${esc(e.name)}</a></td>
+    <td>${e.papers.length}</td><td>${e.authors.size}</td><td>${e.partners.size}</td></tr>`).join('');
+  const instTable = insts.length ? `<div class="scroll-x"><table class="data"><thead><tr><th>Institution</th><th>Papers</th><th>Authors</th><th>Partner institutions</th></tr></thead>
+    <tbody>${instRows}</tbody></table></div>${insts.length > (terms.length ? 100 : 30) ? `<p class="small muted">${plural(insts.length, 'institution')} in all; the first ${terms.length ? 100 : 30} are shown.</p>` : ''}`
+    : '<p class="empty">No institution matches.</p>';
+  let second;
+  if (terms.length) {
+    const people = [...ix.authors.values()].filter((a) => hit(a.name)).sort((x, y) => y.papers.length - x.papers.length || x.name.localeCompare(y.name));
+    second = `<h2>Authors</h2>${people.length ? chips(people.map((a) => chip(authorHref(a.name), a.name, a.papers.length)), 80) : '<p class="empty">No author matches.</p>'}`;
+  } else {
+    const groups = ix.groups.filter((g) => g.members.length > 1).sort((x, y) => y.members.length - x.members.length || y.papers.size - x.papers.size).slice(0, 15);
+    second = `<h2>Largest author groups</h2>${groups.length ? `<div class="scroll-x"><table class="data"><thead><tr><th>Most active authors</th><th>Authors</th><th>Papers</th><th>Main institutions</th></tr></thead><tbody>
+      ${groups.map((g) => `<tr><td><a href="${scopeHref({ page: 'people', group: g.members[0] })}">${esc(g.members.slice(0, 3).join(', '))}</a></td><td>${g.members.length}</td><td>${g.papers.size}</td>
+        <td>${topOf(groupInsts(ix, g), 3).map(([k]) => `<a href="${instHref(ix.insts.get(k).name)}">${esc(ix.insts.get(k).name)}</a>`).join(', ') || '<span class="muted">none marked</span>'}</td></tr>`).join('')}
+      </tbody></table></div>` : '<p class="empty">No author group yet.</p>'}
+      <p class="small muted">An author group is a set of authors joined by chains of shared papers in the selected dates; papers with more than ${GROUP_MAX_AUTHORS} authors do not join groups.
+        Over many weeks most active authors end up in one large group; select fewer dates to see smaller ones.</p>`;
+  }
+  main.innerHTML = `<h1>${terms.length ? `Affiliations and authors matching “${esc(st.who)}”` : 'Affiliations and author groups'}</h1>${top}
+    <h2>${terms.length ? 'Institutions' : 'Institutions with the most papers'}</h2>${instTable}${second}${note}`;
 }
 
 // ---------- routing and events ----------
@@ -636,6 +1032,8 @@ async function render(keepScroll = false) {
     else if (st.page === 'trends') await trendsPage(st, alive);
     else if (st.page === 'status') await statusPage(st, alive);
     else if (st.page === 'about') aboutPage();
+    else if (st.page === 'dates') datesPage(st);
+    else if (st.page === 'people') await peoplePage(st, alive);
     else if (st.q) await searchPage(st, alive);
     else await dayPage(st, alive);
   } catch (err) {
@@ -658,7 +1056,8 @@ document.addEventListener('click', (e) => {
     if (act.dataset.act === 'filters-toggle') {
       filtersOpen = !filtersOpen;
       document.querySelector('.filters')?.classList.toggle('open', filtersOpen);
-    } else profileAction(act.dataset.act, act);
+    } else if (act.dataset.act.startsWith('dates-')) datesAction(act.dataset.act, act);
+    else profileAction(act.dataset.act, act);
     return;
   }
   const a = e.target.closest('a[href]');
@@ -704,7 +1103,18 @@ document.addEventListener('keydown', (e) => {
 document.getElementById('search').addEventListener('submit', (e) => {
   e.preventDefault();
   const q = document.getElementById('q').value.trim();
-  if (q) go(searchHref(q));
+  if (q) go(href({ q, days: new URLSearchParams(location.search).get('days') }, true));
+});
+document.addEventListener('submit', (e) => {
+  const form = e.target;
+  if (form.id === 'people-search') {
+    e.preventDefault();
+    const who = form.elements.who.value.trim();
+    go(href({ who: who || null, inst: null, author: null, group: null, n: null }));
+  } else if (form.id === 'datepick') {
+    e.preventDefault();
+    datesAction('dates-range', form.querySelector('[data-act="dates-range"]'));
+  }
 });
 // chart tooltips
 document.addEventListener('pointermove', (e) => {

@@ -23,6 +23,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup, NavigableString, Tag
 
+from .affiliations import from_html
 from .arxiv import WORK, Forbidden, fetch
 
 # Characters of body text passed to the model. Longer papers keep the start
@@ -150,7 +151,12 @@ def process(paper: dict, *, force: bool = False) -> dict:
 
     status, html = fetch(f"https://arxiv.org/html/{pid}v{paper['version']}")
     body, refs, full_chars, truncated = None, [], 0, False
+    affiliations = None  # null: there was no HTML version to read
     if status == 200 and html:
+        try:
+            affiliations = from_html(html)  # html_to_text drops the author block
+        except Exception:  # an odd author block must never cost the paper its summary
+            affiliations = None
         text, refs = html_to_text(html)
         full_chars = len(text)
         # A conversion that failed badly leaves a stub page: fall back to abstract.
@@ -160,7 +166,8 @@ def process(paper: dict, *, force: bool = False) -> dict:
     in_path.write_text(build_input(paper, body, truncated))
     refs_path.write_text(json.dumps(
         {"id": pid, "source": source, "fulltext_chars": full_chars if body else None,
-         "truncated": truncated if body else None, "references": refs},
+         "truncated": truncated if body else None, "references": refs,
+         "affiliations": affiliations},
         indent=1, ensure_ascii=False))
     return {
         "id": pid, "http": status, "source": source, "full_chars": full_chars,

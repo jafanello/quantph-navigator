@@ -39,6 +39,10 @@ METADATA_FIELDS = (
 def build_record(paper: dict, model_out: dict, refs: dict, model: str, effort: str | None, now: str) -> dict:
     record = {"schema_version": RECORD_SCHEMA_VERSION}
     record.update({k: paper.get(k) for k in METADATA_FIELDS})
+    # Right after "authors": from the HTML author block; null when there was no HTML (or an older refs file).
+    items = list(record.items())
+    i = [k for k, _ in items].index("authors") + 1
+    record = dict(items[:i] + [("affiliations", refs.get("affiliations"))] + items[i:])
     record["source"] = refs.get("source", "abstract")
     record["fulltext_chars"] = refs.get("fulltext_chars")
     record["truncated"] = refs.get("truncated")

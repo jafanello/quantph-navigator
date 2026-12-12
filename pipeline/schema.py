@@ -129,6 +129,19 @@ def record_schema(taxonomy: dict) -> dict:
             "version": {"type": "integer", "minimum": 1, "description": "arXiv version that was read"},
             "title": {"type": "string", "minLength": 1},
             "authors": {"type": "array", "items": string, "minItems": 1},
+            "affiliations": {
+                "type": ["array", "null"],
+                "description": "author affiliations from the arXiv HTML author block; [] if none marked, null if no HTML",
+                "items": {
+                    "type": "object",
+                    "additionalProperties": False,
+                    "required": ["name", "affiliations"],
+                    "properties": {
+                        "name": {"type": "string", "minLength": 1},
+                        "affiliations": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+                    },
+                },
+            },
             "abstract": {"type": "string", "description": "arXiv abstract (CC0 metadata)"},
             "categories": {"type": "array", "items": string, "minItems": 1},
             "primary_category": string,

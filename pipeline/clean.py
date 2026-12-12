@@ -1,7 +1,8 @@
 """Empty the working folder before a new daily run.
 
 Removes only the folders and logs that the pipeline itself writes under WORK
-(downloaded text, references, classifier output, listings), so that a run never
+(downloaded text, references, classifier output, listings, author blocks kept by
+the affiliation backfill), so that a run never
 mixes in files from an earlier day. Nothing outside WORK is touched.
 
 Usage:  python -m pipeline.clean
@@ -14,7 +15,7 @@ from pathlib import Path
 
 from .arxiv import WORK
 
-FOLDERS = ("input", "refs", "model_out", "listing", "coverage", "records", "site_check")
+FOLDERS = ("input", "refs", "model_out", "listing", "coverage", "records", "site_check", "authors")
 
 
 def clean(work: Path) -> list[str]:

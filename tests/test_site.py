@@ -125,3 +125,106 @@ def test_author_lists_are_capped(tmp_path):
     build(many, coverage, TAXONOMY, tmp_path / "site", NOW, "")
     links = json.loads((tmp_path / "site" / "data" / "day" / "2026-12-10.x.json").read_text())
     assert len(links["papers"]["2612.00000"]["by_author"]["Ada Example"]) == MAX_AUTHOR_PAPERS
+
+
+# ---------- affiliations on the site ----------
+
+from pipeline.affiliations import institution, match_authors, site_affiliations  # noqa: E402
+
+
+def test_institution_is_a_part_of_the_affiliation_as_written():
+    cases = {
+        "Department of Physics and Astronomy, University of Kansas, Lawrence, KS 66045, USA": "University of Kansas",
+        "Center for Theoretical Physics of the Universe, Institute for Basic Science, Daejeon 34126, South Korea":
+            "Institute for Basic Science",
+        "IBM Quantum, IBM T.J. Watson Research Center, Yorktown Heights, NY 10598, USA": "IBM T.J. Watson Research Center",
+        "Department of Physics, University of California, Berkeley, CA 94720, USA": "University of California, Berkeley",
+        "University of California, CA 94720, USA": "University of California",
+        "School of Natural Sciences, Seoultech, Seoul 01811, South Korea": "Seoultech",
+        "QuTech, Delft University of Technology, P.O. Box 5046, 2600 GA Delft, The Netherlands":
+            "Delft University of Technology",
+        "Google Quantum AI, Santa Barbara, CA 93111, USA": "Google Quantum AI",
+        "Max-Planck-Institut für Quantenoptik, Hans-Kopfermann-Str. 1, 85748 Garching, Germany":
+            "Max-Planck-Institut für Quantenoptik",
+        "Univ. Grenoble Alpes, CNRS, Grenoble INP, Institut Néel, 38000 Grenoble, France": "Univ. Grenoble Alpes",
+        "University of Oxford": "University of Oxford",
+        "QuantufAi, Inc.": "QuantufAi, Inc.",
+        "† University of California, Los Angeles": "University of California, Los Angeles",
+        "Institute of Physics, Chinese Academy of Sciences, Beijing 100190, China": "Chinese Academy of Sciences",
+    }
+    for text, expected in cases.items():
+        assert institution(text) == expected, text
+        assert expected in text  # always a piece of the original, never rewritten
+
+
+def test_authors_are_matched_to_html_entries_only_when_unambiguous():
+    entries = [
+        {"name": "Miguel A. Soto Alcaraz", "affiliations": ["A"]},
+        {"name": "Y. Wang", "affiliations": ["B"]},
+        {"name": "Z. Wang", "affiliations": ["C"]},
+        {"name": "Zihe Zhou, Chun Hei Michael Shiu", "affiliations": ["D"]},
+        {"name": "Y. Wong", "affiliations": ["E"]},
+        {"name": "Yan Wong", "affiliations": ["F"]},
+        {"name": "W. Zhang", "affiliations": ["G"]},
+        {"name": "Wei Li", "affiliations": ["H"]},
+    ]
+    authors = ["Miguel Angel Soto Alcaraz", "Yu Wang", "Zhen Wang", "Zihe Zhou", "Chun Hei Michael Shiu",
+               "Yi Wong", "Nobody Here", "Ana Wang", "Wei Zhang", "Wen Zhang", "Wen Li"]
+    # Yi Wong: "Y. Wong" by initial, never "Yan Wong". Wei and Wen Zhang both claim the single-name entry
+    # "W. Zhang", so neither gets it. Wen Li is not Wei Li.
+    assert match_authors(authors, entries) == [[0], [1], [2], [3], [3], [4], None, None, None, None, None]
+
+
+def test_no_email_reaches_a_name():
+    from bs4 import BeautifulSoup
+    from pipeline.affiliations import extract_affiliations
+    html = ('<div class="ltx_authors"><span class="ltx_creator ltx_role_author"><span class="ltx_personname">'
+            'John Doe (jdoe@x.org)</span><span class="ltx_contact ltx_role_affiliation">Lab, Town</span></span></div>')
+    assert extract_affiliations(BeautifulSoup(html, "lxml").select_one(".ltx_authors")) == [
+        {"name": "John Doe", "affiliations": ["Lab, Town"]}]
+
+
+def test_notes_marked_as_affiliations_are_dropped():
+    from bs4 import BeautifulSoup
+    from pipeline.affiliations import extract_affiliations
+    contact = '<span class="ltx_contact ltx_role_affiliation">{}</span>'
+    html = ('<div class="ltx_authors"><span class="ltx_creator ltx_role_author"><span class="ltx_personname">Ada Example</span>'
+            + "".join(contact.format(t) for t in ("Equal contributions.", "* These authors contributed equally",
+                                                  "Corresponding author", "Lab, Town")) + "</span></div>")
+    assert extract_affiliations(BeautifulSoup(html, "lxml").select_one(".ltx_authors")) == [
+        {"name": "Ada Example", "affiliations": ["Lab, Town"]}]
+
+
+def test_site_affiliations_keep_the_text_and_say_who_has_which():
+    rec = record("2612.00001", authors=("Ada Example", "Bo Sample", "Cy Other"))
+    assert site_affiliations(rec) is None  # older record, never read
+    rec["affiliations"] = None
+    assert site_affiliations(rec) is None  # no HTML version
+    rec["affiliations"] = []
+    assert site_affiliations(rec) == {}  # HTML read, nothing marked
+    rec["affiliations"] = [
+        {"name": "A. Example", "affiliations": ["Dept. of Physics, University of X, City", "Lab Y, Town 1"]},
+        {"name": "Bo Sample", "affiliations": ["Lab Y, Town 1"]},
+    ]
+    assert site_affiliations(rec) == {
+        "list": ["Dept. of Physics, University of X, City", "Lab Y, Town 1"],
+        "inst": ["University of X", "Lab Y"],
+        "by": [[0, 1], [1], None],
+    }
+
+
+def test_build_puts_affiliations_in_day_files_and_search_rows(tmp_path):
+    records = sample()
+    records[0]["affiliations"] = [{"name": "Ada Example", "affiliations": ["University of X, City"]}]
+    records[1]["affiliations"] = []
+    coverage = tmp_path / "coverage"
+    coverage.mkdir()
+    build(records, coverage, TAXONOMY, tmp_path / "site", NOW, "")
+    data = tmp_path / "site" / "data"
+    day = json.loads((data / "day" / "2026-12-09.json").read_text())
+    assert day["papers"][0]["aff"] == {"list": ["University of X, City"], "inst": ["University of X"], "by": [[0], None]}
+    rows = {r["id"]: r for r in json.loads((data / "search" / "2026-12.json").read_text())}
+    assert rows["2612.00001"]["f"] == day["papers"][0]["aff"]
+    assert rows["2612.00002"]["f"] == {} and rows["2612.00003"]["f"] is None
+    people = {r["id"]: r for r in json.loads((data / "people" / "2026-12.json").read_text())}
+    assert people["2612.00001"] == {k: rows["2612.00001"][k] for k in ("id", "d", "t", "a", "f", "g", "x")}

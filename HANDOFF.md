@@ -15,6 +15,8 @@ A public static website that shows each working day's new arXiv quant-ph papers 
 
 All six checkpoints of the brief are reached: the repository is public, the site is live, and the weekday schedule is on.
 
+- Added on 2026-12-12 at the maintainer's request: the select-dates and affiliations pages (see the brief). The change to `pipeline/fulltext.py` and `pipeline/assemble.py` takes effect in the next scheduled run once pushed.
+
 Not yet shown, in order of importance:
 
 1. **A real scheduled run.** The first is due Monday 14 December 2026 at about 03:30 Europe/Rome. Nothing proves yet that the cloud run can push to `main`, that its push triggers a site deployment, or that it finishes by 07:00.
@@ -39,6 +41,7 @@ Everything deterministic is a tested Python script. A language model only reads 
 |---|---|---|
 | List | `pipeline/list_day.py` | Reads the day's new submissions and cross-lists from arXiv's listing page, completes metadata from the arXiv API |
 | Download | `pipeline/fulltext.py` | Fetches each paper's HTML version, strips it to text, keeps arXiv IDs and DOIs from the reference list. Falls back to the abstract. Resumable, in slices of 25 |
+| Affiliations | `pipeline/affiliations.py` | Takes affiliations from the author block of each paper's HTML version, only where it marks them. Backfill: `python -m pipeline.affiliations fetch` (one HTML request every 15 seconds, resumable), then `python -m pipeline.affiliations apply`. Groups papers by institution and ties authors to affiliations by name, only when unambiguous |
 | Batch | `pipeline/batch.py` | Groups papers into batches of at most 3 papers and 130,000 characters |
 | Classify | `.claude/agents/paper-classifier.md` with `pipeline/prompts/classify.md` | One subagent per batch writes one JSON file per paper |
 | Validate | `pipeline/validate.py` | Checks each file against the schema generated from `taxonomy.yaml`; rejects tags outside the closed lists and summaries that copy 15 or more consecutive words |
@@ -53,7 +56,8 @@ Other pieces:
 - `pipeline/gold.py`, `gold/gold.csv`, `score.py`: the hand-corrected set of 100 papers and the script that scores the published records against it.
 - `pipeline/clean.py` empties the working folder; `pipeline/usage.py` sums token usage from subagent transcripts; `pipeline/check_examples.py` checks the example papers named in the taxonomy.
 - `pipeline/DAILY_RUN.md`: the complete procedure the scheduled agent follows.
-- `site/`: `index.html`, `style.css` and one module `app.js`. No framework and no build step. Filter state lives in the URL; the shortlist profile lives in the reader's browser under the key `qpn.profile.v1`.
+- `site/`: `index.html`, `style.css` and one module `app.js`. No framework and no build step. Filter state and the selected dates (`days`) live in the URL; the affiliations page is `?page=people`. The shortlist profile lives in the reader's browser under the key `qpn.profile.v1`.
+- Record field `affiliations` (optional, added on 2026-12-12): a list of {name, affiliations}; `[]` when the HTML marks none, `null` when there is no HTML version. The schema version stays 1.
 - `docs/record.md` describes a record; `docs/example_record.json` is one.
 
 The records under `data/papers/` are the canonical data. Everything the site loads is derived and can be rebuilt.
@@ -97,7 +101,7 @@ export UV_PROJECT_ENVIRONMENT="$HOME/.venvs/quantph-navigator"
 export QPN_WORK="$HOME/.cache/quantph-navigator/work"
 ```
 
-Tests (36 at the time of writing):
+Tests (58 at the time of writing):
 
 ```bash
 uv run -q pytest -q -p no:cacheprovider
@@ -118,6 +122,8 @@ uv run -q python -m pipeline.build_site --out _site
 ```bash
 python3 -m http.server 8766 --bind 127.0.0.1 --directory _site
 ```
+
+Port 8766 may clash with another server on the machine. Any free port works: change the number in the command and in the address opened.
 
 Regenerate the schemas and the readable taxonomy after a taxonomy change:
 

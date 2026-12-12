@@ -199,9 +199,28 @@ def test_notes_marked_as_affiliations_are_dropped():
     contact = '<span class="ltx_contact ltx_role_affiliation">{}</span>'
     html = ('<div class="ltx_authors"><span class="ltx_creator ltx_role_author"><span class="ltx_personname">Ada Example</span>'
             + "".join(contact.format(t) for t in ("Equal contributions.", "* These authors contributed equally",
-                                                  "Corresponding author", "Lab, Town")) + "</span></div>")
+                                                  "Corresponding author", "Lab, Town",
+                                                  "A and B contributed equally to this work.",
+                                                  "∗ Author to whom any correspondence should be addressed.",
+                                                  "E-Mail:", "ORCID: 0000-0002-1825-0097", "[",
+                                                  "Centre Z, Town ORCID: 0000-0002-1825-009X",
+                                                  "University Q Correspondence:")) + "</span></div>")
     assert extract_affiliations(BeautifulSoup(html, "lxml").select_one(".ltx_authors")) == [
-        {"name": "Ada Example", "affiliations": ["Lab, Town"]}]
+        {"name": "Ada Example", "affiliations": ["Lab, Town", "Centre Z, Town", "University Q"]}]
+
+
+def test_departments_and_streets_in_other_languages_are_not_the_institution():
+    assert institution("Departamento de Física, Universidade Federal do Paraná, 81531-980 Curitiba, PR, Brazil") \
+        == "Universidade Federal do Paraná"
+    assert institution("Instituto de Física, Universidad Técnica Federico Santa María, Valparaíso, Chile") \
+        == "Universidad Técnica Federico Santa María"
+    assert institution("Quantum Center, ETH Zürich, 8093 Zürich, Switzerland") == "ETH Zürich"
+    assert institution("INESC TEC, Rua da Universidade, 4710-057 Braga, Portugal") == "INESC TEC"
+
+
+def test_an_address_label_is_not_the_institution():
+    assert institution("Present address: Pasqal, 24 rue Emile Baudot - 91120 Palaiseau, France") == "Pasqal"
+    assert institution("Current address: Sony EUTDC, Trento, Italy") == "Sony EUTDC"
 
 
 def test_site_affiliations_keep_the_text_and_say_who_has_which():

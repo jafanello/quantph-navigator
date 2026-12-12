@@ -101,7 +101,7 @@ export UV_PROJECT_ENVIRONMENT="$HOME/.venvs/quantph-navigator"
 export QPN_WORK="$HOME/.cache/quantph-navigator/work"
 ```
 
-Tests (58 at the time of writing):
+Tests (61 at the time of writing):
 
 ```bash
 uv run -q pytest -q -p no:cacheprovider

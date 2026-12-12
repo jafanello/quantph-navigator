@@ -20,7 +20,7 @@ A record holds arXiv metadata, our own tags and summary, and the identifiers of 
 | `classification` | Everything the model wrote; see below. | model |
 | `references` | One entry per cited work, holding the arXiv identifiers and DOIs found in the citation. Both lists are empty when the citation names neither. The citation text is not stored. | extracted by script |
 
-Affiliations are copied as written, with white space tidied, and only where the HTML marks them explicitly as an affiliation or address. E-mail addresses and any other text of the author block are never stored. Notes that some sources put under the affiliation command although they are not one ("Equal contributions.", "Corresponding author") are dropped. arXiv's own metadata (listing page and API) carries no affiliations. To fill in records that were written earlier, run `python -m pipeline.affiliations fetch` and then `python -m pipeline.affiliations apply`.
+Affiliations are copied as written, with white space tidied, and only where the HTML marks them explicitly as an affiliation or address. E-mail addresses and any other text of the author block are never stored. Notes that some sources put under the affiliation command although they are not one ("Equal contributions.", "Corresponding author", "contributed equally", a correspondence note, a bare "E-mail:" label) are dropped, and so are ORCID iDs written into one. arXiv's own metadata (listing page and API) carries no affiliations. To fill in records that were written earlier, run `python -m pipeline.affiliations fetch` and then `python -m pipeline.affiliations apply`.
 
 ## Inside `classification`
 

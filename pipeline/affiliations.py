@@ -37,7 +37,10 @@ AFFILIATION_ROLES = (".ltx_contact.ltx_role_affiliation", ".ltx_contact.ltx_role
 FRAGMENTS = WORK / "authors"
 _EMAIL = re.compile(r"\S*@\S*")
 # Notes that some LaTeX sources put under \\affiliation although they are not one.
-_NOTE = re.compile(r"^\W*(?:these authors|equal(?:ly)? contribut|contributed equally|corresponding author)", re.I)
+_NOTE = re.compile(r"^\W*(?:these authors|equal(?:ly)? contribut|corresponding author|e-?mail\b|orcid\b)|"
+                   r"contributed equally|to whom (?:any )?correspondence", re.I)
+# An ORCID iD, or a trailing "Correspondence:" or "E-mail:" label, is not part of the affiliation.
+_TAIL = re.compile(r"\s*\bORCID\s*:?\s*[\dX-]{15,}|\s+(?:correspondence|e-?mail)\s*:\s*$", re.I)
 MAX_LEN = 400  # an "affiliation" longer than this is a conversion accident, not an affiliation
 
 
@@ -82,8 +85,9 @@ def extract_affiliations(block: Tag | None) -> list[dict]:
             el = BeautifulSoup(str(el), "lxml").select_one(".ltx_contact")
             for label in el.select(".ltx_contact_name"):
                 label.decompose()
-            text = _norm(el.get_text(" ")).strip(" ,;")
-            if text and len(text) <= MAX_LEN and "@" not in text and not _NOTE.match(text) and text not in affs:
+            text = _norm(_TAIL.sub(" ", _norm(el.get_text(" ")))).strip(" ,;")
+            if (re.search(r"[^\W\d_]", text) and len(text) <= MAX_LEN and "@" not in text
+                    and not _NOTE.search(text) and text not in affs):
                 affs.append(text)
         name = _name(creator)
         if affs and name:
@@ -97,7 +101,7 @@ def from_html(html: bytes | str) -> list[dict]:
 
 # ---------- grouping for the site (derived; the records keep the text as written) ----------
 
-_UNIVERSITY = re.compile(r"\buniv(?:ersit|\.|\b)|\buniwersytet", re.I)
+_UNIVERSITY = re.compile(r"\buniv(?:ersi[tdà]|\.|\b)|\buniwersytet|hochschule|\bETH\b|\bEPFL\b", re.I)
 _ACADEMY = re.compile(r"academ|akadem", re.I)
 _INSTITUTE = re.compile(r"institut|istituto|instituto|academ|akadem|laborator|polytechn|politecn|\bcollege\b|"
                         r"[ée]cole|\bcnrs\b", re.I)
@@ -106,10 +110,15 @@ _ORG = re.compile(r"\bcentre\b|\bcenter\b|\bcorporation\b|\binc\b|\bltd\b|\bgmbh
 _LEGAL = re.compile(r"^(?:inc|ltd|llc|gmbh|ag|sa|bv|plc|corp|co)\.?$", re.I)
 # A leading footnote mark or label: "†", "*", "(a)", "1)".
 _LABEL = re.compile(r"^(?:[^\w(]+|\(\s*\w{1,3}\s*\)\s*|\w{1,3}\)\s*)+")
+# "Present address: Pasqal, ..." names Pasqal.
+_ADDRESS = re.compile(r"^\W*(?:present|current|permanent)\s+address\s*:\s*|^\W*also\s+(?:at|with)\s+", re.I)
 _SYSTEM = re.compile(r"^university of (?:california|colorado|maryland|texas|illinois|massachusetts|wisconsin|"
                      r"hawai.?i|north carolina|missouri|nebraska|tennessee)$", re.I)
-_UNIT = re.compile(r"^(?:the\s+)?(?:department|dept\b|school|faculty|division|chair|group|section|unit|program|"
+_UNIT = re.compile(r"^(?:the\s+)?(?:departa?ment|d[ée]partement|dipartimento|dept\b|school|escuela|faculty|facultad|"
+                   r"faculdade|facult[ée]|fakult|fachbereich|abteilung|division|chair|group|section|unit|program|"
                    r"graduate|key lab)", re.I)
+# A street or campus part ("Rua da Universidade", "Avenida Universidad 330") never names the institution.
+_STREET = re.compile(r"^(?:rua|avenida|av\.|calle|carrer|via|viale|rue|ciudad universitaria|campus)\b", re.I)
 _SUFFIX = {"jr", "sr", "ii", "iii", "iv"}
 
 
@@ -118,14 +127,15 @@ def institution(affiliation: str) -> str:
 
     A university wins over everything else; then an academy; then an institute,
     laboratory or college; then a research centre or company; then the first part
-    that is not a sub-unit (department, school, faculty...) and holds no digits.
+    that is not a sub-unit (department, school, faculty..., in several languages), not a
+    street and holds no digits.
     "Department of Physics, University of Kansas, Lawrence, KS 66045, USA" gives
     "University of Kansas". A campus of a university system stays with it ("University of
     California, Berkeley"). The part is used to group papers; it is never rewritten.
     """
     parts: list[str] = []
     for raw in re.split(r"[,;]", affiliation):
-        p = _LABEL.sub("", raw.strip())  # a leading mark or label is not part of the name
+        p = _LABEL.sub("", _ADDRESS.sub("", raw.strip()))  # a leading mark or label is not part of the name
         if not p:
             continue
         if _LEGAL.match(p):
@@ -134,7 +144,8 @@ def institution(affiliation: str) -> str:
             if m:
                 parts[-1] = m.group(0)
             continue
-        parts.append(p)
+        if not _STREET.match(p):
+            parts.append(p)
     if not parts:
         return affiliation.strip()
     for test in (lambda p: _UNIVERSITY.search(p),

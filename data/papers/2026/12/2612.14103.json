@@ -10,6 +10,41 @@
     "Dirk R. Englund",
     "Johannes Borregaard"
   ],
+  "affiliations": [
+    {
+      "name": "Pratyush Anand",
+      "affiliations": [
+        "Department of Electrical Engineering and Computer Science, Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, USA",
+        "Research Laboratory of Electronics, Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, USA",
+        "IonQ Inc., Boston, Massachusetts 02135, USA"
+      ]
+    },
+    {
+      "name": "Dhruv Devulapalli",
+      "affiliations": [
+        "IonQ Inc., Boston, Massachusetts 02135, USA"
+      ]
+    },
+    {
+      "name": "Brendan Pankovich",
+      "affiliations": [
+        "IonQ Inc., Boston, Massachusetts 02135, USA"
+      ]
+    },
+    {
+      "name": "Dirk R. Englund",
+      "affiliations": [
+        "Department of Electrical Engineering and Computer Science, Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, USA",
+        "Research Laboratory of Electronics, Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, USA"
+      ]
+    },
+    {
+      "name": "Johannes Borregaard",
+      "affiliations": [
+        "IonQ Inc., Boston, Massachusetts 02135, USA"
+      ]
+    }
+  ],
   "abstract": "A fault-tolerant quantum compiler translates a high-level quantum algorithm into a logical instruction set architecture (ISA) suited to the underlying error-correcting code and system architecture. For quantum low-density parity-check (QLDPC) codes, Pauli-based computation (PBC) is a natural logical ISA because multi-qubit Pauli product measurements (PPMs) can be executed natively via generalized code surgery. PBC decomposes a circuit into Clifford and non-Clifford operations, with the non-Clifford operations requiring external magic states supplied by dedicated, throughput-limited factories. In this work, we design a logical compiler for QLDPC codes that maximizes the parallel execution of commuting non-Clifford operations in PBC, reducing circuit depth while scheduling execution under magic-state factory supply constraints. Our compiler uses graph-based scheduling to group commuting operations into minimum-depth batches, then exploits the idle time between magic-state deliveries to lower their Pauli weights - shuffling measurement generators and selectively reintroducing Clifford gates to reduce QLDPC code-surgery space overhead with minimal change in total runtime. Our approach hence co-optimizes both the schedule and representation degrees of freedom of the circuit. Benchmarked across 63 QASMBench circuits and 11 FTCircuitBench Hamiltonian-simulation circuits, our compiler achieves average logical-depth reductions of 30-70% over a greedy parallelizer and further reduces space overhead by 18.6-25.0% through canonicalization for a representative factory and code configuration. Finally, to establish rigorous correctness guarantees for the core compiler stages, we formally verify key transformations of our pipeline in Lean 4.",
   "categories": [
     "quant-ph",

@@ -9,6 +9,14 @@
     "Yu-Chun Wu",
     "Guo-Ping"
   ],
+  "affiliations": [
+    {
+      "name": "Guo-Ping Guo",
+      "affiliations": [
+        "Origin Quantum Computing Technology (Hefei) Co., Ltd., Chengdu, P.R. China"
+      ]
+    }
+  ],
   "abstract": "Exact contraction of finite tensor networks is a central task in the classical simulation of quantum many-body systems and quantum circuits, but its arithmetic cost depends on the contraction tree. Local optimization improves a tree one window at a time, but the exponential cost of exact search limits the window size. Simulated annealing (SA) can escape local minima, yet on some networks few runs approach the best cost it finds. We introduce nested local optimization (NLO), a structure-agnostic optimizer that reorganizes windows with hundreds of leaves in a single update. Within each window, NLO generates a candidate tree with a randomized builder and refines it with an inner solver that optionally runs high-temperature SA before local optimization on smaller windows. We benchmark NLO on 20 networks spanning square and cubic projected entangled-pair state lattices and Sycamore-53 and Zuchongzhi-83 circuits, using random, Cotengra/KaHyPar, and greedy initial trees. NLO generally finds low-cost trees more consistently than local optimization or SA alone. On some difficult networks, following SA with NLO substantially increases the fraction of runs reaching a low-cost target in the same total search time. As we enlarge the outer window, we observe independent runs approaching a common low cost on several networks, suggesting that the resulting trees may be close to optimal. Building on NLO, we developed NestOpt, a single-core solver that builds its own tree, selects the window size, and allocates search time. On four networks, NestOpt reaches the target more often than the tested Cotengra and Google baselines at most matched budgets. Finally, NLO is compatible with slicing and can reduce the work per subtask by reoptimizing the tree after each cut. These results make NLO a practical route to finding high-quality contraction trees reliably and efficiently for large tensor networks.",
   "categories": [
     "quant-ph"

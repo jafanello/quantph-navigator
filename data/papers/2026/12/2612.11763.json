@@ -7,6 +7,20 @@
     "John Zhuoyang Ye",
     "Jens Palsberg"
   ],
+  "affiliations": [
+    {
+      "name": "John Zhuoyang Ye",
+      "affiliations": [
+        "University of California, Los Angeles , Los Angeles , CA , USA"
+      ]
+    },
+    {
+      "name": "Jens Palsberg",
+      "affiliations": [
+        "University of California, Los Angeles , Los Angeles , CA , USA"
+      ]
+    }
+  ],
   "abstract": "Quantum conditionals (multi-controlled X gates) are widely used in quantum algorithms, but restricted qubit connectivity makes their compilation costly. Previously known circuits without helper qubits either require quadratically many CNOTs on a line or achieve a linear CNOT count only with unrestricted connectivity. We overcome this limitation with an exact $N$-qubit conditional using at most $66(N-1)$ CNOTs, all between adjacent qubits on a line, and no helper qubits. It runs on any path of $N$ qubits without routing. It also needs fewer T gates than the state of the art: at most $36(N-1)$ T gates and $4N-1$ rotations, where the linear-size scheme of Huang and Palsberg uses about $100N$ T gates. With one clean helper qubit, we give a line circuit with $10n-12$ CNOTs for $n$ controls. We formalize the correctness and resource bounds of both circuits in Lean 4. Compared with the best quadratic scheme placed on a line by hand, our circuit uses 1.8x fewer CNOTs on geometric mean over 8-33 qubits, reaching 3.0x at 33 qubits. Against the best of four existing schemes after compilation, the geometric-mean reductions are 2.6x on a line, 2.7x on a heavy-hex lattice, and 2.1x on a square grid. These savings extend to Grover's search and quantum walks, and the estimated T count after rotation synthesis is 2.1x below the best existing scheme. We also show that our scheme works better than the baselines on real IBM quantum hardware. On four processors, it achieves a higher fidelity than the scheme of Huang and Palsberg for conditionals on 4 to 6 qubits, Grover's search, a qubitization step, and table lookup, for example 0.45 against 0.09 for Grover's search on five qubits. It is also ahead of the scheme of da Silva and Park on Grover's search, qubitization, and table lookup.",
   "categories": [
     "cs.PL",

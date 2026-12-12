@@ -5,7 +5,7 @@ For each paper in a listing:
 - strip it to clean text (headings kept, maths as LaTeX, no bibliography)
 - extract the bibliography; resolve explicit arXiv IDs and DOIs
 - write work/input/<id>.md   (metadata + text: what the classifier reads)
-        work/refs/<id>.json  (references, merged into the record later)
+        work/refs/<id>.json  (identifiers of the cited works, merged into the record later)
 
 Everything under work/ is temporary and git-ignored: full text is never
 committed or republished. The step is resumable: papers that already have an
@@ -42,7 +42,10 @@ def _norm(text: str) -> str:
 
 
 def extract_references(soup: BeautifulSoup) -> list[dict]:
-    """Bibliography items with any explicit arXiv ID / DOI found in them."""
+    """One entry per bibliography item: the explicit arXiv IDs and DOIs found in it.
+
+    The citation text itself is not kept: it is the paper's own wording.
+    """
     refs = []
     for item in soup.select("li.ltx_bibitem"):
         hrefs = " ".join(a.get("href", "") for a in item.find_all("a"))
@@ -55,7 +58,7 @@ def extract_references(soup: BeautifulSoup) -> list[dict]:
             m = re.match(r"10\.48550/arxiv\.(\d{4}\.\d{4,5})", d, re.I)
             if m and m.group(1) not in arxiv_ids:
                 arxiv_ids.append(m.group(1))
-        refs.append({"raw": raw[:600], "arxiv_ids": arxiv_ids, "dois": dois})
+        refs.append({"arxiv_ids": arxiv_ids, "dois": dois})
     return refs
 
 

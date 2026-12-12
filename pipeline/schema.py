@@ -110,7 +110,7 @@ def record_schema(taxonomy: dict) -> dict:
     """Schema for one canonical paper file, data/papers/YYYY/MM/<id>.json.
 
     arXiv metadata (CC0) + how the paper was read + the classifier's output +
-    extracted references. No full text.
+    the identifiers of the works it cites. No full text and no citation text.
     """
     out = model_output_schema(taxonomy)["properties"]
     string = {"type": "string"}
@@ -163,9 +163,8 @@ def record_schema(taxonomy: dict) -> dict:
                 "items": {
                     "type": "object",
                     "additionalProperties": False,
-                    "required": ["raw", "arxiv_ids", "dois"],
+                    "required": ["arxiv_ids", "dois"],
                     "properties": {
-                        "raw": {"type": "string", "maxLength": 600},
                         "arxiv_ids": {"type": "array", "items": string},
                         "dois": {"type": "array", "items": string},
                     },

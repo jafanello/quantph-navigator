@@ -11,7 +11,7 @@ Every paper gets tags from a fixed taxonomy (regime, layer, nature, research are
 Everything deterministic is a tested Python script. A language model does only the reading.
 
 1. `pipeline/list_day.py` reads the day's new submissions and cross-lists from arXiv's listing page and completes the metadata from the arXiv API.
-2. `pipeline/fulltext.py` downloads each paper's HTML version, strips it to text and extracts the reference list. A paper without an HTML version is read from its abstract.
+2. `pipeline/fulltext.py` downloads each paper's HTML version, strips it to text and keeps the arXiv identifiers and DOIs found in its reference list (not the citation text). A paper without an HTML version is read from its abstract.
 3. `pipeline/batch.py` groups papers into batches of at most three. One Claude Code subagent per batch (`.claude/agents/paper-classifier.md`, following `pipeline/prompts/classify.md`) writes one JSON file per paper.
 4. `pipeline/validate.py` checks every file against a JSON Schema generated from `taxonomy.yaml`. A tag outside the closed lists is rejected.
 5. `pipeline/assemble.py` merges valid output with the metadata into one record per paper under `data/papers/YYYY/MM/` and writes the day's coverage to `data/coverage/`. A paper without a valid output gets no record; it is listed as failed and retried on the next run (`pipeline/pending.py`).

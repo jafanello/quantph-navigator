@@ -7,7 +7,6 @@ from pipeline.schema import load_taxonomy
 
 TAXONOMY = load_taxonomy()
 NOW = "2026-12-11T17:00:00+00:00"
-SECRET_REFERENCE = "[1] A. Author (2020) A reference string copied from the paper's bibliography."
 
 
 def record(pid, announced="2026-12-10", authors=("Ada Example",), cross=False, refs=(), research=("quantum-algorithms",)):
@@ -28,7 +27,7 @@ def record(pid, announced="2026-12-10", authors=("Ada Example",), cross=False, r
                           "headline_numbers": []},
             "keywords": ["keyword"], "builds_on": None,
         },
-        "references": [{"raw": SECRET_REFERENCE, "arxiv_ids": list(ids), "dois": list(dois)} for ids, dois in refs],
+        "references": [{"arxiv_ids": list(ids), "dois": list(dois)} for ids, dois in refs],
     }
 
 
@@ -101,7 +100,7 @@ def test_build_is_reproducible_and_keeps_reference_text_out(tmp_path):
     for rel in files:
         text = (first / rel).read_text()
         assert text == (second / rel).read_text(), rel
-        assert "reference string copied" not in text and "fulltext_chars" not in text, rel
+        assert "fulltext_chars" not in text, rel
 
 
 def test_rebuild_removes_stale_files_without_deleting_the_folder(tmp_path):

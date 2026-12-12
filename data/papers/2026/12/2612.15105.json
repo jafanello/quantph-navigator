@@ -29,15 +29,14 @@
     "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T21:51:28+00:00",
+    "classified_at": "2026-12-12T08:08:46+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "neither",
       "nature": "theory",
       "research_area": [
         "many-body-physics",
-        "classical-simulation",
-        "sensing-metrology"
+        "classical-simulation"
       ],
       "application_area": [],
       "impact_field": []
@@ -47,54 +46,38 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors train one transformer-based neural quantum state that takes the interaction exponent and the transverse field as inputs, and differentiate it with respect to both to obtain the fidelity susceptibilities of the long-range transverse-field Ising chain. The field susceptibility follows the expected finite-size scaling in the mean-field, long-range and short-range regimes. The susceptibility to the interaction exponent peaks inside the long-range regime and, for exponents of about 3/2 and above, is fixed by the slope of the critical line.",
+    "summary": "The authors compute how the ground state of the long-range transverse-field Ising chain responds to changes in its transverse field and in the power-law exponent of its couplings. They use one transformer-based neural quantum state conditioned on those couplings, so the derivatives come from automatic differentiation without re-optimising at each parameter point. The field response follows known scaling, while the exponent response peaks inside the long-range regime because it is tied to the slope of the critical line.",
     "key_facts": {
-      "main_claim": "Close to the critical line both fidelity susceptibilities are controlled by the distance from that line, so the susceptibility to the interaction exponent follows from the slope of the critical line and the field susceptibility.",
-      "method": "A conditioned Foundation Neural Quantum State, differentiated analytically in the couplings, with Monte Carlo estimates of the quantum geometric tensor and finite-size scaling of its peak heights.",
-      "platform_or_code": "Foundation Neural Quantum States (transformer ansatz) implemented with NetKet",
+      "main_claim": "The exponent susceptibility equals the field susceptibility times the squared slope of the critical line near criticality, so the ground state depends on the distance from that line.",
+      "method": "A conditioned foundation neural quantum state trained with multi-Hamiltonian stochastic reconfiguration; the quantum geometric tensor is estimated by Monte Carlo with derivatives taken by automatic differentiation.",
+      "platform_or_code": "NetKet with a transformer-based foundation neural quantum state (classical simulation)",
       "headline_numbers": [
         {
-          "quantity": "Largest periodic chain size simulated",
-          "value": "L = 256 sites",
+          "quantity": "largest system size in the numerical runs (sites)",
+          "value": "L=256",
           "section": "Numerical results"
         },
         {
-          "quantity": "Scaling exponent of the field-susceptibility peak in the mean-field regime",
-          "value": "about 1.3-1.4",
+          "quantity": "critical adiabatic dimension of the exponent susceptibility peaks",
+          "value": "≈2.1",
           "section": "Numerical results"
         },
         {
-          "quantity": "Scaling exponent of the interaction-exponent susceptibility peak near alpha of 2.7",
-          "value": "about 2.1",
+          "quantity": "interaction exponent where the exponent susceptibility peak is largest",
+          "value": "α≃2.25–2.5",
           "section": "Numerical results"
-        },
-        {
-          "quantity": "Mean-field to long-range boundary exponent alpha_mf",
-          "value": "5/3",
-          "section": "Model"
-        },
-        {
-          "quantity": "Long-range to short-range boundary exponent alpha*",
-          "value": "11/4",
-          "section": "Model"
-        },
-        {
-          "quantity": "Maximum V-score at L = 256",
-          "value": "3x10^-7",
-          "section": "S4 Validation"
         }
       ]
     },
     "keywords": [
       "fidelity susceptibility",
+      "long-range transverse-field Ising",
+      "foundation neural quantum states",
       "quantum geometric tensor",
-      "long-range Ising chain",
-      "neural quantum states",
-      "critical line",
-      "finite-size scaling",
-      "quantum Cramer-Rao bound"
+      "critical adiabatic dimension",
+      "Kac normalization"
     ],
-    "builds_on": "Extends the fidelity-susceptibility and finite-size scaling studies of the transverse-field Ising model and the quantum Monte Carlo results of ref. 53 to the interaction exponent alpha, using the conditioned neural-state ansatz of ref. 75."
+    "builds_on": "Extends the standard fidelity-susceptibility analysis with respect to the transverse field to the interaction exponent, using a conditioned neural quantum state in place of per-point optimisation."
   },
   "references": [
     {

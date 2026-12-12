@@ -25,7 +25,7 @@
     "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T21:51:23+00:00",
+    "classified_at": "2026-12-12T08:08:45+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
@@ -38,14 +38,14 @@
     },
     "confidence": {
       "regime": "high",
-      "layer": "high",
-      "nature": "medium"
+      "layer": "medium",
+      "nature": "high"
     },
-    "summary": "The paper derives a cluster expansion of the decoding problem for stabilizer codes with circuit-level noise, turning the sum over error configurations into a sum over partitions of the fired detectors. Truncating this expansion gives a minimum-weight clustering decoder and a cluster-swap decoder, which is tested by simulation on the rotated surface code. The cluster-swap decoder has a higher threshold than minimum-weight perfect matching and closes most of the gap to the exact maximum-likelihood decoder.",
+    "summary": "The authors rewrite the decoding problem for stabilizer codes as a cluster expansion over partitions of the fired detectors, with couplings that depend only on the noise model. Truncating this expansion yields a family of decoders, and the cluster-swap variant is tested on the rotated surface code under simulated circuit-level depolarizing noise. It reaches a threshold of about 0.96 percent and closes most of the gap between the most-likely-error decoder and the exact maximum-likelihood decoder.",
     "key_facts": {
-      "main_claim": "A cluster-swap decoder built from the connected correlation functions of the noise has a higher threshold than minimum-weight perfect matching and closes between 82% and 99.6% of the gap between the most-likely-error decoder and the maximum-likelihood decoder on the rotated surface code.",
-      "method": "Exact cluster expansion of the sector partition functions, truncated to minimum-weight clustering and a swap gas, evaluated by simulation of circuit-level noise.",
-      "platform_or_code": "Rotated surface code under uniform circuit-level depolarizing noise, simulated with Stim",
+      "main_claim": "A decoder built from a truncated cluster expansion of the decoding problem comes close to the exact maximum-likelihood decoder on the surface code.",
+      "method": "Syndrome-independent couplings are computed from the detector error model, a weight cutoff truncates them, and a swap sum around the lightest partition is evaluated on simulated shots.",
+      "platform_or_code": "rotated surface code under simulated circuit-level noise",
       "headline_numbers": [
         {
           "quantity": "threshold of the cluster-swap decoder",
@@ -58,12 +58,12 @@
           "section": "Abstract"
         },
         {
-          "quantity": "error suppression factor at a physical error rate of 0.2%",
+          "quantity": "error suppression factor at physical error rate 0.2%",
           "value": "9.5(2)",
           "section": "Abstract"
         },
         {
-          "quantity": "fraction of the gap to the maximum-likelihood decoder closed by the cluster-swap decoder",
+          "quantity": "fraction of the MLE-to-MLD gap closed by the cluster-swap decoder",
           "value": "between 82% and 99.6%",
           "section": "Abstract"
         }
@@ -72,14 +72,12 @@
     "keywords": [
       "cluster expansion",
       "polymer gas",
-      "cluster-swap decoder",
-      "minimum-weight clustering",
-      "surface code decoder",
-      "maximum-likelihood decoding",
-      "circuit-level noise",
-      "detector error model"
+      "decoder",
+      "surface code",
+      "most-likely-error decoder",
+      "minimum-weight perfect matching"
     ],
-    "builds_on": "Extends minimum-weight perfect matching, correlated matching and the most-likely-error search decoder Tesseract by replacing the single lightest error with a truncated sum over fault clusters that approximates the exact maximum-likelihood decoder."
+    "builds_on": "Extends minimum-weight perfect matching and correlated matching from pairs of defects to correlated faults of any size, and sums over partitions instead of keeping only the most likely error."
   },
   "references": [
     {

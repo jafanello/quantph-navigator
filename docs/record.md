@@ -2,7 +2,7 @@
 
 One JSON file per paper, at `data/papers/YYYY/MM/<arxiv id>.json`. These files are the canonical data; the site and every index are built from them. The exact rules are in `schema/record.schema.json`, which is generated from `taxonomy.yaml`. A full example is in [`example_record.json`](example_record.json).
 
-A record holds arXiv metadata, our own tags and summary, and the reference list. It never holds the paper's text.
+A record holds arXiv metadata, our own tags and summary, and the identifiers of the works the paper cites. It never holds the paper's text, and that includes the wording of its reference list.
 
 ## Fields
 
@@ -17,7 +17,7 @@ A record holds arXiv metadata, our own tags and summary, and the reference list.
 | `source` | `fulltext` if the classifier read the HTML full text, `abstract` if only the abstract was available. | pipeline |
 | `fulltext_chars`, `truncated` | Length of the stripped text, and whether it was cut to fit the reading limit. | pipeline |
 | `classification` | Everything the model wrote; see below. | model |
-| `references` | One entry per cited work: the citation string (at most 600 characters) and any arXiv identifiers and DOIs found in it. | extracted by script |
+| `references` | One entry per cited work, holding the arXiv identifiers and DOIs found in the citation. Both lists are empty when the citation names neither. The citation text is not stored. | extracted by script |
 
 ## Inside `classification`
 

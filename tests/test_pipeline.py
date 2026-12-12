@@ -7,7 +7,7 @@ from jsonschema import Draft202012Validator
 from pipeline.fulltext import extract_references, html_to_text, truncate
 from pipeline.list_day import parse_rss
 from pipeline.schema import load_taxonomy, model_output_schema
-from pipeline.validate import validate_record
+from pipeline.validate import copied_text_errors, validate_record
 
 TAXONOMY = load_taxonomy()
 
@@ -129,7 +129,7 @@ def test_html_to_text_and_references():
     assert refs[0]["arxiv_ids"] == ["2401.12345"]
     assert refs[1]["dois"] == ["10.1103/physrevx.1.011001"]
     assert refs[2]["arxiv_ids"] == ["quant-ph/9508027"]
-    assert refs[3]["arxiv_ids"] == [] and refs[3]["dois"] == []
+    assert refs[3] == {"arxiv_ids": [], "dois": []}  # counted, but the citation text is not kept
 
 
 def test_truncate_keeps_both_ends():
@@ -150,11 +150,12 @@ def test_record_schema_accepts_assembled_record_and_rejects_bad_tag(good_record)
         "journal_ref": None, "doi": None,
     }
     refs = {"source": "fulltext", "fulltext_chars": 40000, "truncated": False,
-            "references": [{"raw": "A ref", "arxiv_ids": ["2401.12345"], "dois": []}]}
+            "references": [{"raw": "A ref", "arxiv_ids": ["2401.12345"], "dois": []}]}  # "raw": an old working file
     record = build_record(paper, good_record, refs, "claude-haiku-5-5", "low", "2026-12-11T03:30:00+00:00")
     validator = Draft202012Validator(record_schema(TAXONOMY))
     assert list(validator.iter_errors(record)) == []
     assert "fulltext" not in record and "text" not in record  # no full text is ever stored
+    assert record["references"] == [{"arxiv_ids": ["2401.12345"], "dois": []}]  # and no citation text
 
     record["classification"]["tags"]["nature"] = "breakthrough"
     assert list(validator.iter_errors(record))
@@ -194,3 +195,36 @@ def test_example_record_in_docs_is_valid():
 
     record = json.loads((ROOT / "docs" / "example_record.json").read_text())
     assert list(Draft202012Validator(record_schema(TAXONOMY)).iter_errors(record)) == []
+
+
+PAPER = """arxiv_id: 2612.00001
+title: A very long title that a summary is allowed to repeat word for word without being flagged at all here
+
+## Abstract (from arXiv metadata)
+
+We show that for a broad class of these gates on $n$ target qubits, both the single-copy $T$-count and the
+asymptotic $T$-count per copy under joint compilation scale as $\\Theta(n)$ at fixed small approximation error.
+
+## Full text
+
+The surface code threshold is reached with superconducting qubits in this experiment.
+"""
+
+
+def test_copied_clause_is_rejected_and_paraphrase_is_not():
+    copied = {"id": "2612.00001", "summary": "Short.", "key_facts": {"main_claim": (
+        "For a broad class of these gates on n target qubits, both the single-copy T-count and the asymptotic "
+        "T-count per copy under joint compilation scale as Theta(n).")}}
+    errors = copied_text_errors(copied, PAPER)
+    assert len(errors) == 1 and errors[0].startswith("key_facts/main_claim: repeats")
+    own = {"id": "2612.00001", "summary": (
+        "The T-count of many controlled gates grows linearly with the number of target qubits, even when "
+        "copies are compiled together. Superconducting qubits reach the surface code threshold."),
+        "key_facts": {"main_claim": "Linear T-count scaling."}}
+    assert copied_text_errors(own, PAPER) == []
+
+
+def test_title_and_tags_are_not_checked_for_copying():
+    record = {"id": "2612.00001", "tags": {"note": "x"}, "summary": (
+        "A very long title that a summary is allowed to repeat word for word without being flagged at all here")}
+    assert copied_text_errors(record, PAPER) == []

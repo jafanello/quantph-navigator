@@ -30,46 +30,47 @@
     "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T21:51:28+00:00",
+    "classified_at": "2026-12-12T08:08:46+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "hardware",
       "nature": "experiment",
       "research_area": [
         "hardware-photonics",
-        "quantum-machine-learning"
+        "quantum-machine-learning",
+        "control-characterisation"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "high",
-      "layer": "medium",
+      "regime": "medium",
+      "layer": "high",
       "nature": "high"
     },
-    "summary": "Photon-number-resolving detectors built from several superconducting nanowire pixels read out in parallel lose reliability once the optical pulse is longer than a single pixel's electrical response, because peak amplitude no longer tracks the photon count. The authors feed full recorded waveforms from a 28-pixel array, excited by 15 ns pulses, into a one-dimensional convolutional network trained on simulated waveforms that are built from measured detector responses and noise. Reconstructing the measurement operators for both readouts, the network raises the mean fidelity to the nominal detector response from 81.9% to 93.5%.",
+    "summary": "The authors read out the photon number from full electrical waveforms of a 28-pixel superconducting nanowire detector array when the light pulse lasts longer than a single pixel's response. A convolutional neural network, trained on simulated waveforms built from measured detector responses and noise, replaces simple peak-height readout. Tomography-based reconstruction shows that the network gives a better average match to the nominal detector response.",
     "key_facts": {
-      "main_claim": "A neural network applied to full waveforms from a 28-pixel parallel superconducting nanowire detector raises the mean fidelity to the nominal detector response from 81.9% to 93.5%, compared with peak-amplitude readout.",
-      "method": "A one-dimensional convolutional network is trained on synthetic waveforms generated from characterised detector responses and noise, and the operational POVM of each readout method is reconstructed by coherent-state detector tomography.",
+      "main_claim": "Neural-network readout of full waveforms gives a higher average fidelity to the nominal detector response than peak-amplitude readout for 15 ns pulses on a 28-pixel parallel detector.",
+      "method": "A one-dimensional convolutional network trained on synthetic waveforms generated from characterised detector responses and noise, with the operational POVM of each readout method reconstructed by coherent-state detector tomography.",
       "platform_or_code": "28-pixel parallel superconducting nanowire single-photon detector (P-SNSPD)",
       "headline_numbers": [
         {
-          "quantity": "number of detector pixels in the parallel SNSPD",
-          "value": "28-pixel",
+          "quantity": "number of detector pixels",
+          "value": "28 pixels",
           "section": "Abstract"
         },
         {
-          "quantity": "duration of the optical pulses",
+          "quantity": "optical pulse duration",
           "value": "15 ns",
           "section": "Abstract"
         },
         {
-          "quantity": "mean fidelity to the nominal detector response with peak-amplitude readout",
+          "quantity": "mean fidelity to nominal detector response with peak-amplitude readout",
           "value": "81.9%",
           "section": "Abstract"
         },
         {
-          "quantity": "mean fidelity to the nominal detector response with neural-network readout",
+          "quantity": "mean fidelity to nominal detector response with neural-network readout",
           "value": "93.5%",
           "section": "Abstract"
         }
@@ -78,12 +79,12 @@
     "keywords": [
       "photon-number-resolving detection",
       "parallel SNSPD",
-      "neural-network readout",
-      "convolutional network",
-      "POVM tomography",
-      "superconducting nanowire"
+      "waveform readout",
+      "convolutional neural network",
+      "coherent-state detector tomography",
+      "POVM"
     ],
-    "builds_on": "Conventional peak-amplitude readout of parallel SNSPD pixel outputs, which the neural-network readout replaces for pulses longer than a pixel's electrical response."
+    "builds_on": "Extends peak-amplitude readout of multiplexed superconducting nanowire detectors, which the authors show fails for pulses longer than a pixel's electrical response, by reading full waveforms with a neural network."
   },
   "references": []
 }

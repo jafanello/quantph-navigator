@@ -13,8 +13,7 @@ hand-written pages in site/ and writes the derived data the pages load:
   data/status.json          coverage reports and what the archive was built with
 
 Nothing here is canonical: every file can be regenerated from the records.
-Only metadata, our own summaries and tags, and identifiers are written; the
-raw reference strings stored in the records are not copied to the site.
+Only metadata, our own summaries and tags, and identifiers are written.
 
 Usage:
   python -m pipeline.build_site [--out _site] [--records data/papers]

@@ -64,9 +64,9 @@ Three cases come up often:
 
 **Confidence.** `high`: the paper states it or it is unambiguous. `medium`: inferred from context. `low`: a judgement call between two values, or the input was abstract-only and the abstract does not settle it.
 
-**Summary.** Two or three sentences, in your own words, for a physicist outside the paper's subfield: what was done, how, and the main result. Never copy a sentence or a long phrase from the paper. No hype words, no "this paper".
+**Summary.** Two or three sentences, in your own words, for a physicist outside the paper's subfield: what was done, how, and the main result. Never copy a sentence or a long phrase from the paper, in this field or any other: the check in step 3 rejects a field that repeats 15 or more consecutive words of the paper. No hype words, no "this paper".
 
-**Key facts.** State only what the paper states. `headline_numbers` holds up to six numbers a reader would quote (qubit counts, gate counts, fidelities, thresholds, speed-ups, system sizes), each exactly as given in the paper and with the section where it appears. Never calculate, convert or estimate a number. If the paper gives no such number, or you are working from an abstract that gives none, use an empty list.
+**Key facts.** State only what the paper states, in your own wording: numbers and names exactly as given, the sentence around them rewritten. `headline_numbers` holds up to six numbers a reader would quote (qubit counts, gate counts, fidelities, thresholds, speed-ups, system sizes), each exactly as given in the paper and with the section where it appears. Never calculate, convert or estimate a number. If the paper gives no such number, or you are working from an abstract that gives none, use an empty list.
 
 **Keywords.** Specific terms that the fixed tags miss (method names, code names, models, materials). Lower case unless a proper name or acronym.
 

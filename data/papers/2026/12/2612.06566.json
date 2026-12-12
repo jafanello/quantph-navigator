@@ -26,7 +26,7 @@
     "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T21:51:23+00:00",
+    "classified_at": "2026-12-12T08:08:45+00:00",
     "tags": {
       "regime": "not-applicable",
       "layer": "software",
@@ -45,44 +45,38 @@
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors prove that no classical two-way post-processing can turn BB84 measurement data into secret key once the bit-error rate exceeds 20%, even though the underlying state stays entangled up to 25%. The converse is exact for every Pauli-channel qubit source and for depolarized qudit sources in every dimension, and in those settings repetition-code advantage distillation is shown to be optimal among classical protocols. The work also identifies regions of bound secrecy, where entanglement is distillable but key is not distillable by classical means.",
+    "summary": "The authors settle whether classical two-way post-processing can distil secret key from BB84-type sources when the underlying state is still entangled. They derive a converse using an auxiliary variable, optimised as a semidefinite program, and show that repetition-code advantage distillation is optimal for Pauli-channel qubit sources and depolarised qudit sources. For BB84 this fixes a classical limit of 20% bit-error rate, leaving a window of bound secrecy below the 25% entanglement threshold.",
     "key_facts": {
-      "main_claim": "For Pauli-channel qubit sources and depolarized qudit sources, no classical protocol gives key beyond the advantage-distillation threshold, so BB84's noise tolerance under classical post-processing is exactly 20%.",
-      "method": "Semidefinite-program-based converse built on an auxiliary-variable lemma, with a re-weighted auxiliary variable and subset-valued auxiliary variables for qudits.",
+      "main_claim": "No classical two-way protocol can extend BB84 key beyond a 20% bit-error rate, which closes a question that had been open for over two decades.",
+      "method": "A converse is built from an auxiliary variable with a re-weighting that decouples it from Eve's overlap, and from subset-valued variables, found by solving a semidefinite program.",
       "platform_or_code": null,
       "headline_numbers": [
         {
-          "quantity": "BB84 bit-error rate up to which two-way classical post-processing gives key",
+          "quantity": "Bit-error rate up to which BB84 gives secret key with two-way classical post-processing",
           "value": "20%",
           "section": "Abstract"
         },
         {
-          "quantity": "bit-error rate up to which the underlying BB84 state stays entangled",
+          "quantity": "Bit-error rate up to which the underlying BB84 state stays entangled",
           "value": "25%",
           "section": "Abstract"
         },
         {
-          "quantity": "exact classical threshold for the depolarized qudit source, d=2",
-          "value": "27.6%",
-          "section": "Depolarized qudits"
-        },
-        {
-          "quantity": "exact classical threshold for the depolarized qudit source, d=3",
-          "value": "43.3%",
+          "quantity": "Exact classical threshold for depolarised qudit sources in d = 2, 3 and 4",
+          "value": "27.6%, 43.3% and 53.4%",
           "section": "Depolarized qudits"
         }
       ]
     },
     "keywords": [
+      "BB84",
       "bound secrecy",
       "advantage distillation",
-      "two-way classical post-processing",
-      "repetition code",
+      "classical key distillation",
       "semidefinite program",
-      "BB84",
-      "depolarized qudit"
+      "qudit QKD"
     ],
-    "builds_on": "Extends the Sun, Bhatti and Elkouss converse for the six-state protocol; the re-weighted auxiliary variable and subset-valued auxiliary variables extend it to BB84 and to qudit sources."
+    "builds_on": "Extends the Sun, Bhatti and Elkouss converse for the six-state protocol and the Bae and Acin advantage-distillation thresholds, by decoupling the auxiliary weight from Eve's overlap and using subset-valued variables."
   },
   "references": [
     {

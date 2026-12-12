@@ -49,7 +49,10 @@ def build_record(paper: dict, model_out: dict, refs: dict, model: str, effort: s
         "classified_at": now,
         **{k: model_out[k] for k in ("tags", "confidence", "summary", "key_facts", "keywords", "builds_on")},
     }
-    record["references"] = refs.get("references", [])
+    # Identifiers only: citation text is the paper's wording and is never stored.
+    record["references"] = [
+        {"arxiv_ids": r.get("arxiv_ids", []), "dois": r.get("dois", [])} for r in refs.get("references", [])
+    ]
     return record
 
 

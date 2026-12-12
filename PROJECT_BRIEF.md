@@ -182,7 +182,7 @@ Checkpoints, in order. Stop at each and show me the result:
 - **Single point of failure.** The feed depends on my subscription and GitHub connection. Keep the classification step behind one small interface so a community deployment can later swap in an API-based classifier.
 - **Missing or broken HTML full text.** Fall back to abstract, mark the record source: abstract and show that on the site.
 - **Plausible but wrong tags.** The gold-set score, the per-facet confidence flag, the "report an error" link and re-scoring after every prompt or model change are the defences.
-- **Reference extraction is messy.** Resolve only explicit arXiv IDs and DOIs in version 1; store the raw reference strings for later.
+- **Reference extraction is messy.** Resolve only explicit arXiv IDs and DOIs in version 1. The raw reference strings are not stored: they are the papers' own wording, and I decided on 2026-12-12, before publication, to keep only the identifiers.
 - **Publishing rules.** Using my work Claude seat for this project is confirmed (2026-12-11); its usage is metered in dollars against a monthly limit, so costs are reported in dollars. Before the repository goes public, I will confirm the rules on open-source publication. Remind me at checkpoint 6.
 
 ## First steps

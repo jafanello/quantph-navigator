@@ -31,66 +31,54 @@
     "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T21:51:29+00:00",
+    "classified_at": "2026-12-12T08:08:46+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
       "nature": "theory",
       "research_area": [
-        "error-correction",
-        "mathematical-physics"
+        "error-correction"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
-      "regime": "medium",
+      "regime": "high",
       "layer": "high",
       "nature": "high"
     },
-    "summary": "The paper determines the group of logical actions of transversal diagonal gates on an arbitrary quantum code, showing it is the Pontryagin dual of a quotient of two integer lattices fixed by the code projector. This group is finite exactly when every sum of single-qudit Hermitian operators preserving the code is detectable, which gives a necessary and sufficient form of the Eastin-Knill theorem. A tight lower bound links the total rotation angle of a transversal diagonal gate to its logical phase difference and the diagonal distance.",
+    "summary": "The authors determine which logical operations a quantum code of any finite dimension can realise with transversal diagonal gates. They show that the group of logical actions is the dual of a lattice quotient fixed by the code projector, and that this group is finite exactly when a detectability condition holds, which generalises the Eastin-Knill theorem. They also give a tight lower bound on the total rotation angle that a transversal diagonal gate needs in order to act nontrivially on the code.",
     "key_facts": {
-      "main_claim": "The group of logical actions of transversal diagonal gates is finite exactly when every sum of single-qudit Hermitian operators preserving the code is detectable, and a nontrivial logical action needs a total rotation angle bounded below by the diagonal distance.",
-      "method": "Analysis of the code projector's matrix elements, with the group structure obtained from Smith normal forms and the rotation-angle bound from a Lagrange interpolation argument.",
-      "platform_or_code": "General qudit and qubit quantum codes; examples include the 15-qubit Reed-Muller code and a four-qubit distance-two code.",
+      "main_claim": "The group of logical actions of transversal diagonal gates is finite exactly when every relevant sum of single-qudit diagonal operators is detectable by the code.",
+      "method": "The code projector's matrix elements define a charge group whose character group gives the logical actions, identified via Smith normal forms; a rotation-angle bound is then derived from the diagonal distance.",
+      "platform_or_code": "General quantum codes, including qubit, qudit, nonadditive and permutation-invariant codes; examples include a four-qubit distance-two code and the 15-qubit Reed-Muller code.",
       "headline_numbers": [
         {
-          "quantity": "number of qubits of the Reed-Muller example for the T gate",
+          "quantity": "qubits needed for a code on which T^{otimes n} acts as a logical T gate with distance 2",
+          "value": "n >= 9 qubits",
+          "section": "Tightness of the bound"
+        },
+        {
+          "quantity": "qubits needed for a code on which T^{otimes n} acts as a logical T gate with distance 3",
+          "value": "n >= 11 qubits",
+          "section": "Tightness of the bound"
+        },
+        {
+          "quantity": "qubit count of the Reed-Muller example whose logical action is T dagger",
           "value": "15 qubits",
           "section": "Example"
-        },
-        {
-          "quantity": "diagonal distance of the four-qubit example code",
-          "value": "3",
-          "section": "Tightness of the bound"
-        },
-        {
-          "quantity": "total rotation angle of the four-qubit example gate",
-          "value": "4/3",
-          "section": "Tightness of the bound"
-        },
-        {
-          "quantity": "minimum qubit number for a distance-two code with a logical T gate",
-          "value": "n >= 9 qubits",
-          "section": "III.3 The transversal T gate"
-        },
-        {
-          "quantity": "minimum qubit number for a distance-three code with a logical T gate",
-          "value": "n >= 11 qubits",
-          "section": "III.3 The transversal T gate"
         }
       ]
     },
     "keywords": [
-      "transversal gates",
+      "transversal diagonal gates",
       "Eastin-Knill theorem",
-      "Pontryagin duality",
-      "diagonal distance",
-      "rotation angle bound",
       "charge group",
-      "detectability"
+      "Pontryagin dual",
+      "diagonal distance",
+      "total rotation angle"
     ],
-    "builds_on": "The qubit-code result of He et al. that the transversal diagonal logical group is finite when the diagonal distance is at least two; this work extends it to general quantum codes and gives a necessary and sufficient condition."
+    "builds_on": "Extends He et al., who showed finiteness of the logical gates for qubit codes with every single-qubit Z error detectable, to arbitrary finite-dimensional codes with a necessary and sufficient condition."
   },
   "references": [
     {

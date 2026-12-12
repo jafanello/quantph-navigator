@@ -29,56 +29,61 @@
     "taxonomy_version": "1.0.1",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "classified_at": "2026-12-11T21:51:29+00:00",
+    "classified_at": "2026-12-12T08:08:46+00:00",
     "tags": {
       "regime": "fault-tolerant",
       "layer": "software",
       "nature": "theory",
       "research_area": [
         "compilation-architecture",
-        "error-correction"
+        "error-correction",
+        "information-theory"
       ],
       "application_area": [],
       "impact_field": []
     },
     "confidence": {
       "regime": "high",
-      "layer": "medium",
+      "layer": "high",
       "nature": "high"
     },
-    "summary": "The authors show that controlled-Clifford gates on n target qubits need a T-count that grows linearly with n, even when the gate is only approximated to any fixed error below one half and when many copies are compiled jointly. They prove this with robust stabilizer-nullity lower bounds, and they show that the cost can be reduced for encoded tasks and for tasks that need only a control-qubit measurement. The results include a matching upper bound and an extensive lower bound for controlled-SWAP and transversal Hadamard checks.",
+    "summary": "The authors ask how many T gates are needed to implement controlled-Clifford gates, such as controlled-SWAP and the transversal Hadamard check used in magic-state cultivation, when a small approximation error is allowed. They introduce robust stabilizer nullities that lower-bound approximate T-counts, and show that the count grows linearly with the number of target qubits for any fixed error below one half, including when copies are compiled jointly. They also show that a target-only destructive measurement can replace a control-qubit measurement using at most one T gate per sample.",
     "key_facts": {
-      "main_claim": "For a broad class of controlled-Clifford gates on n target qubits, both the single-copy T-count and the asymptotic T-count per copy under joint compilation scale as Theta(n) at fixed small approximation error.",
-      "method": "Two robust stabilizer nullities, derived from a fidelity-nullity tradeoff, give lower bounds on worst-case and average adaptive T-counts, matched by an exact construction.",
-      "platform_or_code": null,
+      "main_claim": "For controlled-Clifford gates with extensive Pauli displacement, the approximate T-count scales linearly with the number of target qubits at any fixed error below one half.",
+      "method": "Robust stabilizer nullity bounds, derived from a fidelity-nullity tradeoff, are evaluated on a stabilizer probe state with reference system, and combined with counting arguments for multiplexed Cliffords.",
+      "platform_or_code": "Clifford+T gate set; the color code used at the start of magic-state cultivation is given as an example.",
       "headline_numbers": [
         {
-          "quantity": "approximation error below which the linear lower bound for a single gate holds",
-          "value": "epsilon < 1/2 (normalized diamond distance)",
-          "section": "IV C-Clifford gates"
+          "quantity": "normalized diamond error for the linear T-count lower bound",
+          "value": "epsilon < 1/2",
+          "section": "Introduction"
         },
         {
-          "quantity": "exact T-count upper bound for any C-Clifford gate",
-          "value": "2 delta(C) + 3 T gates",
-          "section": "IV C-Clifford gates"
-        },
-        {
-          "quantity": "T gates per sample when a control-qubit measurement is replaced by a target measurement",
+          "quantity": "T gates per sample in the target-only replacement of a control measurement",
           "value": "at most one T gate",
-          "section": "VI.2 Destructive Measurement"
+          "section": "Abstract"
+        },
+        {
+          "quantity": "increase in stabilizer rank per controlled-Clifford gate",
+          "value": "at most a factor of two",
+          "section": "Introduction"
+        },
+        {
+          "quantity": "per-copy error bound for joint compilation of many C-Clifford gates",
+          "value": "epsilon < 1/4",
+          "section": "Irreversibility of joint C-Clifford compilation"
         }
       ]
     },
     "keywords": [
-      "controlled-Clifford",
+      "controlled-Clifford gates",
       "T-count",
-      "robust stabilizer nullity",
-      "magic state cultivation",
+      "stabilizer nullity",
+      "magic-state cultivation",
       "controlled-SWAP",
-      "transversal Hadamard",
-      "quantum certification"
+      "approximate compilation"
     ],
-    "builds_on": "The robust magic-cost result for the multiqubit Toffoli gate, which needs only O(log(1/epsilon)) T gates under approximation; here controlled-Clifford gates keep an extensive cost at fixed error."
+    "builds_on": "Extends the exact O(n) T-count construction of Ref. [29] for controlled-Clifford gates by proving matching lower bounds that hold under fixed-error approximate compilation, which the approximate Toffoli results of Refs. [4, 23] do not require."
   },
   "references": [
     {

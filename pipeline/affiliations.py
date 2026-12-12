@@ -104,6 +104,8 @@ _INSTITUTE = re.compile(r"institut|istituto|instituto|academ|akadem|laborator|po
 _ORG = re.compile(r"\bcentre\b|\bcenter\b|\bcorporation\b|\binc\b|\bltd\b|\bgmbh\b", re.I)
 # University systems whose campuses are told apart by the next part: "University of California, Berkeley".
 _LEGAL = re.compile(r"^(?:inc|ltd|llc|gmbh|ag|sa|bv|plc|corp|co)\.?$", re.I)
+# A leading footnote mark or label: "†", "*", "(a)", "1)".
+_LABEL = re.compile(r"^(?:[^\w(]+|\(\s*\w{1,3}\s*\)\s*|\w{1,3}\)\s*)+")
 _SYSTEM = re.compile(r"^university of (?:california|colorado|maryland|texas|illinois|massachusetts|wisconsin|"
                      r"hawai.?i|north carolina|missouri|nebraska|tennessee)$", re.I)
 _UNIT = re.compile(r"^(?:the\s+)?(?:department|dept\b|school|faculty|division|chair|group|section|unit|program|"
@@ -121,13 +123,18 @@ def institution(affiliation: str) -> str:
     "University of Kansas". A campus of a university system stays with it ("University of
     California, Berkeley"). The part is used to group papers; it is never rewritten.
     """
-    parts = []
+    parts: list[str] = []
     for raw in re.split(r"[,;]", affiliation):
-        p = re.sub(r"^\W+", "", raw.strip())  # a leading footnote mark such as "†" is not part of the name
-        if parts and _LEGAL.match(p) and f"{parts[-1]}, {p}" in affiliation:
-            parts[-1] = f"{parts[-1]}, {p}"  # "QuantufAi, Inc." stays one name
-        elif p:
-            parts.append(p)
+        p = _LABEL.sub("", raw.strip())  # a leading mark or label is not part of the name
+        if not p:
+            continue
+        if _LEGAL.match(p):
+            # "QuantufAi, Inc." stays one name, however it is spaced; a legal form alone never names one
+            m = re.search(re.escape(parts[-1]) + r"\s*,\s*" + re.escape(p), affiliation) if parts else None
+            if m:
+                parts[-1] = m.group(0)
+            continue
+        parts.append(p)
     if not parts:
         return affiliation.strip()
     for test in (lambda p: _UNIVERSITY.search(p),
@@ -153,21 +160,27 @@ def _tokens(name: str) -> list[str]:
     return [t for t in re.split(r"[^a-z]+", plain) if t and t not in _SUFFIX]
 
 
-def _one_person(name: str) -> bool:
-    return not re.search(r",|;|&|\band\b", name)
+_NAME_SPLIT = re.compile(r",|;|&|\band\b")
 
 
 def match_authors(authors: list[str], entries: list[dict]) -> list[list[int] | None]:
     """For each arXiv author, the index of the one HTML entry that names them, or None.
 
-    The arXiv metadata and the HTML can spell a name differently ("Miguel Angel" and
-    "Miguel A."), so an entry names an author when it contains the author's surname and
-    the author's first name, or the initial of it written as an initial on either side.
-    Two different full first names never match ("Wei" is not "Wen"). An author named by
-    no entry, or by more than one, gets None, and so does every author when several of
-    them claim an entry that holds a single name: nothing is attached on a guess.
+    An HTML entry can hold several names that share its affiliations ("A, B and C"),
+    so each entry is split into single names. The arXiv metadata and the HTML can spell
+    a name differently ("Miguel Angel" and "Miguel A."), so a name stands for an author
+    when it holds the author's surname and the author's first name, or the initial of it
+    written as an initial on either side. Two different full first names never match
+    ("Wei" is not "Wen"). An author who fits no name, or more than one, gets None, and
+    so does every author when several of them fit the same name: nothing is attached
+    on a guess.
     """
-    entry_tokens = [_tokens(e["name"]) for e in entries]
+    names: list[tuple[int, list[str]]] = []  # (entry index, tokens of one name in it)
+    for i, entry in enumerate(entries):
+        for piece in _NAME_SPLIT.split(entry["name"]):
+            tok = _tokens(piece)
+            if tok:
+                names.append((i, tok))
     hits_of: list[list[int]] = []
     for author in authors:
         tok = _tokens(author)
@@ -175,23 +188,20 @@ def match_authors(authors: list[str], entries: list[dict]) -> list[list[int] | N
             hits_of.append([])
             continue
         surname, first = tok[-1], tok[0]
-        def names(et: list[str]) -> bool:
-            if surname not in et:
+
+        def fits(nt: list[str]) -> bool:
+            if surname not in nt:
                 return False
             if len(tok) == 1:
                 return True
             return any(t != surname and (t == first or (len(t) == 1 and t == first[0]) or (len(first) == 1 and t[0] == first))
-                       for t in et)
-        hits_of.append([i for i, et in enumerate(entry_tokens) if names(et)])
+                       for t in nt)
+        hits_of.append([k for k, (_, nt) in enumerate(names) if fits(nt)])
     claims: dict[int, int] = {}
     for hits in hits_of:
         if len(hits) == 1:
             claims[hits[0]] = claims.get(hits[0], 0) + 1
-    out: list[list[int] | None] = []
-    for hits in hits_of:
-        ok = len(hits) == 1 and (claims[hits[0]] == 1 or not _one_person(entries[hits[0]]["name"]))
-        out.append(hits if ok else None)
-    return out
+    return [[names[h[0]][0]] if len(h) == 1 and claims[h[0]] == 1 else None for h in hits_of]
 
 
 def site_affiliations(rec: dict) -> dict | None:

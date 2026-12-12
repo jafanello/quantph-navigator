@@ -151,6 +151,10 @@ def test_institution_is_a_part_of_the_affiliation_as_written():
         "QuantufAi, Inc.": "QuantufAi, Inc.",
         "† University of California, Los Angeles": "University of California, Los Angeles",
         "Institute of Physics, Chinese Academy of Sciences, Beijing 100190, China": "Chinese Academy of Sciences",
+        "Foo,Inc.": "Foo,Inc.",
+        "Corp., Foo Labs": "Foo Labs",
+        "(a) Univ. of X, City": "Univ. of X",
+        "a) Example Institute; 1) Other University": "Other University",
     }
     for text, expected in cases.items():
         assert institution(text) == expected, text
@@ -173,6 +177,11 @@ def test_authors_are_matched_to_html_entries_only_when_unambiguous():
     # Yi Wong: "Y. Wong" by initial, never "Yan Wong". Wei and Wen Zhang both claim the single-name entry
     # "W. Zhang", so neither gets it. Wen Li is not Wei Li.
     assert match_authors(authors, entries) == [[0], [1], [2], [3], [3], [4], None, None, None, None, None]
+
+
+def test_one_name_in_a_shared_entry_goes_to_one_author_only():
+    entries = [{"name": "Wei Zhang; Li Si and Ann Lee", "affiliations": ["A"]}]
+    assert match_authors(["W Zhang", "Wei Zhang", "Li Si", "Ann Lee"], entries) == [None, None, [0], [0]]
 
 
 def test_no_email_reaches_a_name():

@@ -122,6 +122,8 @@ Try these in order and stop at the first that works. The details below come from
 
 Whichever mechanism runs, the daily task prompt lives in the repo as a file, so the schedule only says "follow pipeline/DAILY_RUN.md".
 
+Mechanism in use, set up on 2026-12-12: the cloud scheduled task (option 1). It runs on weekdays at 03:30 Europe/Rome in a cloud environment whose network access is limited to the package managers plus `arxiv.org` and `*.arxiv.org`. The orchestrating session uses Sonnet 5.5; papers are read by Haiku 5.5 at low effort. No connectors are attached. A smoke test in that environment passed on 2026-12-12 (clone, tests, listing, three full texts, one classifier batch, dry-run push); the cloud commits as `Claude <noreply@anthropic.com>`. Not yet shown: a real push and a full day, first due on 2026-12-14.
+
 ## The site
 
 Static, no server, hosted on GitHub Pages. Choose the frontend stack yourself and tell me why; it must stay fast with a year of data (about 30,000 papers).

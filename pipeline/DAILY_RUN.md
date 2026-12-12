@@ -59,11 +59,11 @@ The days to process are these days plus `DAY`. If there are none, stop here and 
 For `DAY`, and for each retry day with `--ids` set to its failed papers:
 
 ```bash
-uv run python -m pipeline.fulltext WORK/listing/DAY.json > WORK/fetch_DAY.log 2>&1
-uv run python -m pipeline.fulltext WORK/listing/EARLIER.json --ids 2612.01234,2612.05678 > WORK/fetch_EARLIER.log 2>&1
+uv run python -m pipeline.fulltext WORK/listing/DAY.json --max-new 25 >> WORK/fetch_DAY.log 2>&1; tail -1 WORK/fetch_DAY.log
+uv run python -m pipeline.fulltext WORK/listing/EARLIER.json --ids 2612.01234,2612.05678 --max-new 25 >> WORK/fetch_EARLIER.log 2>&1; tail -1 WORK/fetch_EARLIER.log
 ```
 
-arXiv asks for 15 seconds between pages, so a day of 120 papers takes about 30 minutes. Run the command in the background and look at the last line of the log every few minutes. The command skips papers it has already fetched, so if it is cut off, start the same command again.
+arXiv asks for 15 seconds between pages, so a day of 120 papers takes about 30 minutes. The command downloads in slices: it stops after 25 papers, about seven minutes, and its last line says how much is left, for example `slice done: 25 downloaded, 96 left to check`. Run it in the foreground with a ten-minute timeout, and run the same command again until that line ends with `0 left to check`. Do not run it in the background and wait: a machine that looks idle may be paused. The command skips papers it has already fetched, so a slice that is cut off loses nothing.
 
 A paper without an HTML version is read from its abstract; the script handles that. If the log ends with `arXiv returned 403`, stop and report.
 

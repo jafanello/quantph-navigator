@@ -171,6 +171,8 @@ def main() -> None:
     ap.add_argument("listing", type=Path)
     ap.add_argument("--ids", help="comma-separated subset of IDs")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--max-new", type=int,
+                    help="stop after this many downloads; run the same command again for the next slice")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
@@ -182,7 +184,11 @@ def main() -> None:
         papers = papers[: args.limit]
 
     report_path = WORK / "fetch_report.jsonl"
+    new = left = 0
     for i, paper in enumerate(papers, 1):
+        if args.max_new and new >= args.max_new:
+            left = len(papers) - i + 1  # an upper bound: some of these may already be on disk
+            break
         try:
             row = process(paper, force=args.force)
         except Forbidden:
@@ -190,9 +196,12 @@ def main() -> None:
         except Exception as err:  # one bad paper must not stop the day
             row = {"id": paper["id"], "error": repr(err)}
         if not row.get("skipped"):
+            new += 1
             with report_path.open("a") as report:
                 report.write(json.dumps(row) + "\n")
         print(f"[{i}/{len(papers)}] {row}", flush=True)
+    # The last line tells the caller whether another slice is needed.
+    print(f"slice done: {new} downloaded, {left} left to check", flush=True)
 
 if __name__ == "__main__":
     main()

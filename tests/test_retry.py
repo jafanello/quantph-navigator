@@ -94,3 +94,33 @@ def test_clean_empties_only_the_pipeline_folders(tmp_path):
     (tmp_path / ".last_request").write_text("0")
     assert sorted(clean(tmp_path)) == ["fetch_2026-12-10.log", "input", "model_out"]
     assert sorted(p.name for p in tmp_path.iterdir()) == [".last_request", "notes"]
+
+
+def test_fulltext_downloads_in_slices(tmp_path, monkeypatch, capsys):
+    """--max-new stops after N downloads; the same command again continues, then reports nothing left."""
+    import sys
+    from pipeline import fulltext
+
+    listing = tmp_path / "listing.json"
+    listing.write_text(json.dumps({"papers": [{"id": f"2612.0000{i}"} for i in range(5)]}))
+    done: set[str] = set()
+
+    def fake_process(paper, *, force=False):
+        if paper["id"] in done:
+            return {"id": paper["id"], "skipped": True}
+        done.add(paper["id"])
+        return {"id": paper["id"], "http": 200}
+
+    monkeypatch.setattr(fulltext, "process", fake_process)
+    monkeypatch.setattr(fulltext, "WORK", tmp_path)
+    last_lines = []
+    for _ in range(3):
+        monkeypatch.setattr(sys, "argv", ["fulltext", str(listing), "--max-new", "2"])
+        fulltext.main()
+        last_lines.append(capsys.readouterr().out.strip().splitlines()[-1])
+    assert last_lines == [
+        "slice done: 2 downloaded, 3 left to check",
+        "slice done: 2 downloaded, 1 left to check",
+        "slice done: 1 downloaded, 0 left to check",
+    ]
+    assert len(done) == 5

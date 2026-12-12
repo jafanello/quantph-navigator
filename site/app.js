@@ -607,7 +607,8 @@ function aboutPage() {
       They can be wrong. Numbers in the key facts are only those stated in the paper, with the section they came from; nothing is estimated.
       If you see a mistake, <a href="${issueUrl(null)}" target="_blank" rel="noopener">report it</a>.</p>
     <h2>What is stored</h2>
-    <p>Only arXiv metadata (CC0), the generated summaries and tags, and links back to arxiv.org. Full texts are read once and never stored or republished.</p>
+    <p>Only arXiv metadata (CC0), the generated summaries and tags, and links back to arxiv.org. Full texts are read once and never stored or republished.
+      The summaries, tags and taxonomy are released under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>; the code is under the MIT licence.</p>
     <h2>Views</h2>
     <p><b>Summaries</b> is the day's listing. <b>Key facts</b> shows the main claim, method, platform and headline numbers of each paper.
       <b>Shortlist</b> ranks the day with a profile of tag weights and keywords that you set; the profile stays in your browser.

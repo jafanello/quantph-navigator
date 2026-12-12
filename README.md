@@ -85,4 +85,11 @@ Measured in December 2026 with Claude Haiku 5.5 at low effort: a little under on
 - The scripts are a polite arXiv client: one connection, at most one request every 3 seconds to the API, at most one every 15 seconds to arxiv.org pages as its robots.txt asks, a descriptive user agent, and no retry after a 403.
 - Replacements and later versions of a paper are not processed.
 
-Thank you to arXiv for use of its open access interoperability. This project is not affiliated with arXiv.
+Thank you to arXiv for use of its open access interoperability. This project was not reviewed or approved by, nor does it necessarily express or reflect the policies or opinions of, arXiv.
+
+## Licence
+
+- **Code** is under the MIT licence, see [LICENSE](LICENSE). This covers the scripts, the classifier prompt, the tests and the site's HTML, CSS and JavaScript.
+- **Data** is dedicated to the public domain under CC0 1.0, see [LICENSE-DATA](LICENSE-DATA). This covers `data/`, `gold/`, `taxonomy.yaml`, `docs/taxonomy.md` and the summaries, tags, key facts and keywords shown on the site.
+
+Titles, author lists and abstracts in the records are arXiv metadata, which arXiv itself publishes under CC0. The papers they describe keep their own licences and are not part of this repository.

@@ -1,6 +1,8 @@
 # quant-ph Navigator: handoff for a new session
 
-Read this file first, then `PROJECT_BRIEF.md`. The brief is the contract for the project; this file is the short version plus the state of things on 12 December 2026 and the practical details a new session needs. Where the two disagree, the brief wins and this file should be corrected.
+Read this file first, then `PROJECT_BRIEF.md`. The brief is the contract for the project; this file is the short version plus the state of things on 13 December 2026 and the practical details a new session needs. Where the two disagree, the brief wins and this file should be corrected.
+
+**Here to improve the website or add a feature to it?** Read "What the project is", "Rules that must hold" and "Git and GitHub", then go straight to [Working on the website](#working-on-the-website). That section is enough to make, test and publish a site change in one session.
 
 ## What the project is
 
@@ -11,11 +13,13 @@ A public static website that shows each working day's new arXiv quant-ph papers 
 - Data so far: 581 papers over 5 announcement days (7 to 11 December 2026), coverage 100% on each day
 - Taxonomy version 1.0.1; papers are read by Claude Haiku 5.5 at effort `low`
 
-## State on 12 December 2026
+## State on 13 December 2026
 
 All six checkpoints of the brief are reached: the repository is public, the site is live, and the weekday schedule is on.
 
-- Added on 2026-12-12 at the maintainer's request: the select-dates and affiliations pages (see the brief). The change to `pipeline/fulltext.py` and `pipeline/assemble.py` takes effect in the next scheduled run once pushed.
+- Added on 2026-12-12 at the maintainer's request: the select-dates and affiliations pages (see the brief). The change to `pipeline/fulltext.py` and `pipeline/assemble.py` (affiliations in new records) is pushed and takes effect in the next scheduled run. A dry run of those two steps on real papers wrote the field correctly. All 581 records already have it: 461 show affiliations, 92 have an HTML version that marks none, 28 have no HTML version.
+- Added on 2026-12-13: a Shortlist link in the top menu, and an Institution box at the bottom of the filter column (the maintainer chose the bottom).
+- A one-time, read-only check is scheduled on the maintainer's computer for Monday 14 December at 08:00 (local scheduled task `quantph-check-affiliations-monday`). It confirms that the first scheduled run's new records carry `affiliations` and that the site deployed. Read its report before changing anything in the pipeline.
 
 Not yet shown, in order of importance:
 
@@ -148,7 +152,7 @@ Notes:
 
 ## How to make common changes
 
-**A bug or feature in the site.** Edit `site/`. Add or adjust a test in `tests/test_site.py` if the data files change. Build, open the local preview, and check the page in a browser, including a filtered URL and a reload. Keep it fast for a year of data (about 30,000 papers): per-day and per-month data files, nothing that loads the whole archive at once.
+**A bug or feature in the site.** See [Working on the website](#working-on-the-website).
 
 **A bug or feature in a script.** Write the failing test first in `tests/`, fix, run all tests. If the change affects what a record contains, update `pipeline/schema.py`, regenerate `schema/`, update `docs/record.md`, and check that all existing records still validate.
 
@@ -159,6 +163,109 @@ Notes:
 **The daily procedure.** Edit `pipeline/DAILY_RUN.md`. The scheduled agent starts with no other context, so the file must stay complete on its own. Dry-run the changed steps locally before pushing.
 
 **After Monday's first scheduled run.** Read the run's log, then check: the commit on `main` touches `data/` only; coverage and the failure list in `data/coverage/`; the push time against 07:00; a successful "Site" workflow run for that commit; the new day on the live site; and that the task is still enabled. Record the result in the brief's acceptance boxes.
+
+## Working on the website
+
+The site is three hand-written files in `site/` (`index.html`, `style.css`, `app.js`) plus data files that `pipeline/build_site.py` derives from the records. No framework, no build step, no Node: plain browser JavaScript in one ES module. A site-only change touches `site/` and nothing else; a change to what the site loads also touches `pipeline/build_site.py` and `tests/test_site.py`.
+
+### Start in five minutes
+
+```bash
+export UV_PROJECT_ENVIRONMENT="$HOME/.venvs/quantph-navigator"
+export QPN_WORK="$HOME/.cache/quantph-navigator/work"
+uv run -q python -m pipeline.build_site --out _site
+```
+
+```bash
+python3 -m http.server 8777 --bind 127.0.0.1 --directory _site
+```
+
+Open http://127.0.0.1:8777/ (any free port works; run the server in the background). The build copies `site/` into `_site/`, so after editing a `site/` file either rebuild (a few seconds) or copy the file into `_site/`. Browsers cache `app.js` and `style.css`: do a hard reload after a change before judging the result.
+
+**Nothing tests the JavaScript automatically.** There is no Node and no JS test runner on the machine, and `tests/test_site.py` covers only the Python side (the data files the build writes). A syntax error or a broken page shows up only in a browser, so every site change is checked by hand in the local preview: drive it with the in-app browser tools if the session has them (open the page, click, read the page text and the console), or ask the maintainer to open the address. Do not write JS tests that nothing can run.
+
+### What the site loads
+
+| File (under `data/`) | Contents | Loaded by |
+|---|---|---|
+| `meta.json` | taxonomy, list of days with counts, months that have search files | every page, once |
+| `day/DATE.json` | everything shown for one announcement day, including `aff` | Daily, Select dates, Shortlist, paper page |
+| `day/DATE.x.json` | per-paper links: cited and citing papers, authors' other papers | paper page |
+| `ids/YYMM.json` | paper id to announcement day | paper page |
+| `search/YYYY-MM.json` | slim rows for keyword search | search (months loaded one after another, with progress) |
+| `people/YYYY-MM.json` | slimmer rows `id,d,t,a,f,g,x` | Affiliations |
+| `trends.json`, `status.json` | papers per tag per day; coverage reports | Trends, Status |
+
+Affiliations on the site have the shape `{list, inst, by}`: `list` is the affiliation texts as written, `inst[i]` is the institution part of `list[i]` (from `institution()` in `pipeline/affiliations.py`), and `by[k]` lists the indexes into `list` for author `k`, or is null where the author could not be matched unambiguously. `{}` means the HTML marks none; `null` means no HTML version was read. In day files the field is `aff`, in search and people rows it is `f`; the pages map both to `p.aff`.
+
+Keep it fast for a year of data (about 30,000 papers): per-day and per-month files only, never one file with the whole archive.
+
+### Map of `app.js`
+
+The file is in sections, each opened by a `// ---------- name ----------` line:
+
+1. **Constants and module state** (top of the file, without a header line): `FACETS`, `VIEWS`, `PAGE_SIZE` (50), `MAX_DAYS` (31), `GROUP_MAX_AUTHORS` (30), and a few variables that survive re-renders (`refocus`, `profileOpen`, `facetClosed`, `filtersOpen`).
+2. **Small helpers**: `esc()` (escape every text from the data before it goes into HTML), `fold()` (accent- and case-free comparison), date formatting, `tagsOf(p, facet)`, `orgKeys(p)`, `load()` (fetch with a cache).
+3. **URL state**: `PARAM_ORDER`, `readState()`, `href(changes)` (builds a link to the current view with some parameters changed; `null` removes one), `go(url)`, `instKey()` (the grouping key of an institution name).
+4. **Filters**: `matches()`, `filtersHtml()` (the left column: one box per taxonomy facet, Listing, then `orgFilterHtml()` for Institution), `activeFiltersHtml()` (the removable chips).
+5. **Paper pieces**: cards (`summaryCard`, `factsCard`), tag chips, authors with superscripts, `affHtml()` (the institutions line).
+6. **Shortlist profile**: weights from −3 to +3 per tag and per keyword, kept in `localStorage` under `qpn.profile.v1`, never sent anywhere; `scorePaper()` ranks.
+7. **Pages**: `setTitle`, `setTab`, `dayPage`, `searchPage`, `paperPage` (with `affSection`); a separate `trends` section then holds the Trends, Status and About pages.
+8. **Several days**: `parseDays`, `datesPicker`, `datesPage`, `multiDayPage`.
+9. **Affiliations and author groups**: `buildPeople()` (institutions, partners, author groups by union-find over co-authorship within the selected dates) and `peoplePage()`.
+10. **Routing and events**: `render()` picks the page from the state; then the delegated event listeners.
+
+### URL parameters
+
+All state lives in the address, so any view can be shared and reloaded. A new parameter must be added to `PARAM_ORDER` (which also fixes its position in links) and read in `readState()`.
+
+| Parameter | Meaning |
+|---|---|
+| `paper` | paper page, by arXiv id |
+| `page` | `dates`, `people`, `trends`, `status`, `about`; none means Daily or search |
+| `q` | search terms |
+| `day` | one announcement day (none means the latest) |
+| `days` | several days: dates and `a..b` ranges, comma-separated; Daily then lists them together (up to 31); search and Affiliations accept any number |
+| `view` | `facts` or `shortlist` (none means summaries) |
+| `regime`, `layer`, `nature`, `research_area`, `application_area`, `impact_field`, `listing` | filter values, comma-separated tag ids |
+| `org` | Institution filter: institution keys separated by `|` (a name can hold a comma) |
+| `who`, `inst`, `author`, `group` | Affiliations page: search, one institution, one author, one author group |
+| `facet`, `mode`, `as` | Trends page options |
+| `n` | how many papers are shown on a long list (paging by 50) |
+
+### Conventions in the code
+
+- **Links, not handlers.** Navigation is a link built with `href()`. A click on a same-site `?…` or `./` link is intercepted and rendered without a page load; `data-keep` keeps the scroll position. Buttons carry `data-act="…"` and are handled in the click listener. A filter checkbox carries `data-facet` and `data-value` and goes through `toggleHref()`.
+- **Focus after a re-render.** Give a control a stable `data-key`; set `refocus` to it before `go()` or `render()` and focus comes back to it.
+- **Async pages.** Each page function gets `alive()`; check it after every `await` and return if it is false (the reader has moved on).
+- **Facets.** Taxonomy facets come from `META.taxonomy`. `listing` and `org` are pseudo-facets that `tagsOf()` and `matches()` understand: OR within a facet, AND across facets, and each box counts papers among those the other boxes keep.
+- **Paper objects differ by page.** Day entries are complete. Search and people rows are mapped from short field names in `searchPage()` and `buildPeople()`. Check which fields exist before using one in a shared function.
+- **Never alter or invent data.** Show texts as they are in the records. When something is missing, say so plainly (see the "None shown" text on paper pages and "(not among these papers)" in the Institution box).
+- **Styles.** Colours are CSS variables at the top of `style.css`, with a dark-mode block; each facet has `--f-<facet>`. The layout must work at 375 px wide: below 860 px the filter column becomes a "Filters" button, and the top menu wraps (`flex-wrap`), which at 375 px gives two rows.
+
+### Adding a page or a menu entry
+
+1. A page is chosen by the `page` parameter (or by `q`, `paper`, `days`, `view`). Add a branch to `render()` in the routing section and write the page function next to its peers; read any new parameter in `readState()` and list it in `PARAM_ORDER`.
+2. Add the link to the `<nav aria-label="Sections">` block in `site/index.html` with a `data-tab` name (`data-nav` is only a marker; nothing reads it).
+3. In the page function call `setTab('<that name>')`, so the menu highlights it (the Daily page highlights `shortlist` instead of `day` when `view=shortlist`). Call `setTitle()` for the browser tab.
+4. If the page needs new data, add the file to `pipeline/build_site.py` (one file per day or per month), add a test in `tests/test_site.py` (its `record()` helper builds a minimal record), and update the table above and the build docstring.
+
+### Checklist before publishing a site change
+
+1. `uv run -q pytest -q -p no:cacheprovider` passes, and so does `uv run -q python score.py`. Both run again in the publishing workflow.
+2. In the local preview, open and use: Daily, a filtered Daily URL after a reload, Select dates (`?days=2026-12-07,2026-12-09..2026-12-11`), Shortlist, a search, a paper page, Affiliations (overview, one institution, one author) and Trends. Watch the browser console for errors.
+3. Check a phone width (375 × 812) and the page with the dark colour scheme if styles changed.
+4. Where the page shows numbers, compare one or two with a count made directly from the files in `_site/data/` (a few lines of Python).
+5. Have an independent reviewer read the diff before committing. The maintainer's working practice: the main session makes the change, and a subagent on a cheaper model (Sonnet; Haiku for trivial edits) reviews it. The change is ready when both agree.
+6. Commit only the files of the change, named one by one (`git add site/app.js site/style.css …`), never `git add -A`: `git status` always lists four untracked spreadsheets in `gold/` that must not be committed. Never commit `_site/` or `work/` either. End the commit message with the co-author line the session is told to use. Commit and push only when the maintainer asks.
+7. After `git push origin HEAD:main`, wait for the "Site" workflow run of that commit to succeed: `https://api.github.com/repos/jafanello/quantph-navigator/actions/runs?head_sha=<full commit sha>` (no sign-in needed). The workflow runs the tests and `score.py` first; if they fail, the build and the deployment are skipped and the live site keeps the previous version. Then open https://jafanello.github.io/quantph-navigator/. GitHub Pages lets browsers cache files for up to 10 minutes, so a just-pushed change may need a hard reload.
+
+### Known small issues and open ideas
+
+- On the search page, typing in the Institution box while results are still loading (a few seconds) loses the focus; the text is kept.
+- The Institution box renders every institution of the page, hidden ones included. That is fine for a few thousand papers but should render only the visible rows if the archive grows far beyond that.
+- Institution names are grouped by a fold of the written name, so the same institution written two ways ("Univ. of X", "University of X") counts twice. Grouping lives in `institution()` in `pipeline/affiliations.py` and `instKey()` in `app.js`; any change must keep the rule that a shown name is a text from the paper.
+- Author groups link only papers with 30 authors or fewer, and authors are matched to affiliations only when the name match is unambiguous; both are deliberate.
 
 ## When something in the brief no longer matches reality
 

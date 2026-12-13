@@ -729,6 +729,10 @@ function aboutPage() {
     <h2>What is stored</h2>
     <p>Only arXiv metadata (CC0), the generated summaries and tags, and links back to arxiv.org. Full texts are read once and never stored or republished.
       The summaries, tags and taxonomy are released under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>; the code is under the MIT licence.</p>
+    <h2>Visits</h2>
+    <p>Visits are counted with <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>, which sets no cookies and does not keep IP addresses.
+      For each view it records the kind of page (Daily, Search, Affiliations and so on; for a paper, its arXiv id), the screen width, the browser and system, the approximate country,
+      and, on the first view of a visit, the web site you came from. The filters, search terms, institutions or authors you look at and your shortlist profile are never sent.</p>
     <h2>Views</h2>
     <p><b>Summaries</b> is the day's listing. <b>Key facts</b> shows the main claim, method, platform and headline numbers of each paper.
       <b>Shortlist</b> ranks the day with a profile of tag weights and keywords that you set; the profile stays in your browser.
@@ -1086,6 +1090,44 @@ async function peoplePage(st, alive) {
     <h2>${terms.length ? 'Institutions' : 'Institutions with the most papers'}</h2>${instTable}${second}${note}`;
 }
 
+// ---------- visit counting ----------
+// GoatCounter (no cookies, no personal data), on the published site only. No third-party script
+// runs: each view is sent straight to the counter's /count address. Path and title are built from
+// a fixed list of page kinds only, never from the address as typed or from the page title, so
+// filters, search terms, institutions, authors and the shortlist profile can never be sent.
+// The site changes views without loading a page, so each view is counted here once, and a filter
+// change within a view is not counted again.
+const COUNTER = 'https://jafanello.goatcounter.com/count';
+const COUNTED_HOST = 'jafanello.github.io';
+const COUNTED_PAGES = { trends: 'Trends', status: 'Status', about: 'About', dates: 'Select dates', people: 'Affiliations' };
+const ARXIV_ID = /^\d{4}\.\d{4,5}$/;
+let lastCounted = null;
+function viewKind(st) {
+  const base = location.pathname;
+  if (st.paper) return ARXIV_ID.test(st.paper) ? [`${base}?paper=${st.paper}`, 'Paper'] : [`${base}?paper`, 'Paper'];
+  if (COUNTED_PAGES[st.page]) return [`${base}?page=${st.page}`, COUNTED_PAGES[st.page]];
+  if (st.q) return [`${base}?search`, 'Search'];
+  if (st.days) return [`${base}?days`, 'Several days'];
+  if (st.view === 'shortlist') return [`${base}?view=shortlist`, 'Shortlist'];
+  if (st.view === 'facts') return [`${base}?view=facts`, 'Key facts'];
+  return [base, 'Daily'];
+}
+function countView(st) {
+  try {
+    if (location.hostname !== COUNTED_HOST) return; // never a local preview
+    const [path, title] = viewKind(st);
+    if (path === lastCounted) return;
+    const first = lastCounted === null;
+    lastCounted = path;
+    const q = new URLSearchParams({ p: path, t: title, s: String(window.screen?.width || ''), rnd: Math.random().toString(36).slice(2, 7) });
+    // Where the visit came from: another web site's address without its query, on the first view only.
+    const r = first && document.referrer ? new URL(document.referrer) : null;
+    if (r && /^https?:$/.test(r.protocol) && r.hostname !== location.hostname) q.set('r', r.origin + r.pathname);
+    const url = `${COUNTER}?${q}`;
+    if (!navigator.sendBeacon?.(url)) new Image().src = url;
+  } catch { /* counting must never break the page */ }
+}
+
 // ---------- routing and events ----------
 async function render(keepScroll = false) {
   const run = ++renderRun;
@@ -1112,6 +1154,7 @@ async function render(keepScroll = false) {
     main.innerHTML = `<p class="empty">This page could not be loaded (${esc(err.message)}). <a href="./">Go to the latest day</a>.</p>`;
   }
   if (!alive()) return;
+  countView(readState());
   if (!keepScroll) window.scrollTo(0, 0);
   if (refocus) {
     document.querySelector(`[data-key="${CSS.escape(refocus)}"]`)?.focus({ preventScroll: true });

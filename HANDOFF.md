@@ -202,7 +202,7 @@ Keep it fast for a year of data (about 30,000 papers): per-day and per-month fil
 
 ### Map of `app.js`
 
-The file is in sections, each opened by a `// ---------- name ----------` line:
+The file is in eleven sections, each opened by a `// ---------- name ----------` line:
 
 1. **Constants and module state** (top of the file, without a header line): `FACETS`, `VIEWS`, `PAGE_SIZE` (50), `MAX_DAYS` (31), `GROUP_MAX_AUTHORS` (30), and a few variables that survive re-renders (`refocus`, `profileOpen`, `facetClosed`, `filtersOpen`).
 2. **Small helpers**: `esc()` (escape every text from the data before it goes into HTML), `fold()` (accent- and case-free comparison), date formatting, `tagsOf(p, facet)`, `orgKeys(p)`, `load()` (fetch with a cache).
@@ -213,7 +213,8 @@ The file is in sections, each opened by a `// ---------- name ----------` line:
 7. **Pages**: `setTitle`, `setTab`, `dayPage`, `searchPage`, `paperPage` (with `affSection`); a separate `trends` section then holds the Trends, Status and About pages.
 8. **Several days**: `parseDays`, `datesPicker`, `datesPage`, `multiDayPage`.
 9. **Affiliations and author groups**: `buildPeople()` (institutions, partners, author groups by union-find over co-authorship within the selected dates) and `peoplePage()`.
-10. **Routing and events**: `render()` picks the page from the state; then the delegated event listeners.
+10. **Visit counting**: `viewKind()` and `countView()` (see below).
+11. **Routing and events**: `render()` picks the page from the state and then calls `countView()`; then the delegated event listeners.
 
 ### URL parameters
 
@@ -242,6 +243,10 @@ All state lives in the address, so any view can be shared and reloaded. A new pa
 - **Paper objects differ by page.** Day entries are complete. Search and people rows are mapped from short field names in `searchPage()` and `buildPeople()`. Check which fields exist before using one in a shared function.
 - **Never alter or invent data.** Show texts as they are in the records. When something is missing, say so plainly (see the "None shown" text on paper pages and "(not among these papers)" in the Institution box).
 - **Styles.** Colours are CSS variables at the top of `style.css`, with a dark-mode block; each facet has `--f-<facet>`. The layout must work at 375 px wide: below 860 px the filter column becomes a "Filters" button, and the top menu wraps (`flex-wrap`), which at 375 px gives two rows.
+
+### Visit counting
+
+Visits to the live site are counted with GoatCounter (dashboard `jafanello.goatcounter.com`, readable by the maintainer only). No GoatCounter script is loaded: `countView()` sends each view straight to `https://jafanello.goatcounter.com/count`. `viewKind()` builds the path and the title from a fixed list of page kinds only, never from the address as typed or from `document.title` (which can still hold search terms or an author's name on a not-found page): the base path for Daily (any day), `?view=shortlist`, `?view=facts`, `?days`, `?search`, `?page=` one of trends, status, about, dates, people, and `?paper=<id>` when the id has the arXiv form (otherwise just `?paper`). Besides path and title it sends the screen width and, on the first view only, the referring web site without its query. Filters, search terms, the Institution choice, Affiliations sub-views and the shortlist profile are never sent; a filter change within a view is not counted again; the whole function is wrapped so that counting can never break a page. Nothing is counted on any other host, so a local preview never counts. The About page lists what is recorded; keep it true if the counting changes (it mentions the country, which assumes GoatCounter's location setting is on). GoatCounter's own `count.js` is deliberately not used: it always adds the full query string to each count.
 
 ### Adding a page or a menu entry
 

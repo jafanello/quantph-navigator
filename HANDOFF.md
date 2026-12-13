@@ -56,7 +56,7 @@ Other pieces:
 - `pipeline/gold.py`, `gold/gold.csv`, `score.py`: the hand-corrected set of 100 papers and the script that scores the published records against it.
 - `pipeline/clean.py` empties the working folder; `pipeline/usage.py` sums token usage from subagent transcripts; `pipeline/check_examples.py` checks the example papers named in the taxonomy.
 - `pipeline/DAILY_RUN.md`: the complete procedure the scheduled agent follows.
-- `site/`: `index.html`, `style.css` and one module `app.js`. No framework and no build step. Filter state and the selected dates (`days`) live in the URL; the affiliations page is `?page=people`. The shortlist profile lives in the reader's browser under the key `qpn.profile.v1`.
+- `site/`: `index.html`, `style.css` and one module `app.js`. No framework and no build step. Filter state (the institution filter is `org`: grouping keys separated by "|") and the selected dates (`days`) live in the URL; the affiliations page is `?page=people`. The shortlist profile lives in the reader's browser under the key `qpn.profile.v1`.
 - Record field `affiliations` (optional, added on 2026-12-12): a list of {name, affiliations}; `[]` when the HTML marks none, `null` when there is no HTML version. The schema version stays 1.
 - `docs/record.md` describes a record; `docs/example_record.json` is one.
 

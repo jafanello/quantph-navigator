@@ -30,7 +30,9 @@ const shortDate = (d) => fmtDate(d, { weekday: 'short', day: 'numeric', month: '
 const facetDef = (f) => (f === 'listing' ? LISTING : META.taxonomy.facets[f]);
 const valueDef = (f, v) => facetDef(f).values.find((x) => x.id === v);
 const valueLabel = (f, v) => valueDef(f, v)?.label ?? v;
-const tagsOf = (p, f) => (f === 'listing' ? [p.cross ? 'cross' : 'new'] : [].concat(p.tags[f] ?? []));
+const tagsOf = (p, f) => (f === 'org' ? orgKeys(p) : f === 'listing' ? [p.cross ? 'cross' : 'new'] : [].concat(p.tags[f] ?? []));
+// A paper's institutions as grouping keys; none when its arXiv HTML marks no affiliation or it has no HTML.
+const orgKeys = (p) => (p._org ??= [...new Set((p.aff?.inst || []).map(instKey).filter(Boolean))]);
 
 const SYMBOLS = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε', zeta: 'ζ', eta: 'η', theta: 'θ', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', phi: 'φ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω', Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Pi: 'Π', Sigma: 'Σ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω', times: '×', otimes: '⊗', oplus: '⊕', leq: '≤', le: '≤', geq: '≥', ge: '≥', sim: '∼', approx: '≈', infty: '∞', pm: '±', cdot: '·', dagger: '†', ell: 'ℓ', hbar: 'ħ', to: '→', rightarrow: '→', sqrt: '√', neq: '≠', langle: '⟨', rangle: '⟩', mathbb: '', mathcal: '', mathrm: '', mathsf: '', mathbf: '', mathit: '', text: '', textrm: '', rm: '', bf: '', left: '', right: '', ',': ' ' };
 // Light formatting of the TeX fragments arXiv titles and abstracts contain; not a TeX engine.
@@ -77,7 +79,7 @@ async function load(path) {
 }
 
 // ---------- URL state ----------
-const PARAM_ORDER = ['paper', 'page', 'q', 'who', 'inst', 'author', 'group', 'day', 'days', 'view', 'facet', 'mode', 'as', ...FACETS, 'listing', 'n'];
+const PARAM_ORDER = ['paper', 'page', 'q', 'who', 'inst', 'author', 'group', 'day', 'days', 'view', 'facet', 'mode', 'as', ...FACETS, 'listing', 'org', 'n'];
 function readState() {
   const p = new URLSearchParams(location.search);
   const sel = {};
@@ -86,6 +88,9 @@ function readState() {
     const picked = (p.get(f) || '').split(',').filter((v) => known.has(v));
     if (picked.length) sel[f] = new Set(picked);
   }
+  // Institutions are grouping keys (see instKey); a name can hold a comma, so they are separated by "|".
+  const org = (p.get('org') || '').split('|').map((k) => instKey(k)).filter(Boolean);
+  if (org.length) sel.org = new Set(org);
   return {
     paper: p.get('paper'), page: p.get('page'), q: (p.get('q') || '').trim(), day: p.get('day'),
     days: parseDays(p.get('days')), who: (p.get('who') || '').trim(),
@@ -112,7 +117,7 @@ function href(changes, fresh = false) {
 const paperHref = (id) => href({ paper: id }, true);
 // Links to the affiliations page keep the date selection, if there is one.
 const scopeHref = (changes) => href({ ...changes, days: new URLSearchParams(location.search).get('days') }, true);
-const instKey = (s) => fold(s).replace(/\s+/g, ' ').trim();
+const instKey = (s) => fold(s).replace(/[\s|]+/g, ' ').trim(); // "|" separates keys in the address
 const instHref = (name) => scopeHref({ page: 'people', inst: name });
 const authorHref = (name) => scopeHref({ page: 'people', author: name });
 const moreLink = (total, shown, st) => (total > shown
@@ -121,6 +126,7 @@ const searchHref = (q) => href({ q }, true);
 function toggleHref(st, f, v) {
   const set = new Set(st.sel[f] || []);
   set.has(v) ? set.delete(v) : set.add(v);
+  if (f === 'org') return href({ org: [...set].join('|'), n: null });
   const order = facetDef(f).values.map((x) => x.id).filter((x) => set.has(x));
   return href({ [f]: order, n: null });
 }
@@ -155,17 +161,81 @@ function filtersHtml(papers, st) {
     html += `<details class="facet" data-facet="${f}" ${facetClosed.has(f) && !picked.size ? '' : 'open'}>
       <summary><span class="dot" style="--c:var(--f-${f})"></span>${esc(def.label)}${picked.size ? ` (${picked.size})` : ''}</summary>${rows}</details>`;
   }
+  html += orgFilterHtml(papers, st);
   return `<aside class="filters ${filtersOpen ? 'open' : ''}" aria-label="Filters">${html}</aside>`;
 }
+// The institutions of the papers on the page, with how many papers each has, among those the other filters keep.
+const ORG_TOP = 12; // shown before "Show all"
+const orgNames = new Map(); // grouping key -> how it is written in the papers (most common form on the latest page that had it)
+// A ticked institution that no paper here names has no written form to show: its key is shown, marked as such.
+const orgLabel = (k) => orgNames.get(k) ?? `${k} (not among these papers)`;
+let orgAll = false;
+let orgQuery = '';
+function orgFilterHtml(papers, st) {
+  const written = new Map();
+  for (const p of papers) for (const name of p.aff?.inst || []) {
+    const k = instKey(name);
+    if (!k) continue;
+    if (!written.has(k)) written.set(k, new Map());
+    bump(written.get(k), name);
+  }
+  for (const [k, m] of written) orgNames.set(k, topOf(m, 1)[0][0]);
+  const pool = papers.filter((p) => matches(p, st.sel, 'org'));
+  const counts = new Map();
+  for (const p of pool) for (const k of orgKeys(p)) bump(counts, k);
+  const picked = st.sel.org || new Set();
+  const keys = topOf(counts).map(([k]) => k);
+  for (const k of picked) if (!counts.has(k)) keys.unshift(k); // a choice that matches nothing stays, to be unticked
+  const q = fold(orgQuery).trim();
+  const hit = (k) => !q || fold(orgLabel(k)).includes(q);
+  const rows = keys.map((k, i) => {
+    const name = orgLabel(k);
+    const n = counts.get(k) || 0;
+    const on = picked.has(k);
+    // A ticked institution always stays in view, whatever the find box holds.
+    const cls = [n || on ? '' : 'zero', i >= ORG_TOP && !on ? 'extra' : '', on || hit(k) ? '' : 'miss'].join(' ').trim();
+    return `<label class="${cls}" data-name="${esc(fold(name))}" title="${esc(name)}">
+      <input type="checkbox" data-facet="org" data-value="${esc(k)}" data-key="f:org:${esc(k)}" ${on ? 'checked' : ''}>
+      <span>${esc(name)}</span><span class="n">${n}</span></label>`;
+  }).join('');
+  const none = pool.filter((p) => !orgKeys(p).length).length;
+  const body = keys.length
+    ? `<input type="search" class="org-find" placeholder="Find an institution" aria-label="Find an institution" data-key="org-find" value="${esc(orgQuery)}">
+      <div class="org-list ${orgAll ? 'all' : ''} ${q ? 'finding' : ''}">${rows}</div>
+      <p class="org-none small muted" ${q && !keys.some((k) => !picked.has(k) && hit(k)) ? '' : 'hidden'}>No institution on this page matches.</p>
+      ${keys.length > ORG_TOP ? `<button class="linkish" data-act="org-all">${orgAll ? 'Show fewer' : `Show all ${keys.length}`}</button>` : ''}
+      ${none ? `<p class="small muted">${plural(none, 'paper')} here ${none === 1 ? 'has' : 'have'} no affiliation marked in the arXiv HTML and never ${none === 1 ? 'matches' : 'match'} an institution.</p>` : ''}`
+    : '<p class="small muted">None of these papers has an affiliation marked in its arXiv HTML.</p>';
+  return `<details class="facet" data-facet="org" ${facetClosed.has('org') && !picked.size ? '' : 'open'}>
+    <summary><span class="dot" style="--c:var(--accent)"></span>Institution${picked.size ? ` (${picked.size})` : ''}</summary>${body}</details>`;
+}
+function orgFind(value) {
+  orgQuery = value;
+  const q = fold(value).trim();
+  const list = document.querySelector('.org-list');
+  if (!list) return;
+  list.classList.toggle('finding', !!q);
+  let any = false;
+  for (const l of list.querySelectorAll('label')) {
+    if (l.querySelector('input').checked) continue; // a ticked institution always stays in view
+    const miss = !!q && !l.dataset.name.includes(q);
+    l.classList.toggle('miss', miss);
+    any ||= !miss;
+  }
+  const none = document.querySelector('.org-none');
+  if (none) none.hidden = !q || any;
+}
+
 function activeFiltersHtml(st) {
   const chips = [];
   for (const f in st.sel) {
     for (const v of st.sel[f]) {
-      chips.push(`<a class="x" href="${toggleHref(st, f, v)}" data-keep title="Remove this filter">${esc(facetDef(f).label)}: ${esc(valueLabel(f, v))}</a>`);
+      const label = f === 'org' ? `Institution: ${orgLabel(v)}` : `${facetDef(f).label}: ${valueLabel(f, v)}`;
+      chips.push(`<a class="x" href="${toggleHref(st, f, v)}" data-keep title="Remove this filter">${esc(label)}</a>`);
     }
   }
   if (!chips.length) return '';
-  const clear = Object.fromEntries([...FACETS, 'listing', 'n'].map((f) => [f, null]));
+  const clear = Object.fromEntries([...FACETS, 'listing', 'org', 'n'].map((f) => [f, null]));
   return `<p class="active-filters">${chips.join('')}<a href="${href(clear)}" data-keep>Clear all</a></p>`;
 }
 
@@ -1056,6 +1126,10 @@ document.addEventListener('click', (e) => {
     if (act.dataset.act === 'filters-toggle') {
       filtersOpen = !filtersOpen;
       document.querySelector('.filters')?.classList.toggle('open', filtersOpen);
+    } else if (act.dataset.act === 'org-all') {
+      orgAll = !orgAll;
+      document.querySelector('.org-list')?.classList.toggle('all', orgAll);
+      act.textContent = orgAll ? 'Show fewer' : `Show all ${document.querySelectorAll('.org-list label').length}`;
     } else if (act.dataset.act.startsWith('dates-')) datesAction(act.dataset.act, act);
     else profileAction(act.dataset.act, act);
     return;
@@ -1097,6 +1171,9 @@ document.addEventListener('toggle', (e) => {
   if (el.matches?.('details.facet')) el.open ? facetClosed.delete(el.dataset.facet) : facetClosed.add(el.dataset.facet);
   else if (el.matches?.('details.profile')) profileOpen = el.open;
 }, true);
+document.addEventListener('input', (e) => {
+  if (e.target.matches?.('.org-find')) orgFind(e.target.value);
+});
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && e.target.id === 'kw-term') { e.preventDefault(); profileAction('kw-add'); }
 });

@@ -4,7 +4,7 @@
 
 A static website that shows each working day's new arXiv quant-ph papers already read, summarised and tagged, so that a quantum computing scientist can decide in about five minutes what is worth opening.
 
-Every paper gets tags from a fixed taxonomy (regime, layer, nature, research area, application area, impact field), a summary of two or three sentences, key facts with the section each number came from, keywords, and a note on what it builds on. The site offers filters on every tag, search over the archive, and several views: the day's summaries, a key-facts table, a shortlist ranked by a profile that stays in the reader's browser, and trends over time. Two pages go further. Select dates shows several announcement days or a date range together. Affiliations finds papers by institution, place or author, with author groups built from shared papers.
+Every paper gets tags from a fixed taxonomy (regime, layer, nature, research area, application area, impact field), a summary of two or three sentences, key facts with the section each number came from, keywords, and a note on what it builds on. The site offers filters on every tag and on institution, search over the archive, and several views: the day's summaries, a key-facts table, a shortlist ranked by a profile that stays in the reader's browser, and trends over time. Two pages go further. Select dates shows several announcement days or a date range together. Affiliations finds papers by institution, place or author, with author groups built from shared papers.
 
 **The summaries and tags are written by an AI model and can be wrong.** Each paper links to its arXiv page, and each page has a link for reporting an error.
 

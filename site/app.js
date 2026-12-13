@@ -378,7 +378,7 @@ const viewTabs = (st) => `<nav class="tabs" aria-label="Views">${VIEWS.map(([v, 
 
 async function dayPage(st, alive) {
   if (st.days) return multiDayPage(st, alive);
-  setTab('day');
+  setTab(st.view === 'shortlist' ? 'shortlist' : 'day');
   const days = META.days;
   if (!days.length) { main.innerHTML = '<p class="empty">No papers have been published yet.</p>'; return; }
   const date = st.day || days[days.length - 1].date;

@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "id": "2612.18274",
+  "version": 1,
+  "title": "Revisiting Quantum Autoencoders: How Close Do Trained Circuits Get to the Compression Limit?",
+  "authors": [
+    "Sweta",
+    "Akanksha Chougule",
+    "Anurag K. S. V.",
+    "Raghavan Solium"
+  ],
+  "affiliations": [],
+  "abstract": "Quantum autoencoders compress a family of quantum states into fewer qubits by training a parameterised circuit to move redundant information into trash qubits. We revisit the quantum autoencoder of Romero et al. on four systems: H$_2$ and H$_4$ molecules and the $2\\times1$ and $2\\times2$ Fermi-Hubbard models. Both original circuit families are trained with L-BFGS-B and evaluated on unseen test states using trash fidelity, reconstruction fidelity, and energy error. The eigenvalues of the ensemble density matrix of each dataset determine the highest trash fidelity that any encoder can reach, providing a theoretical reference for lossless compression. Our simulations improve upon the results reported by Romero et al. across all 18 configurations, with 15 reaching the lossless compression threshold. At higher compression rates, however, the trained circuits remain below the lossless compression threshold for H$_4$ and the $2\\times2$ Hubbard model even though the dataset spectra theoretically permit lossless compression.",
+  "categories": [
+    "quant-ph",
+    "cs.ET",
+    "cs.LG",
+    "physics.chem-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-14",
+  "submitted": "2026-12-11T10:18:42Z",
+  "license": null,
+  "comment": "6 pages, 3 figures. Accepted at IEEE COMSNETS 2027 - SQST",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 28905,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-14T08:15:35+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-machine-learning"
+      ],
+      "application_area": [
+        "chemistry",
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "low"
+    },
+    "summary": "The authors re-run the quantum autoencoder of Romero et al. on ground-state datasets of H2, H4 and two Fermi-Hubbard models, training two circuit families with L-BFGS-B and testing on unseen states. They compare the results with an eigenvalue-based upper bound on the achievable trash fidelity and push the compression to much smaller latent registers. Most configurations improve on the earlier results and reach the lossless threshold, but at the most aggressive rates for H4 and the 2x2 Hubbard model the trained circuits stay below that bound.",
+    "key_facts": {
+      "main_claim": "Trained quantum autoencoder circuits beat the previously reported results on all 18 configurations, with 15 reaching the lossless compression threshold, yet at the highest compression rates they remain below the bound set by the dataset spectrum for H4 and the 2x2 Hubbard model.",
+      "method": "Two circuit families are trained with L-BFGS-B from random starts, keeping the best of three runs, and evaluated with exact statevector calculations on training and testing states; the ensemble density matrix eigenvalues give the reference limit.",
+      "platform_or_code": "Quantum autoencoder circuits (Circuit A and Circuit B of Romero et al.) simulated classically with Qiskit as a cross-check",
+      "headline_numbers": [
+        {
+          "quantity": "Configurations where the results improve on the earlier report",
+          "value": "18",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Configurations reaching the lossless compression threshold",
+          "value": "15",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Improvement over the earlier results",
+          "value": "0.13 to 11.65 orders of magnitude",
+          "section": "III"
+        },
+        {
+          "quantity": "Best training score for H4 at 8 to 3 compression",
+          "value": "2.57",
+          "section": "III"
+        },
+        {
+          "quantity": "Best training score for the 2x2 Hubbard model at 8 to 2 compression",
+          "value": "3.87",
+          "section": "III"
+        },
+        {
+          "quantity": "Ground states per system",
+          "value": "50",
+          "section": "II-B"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum autoencoder",
+      "trash fidelity",
+      "ensemble density matrix",
+      "lossless compression",
+      "L-BFGS-B",
+      "Fermi-Hubbard model",
+      "Jordan-Wigner"
+    ],
+    "builds_on": "Re-runs the quantum autoencoder of Romero et al. on their systems under a common protocol and adds more aggressive compression rates, using the spectral bound of later work as the reference for lossless compression."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0980-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.51.2738"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aa8072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.032412"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.automatica.2022.110659"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ab7a34"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/ac0616"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-21728-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-03-09-942"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-025-00285-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-025-00297-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.01875"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.060501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.35.11.652"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1963.0204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01331938"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.69.032315"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0916069"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.24993494"
+      ]
+    }
+  ]
+}

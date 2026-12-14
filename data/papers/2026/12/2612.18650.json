@@ -1,0 +1,539 @@
+{
+  "schema_version": 1,
+  "id": "2612.18650",
+  "version": 1,
+  "title": "Fewer Qubits for Quantum Computation: Partial Strong-Disorder Renormalization before Variational Quantum Eigensolvers on Random Quantum Chains",
+  "authors": [
+    "Fawaz Hrahsheh"
+  ],
+  "affiliations": [
+    {
+      "name": "Fawaz Hrahsheh",
+      "affiliations": [
+        "Engineering Department, Madinat Zayed Campus, Higher Colleges of Technology, Abu Dhabi, United Arab Emirates",
+        "Department of Physics, Missouri University of Science and Technology, Rolla, Missouri 65409, USA"
+      ]
+    }
+  ],
+  "abstract": "Variational quantum eigensolvers on noisy processors are limited by the number of qubits and by circuit depth. For strongly disordered quantum chains, the strong-disorder renormalization group (SDRG) removes the strongest local terms one at a time by perturbation theory. We stop this procedure at a control ratio r_c and pass the remaining, shorter chain to the variational stage. We test this partial SDRG (pSDRG) on the random transverse-field Ising chain (up to 2048 sites) and the random Ashkin-Teller chain on its four-state Potts line (up to 256 qubits). The 90th percentile of the relative energy error decreases with chain length, while the fraction of qubits removed is nearly independent of it. At the strongest disorder studied, r_c = 8 removes 40% of the Ashkin-Teller qubits at a 90th-percentile error of 1.8 x 10^-4, where full SDRG errs by 1.4 x 10^-2. The leading error of a decimation, derived for both chains, predicts the error of each chain and, added to the energy, lowers the 90th-percentile error by a factor of 4.6 to 17. We also simulate 12-qubit chains at the strongest disorder, with angles optimized without noise and evaluated with depolarizing noise and error mitigation. With a Hamiltonian variational ansatz at equal depth, the reduced chains at r_c = 8 reach a median error equal to or below that of the full chains with one half to two thirds of the two-qubit gates; at these depths the ansatz is not converged on the full chains. For the Ising chain, with a circuit built from the SDRG clusters, the gain in accuracy is smaller, and pSDRG mainly saves gates.",
+  "categories": [
+    "cond-mat.dis-nn",
+    "quant-ph"
+  ],
+  "primary_category": "cond-mat.dis-nn",
+  "is_cross_list": true,
+  "announced": "2026-12-14",
+  "submitted": "2026-12-11T15:07:06Z",
+  "license": null,
+  "comment": "31 pages, 12 figures. Submitted to the Physical Review Research",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 138490,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-14T08:15:35+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "classical-simulation"
+      ],
+      "application_area": [
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The author shrinks a random quantum chain on the classical side before a variational eigensolver runs on it, decimating only the strongest, well-separated terms with a perturbative renormalization step and stopping at a chosen threshold. Tests on random Ising and Ashkin-Teller chains of up to 2048 sites and 256 qubits show that the reduced chain gives much smaller energy error than full decimation, and that noisy simulations of small chains need fewer two-qubit gates for similar accuracy.",
+    "key_facts": {
+      "main_claim": "A partial strong-disorder renormalization stopped at a control threshold removes a sample-dependent fraction of qubits before the variational stage, with far lower energy error than full decimation at the strongest disorder studied.",
+      "method": "Perturbative decimation of strong terms with a control ratio as stopping rule, followed by a Hamiltonian variational ansatz on the remaining chain, with classical simulation of noise, symmetry verification and extrapolation.",
+      "platform_or_code": "Random transverse-field Ising chain and random Ashkin-Teller chain; variational quantum eigensolver",
+      "headline_numbers": [
+        {
+          "quantity": "Ashkin-Teller chain size",
+          "value": "256 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Ising chain size",
+          "value": "2048 sites",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Qubits removed at r_c = 8 on the Ashkin-Teller chain",
+          "value": "40%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "90th-percentile relative energy error of the reduced chain at r_c = 8",
+          "value": "1.8 x 10^-4",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "90th-percentile relative energy error of full SDRG",
+          "value": "1.4 x 10^-2",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Reduction of the 90th-percentile error from the predicted decimation error",
+          "value": "a factor of 4.6 to 17",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "partial strong-disorder renormalization",
+      "random transverse-field Ising chain",
+      "Ashkin-Teller chain",
+      "variational quantum eigensolver",
+      "qubit reduction",
+      "control ratio"
+    ],
+    "builds_on": "Full strong-disorder renormalization group decimation of Fisher and co-workers, here stopped early at a preset control ratio so that the remaining chain is passed to a variational circuit, rather than run to completion."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.69.534"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.51.6411"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0305-4470/39/22/r01"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2005.02.006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjb/e2018-90434-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-conmatphys-031218-013433"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-46402-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.94.015004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/18/2/023023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23879"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.1.020319"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-05-28-272"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1701.08213"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.010309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.150504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.010346"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ad6d84"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.43.1434"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.22.1305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.53.8486"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.58.9131"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.260602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.87.277201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.60.12116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.89.214203"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/12/2/025020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/addb6f"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.70505"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.20932"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.76.3001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01331938"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0003-4916(61)90115-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0003-4916(70)90270-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.64.178"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.24.5229"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.54.235"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.60.12974"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.100.015703"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.86.214204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.89.014401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0031-8949/2015/t165/014040"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.69.2863"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyslectnotes.5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0911052"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1705219"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1143/ptp.56.1454"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.042303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.6.3.029"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.045005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.062339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.180501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.180509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1040-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/9.119632"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.032309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.032331"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1412.6980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-025-00813-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-27045-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.94.170201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic8.5-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.50.3799"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06096-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-63099-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.71674/ph64-n397"
+      ]
+    }
+  ]
+}

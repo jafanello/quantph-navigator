@@ -1,0 +1,409 @@
+{
+  "schema_version": 1,
+  "id": "2612.18517",
+  "version": 1,
+  "title": "A Model-Free, Data-Driven Causal Graph Framework for Characterization and Calibration of Superconducting Quantum Chips",
+  "authors": [
+    "Wei-Feng Zhuang",
+    "Peng Qian",
+    "Xiao Xiao",
+    "Zheng Zhao",
+    "Yan-Wu Gu",
+    "Xu-Dan Chai",
+    "Dong E. Liu"
+  ],
+  "affiliations": [
+    {
+      "name": "Wei-Feng Zhuang",
+      "affiliations": [
+        "Beijing Academy of Quantum Information Sciences, Beijing 100193, China"
+      ]
+    },
+    {
+      "name": "Peng Qian",
+      "affiliations": [
+        "Beijing Academy of Quantum Information Sciences, Beijing 100193, China"
+      ]
+    },
+    {
+      "name": "Xiao Xiao",
+      "affiliations": [
+        "Beijing Academy of Quantum Information Sciences, Beijing 100193, China"
+      ]
+    },
+    {
+      "name": "Zheng Zhao",
+      "affiliations": [
+        "Department of Physics, Tsinghua University, Beijing, 100084, China"
+      ]
+    },
+    {
+      "name": "Yan-Wu Gu",
+      "affiliations": [
+        "Beijing Academy of Quantum Information Sciences, Beijing 100193, China"
+      ]
+    },
+    {
+      "name": "Xu-Dan Chai",
+      "affiliations": [
+        "Beijing Academy of Quantum Information Sciences, Beijing 100193, China"
+      ]
+    },
+    {
+      "name": "Dong E. Liu",
+      "affiliations": [
+        "Department of Physics, Tsinghua University, Beijing, 100084, China",
+        "Beijing Academy of Quantum Information Sciences, Beijing 100193, China",
+        "Frontier Science Center for Quantum Information, Beijing 100184, China",
+        "Hefei National Laboratory, Hefei 230088, China"
+      ]
+    }
+  ],
+  "abstract": "As superconducting quantum processors scale, calibration becomes a critical bottleneck, characterized by high-dimensional parameter spaces, inter-qubit crosstalk, and non-stationary noise. Conventional model-based approaches often struggle to capture these complexities, while black-box optimization lacks interpretability. In this work, we propose a model-free, causality-aware framework that treats the system's underlying dependency structure as an explicit inference target for characterization and calibration. We construct interpretable layered dependency graphs by screening candidate edges with numerical independence tests and orienting retained edges according to the calibration sequence. Through numerical experiments on flux-to-frequency mapping and pulse-level tuning, we show that endpoint-conditioned flux scores rank residual coupling strengths under independent flux sampling. The pulse graphs show how responses spread across qubits and identify candidate performance metrics to remeasure after a control change. Given the inferred graphs, grouping perturbations reduces the optimization queries needed to reach a prescribed mean single-qubit Haar fidelity in the uncoupled and segmented-chain simulations of noiseless two-level qubits, even though the chain graph misses some affected targets in the recheck benchmark. These results support the framework as a diagnostic for calibration complexity and a data-driven description of effective connectivity, providing a systematic basis for modular system characterization.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-14",
+  "submitted": "2026-12-11T13:49:49Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 99620,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-14T08:15:35+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "control-characterisation",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors build a directed graph of dependencies between control settings, device parameters and performance metrics for superconducting chip calibration, using a layer-constrained screen based on mutual information and conditional mutual information. Simulations of flux-to-frequency and pulse-level tuning show that the inferred graphs pick out much of the coupling structure and can guide which measurements to repeat and how calibration tasks are grouped. In simulated noiseless two-level models, using the graph reduces the number of optimisation queries, although some affected targets are missed.",
+    "key_facts": {
+      "main_claim": "A model-free causal graph inferred from calibration data identifies cross-qubit dependencies on superconducting chips and reduces optimisation queries in simulated calibration.",
+      "method": "A constrained conditional-independence screen using mutual information estimates orders the calibration layers, and the retained edges are then checked by collider tests and used to plan rechecks and grouped gradient queries.",
+      "platform_or_code": "Superconducting flux-tunable qubit processors, studied in numerical simulation",
+      "headline_numbers": [
+        {
+          "quantity": "recall of directed flux-to-frequency links in the sparse sixteen-qubit example",
+          "value": "29 of 48 (60.4%)",
+          "section": "III.1 Layered dependency screening for flux-to-frequency calibration"
+        },
+        {
+          "quantity": "Spearman rank correlation among coupled pairs in the sparse reference dataset",
+          "value": "0.917",
+          "section": "III.1 Layered dependency screening for flux-to-frequency calibration"
+        },
+        {
+          "quantity": "recheck coverage for the segmented chain on primary operating points",
+          "value": "92.19%",
+          "section": "IV.2 Recheck coverage and parallel calibration"
+        },
+        {
+          "quantity": "all-pass rate of the three-batch schedule for the segmented chain",
+          "value": "79.17%",
+          "section": "IV.2 Recheck coverage and parallel calibration"
+        }
+      ]
+    },
+    "keywords": [
+      "causal graph",
+      "conditional mutual information",
+      "layered dependency screening",
+      "PC algorithm",
+      "flux crosstalk",
+      "calibration complexity",
+      "graph coloring"
+    ],
+    "builds_on": "The PC algorithm's adjacency search and conditional-independence testing, adapted with a fixed calibration layer order and mutual-information tests; Sarovar et al. used conditional dependencies to localise crosstalk, while this work infers a directed graph over controls, parameters and metrics."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.180501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aab822/meta"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5089550"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2403.01312"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.95.210503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-conmatphys-031119-050605"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.190502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.030302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.14.041007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-09-11-321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-statistics-031017-100630"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040313"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0115393"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.12.054023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/micro50266.2020.00028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-662-53622-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0720013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0916069"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.69.066138"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/isit.2017.8006766"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5024410"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/009053607000000505"
+      ]
+    }
+  ]
+}

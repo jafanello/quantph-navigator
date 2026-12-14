@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "id": "2612.17631",
+  "version": 1,
+  "title": "Hardware-Efficient Recurrent Neural Decoders for Surface Codes: Toward Real-Time FPGA Deployment",
+  "authors": [
+    "Karrie Kah Yee Chey",
+    "Giuseppe Di Guglielmo",
+    "Vince Kurtz",
+    "Andy C. Y. Li",
+    "Gabriel N. Perdue"
+  ],
+  "affiliations": [
+    {
+      "name": "Karrie Kah Yee Chey",
+      "affiliations": [
+        "Fermi National Accelerator Laboratory, Batavia, IL 60510, USA",
+        "School of Computing, DePaul University, Chicago, IL 60604, USA"
+      ]
+    },
+    {
+      "name": "Giuseppe Di Guglielmo",
+      "affiliations": [
+        "Fermi National Accelerator Laboratory, Batavia, IL 60510, USA"
+      ]
+    },
+    {
+      "name": "Vince Kurtz",
+      "affiliations": [
+        "School of Computing, DePaul University, Chicago, IL 60604, USA"
+      ]
+    },
+    {
+      "name": "Andy C. Y. Li",
+      "affiliations": [
+        "Fermi National Accelerator Laboratory, Batavia, IL 60510, USA"
+      ]
+    },
+    {
+      "name": "Gabriel N. Perdue",
+      "affiliations": [
+        "Fermi National Accelerator Laboratory, Batavia, IL 60510, USA"
+      ]
+    }
+  ],
+  "abstract": "Real-time surface-code quantum error correction requires accurate decoders that operate within the resource and timing constraints of classical hardware. There may be scaling advantages to running decoding algorithms on edge hardware, with the possibility of co-locating in the cryogenics offering even further savings. This motivates studies of efficient decoders that may be translated to hardware. We study neural-network decoders based on gated recurrent units (GRUs) for rotated surface codes at distances d=5,7,9 under simulated circuit-level noise. Across the tested physical error rates of 0.3%, 0.4%, and 0.5%, single-basis Z-memory GRU decoders reduce logical error probabilities by 14.3-41.8% relative to uncorrelated minimum-weight perfect matching (MWPM). At p=0.4%, sharing recurrent layers between X- and Z-memory decoders reduces the total parameter count by 31-50% while retaining an advantage over uncorrelated MWPM in both bases. Distilled student models achieve 3.68-fold and 3.31-fold parameter reductions at d=5 and d=7, respectively, while retaining a decoding advantage over uncorrelated MWPM after quantization. At d=9, mixed-precision quantization preserves the performance of the full teacher with no statistically detectable degradation on the evaluated samples. Correlated MWPM outperforms the joint GRU decoders at d=7 and d=9. FPGA synthesis shows that reducing numerical precision can shift resource usage from digital signal processing (DSP) blocks to lookup tables (LUTs) with comparable inference latency. At d=5, the estimated initiation interval of 5.44 $\\mu$s at 200 MHz is shorter than the nominal shot duration of 5.5 $\\mu$s. These findings demonstrate the complementary roles of architectural and numerical compression and motivate the joint optimization of decoding accuracy, model complexity, and hardware efficiency for scalable quantum error correction.",
+  "categories": [
+    "quant-ph",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-14",
+  "submitted": "2026-12-10T20:23:16Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 95257,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-14T08:15:35+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors train recurrent neural networks to decode rotated surface codes at distances 5, 7 and 9 under simulated circuit-level noise, then compress them by distillation and fixed-point quantization. The compressed models are compared with uncorrelated minimum-weight perfect matching and synthesized for an FPGA to estimate resource use and latency. The neural decoders beat uncorrelated matching in the tested settings, while correlated matching is better at larger distances.",
+    "key_facts": {
+      "main_claim": "Single-basis Z-memory GRU decoders reduce logical error probability relative to uncorrelated MWPM at d=5, 7 and 9, and distilled, quantized students keep part of this advantage with fewer parameters.",
+      "method": "Simulated circuit-level memory experiments with Stim, supervised training of GRU decoders with knowledge distillation and quantization-aware training, then FPGA synthesis through hls4ml.",
+      "platform_or_code": "rotated surface code; Stim simulation; PyMatching MWPM baseline; hls4ml FPGA workflow on AMD Virtex UltraScale+ devices",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in logical error probability of single-basis Z-memory GRU decoders relative to uncorrelated MWPM",
+          "value": "14.3-41.8%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in total parameter count of joint X/Z decoders at p=0.4%",
+          "value": "31-50%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "parameter reduction of distilled student models at d=5",
+          "value": "3.68-fold",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "estimated initiation interval at d=5 on FPGA",
+          "value": "5.44 μs at 200 MHz",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "nominal shot duration",
+          "value": "5.5 μs",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "surface code",
+      "recurrent neural decoder",
+      "GRU",
+      "knowledge distillation",
+      "quantization-aware training",
+      "FPGA",
+      "hls4ml",
+      "real-time decoding"
+    ],
+    "builds_on": "Extends the LSTM recurrent decoder and the feedforward FPGA decoders cited in the paper by using GRU units, a joint X/Z architecture, and compression targeted at FPGA deployment, benchmarked against uncorrelated and correlated PyMatching."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aaf29e"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-01-29-48"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41928-024-01319-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2399-1984/aceba6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08148-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-024-00214-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.76.012305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-73331-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3115/v1/d14-1179"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42256-021-00356-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-10-10-1498"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2025.3604712"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1748-0221/13/07/p07027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4153/cjm-1965-045-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3814576.3814580"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-07-12-1058"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05434-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3505637"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cvpr.2018.00286"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/acc0d7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0003-4916%2802%2900018-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce57702.2023.00106"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3579371.3589042"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02295996"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2022.3174017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-026-00455-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0076249"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.013029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aa955a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41592-019-0686-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce60285.2024.10332"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3676641.3716005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qcs56647.2022.00010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

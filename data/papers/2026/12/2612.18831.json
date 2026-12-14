@@ -1,0 +1,644 @@
+{
+  "schema_version": 1,
+  "id": "2612.18831",
+  "version": 1,
+  "title": "A Size-precision Admissibility Criterion for Quantum Advantage in Quantum Linear Solvers",
+  "authors": [
+    "Julien Baglio"
+  ],
+  "affiliations": [
+    {
+      "name": "Julien Baglio",
+      "affiliations": [
+        "Center for Quantum Computing and Quantum Coherence (QC2), University of Basel , Klingelbergstrasse 82, 4056 Basel, Switzerland",
+        "QuantumBasel , Schorenweg 44b, 4144 Arlesheim, Switzerland"
+      ]
+    }
+  ],
+  "abstract": "Quantum advantage for linear solvers is usually argued from query complexity, but the decisive quantities lie elsewhere. The quantum cost factorizes into shots, queries, and gates per query, and the shots, which read out the state, are not algorithmic. We prove that sampling $D$ components to accuracy $\\epsilon$ takes $\\Omega(D_{\\rm eff}/(p_{\\rm succ} f\\epsilon^2))$ repetitions, for post-selection probability $p_{\\rm succ}$, register share $f$ and effective length $D_{\\rm eff}\\le D$; with the solver's inverse, the best known readout costs $\\sqrt{D D_{\\rm eff}/(p_{\\rm succ} f)}/\\epsilon$. Against the classical cost, this gives a two-stage criterion for advantage, necessary but not sufficient, usable before any algorithm exists: an exponent gate, then a constant-factor test, reduced to one number, the break-even price $r^*$, the classical operations a logical gate may cost, to set against hardware roadmaps. It originates in AC power flow, where our Carleman lift removes the per-iteration readout seen as the main obstacle. Power flow still fails, structurally: on grids of up to 9,241 buses, readout and data access grow at least as fast as the classical solve, and much faster with conditioning. The criterion discriminates: a claimed exponential speedup for elastic waves is at most polynomial and fails, while the coupled oscillators it builds on pass, as does a 3D Poisson functional with linear elements and closed-form source. As consistency checks, it reproduces and sharpens three published verdicts by other groups. For the disputed nitrogenase (FeMoco) benchmark, the price alone decides: $r^*\\approx10^{10}$ per logical Toffoli lies between a gate's cost in qubit-cycles and in equivalent exascale operations, and, for a non-decaying initial-state overlap, we predict the quantum route beats an exascale machine at $N=404$ orbitals only if classical cost grows faster than $N^7$ to $N^8$.",
+  "categories": [
+    "quant-ph",
+    "eess.SY",
+    "physics.chem-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-14",
+  "submitted": "2026-12-11T17:01:25Z",
+  "license": null,
+  "comment": "36 pages, 7 figures, 3 tables; data and code: doi:10.5281/zenodo.24982622. Comments are welcome",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 204194,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-14T08:15:35+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "resource-estimation",
+        "complexity"
+      ],
+      "application_area": [
+        "linear-algebra",
+        "differential-equations"
+      ],
+      "impact_field": [
+        "batteries-energy"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The author derives a test that decides, before any algorithm is built, whether a quantum linear solver can beat classical computing once the cost of reading out the full solution vector is counted. Applied to AC power-flow grids, the test finds that readout and data loading scale no more slowly than the classical solve, and it agrees with three earlier published verdicts. For the nitrogenase FeMoco benchmark, the outcome depends on the physical price of one logical gate.",
+    "key_facts": {
+      "main_claim": "The advantage of a quantum linear solver is limited by the cost of sampling the solution vector, and a two-stage test based on exponents and a break-even gate price can be applied before an algorithm exists.",
+      "method": "Derives sampling lower bounds with explicit constants, builds a Carleman-lifted unrolled power-flow iteration, and measures scaling on fifteen grids together with resource comparisons for the FeMoco benchmark.",
+      "platform_or_code": "Fault-tolerant quantum linear solvers (HHL-type, hybrid phase-estimation circuits); AC power flow with a Carleman lift",
+      "headline_numbers": [
+        {
+          "quantity": "break-even price per logical Toffoli for the FeMoco benchmark at 76 orbitals",
+          "value": "1.1×10^10 classical operations",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "physical qubit-cycles per logical Toffoli gate (work price)",
+          "value": "1.4×10^8",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "operations an exascale machine performs in the average time of one logical Toffoli gate (time price)",
+          "value": "3.4×10^13",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "largest power-flow grid tested",
+          "value": "9,241 buses",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "orbital count above which the quantum route is faster only if classical cost grows faster than N^7 to N^8",
+          "value": "404 orbitals",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "admissibility criterion",
+      "break-even price",
+      "readout cost",
+      "Carleman linearization",
+      "AC power flow",
+      "FeMoco",
+      "quantum linear solver"
+    ],
+    "builds_on": "Extends the quantum power-flow hardware study of Ref. [7], which named per-iteration readout as the blocker, by unrolling the iteration into one linear system so that a single readout replaces the per-iteration readouts; it also builds on the history-state encoding of quantum ODE solvers."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys3272"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.150502"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1511.02306"
+      ],
+      "dois": [
+        "10.1137/16m1087072"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2111.08152"
+      ],
+      "dois": [
+        "10.1103/prxquantum.3.040303"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.35660"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.22445"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2204.14028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1010.2745"
+      ],
+      "dois": [
+        "10.1088/1751-8113/47/10/105301"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2011.03185"
+      ],
+      "dois": [
+        "10.1073/pnas.2026805118"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2202.01054"
+      ],
+      "dois": [
+        "10.22331/q-2023-02-02-913"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2307.14441"
+      ],
+      "dois": [
+        "10.1016/j.jcp.2024.113213"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.03428"
+      ],
+      "dois": [
+        "10.1038/s41467-023-43957-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.35824"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2207.08800"
+      ],
+      "dois": [
+        "10.1137/1.9781611977554.ch47"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.15882"
+      ],
+      "dois": [
+        "10.1103/pb2g-j9cw"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1301.2340"
+      ],
+      "dois": [
+        "10.1103/physrevlett.110.250504"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1505.06552"
+      ],
+      "dois": [
+        "10.1007/s11128-016-1495-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1512.05903"
+      ],
+      "dois": [
+        "10.1103/physreva.93.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.03758"
+      ],
+      "dois": [
+        "10.1103/xysy-q3fp"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2002.08953"
+      ],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.14747"
+      ],
+      "dois": [
+        "10.1093/gji/ggae160"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.13012"
+      ],
+      "dois": [
+        "10.1103/physrevx.13.041041"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.04621"
+      ],
+      "dois": [
+        "10.1126/sciadv.aeg7106"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2011.04149"
+      ],
+      "dois": [
+        "10.1103/prxquantum.2.010103"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2307.00523"
+      ],
+      "dois": [
+        "10.1145/3571725"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2310.03011"
+      ],
+      "dois": [
+        "10.1017/9781009639651"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2004.06516"
+      ],
+      "dois": [
+        "10.1007/s00220-022-04442-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2402.08617"
+      ],
+      "dois": [
+        "10.1109/tpwrs.2025.3613139"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.19263"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.06711"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2004.06421"
+      ],
+      "dois": [
+        "10.1103/physrevresearch.3.043095"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.38403"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5063376"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.24982622"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1301.3372"
+      ],
+      "dois": [
+        "10.1103/physreva.88.010304"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2101.11868"
+      ],
+      "dois": [
+        "10.22331/q-2021-11-08-573"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.16697"
+      ],
+      "dois": [
+        "10.1088/2058-9565/ae89e0"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1812.00954"
+      ],
+      "dois": [
+        "10.22331/q-2024-06-17-1375"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.20908"
+      ],
+      "dois": [
+        "10.1088/2058-9565/ae0f4b"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tpas.1967.291823"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tpas.1974.293985"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/smart63170.2024.10815146"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2310.19953"
+      ],
+      "dois": [
+        "10.3233/atde240359"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2211.05728"
+      ],
+      "dois": [
+        "10.1007/s42484-024-00182-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2010.02442"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2404.19067"
+      ],
+      "dois": [
+        "10.3390/a18080491"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-024-73512-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.15978"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2311.06293"
+      ],
+      "dois": [
+        "10.1016/j.epsr.2024.110677"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02546499"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tpwrs.2018.2829021"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1603.01533"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1909.07344"
+      ],
+      "dois": [
+        "10.1088/1367-2630/ac325f"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.08929"
+      ],
+      "dois": [
+        "10.1103/gwzg-4pls"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2403.19512"
+      ],
+      "dois": [
+        "10.1090/mcom/4137"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1511.02134"
+      ],
+      "dois": [
+        "10.1016/j.jocs.2016.06.006"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1711.05394"
+      ],
+      "dois": [
+        "10.1103/physreva.99.012323"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1619152114"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.11748"
+      ],
+      "dois": [
+        "10.1103/prxquantum.6.020327"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2208.02199"
+      ],
+      "dois": [
+        "10.1038/s41467-023-37587-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2202.01244"
+      ],
+      "dois": [
+        "10.1073/pnas.2203533119"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.proci.2025.105918"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s40313-023-01021-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.08220"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.15765"
+      ],
+      "dois": [
+        "10.1103/v2ms-wmz1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/jcss.2002.1826"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.210501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1711.02552"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9781611976847.1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2110.15958"
+      ],
+      "dois": [
+        "10.1038/s41598-024-69077-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physleta.2024.130181"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1805.03662"
+      ],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    }
+  ]
+}

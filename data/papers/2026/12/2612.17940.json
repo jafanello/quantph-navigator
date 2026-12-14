@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "id": "2612.17940",
+  "version": 1,
+  "title": "Anchored Block Gibbs Denoising of Utility-Scale Instantaneous Quantum Polynomial Circuits",
+  "authors": [
+    "Gennaro De Luca"
+  ],
+  "affiliations": [
+    {
+      "name": "Gennaro De Luca",
+      "affiliations": [
+        "School of Augmented Intelligence, Arizona State University, Tempe, AZ, USA"
+      ]
+    }
+  ],
+  "abstract": "Classically trained Instantaneous Quantum Polynomial (IQP) Quantum Circuit Born Machines (QCBMs) are scalable to large qubit counts during training, but hardware noise corrupts sampled bitstrings on noisy quantum processors, with standard expectation value and readout noise mitigators failing to effectively recover clean multi-qubit samples. This work introduces Anchored Block Gibbs (ABG) denoising, a training-free post-processing methodology that projects noisy Quantum Processing Unit (QPU) bitstrings onto a block factorized Boltzmann distribution while matching classically tractable IQP moments. For block size $|b|$, exact $2^{|b|}$ intra-block marginalization is performed to accelerate Markov Chain Monte Carlo (MCMC) mixing, while a closed-form least squares depolarizing estimator ($\\hat{\\alpha}_{\\mathrm{LS}}$) adaptively anchors the surrogate to empirical QPU block marginals. Experiments were run on ibm_fez, scaling from $25$ to $150$ qubits and up to $1320$ $CZ$ gates, achieving up to $4.3\\times$ lower $6$-qubit marginal total variation distance (TVD), up to $8\\times$ faster block sampling runtime, and up to $117\\times$ lower $\\mathrm{MMD}^2$ on trained IQP QCBMs.",
+  "categories": [
+    "quant-ph",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-14",
+  "submitted": "2026-12-11T03:51:39Z",
+  "license": null,
+  "comment": "10 pages, 1 figure",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 39911,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-14T08:15:35+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "error-mitigation",
+        "quantum-machine-learning",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors propose a training-free post-processing step that cleans up bitstrings sampled from noisy IQP circuit Born machines. The cleaned samples are fitted to a block-factorised Boltzmann model that reproduces the exact IQP correlations, with the amount of trust in the hardware set by a closed-form depolarizing estimate. On IBM hardware with 25 to 150 qubits, this reduces marginal distance errors and sample-quality errors relative to raw device output.",
+    "key_facts": {
+      "main_claim": "The anchored block Gibbs denoiser lowers 6-qubit marginal total variation distance of noisy IQP samples from ibm_fez by up to 4.3×, and lowers MMD² of trained IQP QCBMs by up to 117×.",
+      "method": "Noisy bitstrings are mapped to spins and an energy-based model is fitted by moment matching to classically computed IQP expectation values, with block-wise Gibbs sampling and a least-squares depolarizing weight that anchors the model to the hardware block marginals.",
+      "platform_or_code": "IBM ibm_fez superconducting processor (156-qubit Heron r2); IQP circuits and IQP quantum circuit Born machines",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in 6-qubit marginal total variation distance",
+          "value": "4.3×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in MMD² on trained IQP QCBMs",
+          "value": "117×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "block sampling runtime speed-up",
+          "value": "8×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "qubit count of experiments",
+          "value": "150 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "two-qubit CZ gates in largest circuits",
+          "value": "1320 CZ gates",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "anchored block gibbs",
+      "iqp circuits",
+      "qcbm sample denoising",
+      "depolarizing fidelity estimator",
+      "ibm fez",
+      "marginal tvd"
+    ],
+    "builds_on": "Extends zero-noise extrapolation, probabilistic error cancellation and matrix-free measurement mitigation (M3 of Nation et al.), which target expectation values or only terminal readout errors, to whole-bitstring denoising that uses the classically tractable IQP moments."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42256-022-00509-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.080501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/ac362b"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-26-592"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.10179"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0911.1624"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2207.13645"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1040-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.14576"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.062324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/050644756"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1910.01969"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040326"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.02934"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.11042"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.180509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-018-0048-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

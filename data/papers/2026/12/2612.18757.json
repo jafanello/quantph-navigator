@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "id": "2612.18757",
+  "version": 1,
+  "title": "A diffusion model based on quantum-channel corruption: Application to oral cancer images",
+  "authors": [
+    "Ada Nuévalos-Gadea",
+    "Yolanda Vives-Gilabert",
+    "José V. Bagán",
+    "José D. Martín-Guerrero"
+  ],
+  "affiliations": [
+    {
+      "name": "Ada Nuévalos-Gadea",
+      "affiliations": [
+        "Intelligent Data Analysis Laboratory (IDAL), Departament d’Enginyeria Electrònica, ETSE-UV, Universitat de València, Spain"
+      ]
+    },
+    {
+      "name": "Yolanda Vives-Gilabert",
+      "affiliations": [
+        "Intelligent Data Analysis Laboratory (IDAL), Departament d’Enginyeria Electrònica, ETSE-UV, Universitat de València, Spain"
+      ]
+    },
+    {
+      "name": "José V. Bagán",
+      "affiliations": [
+        "Professor Emeritus of Oral Medicine, Universitat de València, Spain"
+      ]
+    },
+    {
+      "name": "José D. Martín-Guerrero",
+      "affiliations": [
+        "Intelligent Data Analysis Laboratory (IDAL), Departament d’Enginyeria Electrònica, ETSE-UV, Universitat de València, Spain",
+        "Valencian Graduate School and Research Network of Artificial Intelligence (ValgrAI), Valencia, Spain"
+      ]
+    }
+  ],
+  "abstract": "Severe data scarcity and high morphological heterogeneity hinder the training of deep learning models for medical imaging. Standard diffusion models rely almost exclusively on additive Gaussian noise; we investigate whether quantum noise, traditionally viewed as an obstacle in current quantum computers, can serve as a physically motivated degradation mechanism for generative synthesis. We introduce a quantum-inspired diffusion model whose forward process simulates a pixelwise single-qubit depolarizing channel, and compare it with a Gaussian baseline on oral cancer images. Because this corruption is discrete, stochastic and pixel-dependent, it lacks a separable additive residual, so standard Gaussian samplers do not apply; we therefore adapt two restoration algorithms from the Cold Diffusion framework for the reverse process. To address data scarcity, both models use the same U-Net backbone, pre-trained on 6,266 general intraoral images and fine-tuned on 517 photographs of oral squamous cell carcinoma from 337 patients. Performance is assessed with Fréchet Inception Distance (FID), Kernel Inception Distance (KID) and CLIP Maximum Mean Discrepancy (CMMD) under bootstrap resampling, complemented by qualitative inspection. The classical model obtains better scores on all three metrics (test FID 199.2 vs. 232.0). Nevertheless, the quantum-inspired model resolves the reverse trajectory and generates structurally coherent and chromatically consistent samples in a real, heterogeneous clinical domain, while requiring fewer reverse-process evaluations (1.85 s vs. 3.8 s per image). Since quantum computers are inherently noisy, this forward process is a natural fit for quantum hardware. These results support depolarizing-channel corruption as a viable degradation mechanism for diffusion-style generation in data-scarce medical imaging.",
+  "categories": [
+    "quant-ph",
+    "cs.AI",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-14",
+  "submitted": "2026-12-11T16:14:49Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 50291,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-14T08:15:35+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-machine-learning",
+        "open-systems"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "navigation-sensing"
+      ]
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors build a diffusion image generator whose forward corruption is a per-pixel single-qubit depolarizing channel, simulated classically, instead of additive Gaussian noise. Two sampling schemes adapted from Cold Diffusion invert this corruption, with a U-Net pre-trained on general intraoral photographs and fine-tuned on oral cancer lesion images. The classical Gaussian model scores better on FID, KID and CMMD, while the quantum-inspired model produces coherent samples with fewer reverse-process evaluations.",
+    "key_facts": {
+      "main_claim": "A depolarizing-channel forward process can drive a diffusion model that generates oral cancer lesion images, although the classical Gaussian baseline scores better on all three metrics.",
+      "method": "Classically simulated per-pixel single-qubit depolarizing corruption, inverted with two restoration algorithms adapted from Cold Diffusion and a U-Net shared with the Gaussian baseline.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "Test FID of the classical model vs. the quantum-inspired model",
+          "value": "199.2 vs. 232.0",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Time per generated image, quantum-inspired vs. classical sampler",
+          "value": "1.85 s vs. 3.8 s",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Oral squamous cell carcinoma photographs used for fine-tuning",
+          "value": "517 images from 337 patients",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "depolarizing channel",
+      "cold diffusion",
+      "quantum-inspired diffusion",
+      "oral cancer images",
+      "healthcare",
+      "data scarcity",
+      "FID KID CMMD"
+    ],
+    "builds_on": "Cold Diffusion of Bansal et al. [25], which allows non-Gaussian degradations; here the degradation is a depolarizing channel, so the two Cold Diffusion restoration rules are adapted to it, with a DDPM baseline."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2208.11970"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.22193"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2311.15444"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.14827784"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2412.14422"
+      ],
+      "dois": []
+    }
+  ]
+}

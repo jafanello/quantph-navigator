@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "id": "2612.18880",
+  "version": 1,
+  "title": "AI-enhanced sampling efficiency in sample-based quantum diagonalization for Hamiltonian simulations demonstrated on a large-scale molecule dataset",
+  "authors": [
+    "Jannis Born",
+    "Patrick Ruch",
+    "Joris Schaller",
+    "Moshiko Raboh",
+    "Federico Zipoli",
+    "Julian Schuhmacher",
+    "Dimitrios Christofidellis",
+    "Mara Graziani",
+    "Alberto Baiardi",
+    "Stefano Barison",
+    "Marvin Alberts",
+    "Alex Golts",
+    "Yoel Shoshan",
+    "Vadim Ratner",
+    "Antonio Foncubierta-Rodriguez",
+    "Doriela Grabocka",
+    "Anna van Elst",
+    "Francesco Tacchino",
+    "Frank Hongliang Chi",
+    "Efrat Hexter",
+    "May Hamri",
+    "Bibek Pokharel",
+    "Petar Jurcevic",
+    "Danil Kaliakin",
+    "Akhil Shajan",
+    "Fangchun Liang",
+    "Kenneth Merz",
+    "Ivano Tavernelli",
+    "Teodoro Laino",
+    "Matteo Manica"
+  ],
+  "affiliations": null,
+  "abstract": "Strongly correlated molecules, such as transition-metal complexes, remain a core challenge for computational chemistry, often pushing classical electronic-structure methods beyond their practical limits. Quantum-centric supercomputing approaches such as sample-based quantum diagonalization (SQD) offer a promising alternative by combining quantum-generated samples with classical diagonalization in a recovered electronic subspace. Here, we introduce AI-based configuration recovery methods that learn to reconstruct electronic configurations from noisy quantum samples. To benchmark configuration recovery methods at unprecedented scale, we assemble the largest SQD study to date, comprising 760 molecules from 16 chemical families spanning 10-60 spatial orbitals (20-120 qubits) and two quantum circuit ansätze, LUCJ and SqDRIFT. The resulting benchmark encompasses 1.14 million quantum circuits, 224 hours of quantum hardware execution, and 2.3 billion samples collected on an IBM Heron r3 processor. Our results show that the advantage of AI-driven configuration recovery grows with system size, yielding increasingly accurate ground-state energies for larger problems. For selected molecules studied with SqDRIFT, the proposed methods achieve a roughly $2\\times$ improvement in sampling efficiency over state-of-the-art configuration recovery approaches under direct diagonalization of recovered determinants. Scaling experiments on the 303-atom Trp-cage miniprotein demonstrate that AI-driven recovery lowers variational fragment energies up to 50mHa which translate into lower conformer energies. These results establish AI-enhanced configuration recovery as a practical route to improve SQD accuracy while reducing sampling needs, extending the applicability of quantum-centric workflows to increasingly challenging electronic-structure problems.",
+  "categories": [
+    "quant-ph",
+    "cs.AI",
+    "physics.bio-ph",
+    "physics.chem-ph",
+    "physics.comp-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-14",
+  "submitted": "2026-12-11T17:27:59Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "abstract",
+  "fulltext_chars": null,
+  "truncated": null,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-14T08:15:35+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-algorithms",
+        "quantum-machine-learning",
+        "quantum-simulation"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors add learned models that reconstruct likely electronic configurations from noisy samples produced by a quantum processor, within sample-based quantum diagonalization. They benchmark the approach on 760 molecules with two circuit ansätze, and find that its advantage over standard recovery grows with system size. On a 303-atom miniprotein, the learned recovery lowers fragment energies, which the authors say carries over to conformer energies.",
+    "key_facts": {
+      "main_claim": "Learned configuration recovery improves the accuracy of sample-based quantum diagonalization on noisy hardware, with the gain increasing for larger molecules.",
+      "method": "Trains recovery models that map noisy hardware samples to physically valid configurations, then diagonalizes in the recovered subspace, and evaluates this on a large hardware campaign over a molecule set.",
+      "platform_or_code": "IBM Heron r3 superconducting processor; LUCJ and SqDRIFT circuit ansätze",
+      "headline_numbers": [
+        {
+          "quantity": "molecules in the benchmark",
+          "value": "760 molecules",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "quantum circuits in the benchmark",
+          "value": "1.14 million quantum circuits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "samples collected",
+          "value": "2.3 billion samples",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "improvement in sampling efficiency for selected SqDRIFT molecules",
+          "value": "roughly 2×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in variational fragment energy on the Trp-cage miniprotein",
+          "value": "up to 50mHa",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "hardware execution time",
+          "value": "224 hours",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "configuration recovery",
+      "sample-based quantum diagonalization",
+      "LUCJ ansatz",
+      "SqDRIFT",
+      "transition-metal complexes",
+      "Trp-cage miniprotein",
+      "IBM Heron"
+    ],
+    "builds_on": "Extends the sample-based quantum diagonalization workflow by replacing the state-of-the-art configuration recovery approaches with learned reconstruction of configurations from noisy samples."
+  },
+  "references": []
+}

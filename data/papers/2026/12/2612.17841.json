@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "id": "2612.17841",
+  "version": 1,
+  "title": "Logical Encoding, Error Mitigation, and Optimization in Variational Eigensolvers: A Two-Qubit H$_2$ Case Study of the NISQ-to-Early-Fault-Tolerant Transition",
+  "authors": [
+    "Yu Gan",
+    "Yuqing Li",
+    "Yue Yu",
+    "Jinglei Cheng",
+    "Guangyi Li",
+    "Zeguan Wu",
+    "Zoltán Zimborás",
+    "Victor S. Batista",
+    "Junyu Liu"
+  ],
+  "affiliations": [
+    {
+      "name": "Yu Gan",
+      "affiliations": [
+        "Department of Computer Science, University of Pittsburgh, Pittsburgh, PA 15261, USA"
+      ]
+    },
+    {
+      "name": "Yuqing Li",
+      "affiliations": [
+        "Department of Computer Science, University of Pittsburgh, Pittsburgh, PA 15261, USA"
+      ]
+    },
+    {
+      "name": "Yue Yu",
+      "affiliations": [
+        "School of Engineering & Applied Sciences, Yale University, New Haven, CT 06511, USA",
+        "Integrated Graduate Program in Physical and Engineering Biology, Yale University, New Haven, CT 06511, USA",
+        "Department of Chemistry, Yale University, New Haven, CT 06511, USA"
+      ]
+    },
+    {
+      "name": "Jinglei Cheng",
+      "affiliations": [
+        "Department of Computer Science, University of Pittsburgh, Pittsburgh, PA 15261, USA"
+      ]
+    },
+    {
+      "name": "Guangyi Li",
+      "affiliations": [
+        "Department of Computer Science, University of Pittsburgh, Pittsburgh, PA 15261, USA",
+        "Department of Electrical Engineering and Computer Science, University of Michigan, Ann Arbor, MI 48109, USA"
+      ]
+    },
+    {
+      "name": "Zeguan Wu",
+      "affiliations": [
+        "Department of Computer Science, University of Pittsburgh, Pittsburgh, PA 15261, USA"
+      ]
+    },
+    {
+      "name": "Zoltán Zimborás",
+      "affiliations": [
+        "University of Helsinki, Yliopistonkatu 4, 00100 Helsinki, Finland"
+      ]
+    },
+    {
+      "name": "Victor S. Batista",
+      "affiliations": [
+        "Department of Chemistry, Yale University, New Haven, CT 06511, USA",
+        "Yale Quantum Institute, Yale University, New Haven, CT 06511, USA"
+      ]
+    },
+    {
+      "name": "Junyu Liu",
+      "affiliations": [
+        "Department of Computer Science, University of Pittsburgh, Pittsburgh, PA 15261, USA"
+      ]
+    }
+  ],
+  "abstract": "Moving variational quantum algorithms from noisy intermediate-scale quantum (NISQ) hardware to early fault-tolerant devices changes both how a circuit executes and how its parameters are optimized. We separate these two effects for the variational quantum eigensolver (VQE) on H$_2$ in a minimal basis, an exact two-qubit problem, protected by the [[5, 1, 3]] code using paired training and frozen-parameter evaluation. Under ideal syndrome extraction and single-fault recovery, protected Clifford errors in the energy and exact gradient fall from first to second order in the physical Clifford noise strength $\\lambda_C$, while pre-encoding noise on injected rotation states stays first order. In an exact logical-level simulation of the 19-qubit encoded protocol, encoding lowers the final energy error up to $\\lambda_C = 0.15$, cutting it by 195 mHa at $\\lambda_C = 0.05$ (176 mHa from execution bias and 19 mHa from a better learned state that proves sensitive to optimizer tuning), before reversing near the decoder fixed point $\\lambda_C \\simeq 0.19$. At a fixed qubit-shot budget, a second concatenation level helps only above a break-even shot count, located within a factor of two to four by a two-parameter semi-empirical rule. With hardware-rate molecular noise, full protection under ideal recovery leaves a second-order bias (0.24 mHa at $20\\times$ nominal rates) roughly four times below the 800-sample standard error of probabilistic error cancellation (PEC) despite a squared one-norm overhead of 1.002, showing that estimator variance, not one-norm overhead, decides whether mitigation after correction is worthwhile. Conversely, pre-encoding rotation noise or first-order recovery faults restore a first-order residual where PEC pays off at 103-104 accepted samples.",
+  "categories": [
+    "quant-ph",
+    "cs.AI",
+    "physics.comp-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-14",
+  "submitted": "2026-12-11T01:33:15Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 105809,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-14T08:15:35+00:00",
+    "tags": {
+      "regime": "both",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "error-correction",
+        "error-mitigation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors study the variational eigensolver for the H2 molecule, encoded in the five-qubit [[5,1,3]] code, and compare unencoded and encoded circuits trained with the same optimizer. Single-fault recovery suppresses protected Clifford errors to second order, and encoding lowers the final energy error at low and intermediate noise, with the advantage reversing at higher noise. For the residual bias that remains, the variance of probabilistic error cancellation, rather than its one-norm overhead, decides whether mitigation pays off.",
+    "key_facts": {
+      "main_claim": "Encoding the H2 variational circuit in the [[5,1,3]] code lowers the final energy error at low-to-intermediate physical noise, and the benefit reverses at high noise.",
+      "method": "Paired SPSA training with frozen-parameter evaluation, an exact logical-level simulation of the 19-qubit encoded protocol, and Monte Carlo and exact moment calculations for error cancellation.",
+      "platform_or_code": "The [[5,1,3]] code for the two-qubit H2 problem, with gate error rates calibrated to Quantinuum H2-1 metrics",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in final energy error at Clifford noise 0.05 with encoding",
+          "value": "195 mHa",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "second-order residual bias at 20x nominal rates under full protection",
+          "value": "0.24 mHa",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "squared one-norm overhead of probabilistic error cancellation",
+          "value": "1.002",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Clifford noise strength where the encoding advantage reverses",
+          "value": "0.19",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "qubits in the encoded protocol register",
+          "value": "19 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "two-qubit gate error rate used in the molecular model",
+          "value": "1.5x10^-3",
+          "section": "II.3 Two simulation frameworks"
+        }
+      ]
+    },
+    "keywords": [
+      "variational quantum eigensolver",
+      "[[5,1,3]] code",
+      "probabilistic error cancellation",
+      "logical encoding",
+      "SPSA optimization",
+      "H2 molecule"
+    ],
+    "builds_on": "Builds on early fault-tolerant VQE proposals, including the pieceable logical CX of Ref. [29], and separates execution bias from learned-state error, which those studies did not treat."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010337"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.94.015004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.71.022316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.045005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3695053.3731112"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0505030"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/mlmy-yskj"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.031027"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9705052"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.20947"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.031022"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23879"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.198"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.023118"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae0aef"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511976667"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-94-015-8330-5%5f4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2208.01863"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ad0571"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/9.119632"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.180509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.15.021057"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2504.16303"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.6.031039"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2511.19983"
+      ],
+      "dois": []
+    }
+  ]
+}

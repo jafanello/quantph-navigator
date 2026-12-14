@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "id": "2612.17702",
+  "version": 1,
+  "title": "NASQ: Real-Time Noise-Aware Backend Orchestration for Quantum Cloud Computing with Automatic Circuit Partitioning",
+  "authors": [
+    "Lucian-Florin Godeanu"
+  ],
+  "affiliations": [],
+  "abstract": "With the multitude of cloud-accessible quantum hardware now available from a variety of providers, there is a scheduling problem that existing tools do not address: how can it be decided which backend to send a quantum circuit to, and what if the circuit is not small enough for any one of the backends? This thesis introduces an experimental research framework, NASQ, that addresses this problem by integrating three contributions: the Quantum Reliability Score (QRS), which scores each circuit for each backend based on gate fidelity, depth penalty, calibration freshness and topology mismatch; automatic circuit partitioning via wire cutting, which transparently partitions circuits that are too large for the backend and predicts infeasibility without committing resources; and provider-specific noise simulation using thermal relaxation and depolarising models built from live calibration data. NASQ is validated through 89 executions distributed across five days on ten benchmark circuits (up to 200 qubits) across IBM Quantum and AWS Braket backends, under three systematic scenarios. Wire cutting enables execution of circuits exceeding backend capacity for sparse-entanglement families (QAOA, quantum adder), while correctly predicting infeasibility for all-to-all entanglement circuits (QFT). Matrix Product State simulation reduces memory from terabytes to megabytes for 40-qubit circuits. Three failure modes, sampling overhead saturation, depth-induced decoherence collapse, and MPS bond dimension explosion, are documented, turning scalability limits into measurable findings. The results demonstrate that noise-aware, calibration-driven backend orchestration is technically feasible and practically beneficial for QCaaS environments.",
+  "categories": [
+    "cs.ET",
+    "quant-ph"
+  ],
+  "primary_category": "cs.ET",
+  "is_cross_list": true,
+  "announced": "2026-12-14",
+  "submitted": "2026-12-10T21:43:04Z",
+  "license": null,
+  "comment": "76 pages. M.Sc. thesis, Universitatea Politehnica Timisoara, 2026",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 157391,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-14T08:15:35+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture",
+        "classical-simulation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The thesis presents NASQ, a research framework that picks which cloud quantum backend should run a circuit, using a per-circuit score built from live calibration data. Circuits larger than any single backend are split by wire cutting, and provider-specific noise models are built for simulation. The framework is validated with 89 simulated executions on IBM Quantum and AWS Braket noise models, and it documents three failure modes.",
+    "key_facts": {
+      "main_claim": "The calibration-based backend score differentiates backend quality correctly in 12 of 15 primary circuit-scenario pairs, and wire cutting lets sparse-entanglement circuits run beyond a single backend's capacity.",
+      "method": "Simulated executions with Qiskit Aer noise models derived from live provider calibration data, over three scenarios and five days, combined with wire cutting and matrix product state simulation.",
+      "platform_or_code": "NASQ framework; IBM Quantum and AWS Braket backends (IonQ and AQT via Braket); Qiskit Aer noise simulation",
+      "headline_numbers": [
+        {
+          "quantity": "simulated executions",
+          "value": "89",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "primary circuit-scenario pairs where the score differentiates backend quality",
+          "value": "12 of 15",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "benchmark circuit sizes",
+          "value": "5–200 qubits",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "Quantum Reliability Score",
+      "wire cutting",
+      "circuit knitting",
+      "matrix product state",
+      "QCaaS orchestration",
+      "calibration-aware scheduling"
+    ],
+    "builds_on": "The noise-adaptive mapping of Murali et al., which uses daily calibration data within one provider, extended here to several cloud providers with live telemetry and combined with the wire-cutting partitioning of Brandhofer et al."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.1994.365700"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3297858.3304075"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2023.3253761"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/iccad57390.2023.10323671"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1464-4266/7/10/021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-09-11-321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.180509"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.16383"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.100.032328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/mm.2021.3094243"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.12411"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2408.01424"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.19791"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/micro50266.2020.00028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.eij.2015.07.001"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.13931"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.comnet.2024.110672"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.93.045003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.12.011047"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/hpca53966.2022.00050"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.010327"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1712.04722"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjqt/s40507-025-00328-z"
+      ]
+    }
+  ]
+}

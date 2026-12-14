@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "id": "2612.17362",
+  "version": 1,
+  "title": "BuresTomFlow: Bures-Geometric Flow Matching for Posterior Quantum Tomography",
+  "authors": [
+    "Lu Wei",
+    "Yufeng Wang",
+    "Chenfeng Cao",
+    "Haibin Ling"
+  ],
+  "affiliations": [
+    {
+      "name": "Lu Wei",
+      "affiliations": [
+        "Stony Brook University"
+      ]
+    },
+    {
+      "name": "Yufeng Wang",
+      "affiliations": [
+        "Stony Brook University"
+      ]
+    },
+    {
+      "name": "Chenfeng Cao",
+      "affiliations": [
+        "University of Hong Kong"
+      ]
+    },
+    {
+      "name": "Haibin Ling",
+      "affiliations": [
+        "Westlake University"
+      ]
+    }
+  ],
+  "abstract": "Finite-shot quantum tomography often leaves a posterior over many density matrices compatible with the same measurement record, but fast reconstruction methods collapse this uncertainty to a single state. We frame this setting as amortized posterior sampling and introduce BuresTomFlow, a measurement-conditioned Flow Matching sampler for full-rank density matrices. The method transports base density matrices along Bures-Wasserstein paths on the positive matrix cone, projects the path back to the trace-one state space, and trains the velocity field with a Bures-aligned tangent loss. Thus the sampler is trained in the same fidelity-based geometry used to judge posterior quality. We evaluate BuresTomFlow in dense four-qubit simulations with count, shadow, and mixed measurement records. Against Cholesky, log-density, and generic Riemannian Flow Matching controls at comparable learned-sampler runtime, BuresTomFlow improves Bures distance, credible-ball coverage, and held-out observable prediction. In the main comparison across multiple seeds, mean Bures distance decreases from $0.618$ for the Cholesky baseline to $0.367$ for BuresTomFlow, and mean coverage error decreases from $0.203$ to $0.100$. These results show that the value of Bures geometry is not merely enforcing physical states, but producing calibrated posterior uncertainty when finite-record tomography cannot be reduced to one reconstruction.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-14",
+  "submitted": "2026-09-10T14:53:46Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 68915,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-14T08:15:35+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "control-characterisation",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "Quantum state tomography from finite measurement records leaves many density matrices consistent with the same data, yet fast methods return only one. The authors train a conditional flow-matching model whose probability paths and loss follow the Bures metric, so it samples the posterior over four-qubit density matrices. On simulated records it gives lower Bures distance and better credible-ball calibration than Cholesky, log-density and generic Riemannian baselines.",
+    "key_facts": {
+      "main_claim": "A measurement-conditioned flow-matching sampler using Bures-Wasserstein geometry returns calibrated posterior samples over density matrices from finite tomography records.",
+      "method": "Probability paths are built by Bures-Wasserstein transport on the positive cone, projected back to trace-one states, and trained with a Bures-aligned tangent loss, then evaluated on simulated four-qubit records.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "mean Bures distance, Cholesky baseline",
+          "value": "0.618",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean Bures distance, BuresTomFlow",
+          "value": "0.367",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean coverage error, Cholesky baseline",
+          "value": "0.203",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean coverage error, BuresTomFlow",
+          "value": "0.100",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "size of the dense simulated systems",
+          "value": "four qubits",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "flow matching",
+      "Bures-Wasserstein geometry",
+      "posterior tomography",
+      "credible-ball coverage",
+      "classical shadows",
+      "density matrix",
+      "Set Transformer"
+    ],
+    "builds_on": "The generic Riemannian Flow Matching of reference [10] and the Cholesky and log-density coordinate samplers; here the path and tangent loss use Bures-Wasserstein geometry in place of a generic manifold or chart."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3188745.3188802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.140502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.exmath.2018.01.002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/12/4/043034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.72.3439"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0002-9947-1969-0236719-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42256-019-0028-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/ac362b"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1912789117"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-022-00535-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/18/3/033024"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.105.150401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.55.r1561"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/09500349414552171"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/b98673"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511973765"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-022-00621-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1804.06788"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-018-0048-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0034-4877%2876%2990060-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s41884-022-00069-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2404.06336"
+      ],
+      "dois": []
+    }
+  ]
+}

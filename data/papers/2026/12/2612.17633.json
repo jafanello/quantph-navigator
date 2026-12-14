@@ -1,0 +1,474 @@
+{
+  "schema_version": 1,
+  "id": "2612.17633",
+  "version": 1,
+  "title": "Connecting Nonstabilizerness to Problem Hardness in the Quantum Approximate Optimization Algorithm",
+  "authors": [
+    "Georgios Arapantonis",
+    "Ben Shalom Elhadad",
+    "Gregory Quiroz",
+    "Paraj Titum"
+  ],
+  "affiliations": [
+    {
+      "name": "Georgios Arapantonis",
+      "affiliations": [
+        "William H. Miller III Department of Physics and Astronomy, Johns Hopkins University, Baltimore, Maryland 21218, USA"
+      ]
+    },
+    {
+      "name": "Ben Shalom Elhadad",
+      "affiliations": [
+        "Current Affiliation: Technion – Department of Physics, Technion – Israel Institute of Technology, Haifa, Israel",
+        "William H. Miller III Department of Physics and Astronomy, Johns Hopkins University, Baltimore, Maryland 21218, USA"
+      ]
+    },
+    {
+      "name": "Gregory Quiroz",
+      "affiliations": [
+        "William H. Miller III Department of Physics and Astronomy, Johns Hopkins University, Baltimore, Maryland 21218, USA",
+        "Johns Hopkins University Applied Physics Laboratory, Laurel, Maryland 20723, USA"
+      ]
+    },
+    {
+      "name": "Paraj Titum",
+      "affiliations": [
+        "William H. Miller III Department of Physics and Astronomy, Johns Hopkins University, Baltimore, Maryland 21218, USA",
+        "Johns Hopkins University Applied Physics Laboratory, Laurel, Maryland 20723, USA"
+      ]
+    }
+  ],
+  "abstract": "The quantum approximate optimization algorithm (QAOA) is a leading approach to solving optimization problems on near-term devices. However, its applicability to large-scale problems depends on the scaling of quantum resource requirements. Here, we explore the relationship between classical problem hardness and nonstabilizerness -also known as magic- within QAOA. Using numerical simulations of the Maximum Satisfiability problem as a test case, we leverage clause density (the ratio of clauses to variables) to systematically tune problem hardness. Our results reveal that the dynamics and scaling of magic in QAOA depend strongly on clause density, demonstrating a clear link between magic growth and problem characteristics. We also investigate the statistics of the Pauli spectrum, which we define as the set of expectation values of all Pauli operators. Our analysis shows that the distribution expands and contracts depending on the problem's clause density, which we characterize with a phenomenological variational model. Together, these findings establish a direct connection between classical hardness and the quantum resources required by QAOA.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-14",
+  "submitted": "2026-12-10T20:24:09Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 50034,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-14T08:15:35+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "information-theory"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors study how nonstabilizerness (magic), measured by the stabilizer Renyi entropy, builds up in the quantum approximate optimization algorithm when it is applied to random MAX 2-SAT instances of tunable clause density. Noiseless statevector simulations of up to 14 qubits show that the position of peak magic moves toward the middle of the circuit as the problem gets harder, and that maximum magic grows linearly with system size. A simple variational model is proposed for the Pauli spectrum.",
+    "key_facts": {
+      "main_claim": "In optimized QAOA the peak of magic shifts from the end of the circuit toward its midpoint as clause density increases, and the maximum magic follows a volume-law scaling whose slope depends on clause density.",
+      "method": "Noiseless statevector simulations of random and optimized QAOA circuits on MAX 2-SAT instances, with the stabilizer Renyi entropy computed exactly up to N=12 and estimated by perfect sampling for larger sizes.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "largest system size simulated with statevector circuits",
+          "value": "N=14",
+          "section": "III Implementation of QAOA circuits"
+        },
+        {
+          "quantity": "random problem instances per (N, clause density) pair",
+          "value": "50 distinct problem instances",
+          "section": "IV Magic in opt-QAOA and rand-QAOA"
+        },
+        {
+          "quantity": "approximation ratio reached by the training protocol",
+          "value": "at least 0.99",
+          "section": "III Implementation of QAOA circuits"
+        },
+        {
+          "quantity": "slope of the linear fit of maximum magic versus system size at high clause density (opt-QAOA)",
+          "value": "approximately 0.22",
+          "section": "IV.2.2 opt-QAOA"
+        }
+      ]
+    },
+    "keywords": [
+      "nonstabilizerness",
+      "magic",
+      "stabilizer Renyi entropy",
+      "QAOA",
+      "MAX 2-SAT",
+      "clause density",
+      "Pauli spectrum"
+    ],
+    "builds_on": "Extends the magic analysis of QAOA on the Sherrington-Kirkpatrick model by Ref. [50], which reported a mid-circuit magic peak; here the peak location is tied to the hardness of MAX 2-SAT instances tuned by clause density."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.07909"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-10-07-191"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030307"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.040601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.010501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aad3e4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.1.033062"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.230401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.97.022304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.042612"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.021067"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.7566/jpsj.90.032001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.15.034068"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040330"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/hpca53966.2022.00029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-10-06-828"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-026-02681-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.04584"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.033402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2024.03.002"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.02064"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01082-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.013071"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-025-02136-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-01105-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2006373117"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-022-14767-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.128.050402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.l040403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-03-23-2036"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.020333"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/ad85b0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/njgn-fksh"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.19.6.159"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/5c15-4g5n"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-57704-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01253-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02637-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.020324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscore.9.1.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/c7k1-xcwy"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/jplh-zl35"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-05-05-1730"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2202.12924"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.14327"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.17185"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/16/4/045006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0304-3975(01)00156-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0001106"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.111.054301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.180401"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.19502"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/math11092176"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.022423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2016.06.008"
+      ]
+    }
+  ]
+}

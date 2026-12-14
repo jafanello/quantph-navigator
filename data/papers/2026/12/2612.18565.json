@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "id": "2612.18565",
+  "version": 1,
+  "title": "Interpretable machine learning of quantum dynamics reveals slow scars in driven Rydberg arrays",
+  "authors": [
+    "Paulin de Schoulepnikoff",
+    "Hendrik Poulsen Nautrup",
+    "Maksym Serbyn",
+    "Hans J. Briegel",
+    "Gorka Muñoz-Gil"
+  ],
+  "affiliations": [
+    {
+      "name": "Paulin de Schoulepnikoff",
+      "affiliations": [
+        "University of Innsbruck, Department for Theoretical Physics, Technikerstr. 21a, A-6020 Innsbruck, Austria"
+      ]
+    },
+    {
+      "name": "Hendrik Poulsen Nautrup",
+      "affiliations": [
+        "University of Innsbruck, Department for Theoretical Physics, Technikerstr. 21a, A-6020 Innsbruck, Austria"
+      ]
+    },
+    {
+      "name": "Maksym Serbyn",
+      "affiliations": [
+        "Institute of Science and Technology Austria (ISTA), Am Campus 1, 3400 Klosterneuburg, Austria"
+      ]
+    },
+    {
+      "name": "Hans J. Briegel",
+      "affiliations": [
+        "University of Innsbruck, Department for Theoretical Physics, Technikerstr. 21a, A-6020 Innsbruck, Austria"
+      ]
+    },
+    {
+      "name": "Gorka Muñoz-Gil",
+      "affiliations": [
+        "University of Innsbruck, Department for Theoretical Physics, Technikerstr. 21a, A-6020 Innsbruck, Austria"
+      ]
+    }
+  ],
+  "abstract": "Time-resolved projective measurements on quantum simulators can now access many-body dynamics in regimes that challenge classical methods. Yet extracting physical insight from such raw, stochastic data remains difficult. The main challenge is to find suitable observables that may help us characterize the wide variety of dynamical regimes these systems reach. Here we show that an interpretable generative model can identify such observables autonomously, and in doing so reveal dynamical phenomena that standard diagnostics miss. We introduce a variational autoencoder that compresses an entire time series of measurements into a few latent variables, while an autoregressive decoder generates samples at a user-specified time, even beyond the training window. We use this model to investigate a periodically driven chain of Rydberg atoms, where the model resolves the known frozen, thermalizing and scarred regimes without supervision. Most notably, it also discovers a regime that was undetected by commonly used time-averaged observables. This regime exhibits slow, high-quality scars without further Hamiltonian engineering, potentially enabling their realization in Rydberg quantum simulators. Our results highlight time-resolved representation learning as an efficient and powerful tool for discovering and characterizing dynamical phenomena directly from raw measurement data.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-14",
+  "submitted": "2026-12-11T14:18:41Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 58183,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-14T08:15:35+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "many-body-physics",
+        "quantum-machine-learning",
+        "hardware-neutral-atoms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors train a variational autoencoder with a transformer encoder and an autoregressive decoder on raw projective-measurement time series from simulated quench and driven Rydberg chains. The learned latent variables recover known dynamical regimes and reveal a previously unnoticed set of drive parameters where the Neel state revives slowly. A second-order high-frequency expansion explains these points as scar-like dynamics governed by an effective Hamiltonian.",
+    "key_facts": {
+      "main_claim": "A generative model trained on raw measurement snapshots finds a slow, high-quality scarred regime at isolated Bessel-zero drive points of the driven PXP chain that standard time-averaged observables miss.",
+      "method": "Variational autoencoder trained on measurement time series, interpreted via linear symbolic regression, then explained with a van Vleck high-frequency expansion and exact diagonalisation.",
+      "platform_or_code": "Driven chain of Rydberg atoms in the blockade regime (PXP model); software: qdisc library, Flax, TeNPy",
+      "headline_numbers": [
+        {
+          "quantity": "sites in the driven Rydberg chain used for training",
+          "value": "N=14",
+          "section": "III.2 Unsupervised representation of a driven Rydberg chain"
+        },
+        {
+          "quantity": "active latent variables in the driven chain model",
+          "value": "two out of five",
+          "section": "III.2 Unsupervised representation of a driven Rydberg chain"
+        },
+        {
+          "quantity": "isolated drive-parameter points singled out by the second latent neuron",
+          "value": "four",
+          "section": "III.2 Unsupervised representation of a driven Rydberg chain"
+        },
+        {
+          "quantity": "fidelity suppression per site of the effective operator relative to static PXP",
+          "value": "roughly half",
+          "section": "III.3 Effective Hamiltonian of the discovered slow scars at Bessel zeros"
+        },
+        {
+          "quantity": "chain size of the matrix-product-state simulations",
+          "value": "N=100",
+          "section": "III.3 Effective Hamiltonian of the discovered slow scars at Bessel zeros"
+        },
+        {
+          "quantity": "entanglement growth rate relative to the PXP model",
+          "value": "approximately 10% slower",
+          "section": "III.3 Effective Hamiltonian of the discovered slow scars at Bessel zeros"
+        }
+      ]
+    },
+    "keywords": [
+      "variational autoencoder",
+      "Rydberg atoms",
+      "PXP model",
+      "quantum many-body scars",
+      "Bessel zeros",
+      "time-resolved representation learning",
+      "high-frequency expansion"
+    ],
+    "builds_on": "Extends the driven-PXP scar studies of Refs. [5] and [11] and the enhanced-scarring deformation of Choi et al. [29] by using an unsupervised VAE to find scar points that time-averaged observables miss, and by analysing a new combination of the two correction terms."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.07211"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.06472"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1312.6114"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.14699"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-026-02977-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.09633"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.15605"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1805.00055"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.05297"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.05296"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.19607943"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.41"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2002.05202"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.02673"
+      ],
+      "dois": []
+    }
+  ]
+}

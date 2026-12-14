@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "id": "2612.17638",
+  "version": 1,
+  "title": "XOR-SAT and Belief Propagation for Correlation Surfaces in Fault-Tolerant Quantum Circuits",
+  "authors": [
+    "Alexandru Paler",
+    "Ioana Moflic"
+  ],
+  "affiliations": [
+    {
+      "name": "Alexandru Paler",
+      "affiliations": [
+        "Department of Computer Science Aalto University , Espoo, Finland"
+      ]
+    },
+    {
+      "name": "Ioana Moflic",
+      "affiliations": [
+        "Department of Computer Science Aalto University , Espoo, Finland"
+      ]
+    }
+  ],
+  "abstract": "Fault-tolerant quantum computations built from surface-code lattice surgery are commonly specified as ZX-diagrams, whose logical correctness is certified by \\emph{correlation surfaces}: sets of stabilizers that propagate logical Pauli operators from inputs to outputs. Computing these surfaces relies either on general SAT encodings or ad-hoc graph traversal. We show that correlation surfaces are solutions of an XOR-SAT instance, derived from a ZX-diagram by decomposing every spider into three-legged spiders with linear parity (``pairwise'') or equality (``all-or-none'') constraints. This formulation (i) is solvable in polynomial time by Gaussian elimination, (ii) detects local and non-local applications of the Hopf rule through unsatisfiability, and (iii) maps directly to a parity-check matrix, so that message-passing decoders such as belief-propagation (BP) and ordered statistics decoding (OSD) can be reused as correlation-surface compilers. Moreover, the SAT formulation can be used by MaxSAT solvers for compiling optimal (i.e. minimal size) correlation surfaces. We show that BP-OSD finds every existing surface and is more than two orders of magnitude faster than MaxSAT on large diagrams. Its surfaces are on average only 2--8\\% larger than the minimum, while the surfaces found by a SAT solver can be more than 1000 times larger. We run benchmarks on ZX diagrams with up to $10^5$ spiders, and show that our method makes just-in-time compilation of large fault-tolerant circuits practical.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-14",
+  "submitted": "2026-12-10T20:34:57Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 25342,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-14T08:15:35+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture",
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors recast the search for correlation surfaces in the ZX diagram of a surface-code lattice-surgery layout as an XOR-SAT problem, in which each spider gives a set of parity constraints. The same system can be solved by Gaussian elimination, by MaxSAT for minimum-size surfaces, or by belief propagation with ordered statistics decoding. Benchmarks on random diagrams of up to 500,000 spiders show that the decoder finds every existing surface, is far faster than MaxSAT, and returns surfaces close to minimal size.",
+    "key_facts": {
+      "main_claim": "Correlation surfaces of a ZX diagram are solutions of an XOR-SAT instance, and a belief-propagation-based ordered statistics decoder finds every existing surface with sizes close to the minimum at much lower cost than MaxSAT.",
+      "method": "Encoding of spider constraints as linear parity equations over GF(2), solved with CryptoMiniSat, RC2 MaxSAT, and the ldpc package for BP and BP-OSD, compared on random ZX diagrams.",
+      "platform_or_code": "Surface-code lattice surgery, ZX-calculus diagrams; solvers CryptoMiniSat, RC2, ldpc",
+      "headline_numbers": [
+        {
+          "quantity": "largest number of spiders in the benchmark diagrams",
+          "value": "10^5 spiders",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "size of BP-OSD surfaces relative to the minimum",
+          "value": "2--8% larger",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "size of SAT-solver surfaces relative to the minimum",
+          "value": "more than 1000 times larger",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "speed-up of BP-OSD over MaxSAT on large diagrams",
+          "value": "more than two orders of magnitude faster",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "correlation surfaces",
+      "ZX-calculus",
+      "XOR-SAT",
+      "belief propagation",
+      "BP-OSD",
+      "MaxSAT",
+      "lattice surgery",
+      "Hopf rule"
+    ],
+    "builds_on": "Replaces the general SAT encodings of correlation surfaces for braided and lattice-surgery surface codes in Refs. [12] and [13] with a linear XOR-SAT formulation solved by Gaussian elimination, and reuses the decoders of QEC codes for the same task."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.simpa.2020.100051"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0805.3202"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1711.04921"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.23109"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.20947"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2311.18042"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.14672"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.22290"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4204/eptcs.318.14"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-06-04-279"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01402-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2204.14038"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4204/eptcs.384.14"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2410.17240"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.17181"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-11-07-1172"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2304.05943"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1601.07363"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2408.08292"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

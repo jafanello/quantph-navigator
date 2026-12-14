@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "id": "2612.17800",
+  "version": 1,
+  "title": "PanDEMonium: Parallel Perturbed Detector Error Models for Fast and Accurate Decoding in Quantum Error Correction",
+  "authors": [
+    "Nicholas S. DiBrita",
+    "Ben Lindenbaum",
+    "Jason Ludmir",
+    "David A. Román-García",
+    "Jack Lange",
+    "Tirthak Patel"
+  ],
+  "affiliations": [
+    {
+      "name": "Nicholas S. DiBrita",
+      "affiliations": [
+        "Rice University",
+        "Houston, TX, USA"
+      ]
+    },
+    {
+      "name": "Ben Lindenbaum",
+      "affiliations": [
+        "Rice University",
+        "Houston, TX, USA"
+      ]
+    },
+    {
+      "name": "Jason Ludmir",
+      "affiliations": [
+        "Rice University",
+        "Houston, TX, USA"
+      ]
+    },
+    {
+      "name": "David A. Román-García",
+      "affiliations": [
+        "Rice University",
+        "Houston, TX, USA"
+      ]
+    },
+    {
+      "name": "Jack Lange",
+      "affiliations": [
+        "Oak Ridge National Laboratory",
+        "Oak Ridge, TN, USA"
+      ]
+    },
+    {
+      "name": "Tirthak Patel",
+      "affiliations": [
+        "Rice University",
+        "Houston, TX, USA"
+      ]
+    }
+  ],
+  "abstract": "Quantum error correction needs a classical decoder that keeps pace with the hardware, so that errors do not accumulate while qubits wait for corrections. Belief propagation (BP) decoders are fast, but on many codes they converge slowly or get trapped in cycles, and their accurate variants, Relay-BP and BP+OSD, fix this with serial work that lengthens decoding. This work presents PanDEMonium, which makes any BP-family decoder embarrassingly parallel: it runs K unmodified copies of the decoder, each initialized with its own seeded perturbation of the detector error model (DEM) priors, and returns the first correction that satisfies the syndrome. Across bivariate-bicycle, surface, and color codes, PanDEMonium reduces BP's mean iterations by 65% and its logical error rate from 7% to 3% per round, and it reduces the iterations of Relay-BP and BP+OSD by 47-65% and 64% at an equal or lower logical error rate (LER). It also speeds up GARI, which already races decoders in parallel, by 16% at a similar LER. These gains hold under iteration limits, at reduced precision, and on syndromes measured on IQM and Quantinuum quantum computers. PanDEMonium's code and data are available at this https URL.",
+  "categories": [
+    "quant-ph",
+    "cs.ET"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-14",
+  "submitted": "2026-12-11T00:24:59Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 68023,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-14T08:15:35+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors make belief-propagation decoders for quantum error correction run in parallel: several unchanged copies of the decoder each start from a slightly different set of prior error probabilities, and the first copy to return a valid correction is used. Tests on simulated bivariate-bicycle, surface and colour codes, and on syndromes recorded on two hardware platforms, show lower latency and logical error rate than the base decoders.",
+    "key_facts": {
+      "main_claim": "Racing several perturbed copies of a belief-propagation-family decoder and returning the first valid correction lowers both decoding latency and logical error rate relative to the base decoder.",
+      "method": "Each member decoder gets a seeded random perturbation of the detector error model priors, all members decode every syndrome, and the first correction that satisfies the syndrome is returned; performance is measured in decoder iterations on simulated and hardware syndromes.",
+      "platform_or_code": "Bivariate-bicycle, surface and colour codes; syndromes from IQM and Quantinuum quantum computers",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in mean iterations of plain BP",
+          "value": "65%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "logical error rate of BP per round",
+          "value": "from 7% to 3% per round",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in iterations of Relay-BP and BP+OSD",
+          "value": "47-65% and 64%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in iterations of GARI",
+          "value": "16%",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "belief propagation decoding",
+      "perturbed detector error model priors",
+      "Relay-BP",
+      "BP+OSD",
+      "GARI",
+      "bivariate-bicycle codes",
+      "real-time decoding"
+    ],
+    "builds_on": "Extends plain min-sum BP and the parallel ensemble of GARI by perturbing the priors instead of rewiring the graph, and unlike Relay-BP it runs its attempts side by side rather than in sequential legs."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2605.01035"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.09583"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040101"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.07144"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/itw54588.2022.9965902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.01440"
+      ],
+      "dois": [
+        "10.1038/s41534-026-01292-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-11-06-1905"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.412683"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1962.1057683"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2403.18901"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9705052"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-63214-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.21321"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2408.12135"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.01738"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-022-00623-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.14060"
+      ],
+      "dois": [
+        "10.1038/s41467-026-70556-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.21600"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.01779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-22-585"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.041058"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2401.12434"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.87.307"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/hpca68181.2026.11408621"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2011.2169534"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2406.14527"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/isit57864.2024.10619083"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.13373"
+      ],
+      "dois": []
+    }
+  ]
+}

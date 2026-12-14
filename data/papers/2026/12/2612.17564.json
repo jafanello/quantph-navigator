@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "id": "2612.17564",
+  "version": 1,
+  "title": "Quantum vs. Pseudo-Random Number Generation in Randomized Machine Learning Algorithms: A Controlled Empirical Study",
+  "authors": [
+    "Ravindranath Sedidi",
+    "Charles Nicholas",
+    "Ajinkya Borle"
+  ],
+  "affiliations": [
+    {
+      "name": "Ravindranath Sedidi",
+      "affiliations": [
+        "University of Maryland, Baltimore County"
+      ]
+    },
+    {
+      "name": "Charles Nicholas",
+      "affiliations": [
+        "University of Maryland, Baltimore County"
+      ]
+    },
+    {
+      "name": "Ajinkya Borle",
+      "affiliations": [
+        "University of Maryland, Baltimore County"
+      ]
+    }
+  ],
+  "abstract": "Quantum random number generators (QRNGs) have been proposed as a source of superior randomness for a variety of applications, originally targeted at cybersecurity. Whether that promise extends to machine learning is less clear, and rigorous controlled comparisons against modern pseudo-random number generators (PRNGs) remain sparse. We present a fixed-input controlled study comparing two QRNG sources (the QCi photonic cloud API and the ANU quantum random number service) against two PRNG algorithms (PCG64 and MT19937) across three randomized ML algorithms: Randomized Singular Value Decomposition (SVD), K-Means clustering, and Random Forest classification. Experiments used n=80 trials per condition, with all five primary conditions additionally replicated at n=121; the SVD 16-bit condition has about 80% statistical power for effect size d=0.36 at n=121. Of the 22 comparisons, 21 were non-significant by Welch's t-test at the 0.05 level, and the one exception does not survive multiple-comparison correction (Section 4.2). No comparison met the strict +/-0.20 TOST equivalence criterion, so the study fails to reject the null hypothesis of no difference but does not establish equivalence. JZS Bayes factors gave BF01 from 0.99 to 7.10 across the 22 comparisons: 19 indicate moderate evidence for the null, two only anecdotal evidence for the null, and one (ANU SVD 32-bit at n=80, BF01 = 0.99) is indecisive (nominally anecdotal for the alternative). For the workloads and scales tested, we find no statistically significant difference between QRNG and PRNG sources that is robust across tests, sources, or sample sizes, although a small difference for the ANU 32-bit source cannot be ruled out. API-based QRNG access also adds substantial overhead in these settings, which reflects the delivery mechanism and not the quality of the underlying devices.",
+  "categories": [
+    "cs.LG",
+    "quant-ph"
+  ],
+  "primary_category": "cs.LG",
+  "is_cross_list": true,
+  "announced": "2026-12-14",
+  "submitted": "2026-12-10T19:09:39Z",
+  "license": null,
+  "comment": "16 pages, 4 tables, no figures. Supplementary material: https://osf.io/nzsuq/overview?view_only=fe3fa64a5ffa41f299457ca85f54c4cd",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 65065,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-14T08:15:35+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "experiment",
+      "research_area": [
+        "other"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "low",
+      "nature": "medium"
+    },
+    "summary": "The authors feed random numbers from two quantum random number services, one accessed through a cloud API and one a public photonic source, into three classical randomised algorithms: randomised SVD, K-Means and Random Forest. They compare the resulting error and accuracy against two standard pseudo-random generators using many trials per condition, with significance tests, equivalence tests and Bayes factors. No robust difference appears, while the API access adds large overhead.",
+    "key_facts": {
+      "main_claim": "Across the tested algorithms and scales, no robust difference was found between quantum and pseudo-random number sources, and API-based quantum random numbers were much slower.",
+      "method": "A fixed-input controlled comparison of two quantum random number sources against PCG64 and MT19937, using Welch t-tests, two one-sided equivalence tests and JZS Bayes factors over 22 comparisons.",
+      "platform_or_code": "QCi photonic cloud API and ANU quantum random number service as randomness sources; PCG64 and MT19937 pseudo-random generators; scikit-learn for K-Means and Random Forest",
+      "headline_numbers": [
+        {
+          "quantity": "trials per condition",
+          "value": "n=80",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "trials per condition in the replication",
+          "value": "n=121",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "number of comparisons",
+          "value": "22",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Bayes factor BF01 range across comparisons",
+          "value": "0.99 to 7.10",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "pilot effect size used for power analysis",
+          "value": "d=0.36",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "TOST equivalence margin",
+          "value": "±0.20",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum random number generator",
+      "pseudo-random number generator",
+      "randomized SVD",
+      "K-Means",
+      "random forest",
+      "TOST equivalence",
+      "Bayes factor",
+      "randomness source"
+    ],
+    "builds_on": "Extends Ghersi et al. (2017) and Heese et al. (2024), which compared quantum and pseudo-random sources for Monte Carlo and neural network initialisation, to randomised matrix algorithms and clustering with formal power and equivalence analysis."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00500-019-04450-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/jcc.25065"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/090771806"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10994-023-06490-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1177/1948550617697177"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/272991.272995"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3758/pbr.16.2.225"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3597793"
+      ]
+    }
+  ]
+}

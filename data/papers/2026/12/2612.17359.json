@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "id": "2612.17359",
+  "version": 1,
+  "title": "Walking the Hypercube: Unbiased Quantum Partition Functions Without the Matrix",
+  "authors": [
+    "Avinava Dubey",
+    "Arijit Sehanobish",
+    "Krzysztof Choromanski"
+  ],
+  "affiliations": [],
+  "abstract": "Computing the partition function $Z = \\mathrm{tr}(e^{-\\beta H})$ of a quantum spin Hamiltonian $H$ on $n$ sites is a fundamental problem in statistical physics and quantum chemistry. However exact evaluation requires $O(8^n)$ time and $O(4^n)$ memory making it intractable for all but the smallest systems. We propose an unbiased stochastic estimator of $Z$, and more generally of $\\mathrm{tr}(f(H))$ for any function $f$ admitting a convergent power series over exponentially large, implicitly defined operators using only local random walks, avoiding both matrix materialization and matrix-vector products. Our approach combines Graph Random Features with the Hutchinson's stochastic trace estimator, and exploits the algebraic structure of quantum spin Hamiltonians to reduce the per-step computational cost to $O(n + d)$, where $d$ is the mean degree of the spin coupling graph, independent of the Hilbert space dimension $N = 2^n$. We validate the estimator empirically against exact matrix exponentiation for small system sizes, and demonstrate its applicability to system sizes where exact methods are infeasible.",
+  "categories": [
+    "quant-ph",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-14",
+  "submitted": "2026-09-09T20:31:36Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 56732,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-14T08:15:35+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "many-body-physics"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors estimate traces of matrix functions of quantum spin Hamiltonians, such as partition functions, without building the exponentially large matrix. They run many short random walks over the configuration hypercube and combine them with a Hutchinson-style trace estimator, so the per-step cost does not grow with the Hilbert-space dimension. Comparisons with exact diagonalization on small systems agree within a few percent, and runs reach 50 spins on a conventional CPU with modest memory.",
+    "key_facts": {
+      "main_claim": "An unbiased stochastic estimator computes traces of matrix functions of quantum spin Hamiltonians without storing the matrix, with a per-step cost independent of the Hilbert-space dimension.",
+      "method": "Graph random-feature walks on the hypercube of spin configurations are combined with Hutchinson's trace estimator, with incremental updates of the diagonal energy.",
+      "platform_or_code": "Classical CPU implementation for transverse-field Ising, Sherrington-Kirkpatrick and XXZ spin Hamiltonians",
+      "headline_numbers": [
+        {
+          "quantity": "largest number of spins evaluated",
+          "value": "n = 50",
+          "section": "1 Introduction"
+        },
+        {
+          "quantity": "peak memory at n = 50",
+          "value": "~620 MB",
+          "section": "1 Introduction"
+        },
+        {
+          "quantity": "parallel speedup on 32 workers",
+          "value": "25.1×",
+          "section": "4.6 Scalability and Parallelization"
+        },
+        {
+          "quantity": "wall-clock time, TFIM at n = 14, proposed estimator",
+          "value": "49 minutes",
+          "section": "4.5 Computation Time"
+        },
+        {
+          "quantity": "wall-clock time, TFIM at n = 14, exact diagonalization",
+          "value": "106 minutes",
+          "section": "4.5 Computation Time"
+        }
+      ]
+    },
+    "keywords": [
+      "graph random features",
+      "Hutchinson trace estimator",
+      "partition function",
+      "hypercube random walk",
+      "transverse-field Ising model",
+      "Sherrington-Kirkpatrick model",
+      "XXZ model"
+    ],
+    "builds_on": "Graph random features of Choromanski (2023) and Reid et al. (2024), extended from explicitly stored graphs to the implicit configuration graph of a quantum spin Hamiltonian, where the matrix is never materialized."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1710.10989"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.07716"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.10368"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.08389"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/16m1078148"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/03610919008812866"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0222066"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-642-10449-7%5f1",
+        "10.1007/978-3-642-10449-7_1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.59.r14157"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.35.1792"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/16m1104974"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.69.2863"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.03691"
+      ],
+      "dois": []
+    }
+  ]
+}

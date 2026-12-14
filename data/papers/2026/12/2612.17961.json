@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "id": "2612.17961",
+  "version": 1,
+  "title": "Deep Generative Optimization for Quantum Control",
+  "authors": [
+    "Shunsuke Daimon",
+    "Genko Genov",
+    "Ressa S. Said",
+    "Yu-ichiro Matsushita",
+    "Fedor Jelezko",
+    "Takeshi Ohshima",
+    "Takayuki Iwasaki"
+  ],
+  "affiliations": [
+    {
+      "name": "Shunsuke Daimon",
+      "affiliations": [
+        "Quantum Materials and Applications Research Center, National Institutes for Quantum Science and Technology, Takasaki, Gunma 370-1292, Japan",
+        "School of Engineering, Institute of Science Tokyo, 2-12-1 Ookayama, Meguro, Tokyo 152-8552, Japan"
+      ]
+    },
+    {
+      "name": "Genko Genov",
+      "affiliations": [
+        "Institute for Quantum Optics and Center for Integrated Quantum Science and Technology, Universität Ulm, D-89081 Ulm, Germany"
+      ]
+    },
+    {
+      "name": "Ressa S. Said",
+      "affiliations": [
+        "Institute for Quantum Optics and Center for Integrated Quantum Science and Technology, Universität Ulm, D-89081 Ulm, Germany",
+        "XeedQ GmbH, Wilhelm-Runge-Straße 10/3, 89081 Ulm, Germany"
+      ]
+    },
+    {
+      "name": "Yu-ichiro Matsushita",
+      "affiliations": [
+        "Quantum Materials and Applications Research Center, National Institutes for Quantum Science and Technology, Takasaki, Gunma 370-1292, Japan",
+        "Quemix Inc., Taiyo Life Nihombashi Building, 2-11-2, Nihombashi Chuo-ku, Tokyo 103-0027, Japan",
+        "Department of Physics, The University of Tokyo, Tokyo 113-0033, Japan"
+      ]
+    },
+    {
+      "name": "Fedor Jelezko",
+      "affiliations": [
+        "Institute for Quantum Optics and Center for Integrated Quantum Science and Technology, Universität Ulm, D-89081 Ulm, Germany"
+      ]
+    },
+    {
+      "name": "Takeshi Ohshima",
+      "affiliations": [
+        "Quantum Materials and Applications Research Center, National Institutes for Quantum Science and Technology, Takasaki, Gunma 370-1292, Japan",
+        "Department of Materials Science, Tohoku University, Sendai, Miyagi 980-8579, Japan"
+      ]
+    },
+    {
+      "name": "Takayuki Iwasaki",
+      "affiliations": [
+        "School of Engineering, Institute of Science Tokyo, 2-12-1 Ookayama, Meguro, Tokyo 152-8552, Japan"
+      ]
+    }
+  ],
+  "abstract": "High-fidelity qubit control requires optimizing control pulses in a high-dimensional waveform space. Conventional methods, such as a gradient-free dressed chopped random basis (dCRAB) method, restrict waveforms to a linear combination of a limited set of basis functions, limiting expressivity and requiring many costly evaluations. We propose a deep generative optimization protocol using a variational autoencoder (VAE) that compresses 500-dimensional pulse waveforms into an 8-dimensional latent vector. The trained VAE decoder serves as an expressive waveform generator, enabling direct optimization in the low-dimensional latent space without relying on any predefined basis. Because the number of optimization variables is reduced, a direct-search optimizer can find high-fidelity pulses with fewer cost-function evaluations than conventional methods. Applied to a spin qubit under Ornstein--Uhlenbeck noise, our method reduces the average infidelity from 1.2% (best dCRAB waveform) to 0.9% at a noise correlation time of 100 us, a 25% reduction. Consistent improvement is observed across correlation times from 100 us to 0.01 us. Our approach is platform-agnostic and readily extensible to other qubit platforms, providing a scalable path to high-performance quantum control.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-14",
+  "submitted": "2026-12-11T04:20:14Z",
+  "license": null,
+  "comment": "5 pages, 4 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 19317,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-14T08:15:35+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "hardware",
+      "nature": "theory",
+      "research_area": [
+        "control-characterisation",
+        "quantum-machine-learning",
+        "hardware-spins"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors train a variational autoencoder on optimised control pulses so that its decoder produces smooth pulse shapes from a small latent vector. They then search that latent space directly with a derivative-free optimiser, simulating a spin qubit under slow random detuning and amplitude noise. The resulting pulses reach lower average infidelity than the best basis-expansion pulses under the same noise models.",
+    "key_facts": {
+      "main_claim": "Optimising in the latent space of a VAE decoder gives control pulses for a noisy spin qubit with lower average infidelity than the best dCRAB waveform, and one trained decoder works across several noise correlation times.",
+      "method": "A convolutional VAE compresses 500-sample dCRAB-derived pulse waveforms into an 8-dimensional latent vector, and Nelder-Mead minimises the average infidelity over Ornstein-Uhlenbeck noise realisations in that latent space.",
+      "platform_or_code": "Simulated spin qubit with Ornstein-Uhlenbeck detuning and amplitude noise; optimisation performed with the QuOCS suite",
+      "headline_numbers": [
+        {
+          "quantity": "best dCRAB average infidelity at 100 us noise correlation time",
+          "value": "1.2%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "VAE-based average infidelity at 100 us noise correlation time",
+          "value": "0.9%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in average infidelity",
+          "value": "25%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "dimension of the input pulse waveform",
+          "value": "500-dimensional",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "dimension of the latent vector",
+          "value": "8-dimensional",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "variational autoencoder",
+      "latent-space pulse optimisation",
+      "dcrab",
+      "nelder-mead",
+      "ornstein-uhlenbeck noise",
+      "spin qubit control"
+    ],
+    "builds_on": "Replaces the Fourier-basis coefficients of the dCRAB optimal-control method, as used in earlier spin-qubit control studies, with the 8 latent variables of a VAE decoder, so the waveform is not restricted to a predefined basis."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1312.6114"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

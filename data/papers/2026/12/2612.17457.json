@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "id": "2612.17457",
+  "version": 1,
+  "title": "A Differentiable Ising Module for Hybrid Quantum-Classical Neural Networks",
+  "authors": [
+    "Matteo Marchiori",
+    "Emiliano Tolotti",
+    "Daniele Franch",
+    "Enrico Blanzieri",
+    "Davide Pastorello"
+  ],
+  "affiliations": [],
+  "abstract": "Ising machines and quantum annealers solve combinatorial optimization problems by searching for low-energy spin configurations. Recent work has shown that Ising energy minimization can itself serve as a trainable supervised model. We turn this model into a reusable deep learning component: a differentiable Ising module. Its forward pass calls an annealing solver to compute the ground-state energy of a parametric Ising Hamiltonian; its backward pass computes the analytic gradient with respect to the couplings from the spin configuration the solver returns. The module is therefore compatible with automatic differentiation in PyTorch. On top of it we build the Ising network, a shallow architecture that combines several Ising modules through a trainable linear readout. We compare the single module against the network on nine UCI benchmarks, both in their original imbalanced form and in a balanced variant, and on XOR problems of growing dimensionality. The network matches or outperforms the single module on every benchmark: it removes the tendency to collapse onto one class under imbalance and captures interactions up to six dimensions, while remaining trainable within the standard PyTorch ecosystem. A final experiment trains both models on a D-Wave quantum processor and reproduces the simulated results on a reduced XOR task.",
+  "categories": [
+    "quant-ph",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-14",
+  "submitted": "2026-09-28T08:46:17Z",
+  "license": null,
+  "comment": "5 figures, 10 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 47000,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-14T08:15:35+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-machine-learning"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "low",
+      "nature": "medium"
+    },
+    "summary": "The authors wrap an Ising energy minimisation as a differentiable PyTorch module, taking the coupling gradient from the spin configuration that the annealer returns. They stack several such modules with a trainable linear readout to form a network. On nine UCI datasets and synthetic XOR problems the network matches or beats the single module, and a reduced 2D XOR run on a D-Wave processor reproduces the simulated results.",
+    "key_facts": {
+      "main_claim": "An Ising energy minimisation can be used as a trainable PyTorch module, and a shallow network of such modules outperforms a single module on the tested classification tasks.",
+      "method": "Custom autograd function that calls an annealing solver in the forward pass and uses the analytic coupling gradient in the backward pass, evaluated on UCI benchmarks and XOR datasets with 5-fold cross-validation, plus a reduced run on a quantum annealer.",
+      "platform_or_code": "PyTorch; simulated annealing; D-Wave Advantage_system4.1 quantum processor",
+      "headline_numbers": [
+        {
+          "quantity": "Test accuracy of the Ising network on 2D XOR with quantum annealing",
+          "value": "0.938",
+          "section": "Simulated vs Quantum Annealing"
+        },
+        {
+          "quantity": "Test accuracy of the single Ising module on 2D XOR with quantum annealing",
+          "value": "0.750",
+          "section": "Simulated vs Quantum Annealing"
+        },
+        {
+          "quantity": "Test accuracy of the Ising network on 6-dimensional XOR",
+          "value": "0.87",
+          "section": "4.2.3 Synthetic XOR Datasets"
+        },
+        {
+          "quantity": "Test accuracy of the single Ising module on 3-dimensional XOR",
+          "value": "0.50",
+          "section": "4.2.3 Synthetic XOR Datasets"
+        }
+      ]
+    },
+    "keywords": [
+      "differentiable Ising module",
+      "Ising network",
+      "energy-based model",
+      "simulated annealing",
+      "D-Wave annealer",
+      "XOR benchmark",
+      "UCI benchmarks"
+    ],
+    "builds_on": "Extends the parametric Ising supervised model of Schmid, Zardini and Pastorello by wrapping it as a reusable autograd module and combining several modules through a trainable linear readout."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscore.7.1.013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

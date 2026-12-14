@@ -23,7 +23,7 @@ All six checkpoints of the brief are reached: the repository is public, the site
 
 Not yet shown, in order of importance:
 
-1. **A real scheduled run.** The first is due Monday 14 December 2026 at about 03:30 Europe/Rome. Nothing proves yet that the cloud run can push to `main`, that its push triggers a site deployment, or that it finishes by 07:00.
+1. **A real scheduled run.** The first, on Monday 14 December 2026 at 03:31 Europe/Rome, found arXiv's listing still on Friday's day and stopped without a push; the run instructions now wait for a late listing until 05:30 (`pipeline/DAILY_RUN.md`, step 1), and the run was started again by hand that morning. Until a scheduled run pushes on its own, nothing proves that the cloud run can push to `main`, that its push triggers a site deployment, or that it finishes by 07:00.
 2. Five consecutive scheduled runs finished by 07:00 without help (acceptance box).
 3. Coverage of at least 98% on scheduled runs (acceptance box).
 4. One daily run's cost measured and reported (acceptance box). The estimate is about one dollar for 120 papers.

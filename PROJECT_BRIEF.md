@@ -118,7 +118,7 @@ One JSON file per paper, human-readable and diffable, under data/papers/YYYY/MM/
 
 The aim is a run every weekday morning (Central European time), finished by 07:00, with no personal computer switched on. arXiv announces Sunday to Thursday evening US Eastern time; confirm the schedule and pick the run time from it.
 
-Run time, decided on 2026-12-11: about 03:30 CET, Monday to Friday. The listing page is updated around 02:00 CET, while the RSS feed is only rebuilt around 06:10 CET, too late for a 07:00 finish.
+Run time, decided on 2026-12-11: about 03:30 CET, Monday to Friday. The listing page is usually updated around 02:00 CET, while the RSS feed is only rebuilt around 06:10 CET, too late for a 07:00 finish. On Monday 14 December 2026 the listing still showed Friday's day at 03:31, so the first scheduled run found nothing new and stopped; it was started again by hand that morning. Since then a weekday run that finds an already finished day waits and looks again every nine minutes until 05:30 CET (`pipeline/DAILY_RUN.md`, step 1).
 
 Try these in order and stop at the first that works. The details below come from the Claude Code documentation as read on 2026-12-11; verify each before relying on it.
 

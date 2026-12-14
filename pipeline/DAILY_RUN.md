@@ -41,7 +41,12 @@ uv run python -m pipeline.list_day
 One line of the output starts with the announcement date, for example `2026-12-11: page counts {...}`. Call it `DAY`. The listing is written to `WORK/listing/DAY.json`.
 
 - If the command fails, wait five minutes and try once more. If it fails again, or if arXiv answers 403 at any point in the run, stop and report. Never retry a 403.
-- If `data/coverage/DAY.json` already exists with `"coverage": 1.0`, that day is done (a weekend, a holiday, or a second start on the same day). Skip to step 2, and leave `DAY` out of the later steps.
+- If `data/coverage/DAY.json` already exists with `"coverage": 1.0`, that day is finished. arXiv may simply not have switched the listing to the new day yet: on Monday 14 December 2026 the 03:30 run still saw Friday's listing. So, unless it is Saturday or Sunday, wait for a new day:
+  1. Run `TZ=Europe/Rome date`. If it is 05:30 or later, stop waiting: go to the last item of this list.
+  2. Run `sleep 540` in the foreground with a 600000 ms timeout (nine minutes, under the ten-minute command limit).
+  3. Run `uv run python -m pipeline.list_day` again. If it prints a `DAY` whose `data/coverage/DAY.json` is missing or shows less than 1.0, that is the new day: carry on from the next item of step 1 with it, and do not run `pipeline.clean` again. Otherwise go back to item 1.
+  4. If `list_day` fails during this wait, the failure rule above applies once over the whole wait, not per attempt: after a second failure, stop and report. A 403 stops the run at once.
+  5. If no new day came by 05:30, or it is Saturday or Sunday, the day is done (a holiday, or a second start on the same day; a second weekday start before 05:30 also waits, which is harmless). Skip to step 2, leave the finished `DAY` out of the later steps, and say in your report whether you waited and until when.
 - If the listing holds more than 300 papers, stop and report. That is far above a normal day and would cost more than the owner has agreed to.
 
 ## Step 2: find earlier papers to retry
@@ -52,7 +57,7 @@ uv run python -m pipeline.pending
 
 Each line of output is an earlier day and the papers that failed on it, for example `2026-12-10 2612.01234,2612.05678`. The command has rebuilt that day's listing in `WORK/listing/`. No output means nothing to retry.
 
-The days to process are these days plus `DAY`. If there are none, stop here and report that there was nothing to do.
+The days to process are these days plus `DAY`. If there are none, stop here and report that there was nothing to do, including whether you waited for a new listing and until when.
 
 ## Step 3: download the full text
 

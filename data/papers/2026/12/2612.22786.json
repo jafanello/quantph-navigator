@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "id": "2612.22786",
+  "version": 1,
+  "title": "The computational cost of learning quantum processes",
+  "authors": [
+    "Zi-Shen Li",
+    "Entong He",
+    "Yuxiang Yang"
+  ],
+  "affiliations": [
+    {
+      "name": "Zi-Shen Li",
+      "affiliations": [
+        "QICI Quantum Information and Computation Initiative, School of Computing and Data Science, The University of Hong Kong, Pokfulam Road, Hong Kong, China"
+      ]
+    },
+    {
+      "name": "Entong He",
+      "affiliations": [
+        "QICI Quantum Information and Computation Initiative, School of Computing and Data Science, The University of Hong Kong, Pokfulam Road, Hong Kong, China"
+      ]
+    },
+    {
+      "name": "Yuxiang Yang",
+      "affiliations": [
+        "QICI Quantum Information and Computation Initiative, School of Computing and Data Science, The University of Hong Kong, Pokfulam Road, Hong Kong, China"
+      ]
+    }
+  ],
+  "abstract": "Query complexity in quantum learning and metrology tells us how many times an unknown process must be accessed, but says little about the computation required to learn from these accesses. We study the circuit complexity of preparing a probe, controlling its evolution between queries, and performing the final measurement and post-processing. Some of these costs can be amortized over the entire query budget, while others must be paid with every query. For phase estimation with local Hamiltonians, we show that constant-depth, polynomial-size quantum circuits with single-qubit and unbounded-fan-in Toffoli gates ($\\mathsf{QAC}^0$) cannot prepare probes that yield a polynomial quantum enhancement. At the readout stage, we show that learning can be no easier than breaking codes. Even when an instantaneous quantum polynomial-time (IQP) experiment admits an information-theoretically optimal measurement, estimating the phase from its outcomes can be at least as hard as Learning with Errors (LWE). An unamortizable cost arises in the control between queries, for which we derive a gate-query trade-off. For families of unitaries satisfying a structural condition we call signal cleaning, beating the standard quantum limit requires a nontrivial number of inter-query control gates. This trade-off applies to both Hamiltonian learning and the learning of encoded logical unitaries. Taken together, our results point toward a unified complexity-theoretic framework for quantum learning and metrology that accounts for both the statistical and computational costs of acquiring information.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-14T17:49:11Z",
+  "license": null,
+  "comment": "83 pages, 15 figures, 1 table",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 372060,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "complexity",
+        "sensing-metrology"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The paper asks how much computation, beyond the number of queries, is needed to learn an unknown quantum process. It proves circuit-depth and computational limits on probe preparation and on readout, and a gate-query trade-off for families whose parameter signal can be cleaned by a basis rotation. The main conclusion is that Heisenberg-limited protocols for such families need inter-query control that cannot be amortized away, while decoding an IQP-based readout can be as hard as LWE.",
+    "key_facts": {
+      "main_claim": "For signal-cleaning unitary families, Heisenberg-limited precision forces a number of control gates between queries that grows with the query count.",
+      "method": "Circuit-complexity lower bounds (QAC0 probe preparation, LWE reduction for readout) and a gate-query trade-off proof, supported by small-size exact numerical checks.",
+      "platform_or_code": "IQP circuit model for the readout; stabilizer codes as an example of encoded logical unitaries",
+      "headline_numbers": [
+        {
+          "quantity": "queries needed to distinguish theta=0 from theta=3 epsilon with no intermediate gates (epsilon=1/64)",
+          "value": "135 queries",
+          "section": "S6 Numerical results"
+        },
+        {
+          "quantity": "queries needed with the intermediate gate budget G=24",
+          "value": "7 queries",
+          "section": "S6 Numerical results"
+        },
+        {
+          "quantity": "large-n gain in quantum Fisher information per sensor for D=4 reflections",
+          "value": "21.01",
+          "section": "S6 Numerical results"
+        },
+        {
+          "quantity": "fraction of quantum Fisher information carried by single-qubit marginals at k=40",
+          "value": "about 10^-11",
+          "section": "S6 Numerical results"
+        },
+        {
+          "quantity": "shots needed by the independent-qubit test at k=40",
+          "value": "about 10^9",
+          "section": "S6 Numerical results"
+        }
+      ]
+    },
+    "keywords": [
+      "query complexity",
+      "circuit complexity",
+      "QAC0",
+      "signal cleaning",
+      "IQP circuits",
+      "learning with errors",
+      "gate-query trade-off"
+    ],
+    "builds_on": "Extends the control lower bound for Hamiltonian learning of Ref. [29], which corresponds to cleaning scale r=1, to a spatially distributed cleaning scale r, and combines it with the unitary-tomography query bound of Ref. [3]."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs.2011.75"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.96.010401"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2302.14066"
+      ],
+      "dois": [
+        "10.1109/focs57990.2023.00028"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.38145"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.72.3439"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8113/41/25/255304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys1958"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aa874c"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2023.3299870"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.070803"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0022-0000(84)90070-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1568318.1568324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1968.1972"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/174644.174647"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/76359.76371"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.040306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3618260.3649722"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.20426"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.20472"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2026.3680247"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/828.1884"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0606031"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/14/12/125008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-5468/2016/11/113103"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9903046"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3717823.3718189"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.03243"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2304.07172"
+      ],
+      "dois": [
+        "10.22331/q-2024-11-26-1537"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/j7b8-pb77"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.80.022339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.110501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/qbn1-p6bq"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.010343"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature05589"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.ade5337"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.89.035002"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1007.5370"
+      ],
+      "dois": [
+        "10.1209/0295-5075/96/40002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.89.035002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.90.035005"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1908.06101"
+      ],
+      "dois": [
+        "10.1103/physrevlett.123.170503"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1104.3916"
+      ],
+      "dois": [
+        "10.1007/s11128-011-0292-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00037-016-0140-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.82.012337"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.85.022321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.97.042337"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.190501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-022-00589-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.100803"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-49877-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-022-00535-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3188745.3188802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0305-4470/31/20/006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.193601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.116.180402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/s27y-gbrp"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.09765"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2010.0301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0305-4470/33/24/306"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0804.2981"
+      ],
+      "dois": [
+        "10.1142/s0219749909004839"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/xbrk-357g"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0810.1983"
+      ],
+      "dois": [
+        "10.1088/1367-2630/11/4/043029"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1907.12976"
+      ],
+      "dois": [
+        "10.1145/3408039"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.041009"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2006.14044"
+      ],
+      "dois": [
+        "10.1103/physreva.103.042605"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2206.13228"
+      ],
+      "dois": [
+        "10.1145/3564246.3585114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2010.15465"
+      ],
+      "dois": [
+        "10.22331/q-2022-03-10-665"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0505030"
+      ],
+      "dois": [
+        "10.26421/qic6.1-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/0471221082"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphoton.2011.35"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/ab5d4d"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-025-03048-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-05-11-999"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1301.1162"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-017-2973-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1561/0400000065"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01271266"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1806.01838"
+      ],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.11979"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1903.10801"
+      ],
+      "dois": [
+        "10.1007/s13324-019-00294-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0002066"
+      ],
+      "dois": [
+        "10.1006/jcss.2002.1826"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.01332"
+      ],
+      "dois": [
+        "10.1103/physrevlett.134.210602"
+      ]
+    }
+  ]
+}

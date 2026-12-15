@@ -1,0 +1,1379 @@
+{
+  "schema_version": 1,
+  "id": "2612.19469",
+  "version": 1,
+  "title": "Unified Neural Ansatz for SU(2) Lattice Gauge Theory with Dynamical Fermions in 2+1 Dimensions",
+  "authors": [
+    "Thomas Spriggs",
+    "Simon Hands",
+    "Juan Carrasquilla",
+    "Eliska Greplova",
+    "Jannes Nys"
+  ],
+  "affiliations": [
+    {
+      "name": "Thomas Spriggs",
+      "affiliations": [
+        "QuTech and Kavli Institute of Nanoscience, Delft University of Technology, 2628 CJ, Delft, The Netherlands"
+      ]
+    },
+    {
+      "name": "Simon Hands",
+      "affiliations": [
+        "Department of Mathematical Sciences, University of Liverpool, Liverpool L69 3BX, United Kingdom"
+      ]
+    },
+    {
+      "name": "Juan Carrasquilla",
+      "affiliations": [
+        "Institute for Theoretical Physics, ETH Zürich, 8093, Switzerland"
+      ]
+    },
+    {
+      "name": "Eliska Greplova",
+      "affiliations": [
+        "QuTech and Kavli Institute of Nanoscience, Delft University of Technology, 2628 CJ, Delft, The Netherlands"
+      ]
+    },
+    {
+      "name": "Jannes Nys",
+      "affiliations": [
+        "Institute for Theoretical Physics, ETH Zürich, 8093, Switzerland"
+      ]
+    }
+  ],
+  "abstract": "Performing efficient numerical simulations of lattice gauge theories is a task fraught with challenges. The ability to simulate quarks and gluons, quantum spin liquids, and cuprate superconductors all call for controlled simulations of gauge theories with dynamical fermions, yet the path to real-time simulations in sign-problem-afflicted regimes is long and arduous. In this work we present a step forward in this direction: a unified neural network ansatz capable of representing the ground state of SU(2) lattice gauge theory with staggered fermions across the whole range of strong to weak coupling. By combining gauge-equivariant neural networks and a flexible family of fermionic variational states, we create an expressive ansatz for the wavefunction that respects the gauge freedom exactly, requires no truncation of the gauge fields, and can be used to efficiently compute observables on large lattices. Due to a principled construction, our ansatz agrees with exact solutions up to numerical precision, and thanks to favourable scaling, we present meson correlation functions on systems up to $28\\times 28$ lattice sites. With an eye on bringing these simulations closer to the physical systems they represent, we show that even with staggered fermions there is an additive renormalisation to the fermion mass, and that the mass term in this theory is not natively parity invariant. We also show the effect of dynamical fermions on the Yang-Mills coupling through vacuum polarisation by comparing the ground state energies with the pure-gauge case. Our ansatz, therefore, not only possesses favourable scaling and flexibility, but also makes steps towards extracting physical parameters in sign-problem-affected regimes.",
+  "categories": [
+    "hep-lat",
+    "cond-mat.dis-nn",
+    "quant-ph"
+  ],
+  "primary_category": "hep-lat",
+  "is_cross_list": true,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-11T23:02:20Z",
+  "license": null,
+  "comment": "55 pages (18 + appendix), 11 figures (5 + appendix)",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 199826,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "quantum-machine-learning",
+        "field-theory-gravity"
+      ],
+      "application_area": [
+        "high-energy-nuclear"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors build a neural-network wavefunction for SU(2) lattice gauge theory with staggered fermions in 2+1 dimensions, optimised by variational Monte Carlo on a classical computer. The ansatz is gauge invariant, and the fermions are integrated out analytically so that only gauge fields are sampled. The benchmarks agree with exact and perturbative results, and the authors report meson correlators on large lattices together with a fermion mass renormalisation.",
+    "key_facts": {
+      "main_claim": "A gauge-equivariant neural quantum state with a fermionic Gaussian factor reproduces known benchmark energies of SU(2) lattice gauge theory with dynamical fermions and gives meson correlators on large lattices.",
+      "method": "Variational Monte Carlo with a gauge-equivariant network, a Chebyshev-parametrised fermionic unitary and analytic integration of the fermions before sampling gauge configurations.",
+      "platform_or_code": "Classical variational Monte Carlo for SU(2) lattice gauge theory with staggered fermions",
+      "headline_numbers": [
+        {
+          "quantity": "largest lattice for meson correlation functions",
+          "value": "28x28 lattice sites",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "lattice size reachable with the ansatz",
+          "value": "nearly 2,000 sites",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "neural quantum states",
+      "variational Monte Carlo",
+      "staggered fermions",
+      "SU(2) lattice gauge theory",
+      "fermionic Gaussian states",
+      "Chebyshev polynomials",
+      "fermion mass renormalisation",
+      "vacuum polarisation"
+    ],
+    "builds_on": "Extends the pure-gauge SU(2) neural ansatz of Ref. [198] and the fermionic Gaussian state approach used for U(1) gauge theory in Ref. [30] to non-Abelian gauge fields with dynamical fermions."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.106.074502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-024-00798-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.106.074506"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22323/1.430.0036"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rsta.2021.0064"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.106.014514"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.104.114507"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.94.015006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/n3bh-gs98"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0370-2693%2896%2901247-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.108.014516"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/pbm8-bv9w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.110.165133"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1143/ptp.70.229"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-26825-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.08866"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjd/e2020-100571-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1810.12838"
+      ],
+      "dois": [
+        "10.22323/1.187.0332"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.118.071601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.041046"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.027001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-023-00599-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epja/i2019-12922-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.132.091903"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.043128"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22323/1.518.0034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep04%282026%29051"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.103.074504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.60.094502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.60.094502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22323/1.466.0040"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1209/0295-5075/3/5/006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.95.094509"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.0020"
+      ],
+      "dois": [
+        "10.22323/1.214.0308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.73.022328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.66.013002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.013322"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.softx.2019.100311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aag2302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.033057"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/52gk-hh7y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0550-3213%2897%2980041-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.021601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02566-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.31.3201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.37.3001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/quantum.2022.qm3c.5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-023-00616-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-025-02243-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physletb.2009.11.004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22323/1.466.0019"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.023015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-12-20-1213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/15/1/013015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physletb.2004.05.038"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.043133"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/wmxg-cnrg"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.037001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22323/1.518.0016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.111.094514"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.107.014505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.98.074503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.107.054512"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.107.054513"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.128.032003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.041040"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/k9p6-c649"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.033062"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-76604-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.44.5246"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.66.054535"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.101.054507"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/ss/1177011136"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.142501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/xjvk-hks4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09051-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0615-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.18967"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22323/1.518.0005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0370-2693%2889%2990240-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.83.114509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0550-3213%2879%2990178-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0370-2693%2887%2990635-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0146-6410%2803%2990012-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.81.074504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.89.034504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/2kq2-5g5q"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adr9680"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.5.011024"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02721-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.040316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/biomet/57.1.97"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/vlpv-n8dy"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.66.094504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41557-020-0544-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0550-3213%2885%2990333-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.023358"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0370-2693%2881%2990763-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0550-3213%2888%2990338-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.98.1479"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.28634"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.121601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0550-3213%2881%2990196-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.109.245110"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.87.246802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-024-01613-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.101.074512"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0550-3213%2883%2990501-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep02%282024%29174",
+        "10.1007/jhep02(2024)174"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.11.395"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1177-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.37.2300"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.6028/jres.045.026"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-35627-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2412.05332"
+      ],
+      "dois": [
+        "10.1103/v1g7-m9k4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ppnp.2026.104273"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22323/1.518.0002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.276402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01211097"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0550-3213%2891%2990366-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.99.014503"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2407.03058"
+      ],
+      "dois": [
+        "10.1038/s42005-025-02125-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-06-15-281"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-23646-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature18318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.102.094501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.043209"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjp/s13360-024-05311-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1699114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aaz5312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep08%282026%29175"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2122059119"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-60177-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ppnp.2022.103991"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0370-2693%2881%2991026-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0550-3213%2881%2990361-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0550-3213%2881%2990524-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0550-3213%2890%2990646-u"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/rnv5-f32k"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.111.014504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/tlqz-nw28"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030334"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/sb8g-qvn6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.110.035108"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adn0137"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.033429"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.6.011023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.29.2423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/wcms.70015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/ada1a0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.112.201601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.104.114501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.010324"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2511.07566"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.02753"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.98.034505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.nuclphysb.2010.11.020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0157512"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2504.06087"
+      ],
+      "dois": [
+        "10.1038/s43588-022-00228-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.09949"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.149.491"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0649-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.53.2449"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/s3kd-bc4q"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/16/10/103015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2017-04-25-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyslectnotes.8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.75.235423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.80.4558"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/adaca2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.17120431"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/wsk2-qcvy"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.24990134"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyslectnotes.54"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.16.3031"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.7566/jpsj.94.031006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.94.170201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22323/1.518.0040"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep07%282026%29213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.236401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.65.165113"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adg9774"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-020-2910-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physletb.2026.140285"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physletb.2026.140911"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abl6277"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep03%282026%29111"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rsta.2021.0069"
+      ]
+    }
+  ]
+}

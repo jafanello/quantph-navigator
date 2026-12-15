@@ -1,0 +1,621 @@
+{
+  "schema_version": 1,
+  "id": "2612.21178",
+  "version": 1,
+  "title": "$2+1$D SU$(2)$ Gauge Theory with Dynamical Matter via Intelligent Hardware-Efficient Quantum Computing",
+  "authors": [
+    "Paulo F. Bedaque",
+    "Juan Antonio Gil Fraile",
+    "Md Habib E Islam",
+    "Taku Izubuchi",
+    "Methun Kamruzzaman",
+    "Raza Sabbir Sufian",
+    "Kwangmin Yu"
+  ],
+  "affiliations": [
+    {
+      "name": "Paulo F. Bedaque",
+      "affiliations": [
+        "Department of Physics, University of Maryland, College Park, MD 20742, USA"
+      ]
+    },
+    {
+      "name": "Juan Antonio Gil Fraile",
+      "affiliations": [
+        "Department of Physics, New Mexico State University, Las Cruces, NM 88003, USA"
+      ]
+    },
+    {
+      "name": "Md Habib E Islam",
+      "affiliations": [
+        "Department of Physics, New Mexico State University, Las Cruces, NM 88003, USA"
+      ]
+    },
+    {
+      "name": "Taku Izubuchi",
+      "affiliations": [
+        "RIKEN-BNL Research Center, Brookhaven National Laboratory, Upton, NY 11973, USA",
+        "Physics Department, Brookhaven National Laboratory, Upton, NY 11973, USA"
+      ]
+    },
+    {
+      "name": "Methun Kamruzzaman",
+      "affiliations": [
+        "Department of Computer Science and Data Science, Meharry Medical College, Nashville, TN 37208, USA"
+      ]
+    },
+    {
+      "name": "Raza Sabbir Sufian",
+      "affiliations": [
+        "Department of Physics, New Mexico State University, Las Cruces, NM 88003, USA",
+        "RIKEN-BNL Research Center, Brookhaven National Laboratory, Upton, NY 11973, USA",
+        "Physics Department, Brookhaven National Laboratory, Upton, NY 11973, USA"
+      ]
+    },
+    {
+      "name": "Kwangmin Yu",
+      "affiliations": [
+        "Computational Science Department, Brookhaven National Laboratory, Upton, New York 11973, USA"
+      ]
+    }
+  ],
+  "abstract": "SU$(2)$ gauge theory in $2+1$D provides a minimal setting for confinement and string breaking with electric flux and magnetic plaquette dynamics. Using a physics-informed and AI-assisted workflow, we compute real-time flux-string dynamics with dynamical fermions on IBM's superconducting processors with remarkable precision. Gauge-invariant measurements track string evolution between static charges at opposite lattice corners, with simultaneous screening and vanishing flux on all links signaling string breaking. We benchmark against exact evolution in the full gauge-invariant sectors after electric flux truncation and examine higher flux cutoffs. Our workflow combines Krylov reduction with direct circuit synthesis, avoiding Trotterization errors, while circuit optimization reduces native \\gate{CZ} counts by $61$--$73\\%$ for the joint measurement on one and two plaquettes. This lays the groundwork for AI-assisted quantum computations of quantum chromodynamics, where rising classical costs motivate the pursuit of quantum advantage.",
+  "categories": [
+    "hep-lat",
+    "hep-th",
+    "quant-ph"
+  ],
+  "primary_category": "hep-lat",
+  "is_cross_list": true,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-13T21:30:27Z",
+  "license": null,
+  "comment": "18 pages, 13 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 64806,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-simulation",
+        "hardware-superconducting",
+        "error-mitigation"
+      ],
+      "application_area": [
+        "high-energy-nuclear"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors simulate real-time string breaking in a 2+1 dimensional SU(2) lattice gauge theory with dynamical fermions, on one- and two-plaquette lattices. They reduce the evolution to a small Krylov subspace, compile it with approximate quantum compilation, and run it on IBM superconducting processors with readout correction, dynamical decoupling and zero-noise extrapolation. The compilation cuts the native CZ gate count by 61-73%.",
+    "key_facts": {
+      "main_claim": "Flux-string dynamics with dynamical fermions, including screening of the static charges and string breaking, are computed in real time on IBM superconducting processors for one and two plaquettes.",
+      "method": "A Krylov reduction of the Hamiltonian is combined with direct circuit synthesis and approximate quantum compilation, then measured on hardware with twirled readout correction, dynamical decoupling and zero-noise extrapolation, and checked against exact diagonalization.",
+      "platform_or_code": "IBM superconducting processors (Boston, Kingston), Qiskit",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in native CZ gate counts from approximate quantum compilation",
+          "value": "61--73%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "native CZ gates per evolved measurement circuit, two plaquettes at t=0.85, baseline to compiled",
+          "value": "957 to 260",
+          "section": "Real-time string dynamics on IBM Boston"
+        },
+        {
+          "quantity": "native CZ gates per evolved measurement circuit, one plaquette, baseline to compiled",
+          "value": "206 to 65",
+          "section": "Real-time string dynamics on IBM Boston"
+        },
+        {
+          "quantity": "gauge-invariant physical sector dimension for two plaquettes",
+          "value": "977 states",
+          "section": "Physical sectors and initial states"
+        },
+        {
+          "quantity": "measured screening probability p_scr,0 at t=0.85, one plaquette",
+          "value": "0.162(7)",
+          "section": "Real-time string dynamics on IBM Boston"
+        }
+      ]
+    },
+    "keywords": [
+      "string breaking",
+      "SU(2) lattice gauge theory",
+      "staggered fermions",
+      "Krylov reduction",
+      "approximate quantum compilation",
+      "zero-noise extrapolation",
+      "IBM Heron r3"
+    ],
+    "builds_on": "Extends the six-fluxonium study of SU(2) string breaking with dynamical fermions, which probed the ground state, to real-time dynamics on transmon processors, using Krylov-reduced direct circuit synthesis instead of Trotterized evolution."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep04%282026%29122"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/r6sr-dv13"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.081602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.109.094502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0370-1573%2883%2990080-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature05120"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.033184"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-26825-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/k8f6-yft8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep11%282025%29108"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.76.722"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.032620"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev.nucl.56.080805.140539"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-019-46722-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.20.179"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/52gk-hh7y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0550-3213%2897%2900006-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep10%282026%29137"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1402-4896/ae37a8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.05479"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0306069"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.nuclphysb.2025.117112"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.033107"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.rinp.2025.108526"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.103.094501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.111.054501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-08999-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-025-02465-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-026-02659-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.037001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.20.064027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0550-3213%2881%2990005-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02650179"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09051-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.106.114501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-02-04-393"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.111.034513"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06096-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-022-01914-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-07-16-296"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.101.074512"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.11.395"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep07%282015%29130"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030305"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1611.09301"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/mwy1-v9hk"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/050644756"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.102.094501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.106.094504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ppnp.2022.103991"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2022.3203153"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030334"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.040347"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/3ntp-l3s7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0729014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-08-10-306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.16.3031"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.180509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-65198-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.91.147902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.82.2417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.171902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.91.054506"
+      ]
+    }
+  ]
+}

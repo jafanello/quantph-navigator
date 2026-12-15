@@ -1,0 +1,776 @@
+{
+  "schema_version": 1,
+  "id": "2612.22642",
+  "version": 1,
+  "title": "From Optical Noise to Fault-Tolerant Logical Gates in Photonic Quantum Computing",
+  "authors": [
+    "Jakub Garwoła",
+    "Xiang Zou",
+    "Yuxuan Zhang",
+    "Dvira Segal"
+  ],
+  "affiliations": [
+    {
+      "name": "Jakub Garwoła",
+      "affiliations": [
+        "Department of Physics and Centre for Quantum Information and Quantum Control, University of Toronto, 60 Saint George St., Toronto, Ontario, M5S 1A7, Canada"
+      ]
+    },
+    {
+      "name": "Xiang Zou",
+      "affiliations": [
+        "Department of Physics and Centre for Quantum Information and Quantum Control, University of Toronto, 60 Saint George St., Toronto, Ontario, M5S 1A7, Canada"
+      ]
+    },
+    {
+      "name": "Yuxuan Zhang",
+      "affiliations": [
+        "Institute of Physics, Ecole Polytechnique Federale de Lausanne, Lausanne, Switzerland",
+        "Department of Physics, Princeton University, Princeton, New Jersey, USA",
+        "Department of Physics and Centre for Quantum Information and Quantum Control, University of Toronto, 60 Saint George St., Toronto, Ontario, M5S 1A7, Canada",
+        "Vector Institute, W1140-108 College Street, Schwartz Reisman Innovation Campus, Toronto, Ontario M5G 0C6, Canada"
+      ]
+    },
+    {
+      "name": "Dvira Segal",
+      "affiliations": [
+        "Department of Chemistry, University of Toronto, 80 Saint George St., Toronto, Ontario, M5S 3H6, Canada",
+        "Department of Physics and Centre for Quantum Information and Quantum Control, University of Toronto, 60 Saint George St., Toronto, Ontario, M5S 1A7, Canada"
+      ]
+    }
+  ],
+  "abstract": "In fault-tolerant measurement-based quantum computation, logical qubits can be encoded as topological defects in a three-dimensional cluster state, and logical gates are implemented by manipulating these defects. While previous studies have established fault-tolerance thresholds for photonic quantum memories, noise benchmarks of a complete defect-based gate set under noise have not been explored. Here, we extend a physics-informed noise model for physical qubits encoded in Gottesman--Kitaev--Preskill states and derive the measurement error probabilities as functions of a single noise parameter. We compile the Clifford logical gates on the Raussendorf--Harrington--Goyal lattice, including a phase gate without magic states, outline how a non-Clifford gate can be added by state injection, verify the logical action of the Clifford gates, and simulate the Clifford gates under this noise. Assuming noiseless temporal boundaries and a computational depth that grows with the lattice size, we obtain a fault-tolerance threshold of the quantum memory of approximately $18.2$ dB in the noise parameter per optical element. At $21.4$ dB, we estimate that achieving a logical error probability per gate of $10^{-6}$ in the $\\bar X$ sector for a gate spanning ten measurement layers requires a lattice size $d=21$, corresponding to approximately $3.2\\times10^3$ physical qubits per logical qubit. This estimate does not account for $\\bar Z$ errors, whose code distance remains fixed in our construction. By connecting physical optical noise to logical gate performance and resource requirements, our results provide a quantitative framework for assessing the feasibility and guiding the development of fault-tolerant photonic quantum processors.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-14T16:37:00Z",
+  "license": null,
+  "comment": "38 pages, 16 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 175642,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "hardware-photonics"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors study Clifford logical gates in a three-dimensional photonic cluster state, where logical qubits are topological defects and gates are made by braiding those defects. They map continuous-variable optical imperfections onto one effective noise parameter and simulate the full error-correction cycle with a matching decoder. The quantum memory threshold comes out near 18.2 dB, and a phase gate is obtained without magic states.",
+    "key_facts": {
+      "main_claim": "Defect-braiding Clifford gates on a noisy photonic RHG lattice are simulated, with a memory threshold of about 18.2 dB and an estimate of the lattice size needed for a per-gate logical error of 10^-6.",
+      "method": "Numerical stabilizer simulation of the complete cycle with minimum-weight perfect matching under a Gaussian displacement noise model, cross-checked by exact zero-noise logical verification in two conjugate bases.",
+      "platform_or_code": "RHG cluster-state lattice (topological code) on photonic continuous-variable GKP states",
+      "headline_numbers": [
+        {
+          "quantity": "fault-tolerance threshold of the quantum memory",
+          "value": "approximately 18.2 dB",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "noise level at which the lattice-size estimate is made",
+          "value": "21.4 dB",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "target logical error probability per gate",
+          "value": "10^-6",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "lattice size required for that target",
+          "value": "d=21",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "physical qubits per logical qubit",
+          "value": "approximately 3.2×10^3",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "measurement-based quantum computation",
+      "RHG lattice",
+      "GKP states",
+      "defect braiding",
+      "photonic noise model",
+      "phase gate without magic states",
+      "minimum-weight perfect matching"
+    ],
+    "builds_on": "Extends the photonic noise model of Ref. [48] to individual logical gates by defect braiding, whereas Larsen et al. [82] simulated only a logical memory (identity gate)."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/npjqi.2015.23"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/9781009639651"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539795293172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-04-15-433"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.15917"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02650179"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.273.5278.1073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1801723115"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04940-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.109.022606"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-57930-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1113479"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-physchem-032210-103512"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1619152114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.8b00803"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.92.015003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.011044"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.9b00829"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.future.2024.04.060"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.030317"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.106.165126"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1217069"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.027001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/237814.237866"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-024-00770-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-27-510"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.150502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23474"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/wswv-nq6d"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-023-00603-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.010103"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2211.07629"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.1996.548464"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0003-4916(02)00018-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/258533.258579"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.279.5349.342"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.86.5188"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.86.910"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.68.022312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.23.034036"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.043143"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/35051009"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.95.010501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.79.135"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-36493-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.110602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-023-00775-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.74.052310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/9/8/250"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.97.150504"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0508124"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2006.01.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/9/6/199"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.98.190504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.2731356"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.73.062303"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0805.3202"
+      ],
+      "dois": [
+        "10.26421/qic9.9-10-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2412.09781"
+      ],
+      "dois": [
+        "10.22331/q-2026-02-06-1997"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/14/12/123011"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1808.06709"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-03-05-128"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.020303"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2010.02905"
+      ],
+      "dois": [
+        "10.22331/q-2021-02-04-392"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040353"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.64.012310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.112.120504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aay2645"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aay4354"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphoton.2013.287"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4962732"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41566-025-01631-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0960-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-020-2603-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-05782-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adk7560"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09044-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08406-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021054"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030325"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.14988"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-07-14-1796"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.032315"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.71.022316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4153/cjm-1965-045-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3505637"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.116.250501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.010337"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.110801"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.06082"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature03350"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1606.07116"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0210187"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.5.021003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/46503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.62.052316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.012316"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.09189"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.84.621"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.100602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.170501"
+      ]
+    }
+  ]
+}

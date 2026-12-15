@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "id": "2612.21153",
+  "version": 1,
+  "title": "Tunable Unbound Clouds for Interatomic Potentials",
+  "authors": [
+    "Can Polat",
+    "Mustafa Kurban",
+    "Erchin Serpedin",
+    "Hasan Kurban"
+  ],
+  "affiliations": [],
+  "abstract": "Molecular interactions arise from extended electron distributions, yet point-atom potentials typically model local bonding and long-range interactions separately. We introduce TUCIP (Tunable Unbound Clouds for Interatomic Potentials), a conservative $O(3)$-equivariant potential that learns both from energies and forces alone. Each atom anchors one anisotropic Gaussian cloud and carries $k$ mobile valence clouds whose shared geometry determines local overlap, electrostatic screening, and dispersion. With one mobile cloud per atom, TUCIP achieves state-of-the-art energy and force accuracy across molecular and protein benchmarks. A linear probe of the frozen model shows that retaining the learned cloud positions reduces dipole error on unseen molecules by 15.5% relative to placing the same charges on the nuclei. With only the anchored clouds, TUCIP evaluates energies and forces for a 2,002-atom solvated protein using less than 5 GiB of memory on a single consumer GPU.",
+  "categories": [
+    "cond-mat.mtrl-sci",
+    "cs.LG",
+    "physics.comp-ph",
+    "quant-ph"
+  ],
+  "primary_category": "cond-mat.mtrl-sci",
+  "is_cross_list": true,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-13T21:03:15Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 69982,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "TUCIP is a classical neural network potential that predicts molecular energies and forces. Each atom carries a Gaussian cloud whose shape and position are learned from energies and forces alone, so that short-range bonding and long-range electrostatics and dispersion share one geometry. The model reaches top accuracy on molecular and protein benchmarks and evaluates a 2,002-atom solvated protein on a single consumer GPU.",
+    "key_facts": {
+      "main_claim": "A conservative equivariant potential with learned per-atom Gaussian clouds gives state-of-the-art energy and force accuracy and captures dipoles better than charges placed on the nuclei.",
+      "method": "The model is trained on energies and forces only; local overlap-based message passing reshapes each cloud, and a long-range Coulomb and dispersion sum runs over all cloud pairs. It is benchmarked on MD22, Chignolin, QM7-X and SPICE-MACE-OFF.",
+      "platform_or_code": "Custom sparse-graph Triton autograd kernels with PyTorch",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in dipole error on unseen molecules relative to charges placed on the nuclei",
+          "value": "15.5%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "size of solvated protein evaluated on one consumer GPU",
+          "value": "2,002 atoms",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "GPU memory used for that solvated protein",
+          "value": "less than 5 GiB",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "MD22 energy and force comparisons where TUCIP1 ranks first",
+          "value": "10 of 14",
+          "section": "4.2 MD22: Molecules Larger Than the Cutoff"
+        },
+        {
+          "quantity": "Chignolin energy MAE reduction relative to Equiformer-LSRM",
+          "value": "64%",
+          "section": "4.3 Chignolin Without Fragmentation"
+        }
+      ]
+    },
+    "keywords": [
+      "machine learning interatomic potential",
+      "equivariant neural network",
+      "Gaussian clouds",
+      "conservative forces",
+      "long-range electrostatics",
+      "MD22",
+      "molecular dynamics"
+    ],
+    "builds_on": "Extends local equivariant point-atom potentials and nonlocal models such as SpookyNet, which supervises point charges on reference dipoles; here the charges sit on learned anisotropic clouds and no dipole labels or fragmentation are needed."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.0c01111"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-29939-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-27504-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-50620-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acscentsci.8b00551"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1950.0036"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1701524"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5019779"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-43720-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-36329-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41524-026-02259-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-020-20427-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0251713"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/ssp9-7s81"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41524-025-01577-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-63852-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c01400"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.06575"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/cmdc.200800178"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6c00248"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/jcc.21759"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/b801115j"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adf0873"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0155322"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41597-021-00812-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/jacs.4c07099"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.02419"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41597-022-01882-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41597-021-00833-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41597-022-01390-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/ct2002946"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26434/chemrxiv-2025-f1hgn-v4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/ct200523a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5b00281"
+      ]
+    }
+  ]
+}

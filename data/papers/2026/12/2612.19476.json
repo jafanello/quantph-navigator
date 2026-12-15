@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "id": "2612.19476",
+  "version": 1,
+  "title": "Optimal Discarding and Swapping Policies in Quantum Repeater Chains",
+  "authors": [
+    "Christos Chalkias",
+    "Jan A. Krzywda",
+    "Evert van Nieuwenburg"
+  ],
+  "affiliations": [
+    {
+      "name": "Christos Chalkias",
+      "affiliations": [
+        "Applied Quantum Algorithms (aQa), Leiden University, Leiden, The Netherlands"
+      ]
+    },
+    {
+      "name": "Jan A. Krzywda",
+      "affiliations": [
+        "Applied Quantum Algorithms (aQa), Leiden University, Leiden, The Netherlands",
+        "SURF B.V., Utrecht, The Netherlands"
+      ]
+    },
+    {
+      "name": "Evert van Nieuwenburg",
+      "affiliations": [
+        "Applied Quantum Algorithms (aQa), Leiden University, Leiden, The Netherlands",
+        "Instituut-Lorentz, Leiden University, Leiden, The Netherlands"
+      ]
+    }
+  ],
+  "abstract": "The quality and speed of establishing long-range entanglement in a quantum repeater chain are ultimately limited by hardware imperfections. How close a chain gets to that hardware limit is decided by its control policy: when to swap stored links and when to discard the old ones. Optimizing the joint control of swapping and discarding for multi-repeater networks is crucial for practical implementation. We examine hardware-optimal policies in homogeneous chains of $N = 4$ to $9$ nodes and compare them with swap-ASAP, the standard policy in practice. We find three regimes that are distinguished by the swap probability $p_s$ and the product of the cutoff time $c$ and the entanglement generation probability $p_e$. When swaps are deterministic ($p_s = 1$) or memory is short ($c\\,p_e \\le 1$), always swapping and optimizing only the discards is within 5% of the optimal end-to-end delivery time. If swaps are unreliable ($p_s \\le 0.5$) and memories are long-lived ($c\\,p_e > 3.5$), swap scheduling alone can recover most of the gain over swap-ASAP. In between ($c\\,p_e = 2.0$-$3.5$), controlling only one of the two is more than 5% slower than the optimum in most cases, and swaps and discards must be optimized jointly.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-11T23:12:18Z",
+  "license": null,
+  "comment": "8 pages, 5 figures; 12-page appendix with 11 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 89519,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "communication-networks"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors model a homogeneous chain of quantum repeaters as a Markov decision process and solve it exactly for chains of 4 to 9 nodes. They compare the optimal joint control of swapping and discarding with the standard swap-as-soon-as-possible policy. The result is a map of hardware regimes in which controlling only swaps, only discards, or both is needed to reach the minimum delivery time.",
+    "key_facts": {
+      "main_claim": "Optimal control of both swapping and discarding is needed in an intermediate hardware regime, while one lever suffices elsewhere.",
+      "method": "Bellman optimality equations are solved for the repeater-chain model, with policies evaluated as absorbing Markov chains and restricted optima computed for swap-only and discard-only control.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "chain lengths studied",
+          "value": "N = 4 to 9 nodes",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "gap of the discard-only policy to the optimum when swaps are deterministic or memory is short",
+          "value": "within 5%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "swap probability below which swap scheduling recovers most of the gain",
+          "value": "p_s <= 0.5",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "product of cutoff and generation probability in the joint-control regime",
+          "value": "c p_e = 2.0-3.5",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum repeater chain",
+      "entanglement swapping",
+      "memory cutoff",
+      "Markov decision process",
+      "swap-ASAP",
+      "delivery time"
+    ],
+    "builds_on": "Extends the separate studies of swap scheduling (e.g. Ref. 3, MDPs without voluntary discards) and of discard policies for single links (Refs. 27, 28) by optimising both levers jointly in multi-node chains, where previously only a three-node linear program was known."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "1710.06214"
+      ],
+      "dois": [
+        "10.1103/physreva.100.032322"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2109.00793"
+      ],
+      "dois": [
+        "10.1103/physrevlett.128.150502"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2207.06533"
+      ],
+      "dois": [
+        "10.1038/s41534-023-00713-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.00777"
+      ],
+      "dois": [
+        "10.1103/physrevapplied.21.024041"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2203.10318"
+      ],
+      "dois": [
+        "10.1103/physrevresearch.5.023086"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2404.07146"
+      ],
+      "dois": [
+        "10.22331/q-2025-05-15-1744"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.81.5932"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.045006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.70.1895"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.71.4287"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.59.169"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.r2493"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.793"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0809.3629"
+      ],
+      "dois": [
+        "10.1103/physreva.79.032325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/srep20463"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.76.722"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.2818"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.98.060502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aab31b"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jsac.2020.2969037"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.012608"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1811.01080"
+      ],
+      "dois": [
+        "10.1088/2058-9565/ab0bc2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2005.04946"
+      ],
+      "dois": [
+        "10.1109/tqe.2021.3099003"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2006.12221"
+      ],
+      "dois": [
+        "10.1103/physreva.103.032610"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.0703284104"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1905.06881"
+      ],
+      "dois": [
+        "10.1103/physrevresearch.1.023032"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-09-07-537"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1116/5.0084653"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2311.10052"
+      ],
+      "dois": [
+        "10.22331/q-2024-09-03-1458"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1904.10797"
+      ],
+      "dois": [
+        "10.1103/prxquantum.1.010301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.108.012406"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2412.06938"
+      ],
+      "dois": [
+        "10.1088/2632-2153/adeefa"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/moor.16.3.580"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1404.4369"
+      ],
+      "dois": [
+        "10.1126/science.1253512"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2102.04471"
+      ],
+      "dois": [
+        "10.1126/science.abg1919"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2110.11373"
+      ],
+      "dois": [
+        "10.1038/s41586-022-04697-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1712.07567"
+      ],
+      "dois": [
+        "10.1038/s41586-018-0200-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-54691-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1809.00364"
+      ],
+      "dois": [
+        "10.1103/physreva.99.052330"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1802.05996"
+      ],
+      "dois": [
+        "10.1103/physreva.97.062330"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2401.13168"
+      ],
+      "dois": [
+        "10.1038/s42005-025-02029-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.80.3891"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.40.4277"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.213601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.126.230506"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41566-021-00764-4"
+      ]
+    }
+  ]
+}

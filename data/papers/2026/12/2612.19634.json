@@ -1,0 +1,516 @@
+{
+  "schema_version": 1,
+  "id": "2612.19634",
+  "version": 1,
+  "title": "Multi-Texture Hamiltonian Quantum Simulation",
+  "authors": [
+    "Cristian L. Cortes",
+    "Sam Heavey",
+    "Zheting Jin",
+    "Ryan Levy",
+    "Joseph Peetz",
+    "Modjtaba Shokrian Zini",
+    "William A. Simon"
+  ],
+  "affiliations": [
+    {
+      "name": "Ryan Levy",
+      "affiliations": [
+        "Joseph Peetz"
+      ]
+    },
+    {
+      "name": "William A. Simon",
+      "affiliations": [
+        "PsiQuantum, 700 Hansen Way, Palo Alto, CA 94304, USA"
+      ]
+    }
+  ],
+  "abstract": "Many Hamiltonians of interest in condensed-matter physics are short sums of local operator patterns, each translated across a lattice with spatially varying weights. We call these operators multi-texture Hamiltonians and show how to block-encode them so that the cost of reaching the right place on the lattice is paid once per query, independently of how complicated the local patterns are. The central primitive is the axis-sequential expansion router (ASER) which implements the translation of a bounded region of any lattice of unit cells with $2N+o(N)$ Toffoli gates, where $N$ is the number of system qubits. It comes with a Jordan--Wigner (JW) dynamic encoding that keeps all associated Clifford cost sub-extensive and it combines naturally with sum-of-squares spectral amplification (SOSSA). Borrowing from recent ideas, an improvement of ASER using multiple so-called selection trees brings the sub-leading non-Clifford cost $o(N)$ down to $O(\\log N)$ while keeping ASER's advantage of subextensive Clifford cost. Two major improvements, with no to negligible qubit trade-off, apply to any routed block encoding: reusing the outermost routing layer between consecutive queries, which brings long query sequences to $\\sim 1.5N$ routing Toffolis per query; synthillating shared-control Toffolis in batches of four, which saves $\\sim 26\\%$ of their active volume. We instantiate our algorithm on two frustrated spin models and the Fermi--Hubbard model. For the latter, at extensive energy precision on lattices from $10\\times10$ to $120\\times120$, a routed SOSSA gives a phase-estimation with up to $\\sim 7\\times$ and $\\sim10\\times$ less Toffoli and active-volume compared to a prior baseline. Our circuits also outperform by more than $2\\times$ recent router-based block encoding algorithms and compete with the more performant trotterization-based phase estimation on active volume for sizes up to $20\\times 20$.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-12T04:30:13Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 325367,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-simulation",
+        "compilation-architecture",
+        "resource-estimation"
+      ],
+      "application_area": [
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors show how lattice Hamiltonians built from a few local patterns repeated across a lattice can be block-encoded so that moving the pattern to the right site is paid once per query. They combine this routing with a Jordan-Wigner ordering that keeps the fermionic overhead small and with sum-of-squares spectral amplification, and they count Toffoli and active-volume costs for the Fermi-Hubbard and frustrated spin models. For the Fermi-Hubbard model, the phase-estimation cost is several times lower than a prior baseline.",
+    "key_facts": {
+      "main_claim": "Routed block encodings of multi-texture Hamiltonians lower the Toffoli and active-volume cost of phase estimation for the Fermi-Hubbard model compared with a prior baseline.",
+      "method": "An axis-sequential router moves the addressed region onto a fixed reference box, Jordan-Wigner order switches handle fermionic signs, and sum-of-squares spectral amplification is applied to the routed block encoding.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "Toffoli gates of the router per gather-act-scatter route",
+          "value": "2N+o(N) Toffoli gates",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "routing Toffolis per query for long query sequences",
+          "value": "~1.5N routing Toffolis per query",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "active volume saved by batched synthillation of shared-control Toffolis",
+          "value": "~26%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in Toffoli count for phase estimation (Fermi-Hubbard)",
+          "value": "up to ~7x less",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in active volume for phase estimation (Fermi-Hubbard)",
+          "value": "up to ~10x less",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Fermi-Hubbard lattice sizes studied",
+          "value": "from 10x10 to 120x120",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "axis-sequential expansion router",
+      "Jordan-Wigner dynamic encoding",
+      "sum-of-squares spectral amplification",
+      "active volume",
+      "selection trees",
+      "Fermi-Hubbard model"
+    ],
+    "builds_on": "Extends the router-based block encodings of refs. [12] and [13] and the Fermi-Hubbard active-volume compilation of Kan and Symons [4]; the router here keeps the Clifford cost of fermionic signs subextensive and is combined with SOSSA."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2411.02160"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2502.15882"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.01528"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.03898"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.05316"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.03686"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.32946"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.12600"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-06-17-1375"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-06-18-74"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2211.15465"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2504.19626"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-08-27-1449"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2205.12325"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2302.14006"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020368"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.012612"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.022316"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2110.10280"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-01-12-380"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.17115"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2504.06348"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.05099"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.05069"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2412.03564"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.31765"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.28353"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.07734"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2406.06625"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.5.041041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.06376"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.13619"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.06159"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-12-02-205"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-12-18-1208"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.94.085103"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.26604"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.16430"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.30321"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.12465"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.107.115133"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aam7127"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.93.035126"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.7.2.021"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2006.06002"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.43.13743"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.58.2794"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1901.00763"
+      ],
+      "dois": [
+        "10.1103/physrevb.99.245155"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.108.l161111"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.38150"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.98.134501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.86.165105"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.90.165105"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1143/jpsj.78.083710"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.79.214512"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-43947-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.37.3759"
+      ]
+    }
+  ]
+}

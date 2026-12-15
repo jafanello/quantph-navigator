@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "id": "2612.20042",
+  "version": 1,
+  "title": "Neural-Network Backflow Resonating Valence Bond States for Frustrated Quantum Spin Systems",
+  "authors": [
+    "Luciano Loris Viteritti",
+    "Alessandro Sinibaldi",
+    "Riccardo Rende"
+  ],
+  "affiliations": [
+    {
+      "name": "Luciano Loris Viteritti",
+      "affiliations": [
+        "Institute of Physics, École Polytechnique Fédérale de Lausanne (EPFL), CH-1015 Lausanne, Switzerland"
+      ]
+    },
+    {
+      "name": "Alessandro Sinibaldi",
+      "affiliations": [
+        "Institute of Physics, École Polytechnique Fédérale de Lausanne (EPFL), CH-1015 Lausanne, Switzerland"
+      ]
+    },
+    {
+      "name": "Riccardo Rende",
+      "affiliations": [
+        "Center for Computational Quantum Physics, Flatiron Institute, 162 5th Avenue, New York, NY 10010"
+      ]
+    }
+  ],
+  "abstract": "We introduce a new class of neural-network quantum states (NQS) that generalizes resonating valence bond (RVB) states, standard descriptions of quantum spin liquids, through a learned backflow transformation of the pairing matrix. The resulting ansatz reaches the exact ground state of two models on which traditional NQS, which map each spin configuration directly to its amplitude, typically fail, namely the Kitaev honeycomb model, which hosts a quantum spin liquid, and the rotated cluster model, whose long-range conditional correlations hinder the optimization. Moreover, this construction allows us to exploit physically motivated RVB states as a mean-field bias for the backflow pairing matrix, guiding the optimization toward an expected phase. Specifically, with the $\\mathbb{Z}_2$ Dirac spin liquid as bias, we obtain a new state-of-the-art variational energy for the $J_1$-$J_2$ Heisenberg model on the $10\\times10$ square lattice at $J_2/J_1=0.5$. Our construction extends naturally to other strongly correlated spin systems, such as the Kitaev-Heisenberg model, and, with a projector that only excludes doubly occupied sites, to doped Mott insulators.",
+  "categories": [
+    "cond-mat.str-el",
+    "cond-mat.dis-nn",
+    "quant-ph"
+  ],
+  "primary_category": "cond-mat.str-el",
+  "is_cross_list": true,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-12T15:27:07Z",
+  "license": null,
+  "comment": "5 pages, 4 figures, 1 table",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 32248,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "many-body-physics"
+      ],
+      "application_area": [
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors build a variational wavefunction for spin-1/2 lattice models in which a transformer network makes the RVB pairing matrix depend on the spin configuration, and the pairing is then Gutzwiller-projected. Optimised with classical Monte Carlo, the ansatz reaches the exact ground states of the Kitaev and rotated cluster models where standard neural states fail, and gives the lowest reported energy for the J1-J2 Heisenberg model on a 10x10 square lattice.",
+    "key_facts": {
+      "main_claim": "Making the RVB pairing matrix depend on the spin configuration through a neural network gives exact ground states for two hard spin models and a new best variational energy for the J1-J2 model at J2/J1=0.5.",
+      "method": "Variational Monte Carlo over a transformer-generated pairing matrix that is Pfaffian-projected onto single occupancy, with a Z2 Dirac spin liquid mean-field added as a bias.",
+      "platform_or_code": "tachys, a JAX-based variational Monte Carlo library; classical computation only",
+      "headline_numbers": [
+        {
+          "quantity": "variational energy per site, J1-J2 Heisenberg model on 10x10 square lattice at J2/J1=0.5",
+          "value": "-0.4976960(3)",
+          "section": "J1-J2 Heisenberg model"
+        },
+        {
+          "quantity": "relative energy error, Kitaev honeycomb model (N=128)",
+          "value": "of order 10^-6",
+          "section": "Kitaev model"
+        },
+        {
+          "quantity": "energy variance per site, J1-J2 model at convergence",
+          "value": "approximately 4x10^-5",
+          "section": "J1-J2 Heisenberg model"
+        },
+        {
+          "quantity": "relative energy error, rotated cluster model (N=64), all angles",
+          "value": "below 10^-8",
+          "section": "Rotated cluster model"
+        }
+      ]
+    },
+    "keywords": [
+      "neural backflow",
+      "resonating valence bond",
+      "Gutzwiller projection",
+      "Kitaev honeycomb model",
+      "J1-J2 Heisenberg model",
+      "Dirac spin liquid bias",
+      "variational Monte Carlo"
+    ],
+    "builds_on": "The Symmetry-Preserving Backflow Pairing (SBP) ansatz of Ref. [54], built for fermionic models, is extended here to spin Pfaffians and given a mean-field bias; the neural quantum states it is compared with are the RBM and ViT of the cited prior work."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physicsphysiquefizika.2.5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.38.745"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.235.4793.1196"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0025-5408%2873%2990167-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.96.130201"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.08449"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature08917"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.37.580"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/9781316417041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-6596/640/1/012039"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.94.026406"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.87.097201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aag2302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.105.027204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.110.097204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0022-3719/10/10/002"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.30321"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02566-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.10462"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.100.125124"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.079701"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0707.1020"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.14425"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.100.125131"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.102.1189"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.08616"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.98.014418"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.027201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.023358"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-019-08459-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.88.060402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.93.144411"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.102.017205"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.83.245104"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2005.10.005"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.03930"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.92.035122"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.78.17"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.scib.2022.03.010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.226401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/6ccd-wzhz"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.031034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-648x/abe268"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.87.217002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1821406116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.109.l161103"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/ada1a0"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.02794"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-024-01732-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.12465"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.108.054410"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0034-4885/80/1/016502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.106.205136"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-10-10-1131"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.20782"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.88.117002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1143/jpsj.77.114701"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.78.041101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.236401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.111.134411"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.02665"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/jrn5-gv19"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.121.107202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.65.165113"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.69.2863"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.l032001"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2410.23152"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.37.3759"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.97.241110"
+      ]
+    }
+  ]
+}

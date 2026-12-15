@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "id": "2612.22907",
+  "version": 1,
+  "title": "Practical estimation of high-dimensionality in entanglement experiments",
+  "authors": [
+    "Nicola D'Alessandro",
+    "Armin Tavakoli",
+    "Sébastien Designolle"
+  ],
+  "affiliations": [
+    {
+      "name": "Nicola D’Alessandro",
+      "affiliations": [
+        "Physics Department and NanoLund, Lund University, Box 118, 22100 Lund, Sweden."
+      ]
+    },
+    {
+      "name": "Armin Tavakoli",
+      "affiliations": [
+        "Physics Department and NanoLund, Lund University, Box 118, 22100 Lund, Sweden."
+      ]
+    },
+    {
+      "name": "Sébastien Designolle",
+      "affiliations": [
+        "Inria, ENS de Lyon, UCBL, LIP, 69342, Lyon Cedex 07, France"
+      ]
+    }
+  ],
+  "abstract": "High-dimensional entanglement is a promising resource for quantum technologies, but characterizing it from available laboratory measurements remains challenging. Here, we develop a general framework based on conditional-gradient optimization algorithms to approximate the sets of high-dimensional correlations compatible with experimental observations. We apply the framework to assess high-dimensionality under different measurement trust-assumptions, focusing on tests of entanglement, quantum steering, and Bell nonlocality, and show that it can operate efficiently and accurately at dimensions in the double digits. Our method can be applied directly to experimentally estimated probability distributions, thus providing a versatile tool for estimating key properties of high-dimensional entanglement experiments. The code employed in these applications is publicly accessible through the Julia package this http URL (this https URL).",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-14T18:50:32Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 99665,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "information-theory",
+        "foundations"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "low",
+      "nature": "medium"
+    },
+    "summary": "The authors build a numerical framework based on conditional-gradient (Frank-Wolfe) optimisation that tests whether measured correlations can be produced by a state of bounded Schmidt number, under three assumptions about the measuring devices. They apply it to noisy maximally entangled states and to CGLMP-type measurements, and report that it reaches local dimensions in the double digits. The method yields estimates rather than certificates, and the code is released as a Julia package.",
+    "key_facts": {
+      "main_claim": "A conditional-gradient method can estimate whether measured probabilities are compatible with a bounded Schmidt number in the entanglement, steering and Bell scenarios, reaching dimensions in the double digits.",
+      "method": "Frank-Wolfe iterations in which the linear minimisation step is solved heuristically over states of bounded Schmidt rank, combined with an eigenvalue-based Schmidt number witness for arbitrary measurement bases.",
+      "platform_or_code": "Julia package Snoopi.jl",
+      "headline_numbers": [
+        {
+          "quantity": "largest Schmidt number tested",
+          "value": "50",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "computation time allowed for testing Schmidt number 50",
+          "value": "less than 1.5 hours",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "local dimension and number of bases in the Gram matrix example",
+          "value": "d=200 with m=20 bases",
+          "section": "IV.2 Schmidt number witness for arbitrary measurement bases"
+        },
+        {
+          "quantity": "discrepancy between estimated and analytical critical visibilities at d=50",
+          "value": "approximately 10^-4",
+          "section": "IV.3 Results"
+        }
+      ]
+    },
+    "keywords": [
+      "Schmidt number",
+      "conditional gradient",
+      "Frank-Wolfe",
+      "high-dimensional entanglement",
+      "steering",
+      "CGLMP measurements",
+      "Snoopi.jl"
+    ],
+    "builds_on": "Extends the Schmidt-number witness of reference [38], which was built for mutually unbiased bases, to arbitrary bases by evaluating its eigenvalues directly; also applies the conditional-gradient toolbox of reference [40] to Schmidt-number analysis."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-10-28-353"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.97.170409"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.86.419"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.100.210503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8113/49/30/305301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.190401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.88.127902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adq4467"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adq4467"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.88.040404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.080401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.010201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.050402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.126.200404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.032430"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ae72ba"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.69.022308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.090802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/6rh2-s3y2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-020-0193-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/moor.2020.1077"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.02439"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.68.042312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.111.250403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-12-24-376"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.220501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1402365111"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.97.032309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/tfsh-lwdj"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.06528"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/ydch-vgmy"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.170201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.4.011011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.115.020501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.16.3.063"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.250504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-06-19-2141"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.12.041023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.96.045006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.61.040301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.92.015001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.200502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-07-26-77"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.030401"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "id": "2612.22263",
+  "version": 1,
+  "title": "Hybrid qudit-qubit implementation of Shor's algorithm",
+  "authors": [
+    "Andreas Lichtenstein",
+    "Kapil Goswami",
+    "Peter Schmelcher"
+  ],
+  "affiliations": [
+    {
+      "name": "Andreas Lichtenstein",
+      "affiliations": [
+        "Center for Optical Quantum Technologies, University of Hamburg, Luruper Chaussee 149, 22761 Hamburg, Germany"
+      ]
+    },
+    {
+      "name": "Kapil Goswami",
+      "affiliations": [
+        "Center for Optical Quantum Technologies, University of Hamburg, Luruper Chaussee 149, 22761 Hamburg, Germany"
+      ]
+    },
+    {
+      "name": "Peter Schmelcher",
+      "affiliations": [
+        "Center for Optical Quantum Technologies, University of Hamburg, Luruper Chaussee 149, 22761 Hamburg, Germany"
+      ]
+    }
+  ],
+  "abstract": "Shor's algorithm factors an integer by finding the period of a modular function. Its qubit implementation requires a control register large enough to resolve the phases that encode this period. In this work, we investigate whether higher-dimensional quantum systems (qudits) can reduce the size of the register while retaining the probability of finding the period. Exact simulations show that the target encoding leaves the ideal measurement probabilities unchanged once the register can store all possible remainders. This motivates a hybrid implementation with qudits in the control register and qubits in the target register. In one of the instances studied, the smaller qudit control register represents all the phases exactly, while the qubit control register represents only a subset exactly. For the same instance, the hybrid implementation requires one ninth as many controlled-phase gates in the inverse quantum Fourier transform as the qubit-only implementation. Across the instances studied, the hybrid implementation gives comparable order-finding probabilities with a smaller control register. A separate analysis examines the effect of coherent logical gate errors on both implementations. These results identify the control register as a practical starting point for using qudits in Shor's algorithm, with the physical resource reduction depending on the cost of the higher-dimensional gates and modular arithmetic.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-14T13:41:10Z",
+  "license": null,
+  "comment": "16 pages, 12 figures, 2 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 53574,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "resource-estimation",
+        "compilation-architecture"
+      ],
+      "application_area": [
+        "cryptanalysis"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The study compares order finding in Shor's algorithm with a qubit register against a hybrid design in which the control register uses qudits and the target register stays qubits. Exact simulations for several small integers show that a smaller qudit control register can give comparable success probabilities and, in a simple gate-count model, fewer controlled-phase gates. A logical error analysis finds no consistent noise-tolerance advantage for the full circuit.",
+    "key_facts": {
+      "main_claim": "A qudit control register can shrink the register of Shor's algorithm and lower the modelled gate count while keeping the order-finding probability comparable, with the net benefit depending on the cost of higher-dimensional gates.",
+      "method": "Exact state-vector simulations of order finding for several integers, with the control and target register dimensions varied independently, followed by a gate-count model and a coherent logical error model.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "controlled-phase gates in the inverse QFT for one instance, hybrid relative to qubit-only",
+          "value": "one ninth as many",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "estimated total gate count for N=21, qubit register versus eight-dimensional qudit register",
+          "value": "67 to 13",
+          "section": "Resources"
+        },
+        {
+          "quantity": "estimated total gate count for N=15, qubit register versus four-qudit register",
+          "value": "56 to 20",
+          "section": "Resources"
+        },
+        {
+          "quantity": "mean probability of finding the order for N=35 with six-dimensional control qudits",
+          "value": "0.790",
+          "section": "Probability histograms"
+        }
+      ]
+    },
+    "keywords": [
+      "qudits",
+      "Shor's algorithm",
+      "order finding",
+      "inverse quantum Fourier transform",
+      "control register",
+      "logical gate errors"
+    ],
+    "builds_on": "Extends the two-qudit order-finding circuit of ref. [45] and the ternary trapped-ion proposal of Liu et al. by varying the control and target register dimensions independently and counting resources."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.9b00829"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.54.1034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.96.012306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.94.230502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.2.041021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0002-9904-1910-01892-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1998.0164"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1992.0167"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02650179"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-04-15-433"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.15917"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.023031"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.23243"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ad6735"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2508.13906"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae1e9a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0960-0779%2898%2900218-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/237814.237866"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.022304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys1150"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.99.250505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1674-1056/24/3/033701"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.033128"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphoton.2012.259"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.54.2605"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aad9480"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.62.052309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511976667"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ismvl.2011.47"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.032417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.75.022313"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.46.4.570"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.1994.365700"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539795293172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/414883a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.54.147"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2020.589504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tc.2007.35"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1134/s0021364008060143"
+      ]
+    }
+  ]
+}

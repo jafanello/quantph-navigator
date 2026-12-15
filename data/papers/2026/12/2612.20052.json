@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "id": "2612.20052",
+  "version": 1,
+  "title": "Agentic AI Optimization of a Verifiable $1/\\sqrt{x}$ Quantum Circuit",
+  "authors": [
+    "Gianluca Longoni"
+  ],
+  "affiliations": [
+    {
+      "name": "P.E",
+      "affiliations": [
+        "Johns Hopkins University Whiting School of Engineering"
+      ]
+    }
+  ],
+  "abstract": "Google's Kaggle competition google-verifiable-quantum-circuit-compilation seeks better compilations of three bottleneck subroutines in fault-tolerant quantum algorithms. Benchmark I is a kickmix circuit applying the phase exp(2 pi i / sqrt(x)) for every x in [1, 3133452] (n_p = 10), the dominant primitive in first-quantized Coulomb simulations for inertial confinement fusion. Kickmix circuits are classically verifiable by fuzz testing, so the design space is searchable by an AI agent in a closed loop. I built a harness that closes this loop: an agent proposes a change, an exact fixed-point model screens it in milliseconds, and the competition's frozen verifier decides what survives. A seeded, model-aware proposer reduces the verified score from 1,629,315 to 1,449,681 (-11.0%) at n_p = 6 and from 2,076,774 to 1,941,281 (-6.5%) at competition scale (n_p = 10), every promoted candidate passing the frozen fuzz test. Search-based proposers (tabu, GA, annealing) then reduce the n_p = 6 score to 1,402,426 (-14.0% overall). An open-weight LLM identifies the same direction as the search proposers but fails to find the feasible combination at n_p = 6; at n_p = 10 it finds a different kind of win (fewer set bits in the coefficient constants). A hybrid proposer (LLM direction + search repair) promotes a further polynomial refit at n_p = 10, reaching 1,939,830 (-6.6% overall), the submission I reported. A tabu search run at n_p = 10 finds a substantially better candidate (1,819,124, -12.4% overall), not submitted (err/tol 0.952 vs 0.734). A self-reprompting proposer shows the LLM can diagnose its own mistakes but not yet beat the champion. I argue the two are complementary, and fine-tuning the LLM on quantum-circuit optimization traces is a promising direction. The n_p = 6 optimum does not transfer to n_p = 10, and the exact model is cheap enough (about 1.5 s) to run the loop at competition scale.",
+  "categories": [
+    "cs.AI",
+    "quant-ph"
+  ],
+  "primary_category": "cs.AI",
+  "is_cross_list": true,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-12T15:36:47Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 33891,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture",
+        "resource-estimation"
+      ],
+      "application_area": [],
+      "impact_field": [
+        "batteries-energy"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "low"
+    },
+    "summary": "The author builds a closed loop in which an AI agent and classical search propose changes to a fault-tolerant circuit for the phase 1/sqrt(x), and a fast exact fixed-point model and a frozen verifier decide which changes survive. The verified cost falls by about 11 percent at reduced width and about 6.5 percent at full competition scale, and a tabu search finds a larger reduction that was not submitted. An open-weight language model proposes useful directions but does not find feasible parameter sets alone, so the author argues the two approaches are complementary.",
+    "key_facts": {
+      "main_claim": "An agent-driven propose-verify loop lowers the verified cost of a fault-tolerant 1/sqrt(x) phase circuit, and the submitted hybrid candidate at competition scale lowers it by 6.6 percent.",
+      "method": "Several proposers (an LLM, random, annealing, tabu, genetic and hybrid search) change bit-widths and polynomial coefficients; an exact fixed-point model screens each candidate and the frozen fuzz-test verifier accepts or rejects it.",
+      "platform_or_code": "Google kickmix circuit library within Qualtran, for the Kaggle verifiable quantum circuit compilation benchmark I",
+      "headline_numbers": [
+        {
+          "quantity": "verified score, n_p=6, random-proposer champion",
+          "value": "1,449,681 (from 1,629,315)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "verified score, n_p=6, tabu-search champion",
+          "value": "1,402,426 (-14.0% overall)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "verified score, n_p=10, submitted hybrid champion",
+          "value": "1,939,830 (-6.6% overall)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "verified score, n_p=10, tabu candidate not submitted",
+          "value": "1,819,124 (-12.4% overall)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "run time of the exact fixed-point model at n_p=10",
+          "value": "about 1.5 s",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "kickmix",
+      "1/sqrt(x) phase",
+      "agentic search",
+      "LLM proposer",
+      "tabu search",
+      "Toffoli count",
+      "inertial confinement fusion",
+      "fixed-point arithmetic"
+    ],
+    "builds_on": "Extends the reference 1/sqrt(x) kickmix circuit of the Google competition, whose cost was analysed by Rubin et al., by searching its precision and coefficient parameters instead of redesigning the circuit."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2610.23832"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.04643"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.13131"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

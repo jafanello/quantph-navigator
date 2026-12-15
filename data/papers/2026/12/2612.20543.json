@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "id": "2612.20543",
+  "version": 1,
+  "title": "Linear-query unitary synthesis with a classically computable Boolean oracle",
+  "authors": [
+    "Dominic W. Berry",
+    "Abhishek S. Rawat",
+    "Sophia Simon",
+    "Guang Hao Low"
+  ],
+  "affiliations": [
+    {
+      "name": "Dominic W. Berry",
+      "affiliations": [
+        "School of Mathematical and Physical Sciences, Macquarie University, Sydney, NSW 2109, Australia",
+        "School of Electrical Engineering and Computer Science, University of Queensland, Brisbane, QLD 4072, Australia"
+      ]
+    },
+    {
+      "name": "Abhishek S. Rawat",
+      "affiliations": [
+        "School of Mathematical and Physical Sciences, Macquarie University, Sydney, NSW 2109, Australia"
+      ]
+    },
+    {
+      "name": "Sophia Simon",
+      "affiliations": [
+        "School of Electrical Engineering and Computer Science, University of Queensland, Brisbane, QLD 4072, Australia"
+      ]
+    },
+    {
+      "name": "Guang Hao Low",
+      "affiliations": [
+        "Google Quantum AI, Venice, CA 90291, United States"
+      ]
+    }
+  ],
+  "abstract": "Aaronson and Kuperberg asked whether a polynomial-time quantum algorithm can implement any $n$-qubit unitary to constant error given access to a suitably chosen oracle. After more than 20 years OpenAI solved this problem, proving that such a circuit exists. However, the choice of construction uses $\\mathcal{O}(n^{52})$ queries and $\\mathcal{O}(n^{10})$ qubits, which is impractically large. Moreover, they do not specify an efficient classical procedure for constructing the oracle. We solve these problems, giving a scheme that requires only $\\mathcal{O}(n)$ queries and $\\mathcal{\\widetilde O}(n^2)$ qubits, along with an efficient classical algorithm to construct the oracle. More specifically, for $N=2^n$ the classical complexity is $\\mathcal{O}(N^3 n^4)$ at fixed accuracy. For arbitrary accuracy there are moderate polynomial factors in $\\log(1/\\epsilon)$.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-13T08:40:38Z",
+  "license": null,
+  "comment": "80 pages, 1 figure",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 376699,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "complexity"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors give a deterministic construction that implements an arbitrary n-qubit unitary by querying a Boolean oracle a number of times linear in n, answering an open question of Aaronson and Kuperberg. The construction recursively reduces the synthesis problem to smaller controlled unitaries, with classical encodings that let the saved input index be erased coherently. The main result is a substantial reduction in both query count and qubit count relative to the earlier construction of OpenAI, together with an explicit classical algorithm that builds the oracle.",
+    "key_facts": {
+      "main_claim": "Any n-qubit unitary can be synthesised with O(n) Boolean oracle queries, using Õ(n^2) qubits, and the oracle can be built by an efficient classical algorithm.",
+      "method": "A recursive feedback reduction splits the unitary into blocks and uses input and output encodings with a phase register, so that each level needs only a constant number of oracle queries.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "Boolean oracle queries",
+          "value": "O(n)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Qubits",
+          "value": "Õ(n^2)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Classical complexity at fixed accuracy, with N = 2^n",
+          "value": "O(N^3 n^4)",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "unitary synthesis",
+      "Boolean oracle",
+      "query complexity",
+      "feedback reduction",
+      "classical oracle compilation",
+      "Grover-Rudolph state preparation"
+    ],
+    "builds_on": "The recursive reduction of OpenAI's unitary synthesis, which needs O(n^52) queries and O(n^10) qubits; this work keeps the recursion but uses a feedback construction with only O(n) queries and an explicit classical oracle compiler."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "quant-ph/0208112"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4086/toc.2007.v003a007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3488559"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.ccc.2022.5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9781611977912.89"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-06-30-2144"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3618260.3649650"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.26478"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.06700"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.40351"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.03705"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.02819"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-06-17-1375"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.020327"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-07-22-2168"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/pxhd-9s9q"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.17846"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.18589"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539796300921"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/fms.2017.2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.01125"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-08-23-1444"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1998.0164"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-0257-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02242355"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4007/annals.2021.193.2.4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.30054"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/090772873"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/conm/305/05215"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0410184"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.87.042302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0020-0190(00)00084-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic6.1-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4086/toc.2012.v008a001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s1793536911000787"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/060673096"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2090236.2090261"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1805.12445"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0910.2530"
+      ],
+      "dois": [
+        "10.26421/qic10.9-10-12"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic16.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0022-0000(03)00025-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9780898718027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2019.107001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511921698"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4171/jems/337"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-016-2706-8"
+      ]
+    }
+  ]
+}

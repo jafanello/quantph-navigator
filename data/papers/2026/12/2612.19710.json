@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "id": "2612.19710",
+  "version": 1,
+  "title": "Generalized Hierarchical Block Encoding for Matrix Product State Compression of Arbitrary-Dimensional Data",
+  "authors": [
+    "Max G. Richter",
+    "Myron Theocharakis",
+    "Alan Piovesana",
+    "Aaron Sander"
+  ],
+  "affiliations": [
+    {
+      "name": "Max G. Richter",
+      "affiliations": [
+        "Technical University of Munich, Munich, Germany"
+      ]
+    },
+    {
+      "name": "Myron Theocharakis",
+      "affiliations": [
+        "Technical University of Munich, Munich, Germany"
+      ]
+    },
+    {
+      "name": "Alan Piovesana",
+      "affiliations": [
+        "Technical University of Munich, Munich, Germany",
+        "Ludwig-Maximilians-Universität München, Munich, Germany"
+      ]
+    },
+    {
+      "name": "Aaron Sander",
+      "affiliations": [
+        "Technical University of Munich, Munich, Germany"
+      ]
+    }
+  ],
+  "abstract": "Scientific imaging and simulation produce arrays that are large, multi-dimensional and costly to store, and the redundancy worth exploiting runs across all of their axes at once. Quantum-inspired methods such as matrix product states (MPS) are emerging as compressors for such data, but the existing MPS encodings inherit a restrictive geometry from their origin in quantum physics, typically requiring power-of-two dimensions. Real measurements rarely have such dimensions and must be padded before they can be compressed this way, which wastes much of what the method saves. Here we overcome this restriction and introduce the Generalized Hierarchical Block Encoding (G-HBE), which factorizes each axis into primes and assembles a balanced hierarchy of blocks, mapping an array of any shape and any number of axes onto an MPS. We benchmark it on 2D, 3D and 4D magnetic resonance data against classical compressors. Compressing a four-dimensional fMRI image as a single tensor reaches compression ratio 21.6 at matched image quality, against 3.1 when the same block is compressed volume by volume, and the gain grows with each axis kept whole. G-HBE passes zfp on all three datasets and SZ3 on the four-dimensional series, while trailing JPEG 2000 in two dimensions and TTHRESH in three and four, at compression ratio 100 by 0.09 in structural similarity in three dimensions and by 0.05 in four, so that the gap nearly halves with the added axis. Quantum-inspired compression therefore becomes available to data of any shape with G-HBE, and the advantage grows with every axis that is in the data.",
+  "categories": [
+    "physics.data-an",
+    "cs.IT",
+    "physics.med-ph",
+    "quant-ph"
+  ],
+  "primary_category": "physics.data-an",
+  "is_cross_list": true,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-12T06:54:13Z",
+  "license": null,
+  "comment": "17 pages, 11 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 67535,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "other"
+      ],
+      "application_area": [],
+      "impact_field": [
+        "navigation-sensing"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors generalise a quantum-inspired tensor-network compressor so that arrays of any shape can be encoded without padding to powers of two. Each axis is factorised into primes, the factors are grouped into a hierarchy of blocks, and the result is written as a matrix product state that is truncated by singular values and quantised. On 2D, 3D and 4D magnetic resonance data the encoding gives higher compression at matched quality when a volume is kept whole, while it trails JPEG 2000 and TTHRESH in some cases.",
+    "key_facts": {
+      "main_claim": "Storing a multi-dimensional array as one tensor gives better compression at matched image quality than storing it as lower-dimensional pieces, and the encoding removes the power-of-two restriction.",
+      "method": "Prime factorisation of each axis, a balanced block hierarchy mapped to qudit indices, conversion to an MPS by successive SVDs, bond truncation, quantisation and gzip, benchmarked against zfp, SZ3, JPEG 2000 and TTHRESH.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "compression ratio of a 4D fMRI image encoded as one tensor at matched image quality",
+          "value": "21.6",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "compression ratio of the same block when compressed volume by volume",
+          "value": "3.1",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "gap in structural similarity to TTHRESH at compression ratio 100 in three dimensions",
+          "value": "0.09",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "gap in structural similarity to TTHRESH at compression ratio 100 in four dimensions",
+          "value": "0.05",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "tensor network compression",
+      "matrix product state",
+      "prime factorisation",
+      "hierarchical block encoding",
+      "fMRI and MRI compression",
+      "singular value truncation"
+    ],
+    "builds_on": "Extends the real-ket hierarchical block encoding of 2^n x 2^n images in Ref. [3] to arbitrary array shapes without padding, using prime factorisation of each axis."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.93.045003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-5468/2007/08/p08024"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0510031"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tvcg.2014.2346458"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tbdata.2022.3201176"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tvcg.2019.2904063"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-013-0567-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-015-1099-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-12-03-1544"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/r1kv-jr69"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1407.3124"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1134/s1064562409050056"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00365-011-9131-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cortex.2021.08.010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tip.2003.819861"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icpr.2010.579"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1509.06569"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2312.13558"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2103.10427"
+      ],
+      "dois": []
+    }
+  ]
+}

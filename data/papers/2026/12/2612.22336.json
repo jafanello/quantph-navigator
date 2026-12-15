@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "id": "2612.22336",
+  "version": 1,
+  "title": "Complexity bounds for counterdiabatic Hamiltonian simulation with application to optimal-scaling quantum linear-system solving",
+  "authors": [
+    "Bento Montenegro",
+    "M. C. de Oliveira",
+    "F. F. Fanchini"
+  ],
+  "affiliations": [
+    {
+      "name": "Bento Montenegro",
+      "affiliations": [
+        "Albert Einstein Hospital, 05652-900, São Paulo, São Paulo, Brazil",
+        "Instituto de Física Gleb Wataghin, Universidade de Campinas, Campinas, 13083-970, SP, Brazil"
+      ]
+    },
+    {
+      "name": "M. C. de Oliveira",
+      "affiliations": [
+        "Instituto de Física Gleb Wataghin, Universidade de Campinas, Campinas, 13083-970, SP, Brazil"
+      ]
+    },
+    {
+      "name": "F. F. Fanchini",
+      "affiliations": [
+        "Albert Einstein Hospital, 05652-900, São Paulo, São Paulo, Brazil"
+      ]
+    }
+  ],
+  "abstract": "Considerable performance gains from counterdiabatic driving in quantum optimization and quantum simulation have recently been demonstrated on IBM quantum processors. Addressing a gap in the literature, we provide complexity bounds for digital counterdiabatic Hamiltonian simulation in terms of the magnitude and the rate of change of the driving throughout a given adiabatic path. We then show that this procedure can be combined with subsequent eigenstate filtering to yield an alternative route toward high-precision state preparation. As an application, we construct a quantum linear system solver that achieves optimal query complexity, provided constant overlap with the target solution is attained.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-14T14:24:19Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 82856,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "quantum-simulation"
+      ],
+      "application_area": [
+        "linear-algebra"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors bound the cost of simulating counterdiabatic driving digitally with a first-order Trotter product formula, expressed in terms of the driving strength and the schedule rate. They pair this with polynomial eigenstate filtering to obtain a quantum linear-system solver whose query count scales as kappa log(1/epsilon), conditioned on an overlap that is not proven in general. Classical numerical runs on small matrices support the state-preparation part.",
+    "key_facts": {
+      "main_claim": "For a gap-adapted schedule and inverse-gap driving coefficients, the digital state-preparation stage scales polylogarithmically in the condition number, and eigenstate filtering then gives optimal kappa log(1/epsilon) scaling if constant overlap with the solution is reached.",
+      "method": "Analytical Trotter error bounds for a truncated nested-commutator approximation to the adiabatic gauge potential, combined with QSP-based eigenstate filtering, checked by classical simulation.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "matrix dimension in numerical tests",
+          "value": "16×16",
+          "section": "II.7 Numerical simulation"
+        },
+        {
+          "quantity": "condition number range in numerical tests",
+          "value": "κ∈[10,1000]",
+          "section": "II.7 Numerical simulation"
+        },
+        {
+          "quantity": "maximum number of Trotter layers in numerical runs",
+          "value": "M_max=4",
+          "section": "II.7 Numerical simulation"
+        },
+        {
+          "quantity": "total query complexity of the counterdiabatic QLSP solver after filtering",
+          "value": "O(κ log(1/ε))",
+          "section": "II.6 Application: counterdiabatic linear system solver"
+        }
+      ]
+    },
+    "keywords": [
+      "counterdiabatic driving",
+      "adiabatic gauge potential",
+      "digital Trotterization",
+      "eigenstate filtering",
+      "quantum linear system solver",
+      "nested commutators"
+    ],
+    "builds_on": "Builds on the nested-commutator gauge potential approximation of ref. [5] and the Chebyshev-coefficient guarantees of Finzgar et al. [8], adding digital Trotter query bounds and combining the result with the eigenstate filtering of Lin & Tong [9]; the schedule and coefficients follow An & Lin [17]."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2603.15794"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.90.015002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3498331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.114.090502"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1912.08854"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.090602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.040303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/pqhl-nbtk"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.91.045001"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0811.3171"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/adf991"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/1xkb-22cc"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/x6gh-d8gh"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-025-02270-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01208-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s44335-026-00056-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.91.045001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-025-02270-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01208-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s44335-026-00056-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.090602"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.15794"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/adf991"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/pqhl-nbtk"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1912.08854"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.114.090502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.040303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/1xkb-22cc"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3498331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/x6gh-d8gh"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0811.3171"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.90.015002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,490 @@
+{
+  "schema_version": 1,
+  "id": "2612.20026",
+  "version": 1,
+  "title": "QPSVT: Quantum Pairwise Singular Value Transformation",
+  "authors": [
+    "Mejbah Ahammad"
+  ],
+  "affiliations": [
+    {
+      "name": "Mejbah Ahammad",
+      "affiliations": [
+        "Department of Computer Science, American International University-Bangladesh, Dhaka-1229, Bangladesh"
+      ]
+    }
+  ],
+  "abstract": "Many ways of comparing two quantum states $\\rho$ and $\\sigma$ depend only on the generalized eigenvalues of the pair: the max-relative entropy, the Hilbert projective metric and the maximal $f$-divergences, including the geometric Rényi divergences. Existing quantum algorithms for these measures invert $\\sigma$, so they need full-rank, well-conditioned states. We prove three main results. First, these measures reduce exactly to the generalized singular values of stacked factors of $\\rho$ and $\\sigma$, giving estimators that invert neither state and allow singular $\\sigma$ and different supports; the geometric Rényi estimator uses $\\tilde O(\\kappa_{\\rm eff}(\\Lambda+\\Lambda')/\\epsilon)$ queries, and with square-root factors or copies its cost is dimension-independent. Second, this cost is optimal in $\\kappa_{\\rm eff}$ and $\\epsilon$ for small purifying registers, and with copies $\\Omega(1/(\\lambda_+\\epsilon^2))$ are necessary, so some price for conditioning is unavoidable; conversely, on $n$-qubit instances where our copy-based estimator needs $O(1)$ copies, any strategy that measures the two states separately needs $\\Omega(2^{n/2})$. Third, for any matrix pair $(A,B)$, with $B$ possibly singular or rectangular, a degree-$d$ polynomial of the generalized singular values costs $\\tilde\\Theta(\\kappa_M d)$ queries and estimating them to precision $\\eta$ costs $\\tilde\\Theta(\\kappa_M/\\eta)$, where $\\kappa_M$ is the condition number of $M=[A;B]$. The upper bounds use a quantum pairwise singular value transformation (QPSVT): generalized singular values are cotangents of principal angles, so QSVT on a pair of projectors transforms them. The lower bounds and all results for states are new. Exact simulations check every reduction and bound; in three diagnostic tasks QPSVT matched a dedicated baseline once and lost twice, and we claim no practical quantum advantage.",
+  "categories": [
+    "quant-ph",
+    "cs.DS",
+    "cs.ET"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-12T15:12:18Z",
+  "license": null,
+  "comment": "60 pages, 16 figures. Python package: https://pypi.org/project/qpsvt/ ; code and data: https://github.com/ahammadmejbah/qpsvt , doi:10.5281/zenodo.25123691",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 182224,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "information-theory",
+        "complexity"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The paper builds a quantum method that transforms the generalized singular values of a matrix pair, with no inversion of either matrix, by treating them as angles between two subspaces and applying a projector-pair version of the singular value transformation. It applies the same construction to divergences between quantum states, including singular and low-rank states, and proves matching query lower bounds. Exact simulations check the reductions, and the authors state that no practical quantum advantage is claimed.",
+    "key_facts": {
+      "main_claim": "Generalized singular values of any matrix pair can be transformed at a query cost set by the condition number of the stacked matrix, and the same approach gives inverse-free estimators for max-relative entropy, the Hilbert metric and maximal f-divergences of quantum states, with matching lower bounds.",
+      "method": "The generalized singular values are identified with principal angles between the range of the stacked matrix and a coordinate subspace, and quantum singular value transformation is applied to the corresponding pair of projectors; exact numerical simulations check each reduction.",
+      "platform_or_code": "qpsvt Python package (open source)",
+      "headline_numbers": [
+        {
+          "quantity": "median effective condition number kappa_M without regularization",
+          "value": "44",
+          "section": "Numerical test"
+        },
+        {
+          "quantity": "degree of the inversion polynomial without regularization",
+          "value": "2784",
+          "section": "Numerical test"
+        },
+        {
+          "quantity": "copies needed by separate-measurement strategies on n-qubit instances",
+          "value": "Omega(2^{n/2})",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "generalized singular value",
+      "QSVT",
+      "matrix pencil",
+      "max-relative entropy",
+      "geometric Renyi divergence",
+      "linear discriminant analysis",
+      "lower bounds"
+    ],
+    "builds_on": "Extends the quantum singular value transformation of the original QSVT work and the inversion-based divergence estimators of Liu et al. and Dinh and Nghiem; it removes the need to invert either state or the second matrix."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2022.3203985"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2203.15993"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2024.3447915"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.esa.2025.4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.icalp.2026.154"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2009.2018325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3615729"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-981-13-2487-1_10"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-021-04064-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1806.01838"
+      ],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1707.05391"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040203"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2302.14324"
+      ],
+      "dois": [
+        "10.1137/1.9781611977936.13"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.00723"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.21390"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-00973-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-026-05309-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.24432/c50p49"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.56021/9781421407944"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42967-020-00061-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01932678"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0707001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1186/s13040-017-0154-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-026-02655-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.01163"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0713009"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0718026"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9780898719697"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tpami.2004.46"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.0530258100"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-04608-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.01125"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2021.0797"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2006.00841"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.013144"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.itcs.2020.25"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2024.3382037"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.itcs.2017.49"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0648-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.81.5672"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.20183"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3357713.3384314"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.118.010501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.150502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/16m1087072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-021-03370-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.022422"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/td1z-jffj"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.108.022429"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.032323"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01371042"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s0129055x17500234"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/18/7/073011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physa.2023.128554"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.esa.2024.101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539796300933"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/conm/305/05215"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.87.022328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic16.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.25123691"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3519935.3519974"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs52979.2021.00063"
+      ]
+    }
+  ]
+}

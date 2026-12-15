@@ -1,0 +1,666 @@
+{
+  "schema_version": 1,
+  "id": "2612.20553",
+  "version": 1,
+  "title": "Nishimori-Calibrated Decoding Cascades for Topological Quantum Codes",
+  "authors": [
+    "Tao Chen",
+    "Youjin Deng",
+    "Fusheng Chen"
+  ],
+  "affiliations": [
+    {
+      "name": "Tao Chen",
+      "affiliations": [
+        "Hefei National Laboratory for Physical Sciences at the Microscale and Department of Modern Physics, University of Science and Technology of China, Hefei 230026, China",
+        "Hefei National Laboratory, University of Science and Technology of China, Hefei 230088, China"
+      ]
+    },
+    {
+      "name": "Youjin Deng",
+      "affiliations": [
+        "Hefei National Laboratory for Physical Sciences at the Microscale and Department of Modern Physics, University of Science and Technology of China, Hefei 230026, China",
+        "Hefei National Laboratory, University of Science and Technology of China, Hefei 230088, China"
+      ]
+    },
+    {
+      "name": "Fusheng Chen",
+      "affiliations": [
+        "Hefei National Laboratory for Physical Sciences at the Microscale and Department of Modern Physics, University of Science and Technology of China, Hefei 230026, China",
+        "Hefei National Laboratory, University of Science and Technology of China, Hefei 230088, China",
+        "Shanghai Research Center for Quantum Science and CAS Center for Excellence in Quantum Information and Quantum Physics, University of Science and Technology of China, Shanghai 201315, China"
+      ]
+    }
+  ],
+  "abstract": "Fast graph-matching decoders for topological quantum codes achieve high throughput but trail slower hypergraph solvers in accuracy. Confidence-gated cascades bridge this divide by deferring only uncertain syndromes, yet existing gates rely on empirical threshold tuning. Here we calibrate the complementary matching gap $g$ on surface and color codes so that its failure probability follows the Nishimori logistic law $\\Pr(\\mathrm{fail}\\mid g)\\simeq(1+e^{ag})^{-1}$ ($a\\simeq 1$). Combined with large-deviation scaling near the decision boundary, this symmetry sets the gate threshold from a chosen risk tolerance and proves that whenever the slow decoder's error-suppression factor $\\Lambda_s$ stays below the square of the fast decoder's ($\\Lambda_s<\\Lambda_c^2$), deferral vanishes exponentially with distance---delivering hypergraph accuracy at matching-scale asymptotic cost. Paired with an exact boundary cap, these cascades reproduce hypergraph thresholds and closely track near-optimal accuracy across surface codes, color codes, Willow, and Zuchongzhi 3.2 data while cutting hypergraph decoding time by one to two orders of magnitude below threshold.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-13T08:55:47Z",
+  "license": null,
+  "comment": "6 pages, 3 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 83588,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors calibrate the matching gap of fast graph decoders on surface and colour codes so that its failure probability follows a logistic law with slope close to one. From this they derive a closed-form threshold for deferring uncertain syndromes to a slower, more accurate decoder, and they add a single boundary edge that caps the cost of the gap computation. Benchmarks on simulated circuits and on public experimental records from two superconducting processors show accuracy close to the slow decoder at a fraction of its runtime.",
+    "key_facts": {
+      "main_claim": "A matching gap calibrated by the Nishimori logistic law sets a closed-form deferral threshold, so that a fast decoder can gate shots for a slower hypergraph decoder with accuracy close to the slow decoder.",
+      "method": "The gap is computed from a forced opposite-parity solve on a shared graph, its calibration slope is fitted against measured failure labels, and the threshold follows from a risk tolerance using large-deviation scaling.",
+      "platform_or_code": "Rotated surface codes and triangular 6.6.6 colour codes, benchmarked on Google Willow and USTC Zuchongzhi 3.2 memory records",
+      "headline_numbers": [
+        {
+          "quantity": "Calibration slope of the matching gap",
+          "value": "a ≃ 1",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Surface-code cascade threshold under SI1000 noise",
+          "value": "0.64%",
+          "section": "Cross-code and hardware benchmarks"
+        },
+        {
+          "quantity": "Surface-code cascade threshold under uniform noise",
+          "value": "0.93%",
+          "section": "Cross-code and hardware benchmarks"
+        },
+        {
+          "quantity": "Speed-up over uncapped Libra at d = 25, SI1000",
+          "value": "41×",
+          "section": "Cross-code and hardware benchmarks"
+        },
+        {
+          "quantity": "Speed-up over uncapped Libra at d = 25, uniform noise",
+          "value": "25.5×",
+          "section": "Cross-code and hardware benchmarks"
+        }
+      ]
+    },
+    "keywords": [
+      "matching gap",
+      "Nishimori calibration",
+      "decoder cascade",
+      "boundary cap",
+      "surface code",
+      "colour code",
+      "Chromobius",
+      "deferral threshold"
+    ],
+    "builds_on": "Confidence-gated decoder switching with empirically tuned cutoffs, such as Libra (ref. [29]) and the gap-histogram cascade of ref. [43]; here the cutoff follows from the Nishimori logistic law and a stated risk tolerance."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.21149"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.10814"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.10988"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/z1hc-nqw5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2504.14643"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.90.032326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/mfyk-5j3x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1970.1054406"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-12-02-595"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4153/cjm-1965-045-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1310.0863"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1968.1054130"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.08813"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2312.04522"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.07737"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05434-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/rqkg-dw31"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.031007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3505637"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.12135"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.03336"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09061-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-27-1609"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.07433"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1143/ptp.66.1169"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.24077"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.010310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.23860610"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2401.12434"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.150603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/qcz4-nx4r"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.25222"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2009.05.002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0003-4916%2802%2900019-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.20346"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.21149"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.10814"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.10988"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/z1hc-nqw5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2504.14643"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.90.032326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/mfyk-5j3x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1970.1054406"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-12-02-595"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4153/cjm-1965-045-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1310.0863"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1968.1054130"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.08813"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2312.04522"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.07737"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05434-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/rqkg-dw31"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.031007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3505637"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.12135"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.03336"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09061-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-27-1609"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.07433"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1143/ptp.66.1169"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.24077"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.010310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.23860610"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2401.12434"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.150603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/qcz4-nx4r"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.25222"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2009.05.002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0003-4916%2802%2900019-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.20346"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

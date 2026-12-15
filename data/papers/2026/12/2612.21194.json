@@ -1,0 +1,579 @@
+{
+  "schema_version": 1,
+  "id": "2612.21194",
+  "version": 1,
+  "title": "Hamiltonian-Aware Layout Optimization for 2D-to-1D DMRG Mappings",
+  "authors": [
+    "Jonnathan Pineda-Jiménez",
+    "Antonello Scardicchio",
+    "Mario Collura"
+  ],
+  "affiliations": [
+    {
+      "name": "Jonnathan Pineda-Jiménez",
+      "affiliations": [
+        "International School for Advanced Studies (SISSA), Via Bonomea 265, 34136 Trieste, Italy"
+      ]
+    },
+    {
+      "name": "Antonello Scardicchio",
+      "affiliations": [
+        "The Abdus Salam International Centre for Theoretical Physics (ICTP), Strada Costiera 11, 34151 Trieste, Italy",
+        "INFN, Sezione di Trieste, Via Valerio 2, 34127 Trieste, Italy"
+      ]
+    },
+    {
+      "name": "Mario Collura",
+      "affiliations": [
+        "International School for Advanced Studies (SISSA), Via Bonomea 265, 34136 Trieste, Italy",
+        "INFN, Sezione di Trieste, Via Valerio 2, 34127 Trieste, Italy"
+      ]
+    }
+  ],
+  "abstract": "Simulating two-dimensional quantum lattices with matrix product states requires mapping them onto a one-dimensional chain, and the chosen ordering largely decides the cost of the calculation. Existing layouts are either purely geometric, and thus blind to the couplings, or require a preliminary calculation of the state. We introduce a Hamiltonian-aware layout, obtained by weighting the extension of each Pauli string of the Hamiltonian by its coefficient, which is optimized at negligible cost before any state calculation. It adapts automatically to anisotropy and, crucially, to every realization of quenched disorder: on random-bond triangular-lattice cylinders at strong disorder it reaches, at bond dimension $\\chi=100$, lower energies than all previously known layouts do at $\\chi=200$, therefore saving considerable time and memory. Extending the search to entangling Clifford circuits compresses the Hamiltonian further but it makes its ground state harder to represent. \\as{We therefore conclude that operator compression is not state compression: the Hamiltonian should choose the ordering, and the state the entangling transformation.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.other"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-13T22:00:19Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 43297,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "many-body-physics"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors study how to order the sites of a two-dimensional lattice when it is mapped onto a one-dimensional chain for matrix product state simulations. They choose the ordering by minimising a cost that weights each Pauli string's spread by its squared Hamiltonian coefficient, which requires no prior state calculation, and compare it with geometric and fixed orderings in DMRG runs on disordered triangular cylinders. The coupling-aware layout reaches lower energies at fixed bond dimension, while adding entangling Clifford gates shrinks the operator representation but worsens the energy after a fixed number of sweeps.",
+    "key_facts": {
+      "main_claim": "A layout optimised from the Hamiltonian's coupling-weighted Pauli extension gives lower DMRG energies at fixed bond dimension than the geometric, snake and Hilbert-curve layouts, with the largest gains on disordered lattices.",
+      "method": "Simulated annealing over site permutations minimises the coupling-weighted extension cost, and two-site DMRG runs then compare the layouts at several bond dimensions on the same Hamiltonians.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "Bond dimension at which the coupling-aware layout beats the energies of the earlier layouts",
+          "value": "chi=100 against chi=200",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Paired comparisons won by the aware layout against Snake and Hilbert",
+          "value": "100 of 100",
+          "section": "Bond disorder on the triangular cylinder."
+        },
+        {
+          "quantity": "Integrated MPO bond dimension for the Snake-x layout, without and with the CNOT transformation",
+          "value": "2898 and 2843",
+          "section": "Entangling Clifford gates: operator compression is not enough."
+        },
+        {
+          "quantity": "DMRG energy after five sweeps for the Snake-x layout, without and with the CNOT transformation",
+          "value": "-281.456 and -274.212",
+          "section": "Entangling Clifford gates: operator compression is not enough."
+        }
+      ]
+    },
+    "keywords": [
+      "DMRG layout",
+      "Pauli string extension",
+      "coupling-weighted cost",
+      "Clifford transformation",
+      "random-bond Heisenberg model",
+      "triangular cylinder",
+      "operator entanglement"
+    ],
+    "builds_on": "The geometric linear-arrangement layout of Ref. [55], which the authors extend by keeping the Hamiltonian coefficients as weights and by allowing permutations that are not restricted to Hamiltonian paths."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ae57cc"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.83.012508"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/wwjx-kc37"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1402-4896/ae0b08"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.18404"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-09-29-556"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4955108"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/800195.805928"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.109.067201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/568522.568523"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21136/cmj.1973.101168"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.50.3799"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.110.045101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.18.5.165"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/4ng4-vzz6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0112012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.107.035148"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-08-28-1092"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.013031"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/ljj8-tkpc"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.92.140403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/lwwp-6rqk"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.95.035129"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2005.02.006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys2465"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.7566/jpsj.83.103704"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.031028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.104.075137"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.210402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.180401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.010345"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.68.195116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.128.050402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.49.9214"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041040"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.43.1434"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.087201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.230601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.150604"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.150403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0607063"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1824891"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.61.1160"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.030333"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ae774b"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.76.032316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.190402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0018149"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.chemphys.2005.10.018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/6vd7-l9bn"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.77.259"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.160402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.92.134407"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6633/ad9756"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-conmatphys-020911-125018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.010601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.040317"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.109.l040401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.111.054301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.7566/jpsj.86.044704"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-023-00572-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2605010123"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.7566/jpsj.83.034714"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.69.2863"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjd/e2014-50500-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.99.085141"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0712-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1201080"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.63.040304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.157201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.92.041105"
+      ]
+    }
+  ]
+}

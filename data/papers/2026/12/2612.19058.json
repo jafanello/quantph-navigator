@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "id": "2612.19058",
+  "version": 1,
+  "title": "Categorization of scientific publications using large language models as applied to atomic spectroscopy",
+  "authors": [
+    "Manas Pandey",
+    "Alexander Kramida",
+    "Dmitry Budker",
+    "Yuri Ralchenko"
+  ],
+  "affiliations": [
+    {
+      "name": "Manas Pandey",
+      "affiliations": [
+        "Indian Institute of Technology, Kanpur, Uttar Pradesh 208016, India"
+      ]
+    },
+    {
+      "name": "Alexander Kramida",
+      "affiliations": [
+        "Department of Astronomy, University of Maryland, College Park, MD 20742, USA",
+        "X-Ray Astrophysics Laboratory, NASA/GSFC, Greenbelt, MD 20771, USA",
+        "Center for Research and Exploration in Space Science and Technology, NASA/GSFC, Greenbelt, MD 20771, USA"
+      ]
+    },
+    {
+      "name": "Dmitry Budker",
+      "affiliations": [
+        "Johannes Gutenberg-Universität Mainz, Mainz 55122, Germany",
+        "Helmholtz Institute Mainz, Mainz 55099, Germany",
+        "GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt 64291, Germany",
+        "Department of Physics, University of California, Berkeley, CA 94720-7300, USA"
+      ]
+    },
+    {
+      "name": "Yuri Ralchenko",
+      "affiliations": [
+        "Department of Astronomy, University of Maryland, College Park, MD 20742, USA",
+        "X-Ray Astrophysics Laboratory, NASA/GSFC, Greenbelt, MD 20771, USA",
+        "Center for Research and Exploration in Space Science and Technology, NASA/GSFC, Greenbelt, MD 20771, USA"
+      ]
+    }
+  ],
+  "abstract": "We present an automated framework employing zero-temperature large language models to categorize atomic spectroscopy literature for NIST bibliographic databases. The system processes native PDFs and supplementary materials via instruction-driven reasoning agents to assign structured search keywords encompassing target species, subject codes, and experimental methodologies. Validation against human-curated datasets demonstrates high precision in elemental species identification, while establishing that granular subject code assignment remains the primary source of categorization error.",
+  "categories": [
+    "cs.DL",
+    "quant-ph"
+  ],
+  "primary_category": "cs.DL",
+  "is_cross_list": true,
+  "announced": "2026-12-15",
+  "submitted": "2026-09-29T18:45:27Z",
+  "license": null,
+  "comment": "8 pages, 1 figure, 2 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 30004,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "other"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors built a large language model pipeline that reads atomic spectroscopy papers and their supplements and assigns structured search keywords for NIST bibliographic databases. Scored against human-curated reference records, it identifies the species well but over-assigns subject codes, which is its main error source. Each of the three topics was tested with one prompt configuration.",
+    "key_facts": {
+      "main_claim": "An LLM-based pipeline assigns NIST bibliographic keywords to atomic spectroscopy papers, with species identification close to the human reference and subject-code assignment as the main error.",
+      "method": "Topic-specific prompts with the native PDF and converted supplementary text sent to an LLM at temperature zero, then scored against reference records by deterministic code.",
+      "platform_or_code": "LLM-based keyword pipeline for NIST atomic spectroscopy bibliographic databases",
+      "headline_numbers": [
+        {
+          "quantity": "macro F1, element-ion match only, EL topic",
+          "value": "81.7%",
+          "section": "3.4 Results across the three topics"
+        },
+        {
+          "quantity": "macro F1, element-ion match only, TP topic",
+          "value": "83.2%",
+          "section": "3.4 Results across the three topics"
+        },
+        {
+          "quantity": "macro F1, element-ion match only, LB topic",
+          "value": "74.2%",
+          "section": "3.4 Results across the three topics"
+        },
+        {
+          "quantity": "macro F1 drop from adding subject code, EL topic",
+          "value": "13.2 points",
+          "section": "3.4 Results across the three topics"
+        },
+        {
+          "quantity": "exact records, EL topic",
+          "value": "19/91",
+          "section": "3.4 Results across the three topics"
+        }
+      ]
+    },
+    "keywords": [
+      "large language model",
+      "bibliographic categorization",
+      "atomic spectroscopy",
+      "NIST databases",
+      "keyword assignment",
+      "precision and recall",
+      "prompt-based pipeline"
+    ],
+    "builds_on": "Automates the manual curation of atomic spectroscopy bibliographies by Moore, Martin, Wiese and Fuhr, which was done by hand and published on paper; the tool performs the reading and keyword steps."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.6028/nbs.sp.306"
+      ]
+    }
+  ]
+}

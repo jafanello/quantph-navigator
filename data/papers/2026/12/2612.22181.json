@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "id": "2612.22181",
+  "version": 1,
+  "title": "Variational quantum algorithms for charge diffusion through multi-layered electrolyzer membranes",
+  "authors": [
+    "Timur Gubaev",
+    "Gabriele Eichfelder",
+    "Christian Dreßler",
+    "Jörg Schumacher"
+  ],
+  "affiliations": [
+    {
+      "name": "Jörg Schumacher",
+      "affiliations": [
+        "Institute of Thermodynamics and Fluid Mechanics, Technische Universität Ilmenau, \\state Ilmenau, Germany",
+        "Institute of Mathematics, Technische Universität Ilmenau, \\state Ilmenau, Germany",
+        "Institute of Physics, Technische Universität Ilmenau, \\state Ilmenau, Germany"
+      ]
+    }
+  ],
+  "abstract": "We present a hybrid quantum-classical variational algorithm that solves a one-dimensional ion diffusion problem with a diffusion constant that depends nonlinearly on the water concentration. This process is relevant for the exchange of hydroxide ions across a three-layer membrane in alkaline electrolyzers, where the ion concentration determines the chemical stability for longer time periods. We use $8$ to $32$ grid points across the membrane which are, respectively, resolved by $n = 3$ to $5$ data qubits for ideal state-vector and shot-based quantum simulations using the Qiskit software. We demonstrate the applicability of the variational algorithm to a problem with nontrivial boundary conditions and a practically realistic water concentration-dependence of the diffusion constant. This class of membrane transport problems allows an incremental increase of the physical complexity to explore the possibilities and limitations of variational quantum computing. We introduce cardinality-constrained optimization as a potential tool for the optimization of the architecture of the parameterized quantum circuits and demonstrate its applicability using a heuristic algorithm.",
+  "categories": [
+    "quant-ph",
+    "math.OC",
+    "physics.flu-dyn"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-14T13:01:20Z",
+  "license": null,
+  "comment": "28 pages, 18 figures, 3 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 81324,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "compilation-architecture"
+      ],
+      "application_area": [
+        "differential-equations"
+      ],
+      "impact_field": [
+        "batteries-energy"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "low"
+    },
+    "summary": "The authors recast the diffusion of hydroxide ions through a three-layer anion exchange membrane, whose diffusivity depends on local water content, as a variational quantum problem. The solution is encoded in a parameterised circuit and optimised against a cost evaluated with Hadamard tests, then compared with a finite-difference scheme and an analytical solution, in ideal and shot-based Qiskit simulations on 3 to 5 qubits. A heuristic that restricts the gate set through cardinality-constrained optimisation is also explored.",
+    "key_facts": {
+      "main_claim": "A variational quantum algorithm can solve the membrane diffusion problem with a water-dependent diffusivity and give results comparable to a finite-difference scheme, including under shot noise.",
+      "method": "The implicit time-stepped PDE is cast in weak form and reduced to a quadratic cost evaluated with Hadamard-test circuits, minimised with BFGS in state-vector runs and with four derivative-free optimisers in shot-based runs.",
+      "platform_or_code": "Qiskit version 2 simulators",
+      "headline_numbers": [
+        {
+          "quantity": "grid points across the membrane",
+          "value": "8 to 32",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "data qubits",
+          "value": "3 to 5",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "time steps in the simulation",
+          "value": "40 time steps",
+          "section": "4.1 Quantum simulation parameters"
+        },
+        {
+          "quantity": "maximum number of BFGS iterations",
+          "value": "200",
+          "section": "4.2 State-vector quantum simulations"
+        }
+      ]
+    },
+    "keywords": [
+      "variational quantum algorithm",
+      "anion exchange membrane",
+      "hydroxide-ion diffusion",
+      "weak formulation",
+      "cardinality-constrained optimization",
+      "Qiskit",
+      "electrolyzer"
+    ],
+    "builds_on": "Extends the two-layer membrane variational solver of Gubaev et al. to a three-layer geometry with a water-concentration-dependent diffusivity and Neumann boundary conditions, and adds cardinality-constrained optimisation of the circuit structure."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acsapm.4c01827"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3544489"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1911.01012"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2514/1.j065582"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.21033"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-023-00132-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1149/1945-7111/abda57"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3338517"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/jacs.5b11951"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2401.05571"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-025-05216-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-022-03667-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.1c00854"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3934/math.2026672"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-94-017-0849-4%5f10"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/149q-4z6s"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.107.052422"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/pr14132095"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.3c00694"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-28953-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.010313"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.compfluid.2024.106369"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2514/1.j062426"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2026.3698350"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-025-05660-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce60285.2024.10264"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.memsci.2020.118541"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-022-14906-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1108/hff-05-2023-0265"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2026805118"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0121778"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.010301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.rineng.2023.101426"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.memsci.2014.04.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1604.00772"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.compfluid.2024.106508"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce53715.2022.00146"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.033257"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.24963/ijcai.2025/680"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1149/2.1251613jes"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/abe107"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1209/0295-5075/acfdc7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00219592.2023.2210195"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-024-00799-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41592-019-0686-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.07909"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1821686116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemmater.9b01824"
+      ]
+    }
+  ]
+}

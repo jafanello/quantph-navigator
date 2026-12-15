@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "id": "2612.20207",
+  "version": 1,
+  "title": "Understanding the origins of fixed-budget energy gains in sample-based quantum chemistry",
+  "authors": [
+    "Jiri Brabec",
+    "Libor Veis"
+  ],
+  "affiliations": [
+    {
+      "name": "Libor Veis",
+      "affiliations": [
+        "J. Heyrovský Institute of the CAS, v. v. i., Dolejškova 2155/3, 182 00 Prague 8, Czech Republic"
+      ]
+    }
+  ],
+  "abstract": "Sample-based quantum chemistry uses quantum measurements to select electronic configurations for classical diagonalization. We examine how excitation selection, the orbital basis, the final Givens circuit, phase coherence within the excitation sequence, and classical refinement affect the resulting CI energy. In noiseless simulations, we compare otherwise identical circuits with and without double excitations selected using classical correlation information. We measure the resulting energy lowering after one refinement step at matched sample counts and subspace dimensions. For [2Fe-2S], the circuit with 16 double excitations ranked by heat-bath CI excitation weights outperforms all ten random controls. With excitations ranked by the target-state 2-RDM, a prespecified orbital-basis rotation lowers the gain for the same [2Fe-2S] target wave function from 15.6 to 0.8 mEh, whereas target natural orbitals raise it to 28.8 mEh. In a fixed orbital basis for stretched N2, changing the final Givens circuit increases the gain from 7.3 to 28.2 mEh almost entirely by raising the CI energy obtained from the baseline circuit. In Cu2, refinement reduces an initial 16.5 mEh gain to 0.3 mEh. To test whether phase coherence lowers the energy after classical configuration selection and rediagonalization, we remove the phase relations between configurations after each elementary excitation (dephasing). Dephasing changes the sampled distributions, yet six of the seven comparisons with an informed gain above 1 mEh give energies equivalent within 1 mEh. With dephasing after each elementary excitation, the full circuit, including the final Givens circuit, can be sampled classically at polynomial cost per draw. These gains are properties of the complete calculation, not the target state alone, and attributing them to state preparation requires a control for each step.",
+  "categories": [
+    "physics.chem-ph",
+    "quant-ph"
+  ],
+  "primary_category": "physics.chem-ph",
+  "is_cross_list": true,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-12T19:52:45Z",
+  "license": null,
+  "comment": "26 pages, 8 figures, 2 tables; Supplementary Information (31 pages) as ancillary file; data and code at https://gitlab.com/jik.jiri/paper_a",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 83072,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-algorithms",
+        "hardware-superconducting",
+        "quantum-simulation"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors study why sample-based quantum chemistry lowers a classical configuration-interaction energy, using noiseless simulations of three molecular systems. They vary the excitation ranking, the orbital basis, the final circuit and phase coherence, and compare each change with random, dephased or rotated controls. The gain turns out to depend on the whole calculation rather than on the target state alone, and on current hardware device noise shifts the baseline more than the gain.",
+    "key_facts": {
+      "main_claim": "The energy gain from informed excitation selection is a property of the complete calculation and depends on the orbital basis, the final circuit and classical refinement.",
+      "method": "Noiseless circuit sampling followed by one classical selected-CI refinement step, compared against random-excitation, dephased and orbital-rotated controls, with additional sampling runs on IBM processors.",
+      "platform_or_code": "IBM superconducting processors (ibm_fez, ibm_miami) running sample-based quantum diagonalization circuits",
+      "headline_numbers": [
+        {
+          "quantity": "energy gain for [2Fe-2S] with a prespecified orbital-basis rotation",
+          "value": "0.8 mEh",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "energy gain for [2Fe-2S] in target natural orbitals",
+          "value": "28.8 mEh",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "energy gain for stretched N2 after changing only the final Givens circuit",
+          "value": "28.2 mEh",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "energy gain for Cu2 after one refinement step",
+          "value": "0.3 mEh",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "double excitations in the ranked [2Fe-2S] circuit",
+          "value": "16",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "two-qubit gate count of the lowest available K=16 compilation",
+          "value": "638",
+          "section": "3.6 Measured probability mass and hardware gains"
+        }
+      ]
+    },
+    "keywords": [
+      "sample-based quantum diagonalization",
+      "selected configuration interaction",
+      "heat-bath CI",
+      "Givens rotations",
+      "dephasing control",
+      "[2Fe-2S] cluster",
+      "orbital basis dependence"
+    ],
+    "builds_on": "The sample-based quantum diagonalization implementation of Robledo-Moreno et al., here used with controls that separate informed excitation selection from baseline and orbital effects, and without its configuration recovery or local UCJ ansatz."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00214-016-1905-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.464913"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/jcc.26476"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-physchem-032210-103338"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab3951"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.28.695"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.32.300"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6b00407"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1679199"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.14933"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/dmn4-snfx"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.110501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1177/1948550617697177"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.37.785"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.97.1474"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/d3sc02516k"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1955.0134"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6c00937"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.05941"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.250601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.3c00897"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c00375"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adu9991"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.7b00128"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01068419"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6b01028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nchem.2041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0065-3276%2808%2960532-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.107.035119"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4955109"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.11569"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.23697"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.58.2733"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/b508541a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.1c00385"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.062612"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2501.09702"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.22977"
+      ],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "id": "2612.19406",
+  "version": 1,
+  "title": "Recovering Correlated Noise from Nonlinear Spectra: Geometric Inversion in an Exciton Dimer",
+  "authors": [
+    "Eric R. Bittner",
+    "Carlos Silva-Acuna"
+  ],
+  "affiliations": [
+    {
+      "name": "Eric R. Bittner",
+      "affiliations": [
+        "Department of Physics, University of Houston, Houston, Texas 77204, USA",
+        "Institut Courtois & Département de physique, Université de Montréal, 1375 Avenue Thérèse-Lavoie-Roux, Montréal, Québec H2V 0B3, Canada"
+      ]
+    },
+    {
+      "name": "Carlos Silva-Acuña",
+      "affiliations": [
+        "Institut Courtois & Département de physique, Université de Montréal, 1375 Avenue Thérèse-Lavoie-Roux, Montréal, Québec H2V 0B3, Canada",
+        "School of Chemistry and Biochemistry, Georgia Institute of Technology, 901 Atlantic Drive, Atlanta, GA 30332, United States",
+        "Departamento de Física Aplicada, Centro de Investigación y de Estudios Avanzados del Instituto Politécnico Nacional (CINVESTAV), 97310 Mérida, Yucatán, México"
+      ]
+    }
+  ],
+  "abstract": "We study inverse recovery of open-system models from complex nonlinear optical spectra. We combine the Spectral Autodiff Kernel Expansion (SAKE), automatic differentiation, Duhamel response derivatives, and local pathway transport to guide parameter updates, and compare the resulting optimization trajectory with a fixed-endpoint geodesic in the state--generator metric. Our benchmark is a four-state $su(2)\\otimes su(2)$ excitonic dimer with coherent coupling, incoherent single-exciton transfer, local dephasing, population relaxation, and a biexciton term. Starting from a deliberately displaced model, a third-order local expansion recovers a known four-parameter synthetic truth from combined complex rephasing and nonrephasing spectra at three waiting times. In a second synthetic test, the full complex double-quantum-coherence (DQC) spectrum alone recovers both the local dephasing scale and the sign and magnitude of correlated site-energy fluctuations, although linear absorption is insensitive to the correlation in this limit. Together, these results provide a computational proof of principle for derivative-guided spectral model refinement, geometric comparison of routes through model space, and extraction of environmental information from nonlinear spectra. A natural next step is to apply this framework to measured spectra and assess practical identifiability and robustness to model misspecification.",
+  "categories": [
+    "quant-ph",
+    "physics.chem-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-11T21:23:22Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 77486,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "open-systems",
+        "molecular-chemical-physics"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors recover the parameters of an open-system model of a four-state exciton dimer from synthetic nonlinear optical spectra, using local third-order response expansions whose proposed updates are checked against full spectra. They also compare the optimization route with a geodesic in a state-generator metric. Using the full complex double-quantum-coherence spectrum alone, both the local dephasing scale and the sign and size of correlated site-energy fluctuations are recovered from noisy synthetic data.",
+    "key_facts": {
+      "main_claim": "The full complex double-quantum-coherence spectrum alone recovers local dephasing and the sign and magnitude of correlated site-energy fluctuations in a synthetic exciton dimer.",
+      "method": "Automatic differentiation of the Liouvillian feeds Duhamel expansions that propose parameter updates, each accepted only after direct evaluation of the full spectrum.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "direct-model relative complex residual at the recovered endpoint",
+          "value": "0.002746",
+          "section": "IV.2.1 Synthetic complex-spectrum inverse recovery"
+        },
+        {
+          "quantity": "accumulated SAKE map endpoint error",
+          "value": "17.30%",
+          "section": "IV.2.1 Synthetic complex-spectrum inverse recovery"
+        },
+        {
+          "quantity": "number of accepted updates in the primary recovery",
+          "value": "Nine",
+          "section": "IV.2.1 Synthetic complex-spectrum inverse recovery"
+        },
+        {
+          "quantity": "relative error of the recovered correlation parameter from DQC-only SAKE fit at xi = 0.60",
+          "value": "0.34%",
+          "section": "IV.3"
+        },
+        {
+          "quantity": "reconstruction error of the complex DQC spectrum from a common reference pathway frame",
+          "value": "9-26%",
+          "section": "IV.3"
+        },
+        {
+          "quantity": "reduction of geodesic path energy relative to linear interpolation",
+          "value": "0.50%",
+          "section": "V Discussion and conclusions"
+        }
+      ]
+    },
+    "keywords": [
+      "two-dimensional spectroscopy",
+      "exciton dimer",
+      "double-quantum coherence",
+      "Lindblad master equation",
+      "automatic differentiation",
+      "state-generator geometry"
+    ],
+    "builds_on": "Extends the SAKE expansion of earlier work with pathway-frame transport and a state-generator metric geodesic route (SAKE-DT), where SAKE alone steps in scaled controls."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev.physchem.54.011002.103907"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/cr078377b"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/cr800268n"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-physchem-052516-050602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1409207111"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jpclett.6b02280"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1529/biophysj.106.096867"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jpcb.6c05933"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.83.036701"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.08708"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/ar9000795"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3579455"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4869329"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.19175"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.22530"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.20132"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9780898717761"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jpclett.1c00607"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.043175"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.25479"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/b98874"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-012-1504-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/3571331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/ar9001075"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.7b00581"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cplett.2009.11.094"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.522979"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01608499"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/acprof:oso/9780199213900.001.0001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1201/9781420084306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511675935"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jpclett.4c02313"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0246275"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.33421"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.84.041926"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1143/jpsj.58.101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/w496-d4b8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/9780470143605.ch6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.34.4286"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.474490"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0009-2614(99)00972-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/0-306-47109-4_9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00723-009-0023-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/c9sc01888c"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.100.042120"
+      ]
+    }
+  ]
+}

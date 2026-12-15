@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "id": "2612.22172",
+  "version": 1,
+  "title": "Structure-Aware Exact Peeling for the Minimum Birkhoff Decomposition, with a Controlled Test of QAOA Proposals",
+  "authors": [
+    "Karthikeya Machiraju",
+    "Sreekuttan L S"
+  ],
+  "affiliations": [
+    {
+      "name": "Sreekuttan L S",
+      "affiliations": [
+        "Bloq Quantum"
+      ]
+    }
+  ],
+  "abstract": "We study the Minimum Birkhoff Decomposition problem: writing a doubly stochastic matrix as a convex combination of the fewest permutation matrices. Our solver builds every decomposition by exact peeling: for sparse matrices, a frequent-value rule that infers likely weights from repeated residual values, with a consistency cost and an ownership penalty that excludes cells belonging to other terms; for dense matrices, a max-min rule with a residual tie-break. Large neighbourhood search and exact MILP and CP-SAT models then improve the result. All 375 QOBLIB-03 decompositions are accepted as exact by the official checker. Against the best published exact entry for each instance on the QOBLIB record as of 10 December 2026, the solver improves on 206, ties 160 and is worse on 9. On large sparse families it reaches K = N, up to 65% fewer permutations than the best exact entry (100 against 279.9 on B100_100). These families are built from N weighted permutations, and the frequent-value rule recovers this planted structure from the matrix values alone, so K = N matches the generator size. 23 results are proven optimal, and 77 are proven optimal among integer-weight decompositions. We also test a QAOA sampler that proposes permutations for the small block of rows each peel step leaves ambiguous. Exhaustive enumeration of the same blocks (at most 12 qubits), the ceiling for any sampler, does not improve the solver, so sampling is not the bottleneck at this size, even with a one-step lookahead scorer. At equal CPU time, QAOA in every peel step against no block proposals is better on 21 instances, worse on 42 and tied on 312 (Wilcoxon p = 0.025); against the board it scores 191/175/9 better/tied/worse. At block level, an XY mixer makes QAOA far more accurate than the X mixer, but simulated annealing is more accurate and faster.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-14T12:55:12Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 35868,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-algorithms",
+        "other"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors present a classical exact peeling solver that splits a doubly stochastic matrix into the fewest permutation matrices, with one rule for sparse inputs and another for dense ones, refined by a neighbourhood search and exact integer programming models. Run on the QOBLIB-03 benchmark, it improves on or ties the best published exact entries for most of the 375 instances. A QAOA sampler added to each peeling step, tested in simulation, did not improve the results at this block size.",
+    "key_facts": {
+      "main_claim": "A classical exact peeling solver improves on 206 and ties 160 of the 375 QOBLIB-03 instances against the best published exact entries, while a QAOA block sampler gives no gain at the tested block size.",
+      "method": "Exact peeling with a frequent-value rule for sparse matrices and a max-min rule with residual tie-break for dense ones, followed by large neighbourhood search and exact MILP and CP-SAT models; QAOA proposals were tested as an optional block sampler.",
+      "platform_or_code": "QAOA simulated with Qiskit Aer; classical solver with HiGHS and OR-Tools CP-SAT",
+      "headline_numbers": [
+        {
+          "quantity": "QOBLIB-03 decompositions accepted as exact by the official checker",
+          "value": "375",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "instances improved on the best published exact entry",
+          "value": "206",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "instances tied with the best published exact entry",
+          "value": "160",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in permutations against the best exact entry on large sparse families",
+          "value": "up to 65%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "permutations for instance B100_100, solver against best exact entry",
+          "value": "100 against 279.9",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "results proven optimal",
+          "value": "23",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "Birkhoff decomposition",
+      "doubly stochastic matrix",
+      "exact peeling",
+      "QOBLIB-03",
+      "QAOA block sampler",
+      "large neighbourhood search"
+    ],
+    "builds_on": "The greedy max-min heuristic for Birkhoff decompositions of Dufossé and Uçar, which the dense rule extends with a residual tie-break; the QAOA column sampler of Pennington et al. is used here only to propose candidates inside an exact peeling step."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-026-00991-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.laa.2018.05.017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2011.02752"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.10657"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.10772"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1904.09314"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

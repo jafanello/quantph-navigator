@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "id": "2612.19483",
+  "version": 1,
+  "title": "Learning Global Message Passing for Generalized-Check Decoding of Quantum Tanner Codes",
+  "authors": [
+    "Shuhan Zhang",
+    "Rutuja Kshirsagar",
+    "Jiahui Liu"
+  ],
+  "affiliations": [],
+  "abstract": "Quantum Tanner (QT) codes have a strong underlying local-code structure that can be exploited by generalized-check decoders, which decode component codes locally and perform global message passing between components. We introduce a learned generalized-check decoder that keeps the exact BCJR component decoding and learns only the global message passing rule. Under code-capacity depolarizing noise, the learned decoder improves logical error rates on QT instances where the unlearned generalized-check decoder leaves room for improvement. We further develop a training strategy that combines ordinary physical channel samples, targeted low-fault samples, and mined failures, substantially improving decoder performance in the low-error regime. Finally, we show that the learned global message passing rule used in our model exhibits strong transfer performance across QT code instances without retraining and remains advantageous under strongly biased Pauli noise.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-11T23:27:26Z",
+  "license": null,
+  "comment": "30 pages, 8 figures, 2 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 74802,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors add a learned global message-passing rule to generalized-check decoding of quantum Tanner codes, keeping the exact BCJR component decoders fixed and starting from the untrained baseline. Training mixes ordinary physical-noise samples with targeted low-fault and mined-failure samples, and the resulting decoder lowers logical error rates on several code instances under code-capacity depolarizing noise. It also transfers across code sizes and stays advantageous under strongly biased Pauli noise.",
+    "key_facts": {
+      "main_claim": "A learned outer message-passing rule improves the logical error rate of generalized-check decoding for quantum Tanner codes, with the largest gains on the larger instances.",
+      "method": "A shared neural update replaces the vanilla global exchange between fixed BCJR component decoders, is initialized to reproduce the vanilla decoder exactly, and is trained end to end with a cross-entropy loss plus a degeneracy term over mixed training distributions.",
+      "platform_or_code": "Quantum Tanner codes (code-capacity decoding)",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in the critical low-weight failure rate on the [[200,10,10]] code from the mixed training distribution",
+          "value": "approximately 6.2×",
+          "section": "1 Introduction"
+        },
+        {
+          "quantity": "advantage of the mixed-trained decoder over the vanilla decoder at p = 10^-3 under biased Pauli noise",
+          "value": "between 3.7× and 5.7×",
+          "section": "7.4 Experiment IV: Robustness to biased noise"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum Tanner codes",
+      "generalized-check decoding",
+      "BCJR",
+      "learned message passing",
+      "qLDPC decoder",
+      "fault-weight-aware sampling",
+      "failure mining",
+      "biased Pauli noise"
+    ],
+    "builds_on": "Extends the generalized-check decoding of quantum Tanner codes with BCJR component decoders from Radebold et al. and the prior generalized-check work, by learning the global message-passing rule instead of using the vanilla update; differs from the neural BP and GNN decoders of Ninkovic et al. and Astra, which learn the message rules on the full Tanner graph."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1974.1055186"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1553374.1553380"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.54.1098"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2103.08049"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1962.1057683"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-07-12-1058"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-04-15-432"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-017-11266-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2310.07868"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.20532"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2023.3267945"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.200501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01033-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/access.2025.3539475"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.20926"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.10192"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.05486"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/allerton.2016.7852251"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.05170"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/lcomm.2024.3514493"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.22741"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.05095"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.18318"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.793"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.030501"
+      ]
+    }
+  ]
+}

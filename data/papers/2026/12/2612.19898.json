@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "id": "2612.19898",
+  "version": 1,
+  "title": "FARoS: Feedforward-Aware Routing-integrated Scheduler in Quantum Circuit Compilation",
+  "authors": [
+    "Rakesh Das",
+    "Hafizur Rahaman",
+    "Susmita Sur-Kolay",
+    "Bhargab B. Bhattacharya"
+  ],
+  "affiliations": [],
+  "abstract": "Quantum circuit compilation typically performs mapping of logical (algorithmic) to physical qubits keeping device topology in mind, and then optimizes scheduling. However, routing affects this mapping and alters physical cost of subsequent interactions. We introduce FARoS, a feedforward-aware scheduler that interleaves backend-aware logical scheduling with bounded physical routing and propagates the resulting mapping into subsequent scheduling decisions. Across 172 matched compilation cases on 27- and 64-qubit backends, FARoS improves in 106 cases, and we observe the aggregate reductions in routed two-qubit count of 11.65% and 4.05%, respectively, over the matched staged baseline. FARoS-Safe retains all 106 improvements while preventing the 24 observed losses under the selected lexicographic routing metric. We further examine the effects of block capacity, scheduling weights, and circuit size on routing quality and compilation runtime. Conventional SABRE achieves lower aggregate routed two-qubit counts and shorter compilation times on both benchmark suites. In a separate post-routing study, a crosstalk-aware policy reduces modeled crosstalk by 80.00% with a 13.99% mean depth increase, whereas a cost-sensitive policy achieves a 9.05% reduction with only a 1.26% depth increase. On three preselected IBM hardware cases, routed CZ counts are reduced by 9.1-26.4%, with improved Hellinger-fidelity point estimates in all three executions; improvements for H1 and H2 are supported by 95% finite-shot bootstrap confidence intervals. These results demonstrate the benefit of feeding routing-integrated physical information forward into scheduling. The implementation and experimental artifacts are publicly available at this https URL.",
+  "categories": [
+    "quant-ph",
+    "cs.ET"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-12T12:02:48Z",
+  "license": null,
+  "comment": "15 pages, 7 figures, 12 tables. A shorter version of this work has been accepted as an extended abstract at DATE 2027",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 63815,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors propose a compiler scheduler that picks two-qubit gates in small blocks, routes each block with SABRE, and feeds the resulting qubit layout into the next scheduling choice. Against a matched baseline over 172 compilation cases it lowers routed two-qubit counts on average, and a fallback variant never does worse, although plain SABRE still gives lower counts. On three IBM hardware cases the routed CZ counts fall and the measured fidelities improve.",
+    "key_facts": {
+      "main_claim": "Feeding the qubit layout produced by routing back into gate scheduling reduces the routed two-qubit gate count relative to a matched staged baseline.",
+      "method": "Block-wise selection of ready two-qubit gates, scored by distance, lookahead, error and duration, with each block routed by SABRE, and a fallback choice made by lexicographic comparison of routing cost.",
+      "platform_or_code": "IBM superconducting backends (27- and 64-qubit coupling grids, ibm_kingston); Qiskit with SABRE routing.",
+      "headline_numbers": [
+        {
+          "quantity": "matched compilation cases",
+          "value": "172",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "cases in which FARoS improves the routed two-qubit count",
+          "value": "106",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "aggregate reduction in routed two-qubit count, 27-qubit backend",
+          "value": "11.65%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "aggregate reduction in routed two-qubit count, 64-qubit backend",
+          "value": "4.05%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in routed CZ count on the three IBM hardware cases",
+          "value": "9.1-26.4%",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "qubit routing",
+      "block-wise gate scheduling",
+      "SABRE",
+      "feedforward physical mapping",
+      "crosstalk-aware scheduling",
+      "Hellinger fidelity"
+    ],
+    "builds_on": "Uses SABRE routing (Qiskit implementation) as the physical router; differs by interleaving block-wise gate scheduling with routing and propagating the routed mapping into later scheduling decisions."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.tqc.2019.5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.08368"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2024.3507580"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "id": "2612.19771",
+  "version": 1,
+  "title": "Hardware-Aware Quantum Compilation for Mixed-Sign Multilevel Retail Pricing",
+  "authors": [
+    "Pavel Chuklanov"
+  ],
+  "affiliations": [
+    {
+      "name": "Pavel Chuklanov",
+      "affiliations": [
+        "Moscow Institute of Physics and Technology, Institutsky lane 9, Dolgoprudny, Moscow region, 141700, Russia"
+      ]
+    }
+  ],
+  "abstract": "Multilevel retail pricing with competing substitute (cannibalization) and complementary (halo) cross-elasticities defines a frustrated spin system under global linear constraints. We simulate its compilation, classically, for quantum annealers (simulated annealing on quantized, noisy Ising Hamiltonians) and for gate-model processors running the quantum alternating operator ansatz (QAOA). Quadratic penalty encodings lose accuracy through four mechanisms: finite-precision erasure of couplings, slow single-flip Metropolis mixing, chain breaks after minor embedding, and SWAP routing with gate and readout errors. We bound the error of quadratic truncation with a tight Walsh-Hadamard inequality and construct penalty-free surjective binary codes for every integer $K\\ge 3$. We also derive the analog noise floor that penalties must exceed, split global constraints into two sparse blocks, and use a domain-wall mixer that preserves feasibility. On Dominick's scanner-data instances with 20-level coupling quantization, surjective codes keep 100% feasibility and a mean profit ratio of 0.909. On the unembedded logical graph, two-block splitting lowers the mean penalized optimality gap from 48.57% (augmented-Lagrangian QUBO) to 3.88%; a single embedded iteration is feasible in only 50% of runs. In simulated Pegasus embeddings, energy-minimizing chain decoding lowers the apparent gap of the dense formulation from 52.6% to 14.9% while 70.0% of its chains are broken. On a simulated heavy-hexagonal lattice, warm-started two-spin QAOA needs up to $5.18\\times$ fewer routed CNOT gates than one-hot QAOA. Exact classical solvers and CPU metaheuristics remain more accurate. These results describe compilation costs and failure boundaries; they do not show a quantum speedup.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-12T08:55:30Z",
+  "license": null,
+  "comment": "15 pages, 9 figures; Supplemental Material (15 pages) as ancillary file; code at https://github.com/alpha7en/quantum_pricing_compilation",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 66725,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "application",
+      "research_area": [
+        "compilation-architecture",
+        "quantum-algorithms",
+        "error-mitigation"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": [
+        "other"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The author maps constrained multilevel retail pricing onto spin Hamiltonians and simulates how the mapping fares on quantum annealers and on gate-model QAOA, including noise and hardware connectivity. Penalty-free binary codes, a two-block split of the global constraints and a feasibility-preserving mixer reduce the accuracy losses found with standard penalty encodings. Classical solvers remain more accurate on these instances, and the work does not claim a quantum speed-up.",
+    "key_facts": {
+      "main_claim": "Penalty-free surjective codes and a two-block split of global constraints keep pricing solutions feasible and more accurate than penalty-based encodings under simulated analog and gate noise, while classical solvers stay ahead.",
+      "method": "Classical simulations of simulated annealing and noisy QAOA circuits on embedded and routed hardware topologies, using Walsh-Hadamard truncation bounds and noise-floor calibration, benchmarked on scanner-data instances.",
+      "platform_or_code": "Simulated D-Wave Pegasus and Zephyr embeddings and simulated IBM heavy-hexagonal lattice for QAOA; no quantum hardware was used.",
+      "headline_numbers": [
+        {
+          "quantity": "mean profit ratio of surjective codes at 20-level quantization",
+          "value": "0.909",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean penalized optimality gap of two-block splitting on the logical graph",
+          "value": "3.88%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in routed CNOT gates of warm-started two-spin QAOA versus one-hot QAOA",
+          "value": "5.18x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "apparent gap of the dense formulation after energy-minimizing chain decoding",
+          "value": "14.9%",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "retail pricing",
+      "surjective binary codes",
+      "two-block ADMM",
+      "warm-started QAOA",
+      "domain-wall mixer",
+      "chain-break decoding",
+      "Walsh-Hadamard truncation"
+    ],
+    "builds_on": "Extends the one-hot and domain-wall penalty encodings (Refs. 12, 18) and the augmented-Lagrangian QUBO scheme (Ref. 30) by using penalty-free surjective codes and a sparse two-block ADMM split of the global constraints."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3097983.3098188"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.04562"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1509/jmkr.40.4.481.19386"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/mnsc.2020.3641"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0166-218x(01)00341-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3514039"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0305-4608/5/5/017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.043241"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ad7e4a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cor.2026.107472"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2014.00005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.58.5355"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.90.015002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-05867-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/a12020034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab33c2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-09-14-1111"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.23200"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.202300104"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2003.00133"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.011022"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1406.2741"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3297858.3304023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.023076"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-024-00219-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ad35e4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-023-50540-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.17628"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-026-05293-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2020.3033139"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.10527"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01192-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.19426"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-06-17-479"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.013141"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.180509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce49297.2020.00045"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s12532-017-0130-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-024-00770-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10732-024-09530-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rsta.2021.0410"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0210-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab13ea"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1699114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/mbk/107"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.220.4598.671"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.031016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9781139814782"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1561/2200000016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-015-1150-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-008-0082-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.012320"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.24970560"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1177/002224379503200104"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1057/dbm.2012.17"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/3001968"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

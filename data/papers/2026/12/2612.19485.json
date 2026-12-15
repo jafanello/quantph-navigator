@@ -1,0 +1,674 @@
+{
+  "schema_version": 1,
+  "id": "2612.19485",
+  "version": 1,
+  "title": "Multi-Task Quantum Reservoir Computing with Optomechanical and Kerr Nonlinearities",
+  "authors": [
+    "S. W. Parsons-Hall",
+    "L. C. G. Govia",
+    "B. D. Hauer"
+  ],
+  "affiliations": [
+    {
+      "name": "S.W. Parsons-Hall",
+      "affiliations": [
+        "Department of Electrical and Computer Engineering, University of Waterloo, Waterloo, Ontario N2L 3G1, Canada",
+        "Institute for Quantum Computing, University of Waterloo, Waterloo, Ontario N2L 3G1, Canada"
+      ]
+    },
+    {
+      "name": "L.C.G. Govia",
+      "affiliations": [
+        "Institute for Quantum Computing, University of Waterloo, Waterloo, Ontario N2L 3G1, Canada",
+        "CMC Microsystems, Ottawa, Ontario, K2K 3H4, Canada"
+      ]
+    },
+    {
+      "name": "B.D. Hauer",
+      "affiliations": [
+        "Department of Electrical and Computer Engineering, University of Waterloo, Waterloo, Ontario N2L 3G1, Canada",
+        "Institute for Quantum Computing, University of Waterloo, Waterloo, Ontario N2L 3G1, Canada"
+      ]
+    }
+  ],
+  "abstract": "Quantum reservoir computing has emerged as a promising pathway towards computational advantage by using the dynamics of noisy intermediate-scale quantum devices for neural-network-inspired computation. This work investigates continuous-variable quantum reservoirs based on Kerr and optomechanical nonlinearities as computational resources for multi-task analog information processing. We evaluate each reservoir architecture across phase estimation, I/Q demodulation, and frequency-modulated continuous-wave (FMCW) radar ranging, using a fixed set of operating parameters for each architecture. Comparing full open-system quantum dynamics to equivalent mean-field classical models, we demonstrate task- and architecture-dependent improvements in predictive accuracy. Reservoirs built from a self-Kerr oscillator exhibit modest multi-task performance differences between quantum and classical models. However, optomechanical (OM) and hybrid Kerr-optomechanical (OMK) systems demonstrate improved performance under full master equation simulation, with a reduction in prediction error by several orders of magnitude for both I/Q demodulation and for FMCW range estimation when compared to a classical treatment. Analysis of these performance gains reveals they are caused by a change in computational structure, rather than an increase in effective dimension or a better conditioned feature space, when moving from classical to quantum models. The OM and OMK reservoirs demonstrate a broader distribution of target-aligned information across their measured responses when full quantum dynamics are retained. This quantum-enabled structure remains predictive on unseen data and underlies the observed improvements in predictive accuracy and cross-task computational versatility, highlighting the potential of OM and OMK systems for experimentally realizable, quantum-enhanced information processing.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-15",
+  "submitted": "2026-12-11T23:35:00Z",
+  "license": null,
+  "comment": "19 pages, 8 figures, 1 table",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 73358,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-15T10:38:21+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "hardware",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "hardware-other"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors simulate cavity optomechanical and self-Kerr oscillators as reservoirs for analog information processing, comparing full open-system quantum dynamics with mean-field classical models. Each architecture uses one fixed parameter set across phase estimation, I/Q demodulation and FMCW radar ranging. The optomechanical reservoirs give far lower test error than their classical counterparts on I/Q demodulation and ranging, while the self-Kerr reservoir shows little difference.",
+    "key_facts": {
+      "main_claim": "Optomechanical and hybrid Kerr-optomechanical reservoirs, simulated with full quantum dynamics, reach much lower held-out prediction error than their mean-field classical models on I/Q demodulation and FMCW range estimation, while the self-Kerr reservoir shows only modest differences.",
+      "method": "Master-equation simulations of the quantum reservoirs are compared with paired mean-field classical models, using one nominal parameter set per architecture, 24 homodyne samples per input and ridge readouts with validation-selected regularization on a 101-member disorder ensemble.",
+      "platform_or_code": "Cavity optomechanical and self-Kerr oscillator reservoirs (continuous-variable bosonic systems), simulated with Dynamiqs",
+      "headline_numbers": [
+        {
+          "quantity": "I/Q error reduction, OM vs classical (M=1000)",
+          "value": "factor of 1809",
+          "section": "IV.2 I/Q Demodulation"
+        },
+        {
+          "quantity": "I/Q error reduction, OMK vs classical (M=1000)",
+          "value": "factor of 4529",
+          "section": "IV.2 I/Q Demodulation"
+        },
+        {
+          "quantity": "number of disorder realizations in the parameter ensemble around each nominal operating point",
+          "value": "101",
+          "section": "III Simulation and Readout Protocol"
+        },
+        {
+          "quantity": "observation times sampled per input waveform",
+          "value": "24",
+          "section": "III Simulation and Readout Protocol"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum reservoir computing",
+      "optomechanical reservoir",
+      "Kerr oscillator",
+      "homodyne readout",
+      "FMCW radar ranging",
+      "mean-field classical model",
+      "ridge regression",
+      "continuous-variable"
+    ],
+    "builds_on": "Extends the single-mode Kerr quantum reservoir analysis of Govia et al. to optomechanical and combined Kerr-optomechanical nonlinearities, and tests multiple tasks with one fixed device parameter set rather than task-specific optimization."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.8.024030"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.013077"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.030325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/fmm7-3qm9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.033007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-025-00239-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/tnfv-lzfx"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/j2qj-vwcl"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.010313"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-642-55312-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.96.173901"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.98.214303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.6.021001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1163218"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.109.103603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/16/11/113020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.91.024503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aba3993"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.3.031012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aac5138"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.5.041037"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aan7939"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1244563"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abf2998"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/10/9/095015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.107.063602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-84177-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/cta.2359"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.abg6653"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.abq1690"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.132.203603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2019.00138/full"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.041062"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.128.073901"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.aeb3400"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3377930.3389817"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3292500.3330701"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.1.010308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5085002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1515/nanoph-2023-0708"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acsphotonics.5c01056"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.ady5344"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adt3558"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11047-024-09997-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1515/nanoph-2022-0415"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-0-387-84858-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.041020"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.23429"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.100502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.38678"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.13521"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

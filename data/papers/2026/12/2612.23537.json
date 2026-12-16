@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "id": "2612.23537",
+  "version": 1,
+  "title": "Subspace Enrichment for Distributed-Memory Real-Space Parallel DMRG",
+  "authors": [
+    "Matthew Blomquist",
+    "Gregor Daiß",
+    "Alec Dektor",
+    "Elijah Pelofske",
+    "Philip Fackler",
+    "William Godoy",
+    "Abhijith Jayakumar",
+    "Katherine Klymko",
+    "Neil Mehta",
+    "Pedro Valero-Lara",
+    "Patrick Diehl",
+    "Ermal Rrapaj"
+  ],
+  "affiliations": [
+    {
+      "name": "Matthew Blomquist",
+      "affiliations": [
+        "organization=National Energy Research Scientific Computing Center, Lawrence Berkeley National Laboratory, addressline=1 Cyclotron Road, city=Berkeley, postcode=94720, state=CA, country=USA"
+      ]
+    },
+    {
+      "name": "Gregor Daiß",
+      "affiliations": [
+        "organization=Center for Quantum Computing, Los Alamos National Laboratory, addressline=Trinity Drive, city=Los Alamos, postcode=87545, state=NM, country=USA",
+        "organization=Computing, Algorithms, and Inference (CAI) division, Applied Computer Science, Los Alamos National Laboratory, addressline=Bikini Atoll Rd, city=Los Alamos, postcode=87545, state=NM, country=USA"
+      ]
+    },
+    {
+      "name": "Alec Dektor",
+      "affiliations": [
+        "organization=Applied Math and Computational Research, Lawrence Berkeley National Laboratory, addressline=1 Cyclotron Road, city=Berkeley, postcode=94720, state=CA, country=USA"
+      ]
+    },
+    {
+      "name": "Elijah Pelofske",
+      "affiliations": [
+        "organization=Theoretical Division, Quantum & Condensed Matter Physics, Los Alamos National Laboratory, addressline=Bikini Atoll Rd, city=Los Alamos, postcode=87545, state=NM, country=USA"
+      ]
+    },
+    {
+      "name": "Philip Fackler",
+      "affiliations": [
+        "organization=Computer Science and Mathematics Division, Oak Ridge National Laboratory, addressline=1 Bethel Valley Road, city=Oak Ridge, postcode=37831, state=TN, country=USA",
+        "organization=Theoretical Division, Applied Mathematics & Plasma Physics, Los Alamos National Laboratory, addressline=Bikini Atoll Rd, city=Los Alamos, postcode=87545, state=NM, country=USA"
+      ]
+    }
+  ],
+  "abstract": "The density-matrix renormalization group (DMRG) is a leading numerical method for computing ground states of strongly correlated quantum systems, but its inherently sequential sweep structure limits the system sizes and bond dimensions accessible in practice. Real-space parallel DMRG alleviates this bottleneck by partitioning the matrix product state across processors and updating partitions concurrently, distributing both computation and memory. However, increasing the number of partitions slows per-sweep convergence relative to serial DMRG and, in systems with periodic or long-range couplings, two-site updates can stall in local minima. In this work, we extend real-space parallel DMRG with subspace-enrichment methods-including single-site DMRG with density-matrix correction (DMRG1c), strictly single-site DMRG (DMRG3s), controlled bond expansion (CBE), and alternating minimum energy (AMEn)-as well as hybrid variants. We benchmark these algorithms on a 100-site periodic spin-1 Heisenberg chain and a frustrated 12x12 triangular-lattice Heisenberg cylinder up to a bond dimension of 7516, examining stability, per-sweep convergence, and strong scaling. While local subspace enrichment improves convergence in serial and low-rank runs, global-residual methods such as AMEn can oscillate or stagnate at higher partition counts. To mitigate rank dependent convergence degradation on periodic systems, we introduce a global Ritz correction that fits a low-rank approximation of the global residual and combines it with the distributed state via a Rayleigh-Ritz step. Overall, we find the single-site methods with subspace enrichment, particularly DMRG1c, DMRG3s, and CBE, deliver a substantially better mix of parallel scalability and convergence behavior than the distributed two-site DMRG and that our global Ritz correction approach achieves the lowest, nearly rank-independent, error on the periodic chain.",
+  "categories": [
+    "quant-ph",
+    "math-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-15T01:27:58Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 83969,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "many-body-physics"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors adapt a parallel tensor-network ground-state solver so that each partition can be enriched with extra bond directions. They compare several enrichment schemes on spin chains and cylinders as the number of partitions grows. A global correction, which fits a low-rank residual to the whole distributed state, is also introduced and tested.",
+    "key_facts": {
+      "main_claim": "Single-site methods with subspace enrichment scale better in parallel than distributed two-site DMRG, and the global correction gives the most rank-independent error on a periodic chain.",
+      "method": "Distributed MPI implementations of several enrichment variants are benchmarked on Heisenberg models, and a two-dimensional Rayleigh-Ritz step combines the distributed state with a fitted residual.",
+      "platform_or_code": "Distributed-memory MPI DMRG implementation in Julia, run on a CPU supercomputer",
+      "headline_numbers": [
+        {
+          "quantity": "maximum bond dimension",
+          "value": "7516",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "periodic spin-1 Heisenberg chain length",
+          "value": "100-site",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "frustrated triangular-lattice cylinder",
+          "value": "12x12",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "triangular-cylinder stress-test size",
+          "value": "144-site",
+          "section": "1 Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "real-space parallel DMRG",
+      "subspace enrichment",
+      "global Ritz correction",
+      "AMEn",
+      "DMRG1c",
+      "Heisenberg model"
+    ],
+    "builds_on": "Extends the real-space parallel DMRG of Stoudenmire and White with subspace-enrichment methods, and adds a global residual-based Ritz correction that the original framework lacks."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2009.02.016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5129672"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/jcc.26476"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/140953289"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevc.63.061303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.82.277"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02099178"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.72.220401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.010317"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.11156"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.246402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00018730600766432"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.41"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.93.144411"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.100.075138"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sc41405.2020.00028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevc.88.044318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.77.259"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2026.110136"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.87.155137"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevc.78.041303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.207204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-023-00572-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.040502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.076401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.69.2863"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.48.10345"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2014.01.019"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.06549"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0050902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

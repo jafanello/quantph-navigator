@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "id": "2612.24816",
+  "version": 1,
+  "title": "Depth-optimal qubit routing with constraint programming",
+  "authors": [
+    "Marvin Richter",
+    "Mats Granath",
+    "Anton Frisk Kockum"
+  ],
+  "affiliations": [
+    {
+      "name": "Marvin Richter",
+      "affiliations": [
+        "Chalmers University of Technology , Department of Microtechnology and Nanoscience , Gothenburg , 412 96 , Sweden"
+      ]
+    },
+    {
+      "name": "Mats Granath",
+      "affiliations": [
+        "University of Gothenburg , Department of Physics , Gothenburg , 412 96 , Sweden"
+      ]
+    },
+    {
+      "name": "Anton Frisk Kockum",
+      "affiliations": [
+        "Chalmers University of Technology , Department of Microtechnology and Nanoscience , Gothenburg , 412 96 , Sweden"
+      ]
+    }
+  ],
+  "abstract": "On quantum processors with limited connectivity, qubit routing inserts SWAP gates to bring interacting qubits together, potentially increasing circuit depth. Exact routing methods provide benchmarks for widely used heuristics. In this article, we show that one exact method, a published constraint-programming (CP) formulation, can count a cyclic movement of three or more qubits as one layer of parallel SWAPs even though such a layer can exchange only disjoint pairs of qubits. This formulation can therefore lead to an under-count of the depth of the returned circuit. We remedy this problem by characterizing the transitions that fit in a single swap layer as matchings on the coupling graph and enforcing this requirement in two matching-consistent CP formulations. We also introduce a SWAP-count tiebreaker and an additional constraint that helps the solver rule out impossible SWAP assignments sooner. Through experiments on random and structured circuits, we compare these formulations, validate the minimum number of added swap layers against an independent binary integer program, and measure routing quality against the widely used heuristic SABRE. On 500 square-circuit instances (up to 12 qubits and 72 CNOTs in 12 input layers), the selected CP configuration is faster than the integer program on 73% of instances, with a median paired solve-time ratio of 0.83. Our SABRE comparison covers 1227 random-circuit instances for which CP proves optimality on a linear array, square-lattice grids, and a distance-3 heavy-hexagon code layout. Across these instances (8-19 qubits and input depths of 5-30 layers), SABRE's realized depth is a median of 48% greater than that of the CP circuit. For larger circuits, our CP model could serve as a local optimization pass, rerouting sections with many SWAPs while preserving the qubit mappings at their boundaries.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-15T16:30:45Z",
+  "license": null,
+  "comment": "28 pages, 13 figures, 2 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 88145,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "Qubit routing inserts SWAP gates so that two-qubit gates act on neighbouring qubits, and exact solvers give reference optima for judging heuristic routers. The authors show that a published constraint-programming model can undercount circuit depth, because it allows one swap layer to hold a cyclic permutation, and they replace it with formulations that force each layer to be a matching. Benchmarks on random and structured circuits compare the corrected models with an integer program and with SABRE, which is found to produce circuits with a median depth about 48% larger.",
+    "key_facts": {
+      "main_claim": "A published constraint-programming routing model can undercount depth because it admits cyclic swap layers, and matching-consistent formulations remove this error.",
+      "method": "Two constraint-programming formulations require every transition to be a matching on the coupling graph, and they are compared on random and structured circuits against a binary integer program and SABRE.",
+      "platform_or_code": "Coupling graphs: linear array, star, square grids and a 19-qubit heavy-hex layout; baseline router SABRE in Qiskit",
+      "headline_numbers": [
+        {
+          "quantity": "instances on which the selected CP configuration is faster than the integer program",
+          "value": "73%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "median paired solve-time ratio, CP to integer program",
+          "value": "0.83",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "square-circuit instances",
+          "value": "500",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "random-circuit instances in the SABRE comparison",
+          "value": "1227",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "median excess depth of SABRE over the CP circuit",
+          "value": "48%",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "qubit routing",
+      "constraint programming",
+      "swap layers",
+      "circuit depth",
+      "SABRE",
+      "heavy-hex",
+      "matching-consistent"
+    ],
+    "builds_on": "Booth's 2023 constraint-programming depth-optimal routing model, which is shown to allow cyclic swap layers; this work adds matching constraints in two formulations."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.150504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04592-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-34960-8_23"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.cp.2023.43"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1609/icaps.v28i1.13920"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/asp-dac52403.2022.9712555"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.025003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.011022"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-025-02990-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1023/a:1009894810205"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.100.032328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s101070100263"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-38906-1_35"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.7155/jgaa.00483"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3297858.3304023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3698364.3705358"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/dac56929.2023.10247760"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/aspdac.2015.7059001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/micro56248.2022.00077"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3544563"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3593594"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3520434"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1801.00862"
+      ],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-07-20-1062"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.82.2313"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/iccad57390.2023.10323924"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.sat.2024.26"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.03275"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3360546"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2003.10611"
+      ],
+      "dois": [
+        "10.1088/2058-9565/ab8e92"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3400302.3415620"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tc.2020.3009140"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.69.032315"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2206.01294"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3316781.3317859"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/aspdac.2014.6742939"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2511.06746"
+      ],
+      "dois": [
+        "10.1145/3779212.3790208"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.08368"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2018.2846658"
+      ]
+    }
+  ]
+}

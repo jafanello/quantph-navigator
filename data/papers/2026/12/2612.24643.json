@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "id": "2612.24643",
+  "version": 1,
+  "title": "QUILT: Quantum Observable Encoded Static Biases for Pruned MoE Recovery",
+  "authors": [
+    "Jialiang Tang",
+    "Yuan Wei",
+    "Longshan Xu",
+    "Junyue Ming",
+    "Xiaohan Shan",
+    "Xiaoming Sun"
+  ],
+  "affiliations": [
+    {
+      "name": "Jialiang Tang",
+      "affiliations": [
+        "Beijing Zhongke Liangshu Technology Co., Ltd., Beijing, China",
+        "State Key Lab of Processors, Institute of Computing Technology, Chinese Academy of Sciences, Beijing 100190, China",
+        "School of Computer Science and Technology, University of Chinese Academy of Sciences, Beijing 100049, China"
+      ]
+    },
+    {
+      "name": "Yuan Wei",
+      "affiliations": [
+        "Beijing Zhongke Liangshu Technology Co., Ltd., Beijing, China"
+      ]
+    },
+    {
+      "name": "Longshan Xu",
+      "affiliations": [
+        "Beijing Zhongke Liangshu Technology Co., Ltd., Beijing, China",
+        "School of Computer Science and Technology, East China Normal University, Shanghai 200062, China"
+      ]
+    },
+    {
+      "name": "Junyue Ming",
+      "affiliations": [
+        "Beijing Zhongke Liangshu Technology Co., Ltd., Beijing, China",
+        "State Key Lab of Processors, Institute of Computing Technology, Chinese Academy of Sciences, Beijing 100190, China",
+        "School of Computer Science and Technology, University of Chinese Academy of Sciences, Beijing 100049, China"
+      ]
+    },
+    {
+      "name": "Xiaohan Shan",
+      "affiliations": [
+        "Beijing Zhongke Liangshu Technology Co., Ltd., Beijing, China"
+      ]
+    },
+    {
+      "name": "Xiaoming Sun",
+      "affiliations": [
+        "State Key Lab of Processors, Institute of Computing Technology, Chinese Academy of Sciences, Beijing 100190, China",
+        "School of Computer Science and Technology, University of Chinese Academy of Sciences, Beijing 100049, China"
+      ]
+    }
+  ],
+  "abstract": "Sparse mixture-of-experts (MoE) models activate only a small subset of experts per token but still incurring the full memory overhead of the full expert pool. Static biases provide compact replacements for pruned experts, yet independently optimized biases do not explicitly share recovery parameters across experts. We present QUILT, a recovery framework that replaces each pruned expert with a static bias, learned by parameterized quantum circuits (PQCs) which supply low-weight Pauli expectations. Through observable encoding, a classical encoder maps each expert's mean calibration output to coefficients that combine these expectations into an expert-specific readout. Further, experts with similar mean directions share a projection from their readouts back into the model's hidden space. On GLM-4.7-Flash, retaining 24 or 32 of 64 experts per layer yields six-task mean accuracies of 58.36% and 62.87%, respectively. Our method improves the six-task mean accuracy over direct biases by 0.89% and 1.33% at the two pruning levels. It also exceeds STEP, REAP, and MAN recovery protocols, with gains of 2.93% and 1.52% over the best of these baselines. On Moonlight-16B-A3B-Instruct, it exceeds the strongest evaluated native pruning baseline by 6.45 and 3.56 percentage points at the corresponding pruning levels. For GLM with 24 retained experts per layer, packed expert weights reduce peak A100 80GB GPU memory usage by 50.7% compared with the unpruned model, while end-to-end throughput rises by 46.5% under 16 concurrent requests with 512-token inputs and 128-token autoregressive generations. The code for QUILT is available at this https URL.",
+  "categories": [
+    "cs.LG",
+    "quant-ph"
+  ],
+  "primary_category": "cs.LG",
+  "is_cross_list": true,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-15T15:13:23Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 53650,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-machine-learning"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "computing-ai"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors compress sparse mixture-of-experts language models by removing routed experts and replacing each removed expert with a static bias vector. Each bias is anchored at the expert's mean calibration output and corrected by a shared small parameterized quantum circuit, simulated classically, whose Pauli expectation values are combined through expert-specific coefficients and group-shared projections. On two pruned models the method beats direct-bias training and native pruning baselines on six downstream tasks while reducing peak GPU memory during serving.",
+    "key_facts": {
+      "main_claim": "Static expert biases generated from shared parameterized-circuit readouts recover pruned mixture-of-experts accuracy better than direct bias training and native pruning baselines.",
+      "method": "Each pruned expert's bias is its calibration mean plus an offset produced by a generator that reads Pauli expectations of an eight-qubit circuit, with grouped projections, and is trained with a next-token loss while the retained model stays frozen.",
+      "platform_or_code": "GLM-4.7-Flash and Moonlight-16B-A3B-Instruct mixture-of-experts language models; vLLM for serving measurements",
+      "headline_numbers": [
+        {
+          "quantity": "six-task mean accuracy (Avg6) with 24 retained experts per layer, GLM-4.7-Flash",
+          "value": "58.36%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "six-task mean accuracy (Avg6) with 32 retained experts per layer, GLM-4.7-Flash",
+          "value": "62.87%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in peak A100 80GB GPU memory, 24 retained experts, GLM",
+          "value": "50.7%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "rise in end-to-end throughput, 16 concurrent requests, GLM with 24 retained experts",
+          "value": "46.5%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "gain over the best Moonlight native pruning baseline at 24 retained experts",
+          "value": "6.45 percentage points",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "gain over the best Moonlight native pruning baseline at 32 retained experts",
+          "value": "3.56 percentage points",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "mixture-of-experts pruning",
+      "static expert bias",
+      "parameterized quantum circuits",
+      "Pauli observable encoding",
+      "classical shadows",
+      "GLM-4.7-Flash",
+      "Moonlight-16B"
+    ],
+    "builds_on": "STEP, which initializes each pruned expert's bias to its calibration mean and fine-tunes the biases independently; here the bias is driven by a shared quantum readout and projections shared across experts with similar mean directions."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-021-00084-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.41366"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1609/aaai.v38i10.28960"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1911.11641"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.18653/v1/n19-1300"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1803.05457"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.033125"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2009.03300"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abk3333"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2305.08322"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3600006.3613165"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.13999"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1609/aaai.v35i9.17016"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2310.01334"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-025-00305-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2407.00945"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2402.14800"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1609.07843"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.032309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01162-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.18653/v1/p19-1472"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

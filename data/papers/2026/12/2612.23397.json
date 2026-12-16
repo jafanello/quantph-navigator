@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "id": "2612.23397",
+  "version": 1,
+  "title": "Quantum Finite Element Method for the 3D Heterogeneous Poisson Equation Applied to Fracture Flow",
+  "authors": [
+    "John Kath",
+    "Austin Pechan",
+    "Daniel O'Malley"
+  ],
+  "affiliations": [
+    {
+      "name": "John Kath",
+      "affiliations": [
+        "Los Alamos National Laboratory, EES-16, Los Alamos, NM, 87545, USA"
+      ]
+    },
+    {
+      "name": "Austin Pechan",
+      "affiliations": [
+        "Los Alamos National Laboratory, EES-16, Los Alamos, NM, 87545, USA",
+        "Ludwig-Maximilians-Universität München & MCQST, Munich, Germany"
+      ]
+    },
+    {
+      "name": "Daniel O’Malley",
+      "affiliations": [
+        "Los Alamos National Laboratory, EES-16, Los Alamos, NM, 87545, USA"
+      ]
+    }
+  ],
+  "abstract": "Predicting flow in fractured geologic networks requires resolving fracture structures across many length scales, because large fractures enable large fluid fluxes while small and intermediate fractures can alter connected pathways and strongly affect quantities of interest (QoI) such as percolation thresholds, leakage risk and effective permeability. These multiscale discretizations lead to large, ill-conditioned linear systems that are difficult to solve with classical methods at the resolutions needed for high fidelity hydrological modeling. Quantum linear system algorithms open a promising avenue to more scalable simulation, but their advantage depends critically on effective quantum preconditioning. In this work, we study a Bramble--Pasciak--Xu (BPX) frame quantum preconditioner for the 3D heterogeneous Poisson equation with fractal fracture permeability coefficients. For high contrast coefficients, combining a finite element method with a quantum adapted BPX preconditioner reduces the system size dependence of the quantum solver conditioning from $O(N^{1/3})$ to $O(\\log N)$, enabling a potential exponential improvement in the linear system solve complexity. We compare preconditioned and unconditioned quantum singular value transformation (QSVT) approaches, demonstrating that preconditioning substantially reduces the mesh dependent QSVT step count, while high coefficient contrast remains a key obstacle for resource efficient quantum simulation of highly heterogeneous fracture networks.",
+  "categories": [
+    "quant-ph",
+    "math.NA",
+    "physics.comp-ph",
+    "physics.geo-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-14T22:31:59Z",
+  "license": null,
+  "comment": "35 pages, 8 figures. Submitted to Journal of Computational Physics. LA-UR-26-30546",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 90622,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-algorithms",
+        "resource-estimation"
+      ],
+      "application_area": [
+        "differential-equations"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors build a quantum linear solver for the 3D Poisson equation on fractal fracture permeability fields, using a BPX frame preconditioner that is encoded as a quantum circuit. Preconditioning changes the growth of the solver conditioning with system size from a power of N to a logarithm, but very high permeability contrast keeps the overall cost large. A fault-tolerant resource estimate for one case gives about 1.7×10^11 T gates and a run time of weeks.",
+    "key_facts": {
+      "main_claim": "For high-contrast fracture permeability, a BPX frame quantum preconditioner moves the conditioning growth of the quantum solver from a power of N to a logarithm of N, while the permeability contrast still makes the total cost large.",
+      "method": "The preconditioned operator is block encoded with a coefficient oracle, subnormalisation bounds are derived, QSVT step counts are simulated classically, and logical gate counts are estimated for a fault-tolerant run.",
+      "platform_or_code": "QSVT-based quantum linear system solver with a BPX frame preconditioner, data generated with DPFEHM",
+      "headline_numbers": [
+        {
+          "quantity": "system size N for the d=3, L=7 case",
+          "value": "2,048,383",
+          "section": "3.4.3 Resources Requirements for a Single QoI Evaluation"
+        },
+        {
+          "quantity": "logical qubits for one block encoding query",
+          "value": "54 logical qubits",
+          "section": "3.4.3 Resources Requirements for a Single QoI Evaluation"
+        },
+        {
+          "quantity": "T gates per block encoding query",
+          "value": "47,450 T gates",
+          "section": "3.4.3 Resources Requirements for a Single QoI Evaluation"
+        },
+        {
+          "quantity": "total logical T gates for one QoI evaluation",
+          "value": "1.7×10^11 T gates",
+          "section": "3.4.3 Resources Requirements for a Single QoI Evaluation"
+        },
+        {
+          "quantity": "classical solve time for the QoI reference",
+          "value": "4.4 s",
+          "section": "3.5 Execution Time for Computing a Hydrological QoI"
+        },
+        {
+          "quantity": "estimated fault-tolerant wall-clock time",
+          "value": "about 22 days",
+          "section": "3.5 Execution Time for Computing a Hydrological QoI"
+        }
+      ]
+    },
+    "keywords": [
+      "BPX frame preconditioner",
+      "quantum singular value transformation",
+      "block encoding",
+      "subnormalization",
+      "fractal fracture permeability",
+      "fault-tolerant resource estimate"
+    ],
+    "builds_on": "Extends the finite element BPX-preconditioned block-encoding framework of Deiml and Peterseim to heterogeneous, high-contrast diffusion coefficients, which that framework did not treat."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1029/2023gl104958"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/2016wr018973"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1029/2023wr036529"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/x6gh-d8gh"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jpdc.2025.105143"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.150502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-024-52759-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/16m1087072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.93.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/mx5c-8vqk"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae0f4b"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2403.19512"
+      ],
+      "dois": [
+        "10.1090/mcom/4137"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1029/2021rg000744"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10596-023-10253-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1029/2008wr007025"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.apnum.2020.07.018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-022-25727-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-08-573"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/gsm/019"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jcp.2009.01.031"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9780898717778"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.advwatres.2022.104219"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/22m1484298"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9781139020411"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/acprof:oso/9780199678792.001.0001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-642-61798-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10208-020-09446-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cma.2021.113742"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0377-0427(01)00354-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s0218202508002619"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040203"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-022-25727-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0025-5718-1990-1023042-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21105/joss.04560"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/2016wr018806"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1029/2001wr900011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9780898719574"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01136-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.17286"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.05465"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cam.2019.112367"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1029/2024wr039784"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0005055"
+      ],
+      "dois": [
+        "10.1090/conm/305/05215"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1504.06987"
+      ],
+      "dois": [
+        "10.1098/rspa.2015.0301"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.12615"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09367-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-025-00895-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/km66-ltpl"
+      ]
+    }
+  ]
+}

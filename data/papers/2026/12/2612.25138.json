@@ -1,0 +1,843 @@
+{
+  "schema_version": 1,
+  "id": "2612.25138",
+  "version": 1,
+  "title": "Classical Verification of Quantum Computation without Structure",
+  "authors": [
+    "Atul Mantri"
+  ],
+  "affiliations": [
+    {
+      "name": "Atul Mantri",
+      "affiliations": [
+        "Department of Computer Science, Virginia Tech, USA 24061"
+      ]
+    }
+  ],
+  "abstract": "We show that a public random oracle alone suffices for classical verification of quantum computation. An untrusted quantum prover sends a single classical string that anyone can check. To our knowledge, prior single-prover protocols with a classical verifier and no quantum setup rely on structured assumptions such as learning with errors, or primitives such as homomorphic encryption and obfuscation. In the quantum random oracle model, we give publicly verifiable one-message classical protocols for BQP and SampBQP, sound against computationally unbounded quantum provers making up to 2^\\lambda queries for security parameter \\lambda. The verifier's check is deterministic. For SampBQP, the verifier uses fresh public coins to output a sample within any inverse-polynomial trace distance, averaged over oracle and coins, of an ideal sample independent of any external quantum reference. For QMA, we give a publicly verifiable NIZK argument of quantum knowledge with classical proofs, whose honest prover uses polynomially many witness copies. Given one copy of an efficient prover's state and black-box access to its unitaries, inverses, and controlled versions, an expected polynomial-time extractor outputs a witness, up to complex conjugation, accepted by an amplified verifier with probability at least the prover's minus negligible loss. A variant gives strict polynomial-time extraction on fixed statements. Our prover runs a variant of the Yamakawa-Zhandry algorithm [FOCS 2022] on encoded copies of a Feynman-Kitaev history state. The codeword's oracle bits are distributed, up to small error, as outcomes of one fixed measurement estimating both X and Z, so no state commitment is needed. We also prove that, in this model, no classical qubit commitment in the syntax of Gunn et al. [STOC 2025] is binding against computationally unbounded committers making polynomially many quantum queries.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-15T18:58:09Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 719625,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "complexity",
+        "cryptography"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The author shows that a classical verifier can check the output of an untrusted quantum prover from a single classical message, using only a public random oracle and no secret key or structured cryptographic assumption. The protocols cover BQP decision problems, SampBQP sampling tasks and QMA witnesses, the last through a non-interactive argument of quantum knowledge. The prover encodes a Feynman-Kitaev history state and runs an adapted Yamakawa-Zhandry sampling routine, and the paper also shows that a classical qubit commitment cannot be binding in this model.",
+    "key_facts": {
+      "main_claim": "In the quantum random oracle model, a classical verifier can check BQP and SampBQP computations from one classical message with a deterministic public check.",
+      "method": "The honest quantum prover samples a classical codeword by running a variant of the Yamakawa-Zhandry algorithm on encoded copies of a history state, and the verifier tests local Hamiltonian energy from oracle values.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "Query bound for the unbounded quantum prover",
+          "value": "2^λ queries",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Size of the qubit encodings",
+          "value": "4-qubit trine encoding and 14-qubit encoding",
+          "section": "1.1 Our Results"
+        }
+      ]
+    },
+    "keywords": [
+      "classical verification",
+      "quantum random oracle model",
+      "publicly verifiable proof",
+      "Yamakawa-Zhandry sampling",
+      "QMA NIZK argument",
+      "qubit commitment impossibility"
+    ],
+    "builds_on": "Extends the Yamakawa-Zhandry random-oracle framework, which gives a publicly verifiable proof of quantumness for a search problem unrelated to any target computation, to verify BQP, SampBQP and QMA computations; Mahadev's LWE-based protocol is privately verifiable."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "1009.5104"
+      ],
+      "dois": [
+        "10.1007/s00224-013-9527-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1704.04487"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1911.08101"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2105.05992"
+      ],
+      "dois": [
+        "10.1103/physreva.104.052418"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1206.3686"
+      ],
+      "dois": [
+        "10.7551/mitpress/8009.003.0012"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9701001"
+      ],
+      "dois": [
+        "10.1137/s0097539796300933"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1609.08571"
+      ],
+      "dois": [
+        "10.22331/q-2018-09-19-94"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2007.01668"
+      ],
+      "dois": [
+        "10.1007/978-3-030-64834-3_23"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1804.00640"
+      ],
+      "dois": [
+        "10.1145/3441309"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0807.4154"
+      ],
+      "dois": [
+        "10.1109/focs.2009.36"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1309.0005"
+      ],
+      "dois": [
+        "10.1038/nphys2763"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.08400"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.05316"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2411.04234"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2206.14929"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0704.1287"
+      ],
+      "dois": [
+        "10.1103/physreva.78.012352"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2106.06094"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.35633"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.18034"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2201.01339"
+      ],
+      "dois": [
+        "10.3934/amc.2025035"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1509.09180"
+      ],
+      "dois": [
+        "10.4086/toc.2018.v014a011"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1904.06303"
+      ],
+      "dois": [
+        "10.1007/978-3-030-34578-5_22"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1912.00990"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2110.12675"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.05028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1708.07359"
+      ],
+      "dois": [
+        "10.1007/978-3-030-17659-4_9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.37429"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.31112"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.06198"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/12130.12168"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2012.04848"
+      ],
+      "dois": [
+        "10.1007/978-3-031-07082-2_25"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1712.07395"
+      ],
+      "dois": [
+        "10.1103/physreva.97.062306"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2103.08140"
+      ],
+      "dois": [
+        "10.1109/focs52979.2021.00014"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.11454"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1911.07546"
+      ],
+      "dois": [
+        "10.1007/978-3-030-56877-1_28"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2003.05207"
+      ],
+      "dois": [
+        "10.1007/978-3-030-56877-1_21"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-26951-7_13"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2103.03085"
+      ],
+      "dois": [
+        "10.1007/978-3-031-07082-2_24"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2202.13730"
+      ],
+      "dois": [
+        "10.1007/978-3-031-15979-4_25"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0505030"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2305.02936"
+      ],
+      "dois": [
+        "10.1103/physrevlett.132.150604"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1512.04375"
+      ],
+      "dois": [
+        "10.1103/physrevlett.120.040501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1203.5217"
+      ],
+      "dois": [
+        "10.1103/physreva.96.012303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/3-540-47721-7_12"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.40289"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2210.05138"
+      ],
+      "dois": [
+        "10.1145/3564246.3585198"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1709.06984"
+      ],
+      "dois": [
+        "10.1007/s00224-018-9872-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2404.14438"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1502.02571"
+      ],
+      "dois": [
+        "10.1088/1367-2630/17/8/083040"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "cs/0511072"
+      ],
+      "dois": [
+        "10.1109/tit.2007.911222"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1711.09585"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1904.06320"
+      ],
+      "dois": [
+        "10.1109/focs.2019.00066"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2006.15788"
+      ],
+      "dois": [
+        "10.1007/s00220-022-04343-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1812.01023"
+      ],
+      "dois": [
+        "10.1103/physrevlett.122.210502"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1602.00703"
+      ],
+      "dois": [
+        "10.1088/2058-9565/2/1/015004"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2002.08953"
+      ],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1505.07535"
+      ],
+      "dois": [
+        "10.1103/physrevlett.115.220502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/01621459.1963.10500830"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1250790.1250794"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.13211"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2303.17454"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2310.07118"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.38945"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2408.08292"
+      ],
+      "dois": [
+        "10.1038/s41586-025-09527-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.09282"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.31775"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.04843"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.07873"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.17610"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.24832"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1805.01498"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1510.07408"
+      ],
+      "dois": [
+        "10.1088/1751-8121/aa5dac"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/146585.146605"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2210.06693"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0021-8693(88)90063-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2109.04042"
+      ],
+      "dois": [
+        "10.1103/prxquantum.2.040302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-26951-7_12"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1804.01082"
+      ],
+      "dois": [
+        "10.1109/focs.2018.00033",
+        "10.1137/20m1371828"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.37635"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1710.03109"
+      ],
+      "dois": [
+        "10.1016/j.jalgebra.2018.02.028"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1309.5675"
+      ],
+      "dois": [
+        "10.4086/toc.2016.v012a003"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1201.3966"
+      ],
+      "dois": [
+        "10.1103/physreva.87.050301"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1603.06046"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.53757"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.24390"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1510.06789"
+      ],
+      "dois": [
+        "10.1103/physreva.93.022326"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2404.19754"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2003.10712"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "cs/0506068"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2102.09149"
+      ],
+      "dois": [
+        "10.1007/978-3-031-22968-8_21"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.01545"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.66.1119"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1568318.1568324"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.00502"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1209.0449"
+      ],
+      "dois": [
+        "10.1038/nature12035"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/146585.146609"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539795293172"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.38387"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1709.07575"
+      ],
+      "dois": [
+        "10.1103/physrevx.8.021060"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.05082"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1902.05217"
+      ],
+      "dois": [
+        "10.22331/q-2020-05-14-266"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2005.01691"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0511020"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0022-0000(81)90033-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2204.02063"
+      ],
+      "dois": [
+        "10.1109/focs54457.2022.00014",
+        "10.1145/3658665"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.26734"
+      ],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "id": "2612.24053",
+  "version": 1,
+  "title": "Two-Stage Adaptive QUBO Optimization for Preference-Aware Stock Selection and Portfolio Allocation",
+  "authors": [
+    "Po-Hung Liu",
+    "Yen-Jui Chang"
+  ],
+  "affiliations": [],
+  "abstract": "This study develops a two-stage adaptive Quadratic Unconstrained Binary Optimization (QUBO) framework that integrates preference-aware stock selection with market-informed portfolio allocation using classical simulated annealing. A common QUBO energy model adapts its allocation objectives through predefined parameter policies. Experiments over 24 quarters compare four fully fixed policies with a fully adaptive policy. A factorial analysis examines the conditional effects of the risk coefficient $\\beta$ and stock-exposure target $\\rho$. Adaptive $\\beta$ policies reduce estimated portfolio variance by 29.2--31.4\\%, while adaptive $\\rho$ policies achieve the specified 85\\% defensive exposure target without post-optimization adjustment. The fully adaptive policy achieves cumulative returns of 384.95\\% for Growth and 231.22\\% for Income, exceeding their fully fixed alternatives and matched Taiwan 50 ETF (0050) benchmarks. For Balanced, a fixed policy achieves a higher cumulative return. Income maintains the highest mean quarterly dividend contribution across all five primary policies. These retrospective results demonstrate the flexibility of QUBO energy modeling rather than universal performance superiority. By separating market-state prediction from allocation optimization, the framework supports different allocation objectives without relying on a single fixed parameter setting.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-15T09:07:12Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 28320,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "other"
+      ],
+      "application_area": [
+        "finance"
+      ],
+      "impact_field": [
+        "finance"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors build a two-stage portfolio pipeline in which a QUBO energy model, solved with classical simulated annealing, first picks 50 stocks according to three investor preferences and then sets quarterly weights. Market-state classifiers switch the penalty parameters between fixed and adaptive policies. Over 24 quarters of Taiwan equities, the adaptive policy gives the best cumulative return for two of three preferences, but the authors stress that the results are retrospective and not evidence of universal superiority.",
+    "key_facts": {
+      "main_claim": "Adapting the penalty parameters of one common QUBO energy model to market state changes risk, exposure and return outcomes, with mixed results across investor preferences.",
+      "method": "Classical simulated annealing solves a stock-selection QUBO and a quarterly weight-allocation QUBO, with the allocation parameters chosen by a market-state classifier and compared against four fixed policies and the 0050 benchmark.",
+      "platform_or_code": "Classical simulated annealing (custom implementation for stock selection and dwave-neal for allocation)",
+      "headline_numbers": [
+        {
+          "quantity": "cumulative return of the fully adaptive policy for the Growth preference",
+          "value": "384.95%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "cumulative return of the fully adaptive policy for the Income preference",
+          "value": "231.22%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in estimated portfolio variance from adaptive risk-coefficient policies",
+          "value": "29.2--31.4%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "defensive stock-exposure target attained by adaptive exposure policies",
+          "value": "85%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "number of quarters in the retrospective evaluation",
+          "value": "24 quarters",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "QUBO",
+      "simulated annealing",
+      "portfolio optimization",
+      "stock selection",
+      "market-regime adaptation",
+      "Taiwan 50 ETF benchmark"
+    ],
+    "builds_on": "Uses the common QUBO and Ising framing for discrete optimization and the Ising-type solver line of work, but keeps a binary weight encoding and makes the penalty parameters depend on market state, unlike the continuous-weight quantum-inspired stochastic walk allocation of ref. [12]."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1111/j.1540-6261.1952.tb01525.x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1111/j.1540-6261.2006.00873.x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1111/j.1540-6261.1992.tb04398.x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/rfs/hhm075"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2014.00005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.220.4598.671"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/mnano.2024.3378485"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jstsp.2016.2574703"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.revip.2019.100028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/mnano.2023.3249501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s44335-025-00050-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/1912559"
+      ]
+    }
+  ]
+}

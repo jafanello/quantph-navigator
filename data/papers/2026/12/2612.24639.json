@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "id": "2612.24639",
+  "version": 1,
+  "title": "Hierarchical learning of device noise from syndrome data",
+  "authors": [
+    "Manav Seksaria",
+    "Anil Prabhakar"
+  ],
+  "affiliations": [
+    {
+      "name": "Manav Seksaria",
+      "affiliations": [
+        "Department of Electrical Engineering, Indian Institute of Technology Madras, Chennai, India"
+      ]
+    },
+    {
+      "name": "Anil Prabhakar",
+      "affiliations": [
+        "Department of Electrical Engineering, Indian Institute of Technology Madras, Chennai, India"
+      ]
+    }
+  ],
+  "abstract": "Syndrome measurements in quantum error correction carry information on the noise of the hardware. Existing syndrome-based estimators learn Pauli fault probabilities of one circuit, not parameters of the device. We fit a non-Pauli noise model of the device to experimental syndrome shots. The model has relaxation, dephasing, coherent over-rotation, crosstalk, readout and reset errors, leakage, and a high-noise state of single shots. The proposed hierarchical fit adds parameters in four orders: hardware defects, noise of each qubit and coupler, pairwise correlations, and higher-order correlations. On 13/13 experiments with superconducting qubits (IBM), trapped ions (Quantinuum), neutral atoms (Infleqtion) and silicon spins (RIKEN), the hierarchical fit achieves closer replication of device behaviour than the Pauli baseline, in some cases by up to a $10\\times$ lower $z$ score. Parameters fitted on one experiment predict another experiment on the same device and day with a lower detector score than the Pauli baseline in all 8 of the tested pairs, demonstrating out of distribution generalization.",
+  "categories": [
+    "quant-ph",
+    "stat.AP"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-15T15:10:02Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 38607,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "control-characterisation",
+        "open-systems"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors fit a physical noise model, with parameters such as relaxation times, gate errors, crosstalk and leakage, to the syndrome measurements of quantum error-correction circuits. The parameters are added in four stages, and each stage is kept only when held-out data supports it. The fitted model matches the detector statistics and logical error rates of published experiments on several platforms better than a Pauli-noise baseline.",
+    "key_facts": {
+      "main_claim": "A hierarchical physical noise model fitted to syndrome shots reproduces device behaviour better than a Pauli baseline on 13 experiments across four qubit platforms, and its parameters transfer to other circuits on the same device.",
+      "method": "Noise parameters are added in four orders, each accepted only if it improves held-out likelihood, and fitted by a damped Gauss-Newton search on simulated shots from a Clifford simulator with non-Pauli noise.",
+      "platform_or_code": "Superconducting (IBM), trapped-ion (Quantinuum), neutral-atom (Infleqtion) and silicon-spin (RIKEN) devices; repetition, surface and small stabilizer code experiments",
+      "headline_numbers": [
+        {
+          "quantity": "experiments on which the hierarchical fit beats the Pauli baseline",
+          "value": "13/13",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in z score relative to the Pauli baseline",
+          "value": "up to 10×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "cross-experiment pairs on the same device and day with lower detector score than the Pauli baseline",
+          "value": "8 of 8 pairs",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "parameters searched compared with a joint fit",
+          "value": "up to a third fewer",
+          "section": "VIII Conclusion"
+        }
+      ]
+    },
+    "keywords": [
+      "syndrome data",
+      "device noise learning",
+      "detector error model",
+      "non-Pauli noise",
+      "hierarchical fit",
+      "coherent over-rotation",
+      "leakage"
+    ],
+    "builds_on": "Extends the Pauli-noise estimator of Zheng et al., which learned fault probabilities of one circuit from syndromes, to physical parameters of the device, and tests it on published shots from real devices rather than only on simulated shots."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.013292"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-09-19-809"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.200601"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.22286"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/qcz4-nx4r"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2504.14643"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.10814"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2501.03194"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5089550"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/hgnj-v4j7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.22.014059"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-46623-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.190503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.93.025005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.12.054023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.10.034040"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.042605"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-06-01-464"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.170601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.040321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/n86s-2b88"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-21982-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-023-02226-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.121.090502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01432-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/mnsc.38.6.884"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1310.0863"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10676-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.39067"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.041052"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/ftdh-t3yg"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.12118"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01095-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04986-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-22-585"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/1912526"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,462 @@
+{
+  "schema_version": 1,
+  "id": "2612.24978",
+  "version": 1,
+  "title": "Dissipative cat qubits without buffer modes",
+  "authors": [
+    "Samuel Cailleaux",
+    "Philippe Campagne-Ibarcq"
+  ],
+  "affiliations": [
+    {
+      "name": "Samuel Cailleaux",
+      "affiliations": [
+        "Laboratoire de Physique de l’Ecole Normale Supérieure, Mines Paris-PSL, Inria, ENS-PSL, Université PSL, CNRS, Sorbonne Université, Paris, France"
+      ]
+    },
+    {
+      "name": "Philippe Campagne-Ibarcq",
+      "affiliations": [
+        "Laboratoire de Physique de l’Ecole Normale Supérieure, Mines Paris-PSL, Inria, ENS-PSL, Université PSL, CNRS, Sorbonne Université, Paris, France"
+      ]
+    }
+  ],
+  "abstract": "Engineered dissipation autonomously protects quantum information, most prominently in dissipative cat qubits, where a lossy buffer mode turns a nonlinear interaction into two-photon dissipation. In realistic circuits, the same interaction, together with the filters and parasitic modes around the buffer, also opens undesired dissipation channels and induces Lamb shifts that a single-mode description does not capture. We introduce a general framework for such circuits, which allows their design to be optimized beyond the single-buffer picture. In our approach, the mode that carries the quantum information, the memory, couples directly, through a Josephson coupler, to a structured linear environment, and we express its one- and two-photon loss rates, dephasing, and Lamb shifts in terms of the impedance $Z(\\omega)$ of the environment. The usual buffer formulas are recovered as the single-pole limit of our model, in which the adiabatic-elimination condition becomes a Markov condition on the correlation time of the environment. The ratio of the spurious one-photon loss rate to the two-photon loss rate is set by the out-of-band rejection of the environment, which the single pole of a buffer ties to its correlation time. With the same correlation time and phase fluctuations as a buffer, a band-pass filter of several coupled resonators raises the two-photon rate by a factor of order two and rejects spurious transitions by orders of magnitude. We then extend the treatment to several memories coupled to a common multiport environment, whose impedance matrix sets both the parametric interactions on which entangling gates rely and the dissipative channels that accompany them. Our formulation reduces the design of cat-qubit architectures to the well-established problem of microwave network synthesis, and lifts constraints inherent to single-buffer circuits.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.mes-hall"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-15T17:49:17Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 180083,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "hardware",
+      "nature": "theory",
+      "research_area": [
+        "hardware-superconducting",
+        "error-correction",
+        "open-systems"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "Models a dissipative cat qubit in which the stored mode couples through a flux-biased Josephson coupler to a generic linear electromagnetic environment, instead of a dedicated lossy buffer mode. The one- and two-photon loss rates, dephasing and Lamb shifts are written in terms of that environment's impedance. A band-pass filter environment is shown to raise the two-photon loss relative to spurious one-photon loss, and the treatment extends to several memories with a gate.",
+    "key_facts": {
+      "main_claim": "The impedance of a generic linear environment sets the dissipation of a cat qubit, so the buffer mode is one special case and a band-pass filter gives a larger ratio of two-photon to one-photon loss.",
+      "method": "Born-Markov and secular elimination of a linear bath coupled through a flux-biased Josephson coupler, with the rates and Lamb shifts given by the real and imaginary parts of the environment impedance, checked against exact diagonalization.",
+      "platform_or_code": "superconducting dissipative cat qubits with a flux-biased Josephson coupler and a microwave network environment",
+      "headline_numbers": [
+        {
+          "quantity": "two-photon loss rate enhancement from a band-pass filter environment",
+          "value": "factor of order two",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "dissipative cat qubit",
+      "bufferless design",
+      "Josephson coupler",
+      "microwave network synthesis",
+      "Lamb shift",
+      "band-pass filter",
+      "Purcell filter"
+    ],
+    "builds_on": "The buffer-based two-photon dissipation scheme for cat qubits, whose formulas are recovered here as the single-pole limit of a general impedance model without a separate buffer mode."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.4728"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2202.05280"
+      ],
+      "dois": [
+        "10.1038/s42254-022-00494-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1307.4349"
+      ],
+      "dois": [
+        "10.1038/nature12802"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1510.06117"
+      ],
+      "dois": [
+        "10.1103/physrevlett.116.150501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2302.06707"
+      ],
+      "dois": [
+        "10.1038/s41467-024-45858-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/16/4/045014"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1412.4633"
+      ],
+      "dois": [
+        "10.1126/science.aaa2085"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1602.00008"
+      ],
+      "dois": [
+        "10.1103/physrevx.6.031006"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2004.09322"
+      ],
+      "dois": [
+        "10.1038/s41586-021-03257-0"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0008040"
+      ],
+      "dois": [
+        "10.1103/physreva.64.012310"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2304.01425"
+      ],
+      "dois": [
+        "10.1103/physrevx.15.011011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2311.10037"
+      ],
+      "dois": [
+        "10.1007/s00023-024-01481-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-017-0019-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-020-2587-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2107.09198"
+      ],
+      "dois": [
+        "10.1103/physrevlett.128.110502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0824-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.020350"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07294-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.9.041053"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2012.04108"
+      ],
+      "dois": [
+        "10.1103/prxquantum.3.010329"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-08642-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/75x7-5ysv"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021005"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2307.06761"
+      ],
+      "dois": [
+        "10.1103/physrevx.14.021019"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2411.08132"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.31154"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1003.0142"
+      ],
+      "dois": [
+        "10.1063/1.3435463"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1401.0257"
+      ],
+      "dois": [
+        "10.1103/physrevlett.112.190504"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.17556"
+      ],
+      "dois": [
+        "10.1103/physrevx.15.011070"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1510.03065"
+      ],
+      "dois": [
+        "10.1063/1.4939148"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2109.11628"
+      ],
+      "dois": [
+        "10.1103/prxquantum.3.020201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/cta.2359"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.106.054504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.64.1824"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1906.08893"
+      ],
+      "dois": [
+        "10.1088/1367-2630/ab54ac"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1809.06964"
+      ],
+      "dois": [
+        "10.1103/physrevlett.122.080502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.112.236803"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.217005"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1703.05009"
+      ],
+      "dois": [
+        "10.1103/physrevlett.119.137001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.12.021006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.93.060301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-34762-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2401.09541"
+      ],
+      "dois": [
+        "10.1038/s41467-025-56298-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2203.03222"
+      ],
+      "dois": [
+        "10.21468/scipostphyslectnotes.72"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01197-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2407.18087"
+      ],
+      "dois": [
+        "10.1103/d557-9lr4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0003-4916(83)90202-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0707.3938"
+      ],
+      "dois": [
+        "10.1016/j.chemphys.2007.09.003"
+      ]
+    }
+  ]
+}

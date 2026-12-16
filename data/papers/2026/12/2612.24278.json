@@ -1,0 +1,438 @@
+{
+  "schema_version": 1,
+  "id": "2612.24278",
+  "version": 1,
+  "title": "Schrödingerization as a Quantum Approach to CT-Based Proton Dose Calculation",
+  "authors": [
+    "Mohan Wang",
+    "Kaiwen Weng",
+    "Zheng Ma",
+    "Junpeng Hu",
+    "Tingxin Xie",
+    "Lei Zhang"
+  ],
+  "affiliations": [],
+  "abstract": "Schrödingerization embeds non-unitary transport dynamics into unitary evolution, offering a route to quantum simulation of radiation transport. We numerically validate Schrödingerization for three-dimensional proton dose calculation in patient CT geometries and assess the limits of dose recovery and quantum readout. Our deterministic model of primary proton transport uses the continuous slowing-down and small-angle Fokker-Planck approximations to the linear Boltzmann equation. Across 8,640 beamlets from eight patients, the model's classical steady-state solution reduced the mean absolute error in high-dose regions relative to Geant4 Monte Carlo from 3.13% with the Hong pencil beam algorithm to 1.81%. We evaluated Schrödingerization in GPU simulations of 25 cropped beamlets spanning 45.6-180.5 MeV, with up to $3.13\\times10^7$ unknowns in the original transport system. For the 20 beamlets at 45.6-72.3 MeV, the median relative $L_2$ dose error was $4.47\\times10^{-5}$ against the classical steady-state solution and $3.72\\times10^{-7}$ against the classical solution at the same evolution time. For the four beamlets at 133.4-180.5 MeV, longer evolution reduced the finite-time error below $10^{-4}$, but shifting the recovery window toward larger auxiliary-coordinate values amplified the auxiliary-grid error. Our readout analysis shows that the same shift exponentially suppresses the geometric factor in the ideal quantum projection probability. Recovery-window placement therefore constrains both the accuracy of the recovered dose and the efficiency of quantum readout.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-15T11:34:20Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 98230,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-algorithms",
+        "resource-estimation"
+      ],
+      "application_area": [
+        "differential-equations"
+      ],
+      "impact_field": [
+        "other"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors apply a Schrödingerization-based quantum method to the linear transport equation that describes how protons deposit dose in 3D patient CT geometries. Dose is validated against Geant4 Monte Carlo and a pencil-beam baseline, and the quantum solver is checked by GPU simulation, with gate-level counts estimated for one Hamiltonian step. The classical steady-state model lowers high-dose error from 3.13% to 1.81%, while the quantum recovery error depends on where the auxiliary recovery window is placed.",
+    "key_facts": {
+      "main_claim": "The classical steady-state transport model reduces the mean absolute error in high-dose regions relative to Geant4 from 3.13% with the Hong pencil beam algorithm to 1.81%, and Schrödingerization recovers the dose with small relative L2 error when the recovery window is placed appropriately.",
+      "method": "Deterministic CSDA and small-angle Fokker-Planck transport model discretised on patient CT grids, solved classically and by Schrödingerization simulated on GPU, with gate counts compiled for a single product-formula step.",
+      "platform_or_code": "Schrödingerization framework; Geant4 reference; Hong pencil beam algorithm",
+      "headline_numbers": [
+        {
+          "quantity": "Mean absolute error in high-dose regions, classical CSDA-FP model",
+          "value": "1.81%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Mean absolute error in high-dose regions, Hong pencil beam algorithm",
+          "value": "3.13%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Unknowns in the original transport system",
+          "value": "up to 3.13×10^7",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Median relative L2 dose error against classical steady-state, 20 beamlets at 45.6-72.3 MeV",
+          "value": "4.47×10^-5",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Median relative L2 dose error against classical solution at the same evolution time, 20 beamlets at 45.6-72.3 MeV",
+          "value": "3.72×10^-7",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Beamlets in the patient evaluation",
+          "value": "8,640 beamlets from eight patients",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "Schrödingerization",
+      "proton dose calculation",
+      "healthcare",
+      "Fokker-Planck approximation",
+      "linear Boltzmann transport",
+      "recovery window",
+      "CT-based dosimetry"
+    ],
+    "builds_on": "Extends earlier quantum radiation-transport studies, which used photon lattice Boltzmann circuits and one-dimensional quantum random walks, to 3D voxelwise proton dose in heterogeneous anatomy, using the Schrödingerization framework of Jin et al."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys3272"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0168-9002%2803%2901368-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/100788860"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-025-05509-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.150603"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.07857"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21105/joss.04555"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1118/1.597832"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1118/1.598116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/conm/305/05215"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.59161/auez1291"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/23324309.2023.2166077"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.13475"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0034-4885/79/9/096702"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/mp.14546"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0031-9155/60/14/5627"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4208/cicp.oa-2025-0195"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0031-9155/41/8/005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.21.034010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0031-9155/57/23/7783"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/24m164272x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.108.032603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.230602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4208/cicp.oa-2024-0097"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.nimb.2008.09.004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/mp.14099"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1118/1.598248"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0168-583x%2891%2995671-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.93.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.130502"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.10632"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0031-9155/57/11/r99"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6560/ac692e"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0031-9155/50/3/011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1118/1.4758060"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s021820259200003x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0907058"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1118/1.1288681"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1118/1.598010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0031-9155/59/15/4007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1118/1.4943377"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jcp.2026.114879"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.448136"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ijrobp.2017.06.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/mp.17981"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/mp.12696"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.24514"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.19347848"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/mp.70714"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.01018"
+      ],
+      "dois": []
+    }
+  ]
+}

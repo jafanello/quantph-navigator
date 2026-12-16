@@ -1,0 +1,610 @@
+{
+  "schema_version": 1,
+  "id": "2612.23165",
+  "version": 1,
+  "title": "Trained classically, deployed on 100-qubit processors: quantum generative models for spin-ensemble thermometry",
+  "authors": [
+    "Oleksandr Kyriienko"
+  ],
+  "affiliations": [
+    {
+      "name": "Oleksandr Kyriienko",
+      "affiliations": [
+        "School of Mathematical and Physical Sciences, University of Sheffield, Sheffield S3 7RH, United Kingdom"
+      ]
+    }
+  ],
+  "abstract": "We propose a quantum generative model that is trained efficiently in total variation distance on probability distributions of interacting spin ensembles. We consider the thermal state of an effective Hamiltonian dressed by a dynamical sequence that corresponds to an instantaneous quantum polynomial-time (IQP) circuit. We show that all spin occupations are learned to high accuracy through a closed-form relation, with guarantees for the full distribution. We demonstrate that datasets can be augmented by deploying the learned model on quantum processors at scale. Running circuits with up to $102$ superconducting qubits, we generate $10^6$ samples within about ten seconds of cloud runtime and recover all $102$ occupations to within $0.004$ in the root mean square. From the dynamics of $100$ interacting qubits we also learn $153$ couplings with a median error of $5\\%$. Classical samplers do not keep up at larger scale. For IQP graphs of degree $20$ on $100$ qubits we estimate that exact sampling of $10^4$ bitstrings takes $16$ years on an exascale computer, and spoofers fitted to low-order correlations stay at a total variation distance of $0.3$ from a $24$-qubit model at occupations of one percent. We propose applications in which a model learned with few shots from real molecular or spin ensembles generates larger synthetic datasets and predicts unmeasured correlations and rare collective events, from nuclear-spin thermometry to the characterization of defects.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.dis-nn"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-14T19:00:40Z",
+  "license": null,
+  "comment": "main text 5.5 pages + 5 figures; 28 pages of appendices + SM with many figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 249544,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-machine-learning",
+        "classical-simulation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "A quantum generative model is proposed for thermal states of spins dressed by a shallow IQP circuit. Its occupations are fitted in closed form from single-qubit averages, with bounds on the total variation distance, and the model is then run on up to 102 superconducting qubits to generate samples and recover couplings. Classical samplers fitted to low-order correlations fall short at low occupation, according to the authors.",
+    "key_facts": {
+      "main_claim": "Thermal spin-ensemble occupations can be recovered in closed form from single-qubit averages of samples drawn from an IQP-dressed thermal state, with total variation distance guarantees.",
+      "method": "Each single-qubit magnetization is divided by a visibility factor fixed by the circuit, which gives the occupation directly; the learned model is then deployed on cloud superconducting processors.",
+      "platform_or_code": "IBM superconducting processors (ibm_phoenix, ibm_chicago); Python package iqpgibbs",
+      "headline_numbers": [
+        {
+          "quantity": "superconducting qubits in the generation runs",
+          "value": "up to 102",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "samples generated on cloud runtime",
+          "value": "10^6 samples within about ten seconds",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "root mean square error of recovered occupations",
+          "value": "0.004",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "median error of learned couplings",
+          "value": "5%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "estimated exact sampling time on an exascale computer",
+          "value": "16 years",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "total variation distance of spoofers at occupations of one percent",
+          "value": "0.3",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "IQP circuit",
+      "thermal state",
+      "total variation distance",
+      "spin-ensemble thermometry",
+      "closed-form training",
+      "spoofers"
+    ],
+    "builds_on": "The train-classically, deploy-quantumly approach for IQP generative models, which trained on a kernel loss; here training is a closed-form estimate from single-qubit averages, with no iterative optimisation."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1834-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1207/s15516709cog0901%5f7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021050"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1666-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae73b0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/jcdk-q3xc"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01064-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0157-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab4eb5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06927-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aad9958"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.9.031045"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.128.220503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2010.0301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.080501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2017-04-25-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1051/epjconf/202125103050"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.02183"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1968.1054142"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-024-01763-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-00288-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.15.021052"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-025-02353-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aa5fdb"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/srep25598"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.110.120501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-03-15-410"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-05-22-65"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.035001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07160-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.114.240501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.108.042406"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.033291"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-025-00813-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms7182"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.062324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.121.040502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/050644756"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/ab2828"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6633/ab3a7e"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.12.054023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.12.021021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-09-11-318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.202300065"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05117-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9781611978322.30"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-01-22-1981"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abk0603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature10401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.202000003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/6vd7-l9bn"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00902-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.111.l030401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature04701"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/opticaq.530346"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01121-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2008.0443"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic11.9-10-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys3835"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.052306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0223-2"
+      ]
+    }
+  ]
+}

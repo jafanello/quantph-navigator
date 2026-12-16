@@ -1,0 +1,521 @@
+{
+  "schema_version": 1,
+  "id": "2612.25068",
+  "version": 1,
+  "title": "Classical simulation of quantum scrambling experiments",
+  "authors": [
+    "Mateo Cárdenes Wuttig",
+    "Michelle Ding",
+    "Scott Aaronson",
+    "Jack Dunham",
+    "Antonio Mezzacapo",
+    "Elica Kyoseva",
+    "Hanfeng Gu",
+    "Arpit Arora",
+    "Taylor L. Patti",
+    "Matthew Coudron",
+    "Glen Evenbly",
+    "Joseph Tindall"
+  ],
+  "affiliations": [
+    {
+      "name": "Mateo Cárdenes Wuttig",
+      "affiliations": [
+        "Department of Applied Physics, Yale University, New Haven, Connecticut 06520, USA",
+        "Yale Quantum Institute, Yale University, New Haven, Connecticut 06520, USA"
+      ]
+    },
+    {
+      "name": "Michelle Ding",
+      "affiliations": [
+        "Department of Computer Science, The University of Texas at Austin, Austin, Texas 78712, USA"
+      ]
+    },
+    {
+      "name": "Scott Aaronson",
+      "affiliations": [
+        "Department of Computer Science, The University of Texas at Austin, Austin, Texas 78712, USA"
+      ]
+    },
+    {
+      "name": "Jack Dunham",
+      "affiliations": [
+        "Center for Computational Quantum Physics, The Flatiron Institute, 162 5th Avenue, New York, New York 10010, USA"
+      ]
+    },
+    {
+      "name": "Antonio Mezzacapo",
+      "affiliations": [
+        "NVIDIA, Santa Clara, California 95051, USA"
+      ]
+    },
+    {
+      "name": "Elica Kyoseva",
+      "affiliations": [
+        "NVIDIA, Santa Clara, California 95051, USA"
+      ]
+    },
+    {
+      "name": "Hanfeng Gu",
+      "affiliations": [
+        "NVIDIA, Santa Clara, California 95051, USA"
+      ]
+    },
+    {
+      "name": "Arpit Arora",
+      "affiliations": [
+        "NVIDIA, Santa Clara, California 95051, USA"
+      ]
+    },
+    {
+      "name": "Taylor L. Patti",
+      "affiliations": [
+        "NVIDIA, Santa Clara, California 95051, USA"
+      ]
+    },
+    {
+      "name": "Matthew Coudron",
+      "affiliations": [
+        "NVIDIA, Santa Clara, California 95051, USA"
+      ]
+    },
+    {
+      "name": "Glen Evenbly",
+      "affiliations": [
+        "NVIDIA, Santa Clara, California 95051, USA"
+      ]
+    },
+    {
+      "name": "Joseph Tindall",
+      "affiliations": [
+        "Center for Computational Quantum Physics, The Flatiron Institute, 162 5th Avenue, New York, New York 10010, USA"
+      ]
+    }
+  ],
+  "abstract": "We classically simulate recent out-of-time-order correlator (OTOC) experiments from Google, IBM and Algorithmiq, and BlueQubit, each reported to lie beyond the practical reach of known classical algorithms. Our approach, which we call the reduced quantum register (RQR) method, reduces the cost of simulating an $N$-qubit system to that of a smaller $N_q$-qubit register through pruning and classical approximations for the remaining qubits. For all three experiments, the estimated numerical errors of our simulations are comparable to or smaller than the experimental uncertainties. Our results clarify the boundary between classically simulable and genuinely hard OTOC regimes and provide an independent check of the experimental data.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-15T18:36:44Z",
+  "license": null,
+  "comment": "main text: 8 pages, 4 figures, comments are welcome",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 50732,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "many-body-physics"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors classically simulate three recent out-of-time-order correlator experiments run on noisy quantum processors. Their reduced quantum register method keeps a small set of qubit worldlines exactly and treats the rest as sampled classical bits, with a cluster expansion for one case. The simulated signals agree with the reported measurements within experimental uncertainties, which the authors use to check the hardware.",
+    "key_facts": {
+      "main_claim": "Classical simulation with a reduced quantum register reproduces three reported 50-plus-qubit OTOC experiments within their stated uncertainties.",
+      "method": "Exact state-vector simulation of a subset of worldlines, with the remaining qubits replaced by sampled classical bits that act on the register through conditional phases; a cluster expansion is used for the IBM operator Loschmidt echo.",
+      "platform_or_code": "Google Willow, IBM ibm_boston, Quantinuum Helios-1 (circuits simulated)",
+      "headline_numbers": [
+        {
+          "quantity": "number of qubits in the Google second-order OTOC experiment",
+          "value": "up to 65 qubits",
+          "section": "II Correlators and experiments"
+        },
+        {
+          "quantity": "largest register size used for the Google 65-qubit simulations",
+          "value": "N_q=43",
+          "section": "IV.1 Google's second-order OTOC"
+        },
+        {
+          "quantity": "Pearson correlation with measurements at the saturation register size",
+          "value": "ρ≈0.925",
+          "section": "IV.1 Google's second-order OTOC"
+        },
+        {
+          "quantity": "largest absolute discrepancy with exact results at N_q=44",
+          "value": "1.2×10^-3",
+          "section": "IV.3 BlueQubit's charge-dependent scrambling"
+        },
+        {
+          "quantity": "GPU cost of the 44-qubit prediction at charge q=50",
+          "value": "410 GPU-hours on NVIDIA B200 GPUs",
+          "section": "IV.3 BlueQubit's charge-dependent scrambling"
+        }
+      ]
+    },
+    "keywords": [
+      "reduced quantum register",
+      "out-of-time-order correlator",
+      "OTOC",
+      "classical simulation",
+      "operator Loschmidt echo",
+      "worldlines",
+      "scrambling"
+    ],
+    "builds_on": "Extends classical simulation of random-circuit OTOCs, such as one-dimensional tensor-network and Pauli-path methods, to the two-dimensional and random-graph experiments by treating most qubits classically."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3564246.3585234"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.11329"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/lh6x-7rc3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.25998"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adk4321"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.17309"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.17283"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.15427"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.021010"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1712.05384"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01430-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.6.021043"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce52317.2021.00037"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aag2302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/5rlf-93y8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys4119"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.10163"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.15640503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1808.05232"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.ado6285"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.24640"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.031011"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.12773"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1807.10749"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.08247"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-021-00440-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.37890"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.030345"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.128.030501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.150504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.062337"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adu9991"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.21606"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.043284"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/xct1-7kf2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.98.214421"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.23207"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.15.6.222"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adx2728"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021013"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.01719"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.90.115431"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.78.085315"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.19550"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.041038"
+      ]
+    }
+  ]
+}

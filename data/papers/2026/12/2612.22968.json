@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "id": "2612.22968",
+  "version": 1,
+  "title": "A Fermionic Gaussian Solver for Quadratic Constrained Optimisation Problems",
+  "authors": [
+    "Utso Bhattacharya",
+    "Filip Marijanovic",
+    "Yi-Fan Qu",
+    "Lorenzo Fioroni",
+    "Vincenzo Savona",
+    "Manfred Sigrist",
+    "Eugene Demler"
+  ],
+  "affiliations": [
+    {
+      "name": "Utso Bhattacharya",
+      "affiliations": [
+        "Institute for Theoretical Physics, ETH Zürich, Zürich, Switzerland",
+        "IBM Research Europe – Zurich, Säumerstrasse 4, 8803 Rüschlikon, Switzerland"
+      ]
+    },
+    {
+      "name": "Filip Marijanovic",
+      "affiliations": [
+        "Institute for Theoretical Physics, ETH Zürich, Zürich, Switzerland"
+      ]
+    },
+    {
+      "name": "Yi-Fan Qu",
+      "affiliations": [
+        "Institute for Theoretical Physics, ETH Zürich, Zürich, Switzerland"
+      ]
+    },
+    {
+      "name": "Lorenzo Fioroni",
+      "affiliations": [
+        "Laboratory of Theoretical Physics of Nanosystems, École Polytechnique Fédérale de Lausanne (EPFL), CH-1015 Lausanne, Switzerland",
+        "Center for Quantum Science and Engineering, École Polytechnique Fédérale de Lausanne (EPFL), CH-1015 Lausanne, Switzerland"
+      ]
+    },
+    {
+      "name": "Vincenzo Savona",
+      "affiliations": [
+        "Laboratory of Theoretical Physics of Nanosystems, École Polytechnique Fédérale de Lausanne (EPFL), CH-1015 Lausanne, Switzerland",
+        "Center for Quantum Science and Engineering, École Polytechnique Fédérale de Lausanne (EPFL), CH-1015 Lausanne, Switzerland"
+      ]
+    },
+    {
+      "name": "Manfred Sigrist",
+      "affiliations": [
+        "Institute for Theoretical Physics, ETH Zürich, Zürich, Switzerland"
+      ]
+    },
+    {
+      "name": "Eugene Demler",
+      "affiliations": [
+        "Institute for Theoretical Physics, ETH Zürich, Zürich, Switzerland"
+      ]
+    }
+  ],
+  "abstract": "Quadratic constrained binary optimization (QCBO) is central to combinatorial decision-making, yet binary variables and feasibility constraints make such problems computationally hard. We introduce Constrained Fermionic Gaussian Annealing (C-FGA), which maps binary variables to fermionic occupations and linear inequalities to continuous slack variables. A hybrid projected imaginary-time flow jointly optimizes both within a fermionic Gaussian ansatz with the number of parameters scaling quadratically in system size. Benchmarked against Gurobi, C-FGA achieves favorable quality-runtime trade-offs.",
+  "categories": [
+    "math.OC",
+    "cond-mat.dis-nn",
+    "quant-ph"
+  ],
+  "primary_category": "math.OC",
+  "is_cross_list": true,
+  "announced": "2026-12-16",
+  "submitted": "2026-09-30T16:57:42Z",
+  "license": null,
+  "comment": "main 5 pages, Supplement 15 pages, main 5 figures, Supplement 1 figure",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 83991,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "other"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors recast constrained binary quadratic optimisation as a ground-state search over fermionic Gaussian states, with inequality constraints handled by continuous slack variables. An imaginary-time flow over a covariance matrix, run on a classical computer with an annealing schedule, is benchmarked against the Gurobi solver on random instances. The method gives small relative errors with polynomial runtime growth, where the exact solver times out at larger sizes.",
+    "key_facts": {
+      "main_claim": "The constrained fermionic Gaussian annealer gives favourable quality-runtime trade-offs against Gurobi on constrained binary optimisation problems.",
+      "method": "Binary variables are mapped to fermionic occupation numbers, slack variables are kept continuous, and a projected imaginary-time flow on a Gaussian covariance matrix is run with an annealing schedule.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "system sizes benchmarked (number of spins L)",
+          "value": "30 to 100",
+          "section": "Results"
+        },
+        {
+          "quantity": "median relative energy error versus Gurobi, single constraint",
+          "value": "below 10%",
+          "section": "Results"
+        },
+        {
+          "quantity": "C-FGA runtime at the largest size",
+          "value": "within 100 seconds at L=100",
+          "section": "Results"
+        },
+        {
+          "quantity": "probability of a near-optimal solution with N=100 mixer realizations",
+          "value": "97.4%",
+          "section": "Results"
+        }
+      ]
+    },
+    "keywords": [
+      "fermionic Gaussian ansatz",
+      "quadratic constrained binary optimisation",
+      "imaginary-time flow",
+      "slack variables",
+      "BdG mixer",
+      "Gurobi benchmark"
+    ],
+    "builds_on": "Extends the quantum-inspired QUBO annealers based on local quantum annealing and generalised spin coherent states by using a fermionic Gaussian ansatz with quadratic parameter growth and by keeping inequality slack variables continuous rather than binary."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cec.2015.7257223"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2504.03832"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/j100127a023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.013006"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.12240"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2478/qic-2025-0023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3731806.3731856"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.aav2372"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.7566/jpsj.88.061015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.013129"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2022.906590"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06095-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-37695-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-024-01705-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2014.00005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2020.3030314"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s12033-023-00765-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-008-0082-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.18.034016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.023090"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.220401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-025-02338-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0733-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-03585-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abo6587"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2304294120"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06481-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01331938"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/aphy.2002.6254"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-017-10686-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-03731-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2411.17802"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.80.268"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cor.2021.105400"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jproc.2015.2494218"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.08080"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2017.11.014"
+      ]
+    }
+  ]
+}

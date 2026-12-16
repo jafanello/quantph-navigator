@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "id": "2612.25012",
+  "version": 1,
+  "title": "QNDB: A Prototype Open-Source Quantum-Native Database Engine for Fault-Tolerant Data Management and Grover-Accelerated Query Processing",
+  "authors": [
+    "Abhishek Panthee",
+    "Rajad Shakya"
+  ],
+  "affiliations": [],
+  "abstract": "Quantum algorithms such as Grover search and HHL offer provable asymptotic speedups over classical counterparts, yet few systems attempt to integrate these algorithms with data encoding, fault-tolerant storage, and distributed consensus into a unified database architecture. We explore this design space with QNDB, a proof-of-concept quantum-native database engine built on Google Cirq. Running entirely on a classical state-vector simulator, QNDB does not demonstrate quantum advantage but investigates whether theoretical speedups are preserved when quantum subroutines are composed end-to-end. The prototype contributes three design ideas: (1) a multi-strategy encoding layer that maps relational data to amplitude, basis-state, or QRAM representations depending on access patterns; (2) a fault-tolerant storage layer based on rotated surface codes with configurable code distances, magic state distillation, and lattice surgery; and (3) an end-to-end query pipeline in which a predicate AST is compiled directly into a Grover oracle, enabling $O(\\sqrt{N})$ unstructured search. Empirical evaluation on Cirq's state-vector simulator shows that Grover search scales as $O(N^{0.63\\pm0.04})$, closely tracking the theoretical $\\sqrt{N}$ bound, while the classical Python linear-scan baseline scales linearly. Surface code syndrome extraction completes in 0.074 ms at code distance $d=3$, growing to 0.218 ms at $d=5$, consistent with the expected $d^2$ qubit overhead. The system passes all 591 unit tests and is released under the MIT license.",
+  "categories": [
+    "cs.DB",
+    "quant-ph"
+  ],
+  "primary_category": "cs.DB",
+  "is_cross_list": true,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-15T18:09:06Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 28784,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-algorithms",
+        "error-correction"
+      ],
+      "application_area": [
+        "other"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors build QNDB, a prototype database engine that encodes relational data into quantum states, compiles query predicates into Grover oracles, and stores data in simulated surface-code patches. Everything runs on a classical state-vector simulator, so the paper tests whether the asymptotic scaling of the quantum subroutines survives end-to-end composition rather than showing any quantum advantage. The measured Grover search exponent is close to the square-root bound.",
+    "key_facts": {
+      "main_claim": "A composed quantum database prototype keeps the expected asymptotic scaling of Grover search and surface-code operations, when run on a classical simulator.",
+      "method": "A software prototype built on Google Cirq with multiple encoding strategies, a predicate-to-oracle compiler and a surface-code storage layer, benchmarked on the Cirq state-vector simulator against classical baselines.",
+      "platform_or_code": "Google Cirq state-vector simulator; rotated surface codes",
+      "headline_numbers": [
+        {
+          "quantity": "Grover search scaling exponent from log-log fit on the simulator",
+          "value": "0.63 ± 0.04",
+          "section": "IX-B Grover Search Scaling"
+        },
+        {
+          "quantity": "Surface code create, encode and syndrome time at distance 3",
+          "value": "0.074 ms",
+          "section": "IX-D Fault-Tolerant Operations"
+        },
+        {
+          "quantity": "Surface code create, encode and syndrome time at distance 5",
+          "value": "0.218 ms",
+          "section": "IX-D Fault-Tolerant Operations"
+        },
+        {
+          "quantity": "Unit tests passing",
+          "value": "591",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Benchmarked operations",
+          "value": "46",
+          "section": "IX Experimental Evaluation"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum database",
+      "Grover search",
+      "query predicate compiler",
+      "QRAM encoding",
+      "surface code storage",
+      "Cirq simulator",
+      "quantum-random leader election"
+    ],
+    "builds_on": "Extends the bucket-brigade QRAM design of Giovannetti et al. and the recommendation-system speedup of Kerenidis and Prakash to general predicate search, joins and linear algebra inside one engine, and integrates surface codes, magic state distillation and lattice surgery into a storage layer."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1603.08675"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2305.10310"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

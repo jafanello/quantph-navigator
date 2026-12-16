@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "id": "2612.23522",
+  "version": 1,
+  "title": "MPS Compressed Majorana Propagation",
+  "authors": [
+    "Hirmay Sandesara",
+    "Benjamin Decker",
+    "Christian B. Mendl"
+  ],
+  "affiliations": [
+    {
+      "name": "Hirmay Sandesara",
+      "affiliations": [
+        "Technical University of Munich, School of Computation, Information and Technology, Department of Computer Science, Boltzmannstr. 3, 85748 Garching, Germany"
+      ]
+    },
+    {
+      "name": "Benjamin Decker",
+      "affiliations": [
+        "Technical University of Munich, School of Computation, Information and Technology, Department of Computer Science, Boltzmannstr. 3, 85748 Garching, Germany",
+        "Munich Center for Quantum Science and Technology (MCQST), Schellingstr. 4, 80799 Munich, Germany"
+      ]
+    },
+    {
+      "name": "Christian B. Mendl",
+      "affiliations": [
+        "Technical University of Munich, School of Computation, Information and Technology, Department of Computer Science, Boltzmannstr. 3, 85748 Garching, Germany",
+        "Munich Center for Quantum Science and Technology (MCQST), Schellingstr. 4, 80799 Munich, Germany",
+        "Technical University of Munich, Institute for Advanced Study, Lichtenbergstr. 2a, 85748 Garching, Germany"
+      ]
+    }
+  ],
+  "abstract": "Majorana propagation approximates Trotterized Heisenberg evolution by expanding a fermionic operator in Majorana strings and truncating small contributions. In imaginary time this builds thermal operators $e^{-\\beta H}$, but retained string counts grow rapidly with inverse temperature $\\beta$. On a 37-site triangular-lattice Hubbard model, Rudolph et al.'s simulations reached 500 GB. To curb this growth in imaginary and real time, we compress the tensor of Majorana-string coefficients as an operator-space matrix product state (MPS) rather than an explicit sparse dictionary. A $\\mathbb{Z}_2$ parity block-sparse MPS carries a virtual bond charge that tracks non-local fermionic crossing signs across local, long-range, and linearized two-dimensional couplings. On the triangular-lattice Hubbard model, the MPS energy error is 6-16$\\times$ smaller on 19 sites and 8-11$\\times$ smaller on 37 sites than with the open-source code Rudolph et al. used, on the same first-order Trotter product and with less memory. At a maximum bond dimension of 32, the thermal MPS reached $\\beta=1$ on 1027 sites with 0.22 GiB of peak process memory, although its energy error at fixed bond dimension grows with lattice width.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-14T13:49:37Z",
+  "license": null,
+  "comment": "39 pages, 28 figures, 10 tables, 2 algorithms",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 142361,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "many-body-physics"
+      ],
+      "application_area": [
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors classically simulate Majorana-string expansions of thermal and real-time operators for fermionic lattice models, a route to finite-temperature and dynamical properties that does not require a quantum device. They store the coefficient tensor as a parity-aware matrix product state and apply each Trotter gate with a truncated update, instead of keeping an explicit dictionary of string coefficients. On the triangular-lattice Hubbard model the method gives smaller energy errors than the earlier open-source code at the same Trotter product and memory, and it reaches much larger lattices, although its error at fixed bond dimension grows with width.",
+    "key_facts": {
+      "main_claim": "A matrix product state representation of the Majorana-string coefficients gives smaller energy errors and lower memory than the dictionary-based Majorana propagation on triangular-lattice Hubbard models.",
+      "method": "The coefficient tensor of the operator is compressed as a Z2 parity block-sparse matrix product state, and each Trotter gate is applied as a truncated update with singular-value compression.",
+      "platform_or_code": "Classical numerical code in Python and NumPy; compared with the MajoranaPropagation.jl library",
+      "headline_numbers": [
+        {
+          "quantity": "storage used by earlier 37-site triangular-lattice Hubbard runs",
+          "value": "500 GB",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "energy error reduction on 19 sites relative to the earlier code",
+          "value": "6-16x smaller",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "energy error reduction on 37 sites relative to the earlier code",
+          "value": "8-11x smaller",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "largest lattice reached at beta=1 by the thermal MPS",
+          "value": "1027 sites",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "peak process memory at maximum bond dimension 32",
+          "value": "0.22 GiB",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "operator matrix product state",
+      "Majorana propagation",
+      "Z2 parity block-sparse MPS",
+      "triangular-lattice Hubbard model",
+      "thermal operator",
+      "imaginary-time evolution"
+    ],
+    "builds_on": "The Majorana-propagation dictionary scheme of Rudolph et al. for thermal states, which this work replaces with a compressed MPS storage of the same coefficients."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/141000671"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0003137"
+      ],
+      "dois": [
+        "10.1006/aphy.2002.6254"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1610.07849"
+      ],
+      "dois": [
+        "10.1103/physrevb.95.075108"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1912.08854"
+      ],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0907.3184"
+      ],
+      "dois": [
+        "10.1103/physrevb.80.165129"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1612.08630"
+      ],
+      "dois": [
+        "10.1088/1751-8121/aa6f38"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2511.02809"
+      ],
+      "dois": [
+        "10.1103/f6mn-jc3r"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02288367"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2410.02215"
+      ],
+      "dois": [
+        "10.1103/physrevresearch.7.023193"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2205.12233"
+      ],
+      "dois": [
+        "10.1103/physreva.106.013310"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0909.4061"
+      ],
+      "dois": [
+        "10.1137/090771806"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-020-2649-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0808.0666"
+      ],
+      "dois": [
+        "10.1103/physrevlett.102.057202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1963.0204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01331938"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1711.04789"
+      ],
+      "dois": [
+        "10.1103/physrevlett.120.110501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2311.17148"
+      ],
+      "dois": [
+        "10.1103/physrevb.110.075149"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2833157.2833162"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01645779"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.20.1445"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.18939"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0706.2480"
+      ],
+      "dois": [
+        "10.1103/physreva.76.032316"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2004.05177"
+      ],
+      "dois": [
+        "10.1103/physrevb.105.075131"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "cond-mat/0611102"
+      ],
+      "dois": [
+        "10.1103/physrevlett.97.187202"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.04878"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1008.3477"
+      ],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0705041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01609348"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1504.00992"
+      ],
+      "dois": [
+        "10.1103/physreve.91.063306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0002-9939-1959-0108732-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "cond-mat/0408370"
+      ],
+      "dois": [
+        "10.1103/physrevlett.94.170201"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2212.09782"
+      ],
+      "dois": [
+        "10.1103/physrevb.107.155133"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "cond-mat/0406426"
+      ],
+      "dois": [
+        "10.1103/physrevlett.93.207204"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0310089"
+      ],
+      "dois": [
+        "10.1103/physrevlett.93.040502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41592-019-0686-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1610.03042"
+      ],
+      "dois": [
+        "10.21468/scipostphys.2.1.003"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1804.06782"
+      ],
+      "dois": [
+        "10.21468/scipostphys.7.2.020"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0902.4475"
+      ],
+      "dois": [
+        "10.1103/physrevlett.102.190601"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1407.1832"
+      ],
+      "dois": [
+        "10.1103/physrevb.91.165112"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "cond-mat/0406440"
+      ],
+      "dois": [
+        "10.1103/physrevlett.93.207205"
+      ]
+    }
+  ]
+}

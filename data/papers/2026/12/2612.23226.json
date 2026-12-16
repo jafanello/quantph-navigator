@@ -1,0 +1,568 @@
+{
+  "schema_version": 1,
+  "id": "2612.23226",
+  "version": 1,
+  "title": "Forecasting Local Quantum Dynamics with Quantum Simulators",
+  "authors": [
+    "Ruojing Peng",
+    "Andrew Zhao",
+    "Lachlan P. Lindoy",
+    "Michael T. Solomon",
+    "Eliott Rosenberg",
+    "Joonho Lee"
+  ],
+  "affiliations": [
+    {
+      "name": "Ruojing Peng",
+      "affiliations": [
+        "Department of Chemistry and Chemical Biology, Harvard University, Cambridge, MA 02138, USA"
+      ]
+    },
+    {
+      "name": "Andrew Zhao",
+      "affiliations": [
+        "Quantum Algorithms and Applications Collaboratory, Sandia National Laboratories, Livermore, CA 94550, USA"
+      ]
+    },
+    {
+      "name": "Lachlan P. Lindoy",
+      "affiliations": [
+        "National Physical Laboratory, Teddington, TW11 0LW, United Kingdom"
+      ]
+    },
+    {
+      "name": "Michael T. Solomon",
+      "affiliations": [
+        "Pritzker School of Molecular Engineering, University of Chicago, Chicago, IL 60637, USA",
+        "Google Quantum AI, Santa Barbara, CA 93111, USA"
+      ]
+    },
+    {
+      "name": "Eliott Rosenberg",
+      "affiliations": [
+        "Google Quantum AI, Santa Barbara, CA 93111, USA"
+      ]
+    },
+    {
+      "name": "Joonho Lee",
+      "affiliations": [
+        "Department of Chemistry and Chemical Biology, Harvard University, Cambridge, MA 02138, USA",
+        "Google Quantum AI, Santa Barbara, CA 93111, USA"
+      ]
+    }
+  ],
+  "abstract": "Quantum systems inherently exchange energy and information with their environment. The resulting open quantum dynamics are hard to simulate with classical computers, especially at long times and in complex environments. With advances in quantum technology, quantum simulators can realize such dynamics directly, but noise limits their reliability to short evolution times. Here, we propose learning environmental memory from short-time quantum-simulator data, then using it to classically forecast local dynamics to much longer times. We establish rigorous guarantees on the accuracy and efficiency of our method, and we show that regimes in which our algorithm succeeds remain hard for classical computers. We demonstrate the method using one- and two-site measurements from an 85-qubit quantum simulation of a two-dimensional XY model and numerical simulations of prototypical open quantum systems. This hybrid quantum-classical approach extends quantum simulations of open systems beyond readily accessible evolution times, which may remain limited even in the fault-tolerant era.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-14T19:26:17Z",
+  "license": null,
+  "comment": "45 pages, 9 figures (main text: 7 pages, 4 figures)",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 171793,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-simulation",
+        "open-systems",
+        "classical-simulation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors learn how a large environment acts on a small subsystem from short-time data taken on a quantum simulator, then propagate that learned memory classically to much later times. They derive error and sampling bounds and argue, using complexity theory, that the short-time data itself is hard to obtain classically. The method is tested on 85-qubit data from a Google Willow processor and on numerical open-system models, where forecasts agree with later validation measurements.",
+    "key_facts": {
+      "main_claim": "Short-time data from a quantum simulator, together with a learned memory kernel, lets a classical computer forecast local open-system dynamics to much longer times with rigorous error bounds.",
+      "method": "Transfer tensors are reconstructed from channels fitted to completely positive trace-preserving maps, the memory tail is truncated or extrapolated, and the resulting recurrence is iterated classically.",
+      "platform_or_code": "Google Willow processor; 85-qubit digital-analog simulation of a two-dimensional XY model",
+      "headline_numbers": [
+        {
+          "quantity": "qubits in the quantum simulation",
+          "value": "85 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "root-mean-square error of predictions after the cutoff, with the later cutoffs",
+          "value": "0.03",
+          "section": "Experimental results"
+        }
+      ]
+    },
+    "keywords": [
+      "open quantum dynamics",
+      "transfer-tensor method",
+      "environmental memory",
+      "CPTP projection",
+      "digital-analog quantum simulation",
+      "spin-boson model",
+      "BQP-completeness"
+    ],
+    "builds_on": "The transfer-tensor method, which so far took its short-time input from classical simulations; here the input comes from a quantum device, and error bounds and CPTP projection are added."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08460-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.94.116601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.042605"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.88.021002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.91.170601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.aaz4888"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0815-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.112.110401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-025-02781-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.76.045312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.92.187902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.87.195108"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.115.266802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.84.075150"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1804949115"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.7b00423"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.21017"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04940-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.14.031010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.88.085323"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.96.054415"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.449017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5009086"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.86.153"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.522979"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.240602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jpclett.6b02389"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.67.195329"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5047446"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.59.1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.01401"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01608499"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.220604"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0301775"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0897-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.0c00039"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjs/s11734-023-00919-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3384661"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.85.032330"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1143/ptp.20.948"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/16m1106122"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ac4735"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/isit54713.2023.10206538"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10957-016-0892-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0293127"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.2218675"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-07-11-76"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.laa.2012.10.036"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1147/rd.11.0019"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/29.32276"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.94.094308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/14/5/053053"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1624830"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5026753"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.ads8011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-67116-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0228428"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-59296-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-10-20-844"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0209348"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0011599"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/bv19-dtb1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.011002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.011008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.102.030601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.230601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0050720"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.74.205313"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1731409"
+      ]
+    }
+  ]
+}

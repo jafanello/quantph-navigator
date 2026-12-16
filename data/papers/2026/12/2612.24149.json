@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "id": "2612.24149",
+  "version": 1,
+  "title": "A Decidable Cross-Window Carry Criterion for AWQPE in HHL Solving",
+  "authors": [
+    "Juqun Li",
+    "Yingqiu He",
+    "Ye Tian",
+    "Jiwen Wu",
+    "Huimin Li",
+    "Dong Ding"
+  ],
+  "affiliations": [],
+  "abstract": "HHL solves linear systems to n-bit eigenvalue precision, n being the width of the phase register: one bit of error leaves, in the eigenvalue, a relative error of the order of the precision itself, biasing the controlled rotation and being amplified in the corresponding solution component. The required n is set by the condition number kappa and target accuracy epsilon. Adaptive windowed quantum phase estimation (AWQPE) lowers the coherence depth to a constant, but its cross-window stitching takes the most probable peak and borrows by sign. The peak degrades under strong dissipation; the sign test is undefined at the quantization midpoint, called rare originally but measured in 31%-33% of random phases. We replace this stitching by a decidable carry criterion: overlap bits turn shared bits into an algebraic constraint, and minimum-modular-distance replaces sign borrowing, so correct reconstruction rests on a condition, not a probabilistic assumption. Propositions 1-3 and Corollary 1 give the noiseless reconstruction, noisy correctability, the geometric threshold and a minimum-overlap rule; a remark bounds the number of samples. Final injection is a single-qubit rotation, so entropy growth no longer enters the locking test. Under 0-25% depolarization the locked phase equals the quantized truth, whereas the original mis-locks throughout 0-3.0%; a noiseless 512-point sweep lowers the mis-lock rate from 10.74% to 0. An ablation shows overlap alone still mis-locks everywhere, the criterion alone reaches 12.5%, and only both together reach zero. On hardware, 67 tasks on the Origin Wukong 180 hit all 12 phase conditions and give the Poisson equation's smallest eigenvalue exactly. The criterion is not specific to AWQPE: any stitching that quantizes per window and recurses on the carry admits the same argument; as classical post-processing, it layers onto existing windowed circuits.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-15T10:10:29Z",
+  "license": null,
+  "comment": "19 pages, 7 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 82780,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-algorithms",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "linear-algebra"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors address the phase-stitching step of adaptive windowed phase estimation, a shallow-circuit route to the phase register used in HHL linear-system solving, which can lock onto a wrong value because its window merge relies on peak heights and a sign test. They replace this with a deterministic carry choice based on modular distance across overlapping windows. The new rule reconstructs the phase correctly in simulations with depolarizing noise and on a 180-qubit superconducting processor, where the test case is a discretised Poisson matrix.",
+    "key_facts": {
+      "main_claim": "A decidable carry criterion on overlapping windows, using minimum modular distance, makes the phase reconstruction of windowed HHL phase estimation exact in the noiseless case and under the tested noise.",
+      "method": "Overlap bits are added between neighbouring windows and the carry is chosen by minimum modular distance to the observed reading; the rule is analysed with propositions and checked by simulation and on hardware.",
+      "platform_or_code": "Origin Wukong 180 superconducting processor, with HHL and adaptive windowed phase estimation",
+      "headline_numbers": [
+        {
+          "quantity": "mis-lock rate in a noiseless 512-point sweep",
+          "value": "10.74% to 0",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "depolarization range over which the locked phase equals the quantized truth",
+          "value": "0-25%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "hardware tasks run on the Origin Wukong 180",
+          "value": "67 tasks",
+          "section": "V.1 Platform and task scale"
+        },
+        {
+          "quantity": "peak qubit count on the 4x4 benchmark",
+          "value": "7 to 4",
+          "section": "III.1.3 Final injection: single-qubit rotation and entropy isolation"
+        },
+        {
+          "quantity": "coherence depth on the 4x4 benchmark",
+          "value": "741 to 54 layers",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "fraction of random phases on the quantization midpoint",
+          "value": "31%-33%",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "HHL",
+      "adaptive windowed phase estimation",
+      "modular distance",
+      "carry criterion",
+      "depolarizing noise",
+      "phase locking",
+      "Poisson equation"
+    ],
+    "builds_on": "The adaptive windowed phase estimation of Shukla and Vedula, which stitches windows by taking the most probable peak and borrowing by sign; here the sign test is replaced by minimum modular distance over overlapping windows, using the overlap layout of the modular-factorization work of Ref. 18."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2212.14201"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

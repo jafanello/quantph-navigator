@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "id": "2612.23556",
+  "version": 1,
+  "title": "Hybrid Quantum Machine Learning for Passive OS Fingerprinting",
+  "authors": [
+    "Jae Sung Kim",
+    "La Alsulaim",
+    "Daniel Justice"
+  ],
+  "affiliations": [
+    {
+      "name": "Jae Sung Kim",
+      "affiliations": [
+        "Independent Researcher",
+        "Arlington, VA, USA"
+      ]
+    },
+    {
+      "name": "La Alsulaim",
+      "affiliations": [
+        "Department of Computer Science",
+        "University of Pittsburgh",
+        "Pittsburgh, PA, USA"
+      ]
+    },
+    {
+      "name": "Daniel Justice",
+      "affiliations": [
+        "Carnegie Mellon University / SEI",
+        "Pittsburgh, PA, USA"
+      ]
+    }
+  ],
+  "abstract": "We apply a hybrid quantum-classical classifier to passive operating system fingerprinting, a task well solved by classical machine learning but not previously attempted with variational quantum circuits. Packets from the CIC-IDS 2017 capture are converted to nPrint bit vectors, stripped of label-leaking columns, and reduced to 20 features by XGBoost gain ranking. The circuit assigns one feature per qubit under a ternary angle encoding, then applies four variational layers, each re-uploading the input and combining trainable $R_Y$ and $R_Z$ rotations with a CNOT ring augmented by fixed long-range shortcuts at offsets 5 and 10. Over 12 OS versions on a stratified held-out split, the model reaches parity with a feature-matched XGBoost baseline (0.365 against 0.348 macro F1; 48.8 against 49.8 percent accuracy). We claim no quantum advantage: the margin is single-seed, and a residual path to the classifier head means the circuit's own contribution is not isolated. Under a random packet split, 20 inputs recover only 52 percent of the macro F1 this data supports, so the binding constraint is register width rather than ansatz design. Beyond the scores, the paper is a worked path from packet captures to qubits, a use of quantum computing in security other than cryptography and an evaluation protocol for testing whether such a layer earns its cost.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-15T01:45:15Z",
+  "license": null,
+  "comment": "11 pages, 1 figure, 4 tables. Accepted at the NeurIPS 2026 Workshop on Secure and Trustworthy Quantum Machine Learning (SaTQuML)",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 35239,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-machine-learning",
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "cybersecurity"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors feed packet-header features from a public network intrusion dataset into a 20-qubit variational circuit with data re-uploading and a small classical head, and classify which of twelve operating systems sent each packet. All results come from a classical state-vector simulator. The hybrid model reaches the same accuracy as a gradient-boosting baseline on the same features, the authors claim no quantum advantage, and they attribute the remaining gap mainly to the limit of 20 qubits on feature count.",
+    "key_facts": {
+      "main_claim": "A hybrid variational classifier with 20 qubits matches a feature-matched XGBoost baseline for passive OS fingerprinting, and its accuracy is limited by the number of input features the register can hold.",
+      "method": "Packet features are reduced to 20 by XGBoost gain ranking, each is encoded on one qubit with a three-valued rotation scheme, four trainable layers with CNOT rings and fixed long-range shortcuts follow, and Pauli-Z readouts feed a classical head trained end to end with adjoint differentiation.",
+      "platform_or_code": "PennyLane (classical GPU state-vector simulation of a 20-qubit circuit)",
+      "headline_numbers": [
+        {
+          "quantity": "macro F1 of the hybrid model on the held-out split",
+          "value": "0.365",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "macro F1 of the feature-matched XGBoost baseline",
+          "value": "0.348",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "accuracy of the hybrid model",
+          "value": "48.8 percent",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "accuracy of the XGBoost baseline",
+          "value": "49.8 percent",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "number of OS versions classified",
+          "value": "12",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "share of attainable macro F1 recovered with 20 inputs under a random packet split",
+          "value": "52 percent",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "passive OS fingerprinting",
+      "nPrint",
+      "variational quantum classifier",
+      "data re-uploading",
+      "ternary angle encoding",
+      "sentinel aliasing",
+      "CIC-IDS 2017",
+      "XGBoost baseline"
+    ],
+    "builds_on": "Extends the nPrint plus XGBoost pipeline of Ekeroth et al. (2024) by adding a gain-based reduction to 20 features and replacing the classifier with a variational quantum circuit, which the authors say no prior work had applied to this task."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab4eb5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1811.04968"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-21728-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2939672.2939785"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-12-09-214"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0980-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3460120.3484758"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2009.02823"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.032309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1117/12.2593297"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-02-06-226"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.040504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.032331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.032308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5220/0006639801080116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.procs.2021.12.135"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

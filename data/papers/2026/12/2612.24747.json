@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "id": "2612.24747",
+  "version": 1,
+  "title": "Variational restarts for quantum Carleman simulation beyond the local convergence horizon",
+  "authors": [
+    "Boris Arseniev",
+    "Zakhar Sayapin",
+    "Quentin Vanhaelen",
+    "Igor Zacharov"
+  ],
+  "affiliations": [
+    {
+      "name": "Boris Arseniev",
+      "affiliations": [
+        "Skolkovo Institute of Science and Technology (Skoltech), Moscow, Russia"
+      ]
+    },
+    {
+      "name": "Zakhar Sayapin",
+      "affiliations": [
+        "Skolkovo Institute of Science and Technology (Skoltech), Moscow, Russia"
+      ]
+    },
+    {
+      "name": "Quentin Vanhaelen",
+      "affiliations": [
+        "Higher School of Economics (HSE), Moscow, Russia"
+      ]
+    },
+    {
+      "name": "Igor Zacharov",
+      "affiliations": [
+        "Skolkovo Institute of Science and Technology (Skoltech), Moscow, Russia"
+      ]
+    }
+  ],
+  "abstract": "Carleman linearization maps nonlinear differential equations onto a higher-dimensional linear system, but finite-order truncation restricts accurate evolution to a bounded time interval. We introduce a variational restart protocol that extends quantum Carleman simulation beyond this horizon. Each segment evolves under a fixed Carleman generator; at each checkpoint a parameterized preparation circuit is fitted to the evolved solution state, and the measured norm and relative phase rebuild the tensor hierarchy for the next segment. At fixed system dimension and truncation degree, the lifted register has bounded width. We derive two conditional bounds that propagate truncation, evolution and transfer errors across checkpoints. In a two-component benchmark, restarts extend accurate evolution beyond the initial horizon and keep errors bounded under contractive dynamics. A 1,024-component cascade tests repeated variational restarts, and a size sweep identifies cases in which a compact preparation circuit reaches a downstream error target with fewer accepted shots than positivity-aware tomography.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-15T15:59:54Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 52549,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "resource-estimation"
+      ],
+      "application_area": [
+        "differential-equations"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors extend quantum simulation of nonlinear ordinary differential equations via Carleman linearization past the time window where the truncated hierarchy stays accurate. A fixed linear generator evolves each segment, and at every restart a small variational circuit is fitted to the endpoint state so that the tensor hierarchy can be rebuilt. Error bounds are derived for the restarts, and a 1,024-component test keeps the final-time relative error near one percent.",
+    "key_facts": {
+      "main_claim": "Variational restarts let Carleman quantum simulation run beyond the initial convergence horizon with a bounded register width, and conditional bounds control the accumulated error across restarts.",
+      "method": "Each segment applies a truncated linear-combination-of-Hamiltonian-simulations propagator, followed by a classical fit of a parameterised preparation circuit to the endpoint, checked with numerical benchmarks and gate-level simulation.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "Qubits used in the gate-level evolution circuit",
+          "value": "12 qubits",
+          "section": "Circuit verification beyond the initial horizon"
+        },
+        {
+          "quantity": "Qubits in the preparation circuit of the cascade test",
+          "value": "10-qubit",
+          "section": "Variational fitting and restart in a 1,024-component cascade"
+        },
+        {
+          "quantity": "Relative error at T=20 with fitted restarts",
+          "value": "1.32%",
+          "section": "Variational fitting and restart in a 1,024-component cascade"
+        },
+        {
+          "quantity": "Number of components in the cascade test",
+          "value": "1,024",
+          "section": "Variational fitting and restart in a 1,024-component cascade"
+        },
+        {
+          "quantity": "Median infidelity of the 32-layer circuit",
+          "value": "3.22×10^-6",
+          "section": "Variational fitting and restart in a 1,024-component cascade"
+        }
+      ]
+    },
+    "keywords": [
+      "Carleman linearization",
+      "variational restart",
+      "LCHS",
+      "overlap fitting",
+      "quadratic ODE",
+      "truncation error bound"
+    ],
+    "builds_on": "Extends the Carleman quantum linear-solver approach of Endo and Takahashi, who update the expansion pivot by approximate state tomography; here the embedding and generator stay fixed and the restart state is refitted with a variational circuit."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-023-31009-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-025-05509-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-05-13-1741"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02546499"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01084-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.08976"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/2hfp-qyz1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1711.02552"
+      ],
+      "dois": [
+        "10.1137/1.9781611976847.1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.21647"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2017.2719044"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-02-02-913"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.052416"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-10-24-1509"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.25822"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2026805118"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.15366"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.010301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.15715"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.02172"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.032331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10543-006-0069-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-12-09-2300"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/24m1665799"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.05873"
+      ],
+      "dois": []
+    }
+  ]
+}

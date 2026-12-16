@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "id": "2612.24250",
+  "version": 1,
+  "title": "Photonic circuit compilation under hardware noise for anharmonic molecular vibrational dynamics",
+  "authors": [
+    "Hamid Reza Naeij",
+    "Sadegh Shokatian"
+  ],
+  "affiliations": [
+    {
+      "name": "Hamid Reza Naeij",
+      "affiliations": [
+        "Institute for Photonic Quantum Systems (PhoQS) and Department of Computer Science, Paderborn University, Germany"
+      ]
+    },
+    {
+      "name": "Sadegh Shokatian",
+      "affiliations": [
+        "TensorChem Technologies Inc., Vancouver, British Columbia, Canada"
+      ]
+    }
+  ],
+  "abstract": "Continuous-variable photonic systems provide a suitable platform for simulating molecular vibrations, but hardware noise can compromise the nonlinear operations required for anharmonic dynamics. We introduce a noise-aware photonic interaction compiler (NAPIC) that selects among photonic circuits implementing the same ideal cubic or quartic interaction while keeping the molecular Hamiltonian and propagation protocol fixed. The compiler evaluates photon loss, finite-resource nonlinear-gate noise, and errors in optical phase and nonlinear gate strength throughout elementary gate sequences, using molecular-observable accuracy to guide circuit selection under resource constraints. In simulations of three-mode water dynamics under synthetic hardware noise, the compiled photonic circuit captures the short-time redistribution of vibrational excitation and yields closer agreement with vibrational configuration interaction (CI) than the harmonic approximation does for the survival probabilities and mean mode occupations. Transition frequencies estimated from the phase evolution of vibrational coherences lie below the corresponding harmonic predictions for fundamental, overtone, and combination transitions. For all transitions studied, the photonic frequency estimates are closer to the vibrational CI values than to the experimental band origins, indicating that the adopted force field contributes to the discrepancy with experiment. We also quantify resource costs and molecular-observable errors for two photonic circuits implementing the same quartic interaction. These results establish a framework connecting photonic circuit design, hardware noise and the preservation of anharmonic molecular vibrational dynamics.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-15T11:16:14Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 190396,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture",
+        "quantum-simulation",
+        "hardware-photonics"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The authors present a compiler that, for a fixed molecular Hamiltonian, ranks alternative exact photonic circuits for the same cubic or quartic anharmonic term by how much hardware noise they let into the simulated molecular observables. They test it on a three-mode water model under synthetic photon-loss and gate noise, comparing against a vibrational configuration-interaction reference. The noisy photonic simulation tracks the short-time redistribution of vibrational excitation better than the harmonic approximation, but the selected circuit shows no clear accuracy advantage over the minimum-resource alternative.",
+    "key_facts": {
+      "main_claim": "Choosing among exact photonic realizations of the same anharmonic interaction, using noise-aware scoring, yields molecular observables closer to vibrational CI than the harmonic approximation, though the selected circuit is not shown to beat the minimum-resource one.",
+      "method": "Exact polynomial rewrites of cubic and quartic terms are mapped to continuous-variable photonic circuits, scored under a noise model with photon loss and gate errors, and checked by propagating the noisy channel against vibrational CI.",
+      "platform_or_code": "Continuous-variable photonic platform with cubic-phase and ancilla-mediated quartic gates; synthetic hardware-noise model",
+      "headline_numbers": [
+        {
+          "quantity": "cubic-phase-resource calls, minimum-resource and selected circuit",
+          "value": "2100 and 2420",
+          "section": "S6 Independent validation of noisy photonic implementations"
+        },
+        {
+          "quantity": "Gaussian gates, minimum-resource and selected circuit",
+          "value": "6250 and 6290",
+          "section": "S6 Independent validation of noisy photonic implementations"
+        },
+        {
+          "quantity": "serial depth, minimum-resource and selected circuit",
+          "value": "8350 and 8710",
+          "section": "S6 Independent validation of noisy photonic implementations"
+        },
+        {
+          "quantity": "optical latency at 1 ns elementary-gate duration",
+          "value": "8.35 and 8.71 us",
+          "section": "S6 Independent validation of noisy photonic implementations"
+        }
+      ]
+    },
+    "keywords": [
+      "continuous-variable photonics",
+      "cubic-phase gate",
+      "anharmonic vibrations",
+      "photon loss",
+      "vibrational configuration interaction",
+      "water molecule",
+      "noise-aware compilation"
+    ],
+    "builds_on": "Uses the polarization-identity decompositions of Refs. [23, 25] and the Trotter schemes of Refs. [18, 19], but adds a noise-aware choice among exact realizations of the same interaction, which the prior synthesis work does not make."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/b618764a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00214-003-0439-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00268970802258609"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00214-023-02993-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/d0cp01413c"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0370-1573(91)90140-h"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/wcms.1165"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.9b00813"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acsomega.9b03383"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.467941"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/c003140b"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0370-1573(99)00047-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/wcms.87"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphoton.2015.153"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-018-0152-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.021060"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01250-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jpclett.4c03480"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c01600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.82.1784"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.77.513"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.84.621"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.107.170501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.97.062311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.022341"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.023332"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.93.022301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-66205-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41566-026-01962-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-03-11-129"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3695053.3731065"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3297858.3304075"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.032611"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.88.012303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-025-04838-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.032220"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01608499"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.522979"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-540-28574-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.84.042311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.64.012310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/acprof:oso/9780199213900.001.0001"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.22693"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511976667"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.08545"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4086/toc.2009.v005a011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1609/icaps.v32i1.19805"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/mnsc.38.6.884"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/01621459.1963.10500830"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/aop/1176990746"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3464837"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/mnras/sty1877"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.448462"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0009-2614(90)87014-i"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/c9sc01313j"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.78.695"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.89.035002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.9b00294"
+      ]
+    }
+  ]
+}

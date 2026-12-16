@@ -1,0 +1,522 @@
+{
+  "schema_version": 1,
+  "id": "2612.23539",
+  "version": 1,
+  "title": "Accurate and scalable simulation of quantum many-body dynamics by pooling across time",
+  "authors": [
+    "Yi-Ran Xue",
+    "Chenan Wei",
+    "Yuxuan Zhang",
+    "Baigeng Wang",
+    "Rui Wang"
+  ],
+  "affiliations": [
+    {
+      "name": "Yi-Ran Xue",
+      "affiliations": [
+        "National Laboratory of Solid State Microstructures and Department of Physics, Nanjing University, Nanjing 210093, China",
+        "Department of Physics, University of Massachusetts, Amherst, MA 01003, USA"
+      ]
+    },
+    {
+      "name": "Chenan Wei",
+      "affiliations": [
+        "National Laboratory of Solid State Microstructures and Department of Physics, Nanjing University, Nanjing 210093, China",
+        "Department of Physics, University of Massachusetts, Amherst, MA 01003, USA",
+        "A. Alikhanyan National Science Laboratory, Br. Alikhanian 2, Yerevan 0036, Armenia",
+        "Institute of Theoretical Physics, Faculty of Physics, University of Warsaw, Pasteura 5, 02-093 Warsaw, Poland"
+      ]
+    },
+    {
+      "name": "Yuxuan Zhang",
+      "affiliations": [
+        "Department of Computer Science, National University of Singapore, Singapore 117417",
+        "Department of Physics, National University of Singapore, Singapore 117551",
+        "Institute of Physics, École Polytechnique Fédérale de Lausanne (EPFL), CH-1015 Lausanne, Switzerland",
+        "Department of Physics, Princeton University, Princeton, NJ 08544, USA"
+      ]
+    },
+    {
+      "name": "Baigeng Wang",
+      "affiliations": [
+        "National Laboratory of Solid State Microstructures and Department of Physics, Nanjing University, Nanjing 210093, China",
+        "Collaborative Innovation Center of Advanced Microstructures, Nanjing University, Nanjing 210093, China",
+        "Jiangsu Physical Science Research Center, Nanjing University, Nanjing 210093, China"
+      ]
+    },
+    {
+      "name": "Rui Wang",
+      "affiliations": [
+        "National Laboratory of Solid State Microstructures and Department of Physics, Nanjing University, Nanjing 210093, China",
+        "Collaborative Innovation Center of Advanced Microstructures, Nanjing University, Nanjing 210093, China",
+        "Jiangsu Physical Science Research Center, Nanjing University, Nanjing 210093, China",
+        "Hefei National Laboratory, Hefei 230088, People’s Republic of China"
+      ]
+    }
+  ],
+  "abstract": "Simulating the real-time dynamics of quantum many-body systems is a long-standing challenge, particularly in higher dimensions and at late times, where entanglement can grow rapidly. Neural-network quantum states (NQS) can represent highly entangled states, yet a fundamental obstacle has long persisted: finite-sample noise biases each variational update, and the accumulation of these biases limits the accessible evolution time. Here we introduce lag-corrected moment pooling (LAMP), which suppresses this bias by pooling estimates of the quantum geometric tensor and variational force across successive time steps and correcting for the resulting lag. On the three-dimensional diamond lattices used to claim quantum advantage, LAMP is more accurate than the quantum annealer and reaches a thousand spins with independently cross-validated accuracy. On densely connected bicliques with volume-law entanglement, where traditional tensor networks are no longer efficient, LAMP still outperforms the quantum annealer, reaching sizes beyond the quantum annealer's embedding limit, with polynomial cost scaling over the sizes studied. In time-crystal simulations, LAMP reaches times at which standard neural-network evolution diverges, at an order of magnitude lower cost. Applications to moiré materials and molecules demonstrate its broader scope. These results expand the range of strongly entangled dynamics accessible to classical simulation and raise the bar for demonstrating quantum advantage.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.dis-nn",
+    "cond-mat.stat-mech",
+    "cond-mat.str-el",
+    "physics.comp-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-04T16:04:45Z",
+  "license": null,
+  "comment": "12 pages, 4 figures, plus supplemental material",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 98402,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "experiment",
+      "research_area": [
+        "classical-simulation",
+        "many-body-physics",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "A neural-network method for real-time quantum dynamics is made more accurate by averaging the metric and force estimates over earlier time steps, then correcting the resulting delay. Applied to quantum-annealing benchmarks, the classical simulations beat the annealer's own error on spin-glass instances up to large sizes. The method also covers time crystals, moiré electrons and a molecule, with cost growing polynomially with system size.",
+    "key_facts": {
+      "main_claim": "Pooling the geometric tensor and force across time steps gives classical simulations of quantum annealing that are more accurate than the annealer on instances with a reference.",
+      "method": "The tensor and force are pooled before the linear solve, and the velocity is corrected by subtracting the estimated lag, then compared with exact references and with runs of a D-Wave annealer.",
+      "platform_or_code": "D-Wave Advantage2_system1 annealer as benchmark; neural-network quantum-state simulation code on GPUs",
+      "headline_numbers": [
+        {
+          "quantity": "spins reached in the diamond-lattice simulation",
+          "value": "a thousand spins",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "LAMP correlation error on the 8x8 cylinder",
+          "value": "4.3%",
+          "section": "Annealing dynamics of the beyond-classical spin-glass benchmarks"
+        },
+        {
+          "quantity": "annealer correlation error on the 8x8 cylinder",
+          "value": "6.1%",
+          "section": "Annealing dynamics of the beyond-classical spin-glass benchmarks"
+        },
+        {
+          "quantity": "LAMP estimated error at N=84 biclique",
+          "value": "5.2%",
+          "section": "Scaling of the annealing dynamics in highly entangled bicliques"
+        },
+        {
+          "quantity": "estimated annealer error at N=84 biclique",
+          "value": "13.4%",
+          "section": "Scaling of the annealing dynamics in highly entangled bicliques"
+        },
+        {
+          "quantity": "measured cost scaling with system size",
+          "value": "N^5.1",
+          "section": "Scaling of the annealing dynamics in highly entangled bicliques"
+        }
+      ]
+    },
+    "keywords": [
+      "lag-corrected moment pooling",
+      "neural-network quantum states",
+      "quantum geometric tensor",
+      "t-VMC",
+      "biclique spin glass",
+      "discrete time crystal"
+    ],
+    "builds_on": "Extends standard time-dependent variational Monte Carlo for neural quantum states by pooling the tensor and force over time and correcting the lag, instead of solving each step from a single batch."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.82.277"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.ado6285"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aag2302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.033429"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41557-020-0544-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02566-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.22342"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/srep00243"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-5468/2005/04/p04010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.111.127205"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.83.863"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys3215"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.100503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.abl6850"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.046501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-53672-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-05867-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.12.5.165"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-10-10-1131"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.03124"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.05850"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/kqvx-dl54"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.03930"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.01719"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.08247"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adx2728"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1666-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abe8770"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04725-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06096-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.090502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adk4321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02535-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.021021"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2504.06283"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00268976400100041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.107.070601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.80.4558"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-642-05221-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4171/067"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2507.17421"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1070/sm1967v001n04abeh001994"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/9781108231596"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.100.030504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0305-4470/9/8/029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/317505a0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.95.105701"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.95.245701"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.090402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-04257-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.18124"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06289-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.132.036501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.88.023402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02650179"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23458"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/jrn5-gv19"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.14063693"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

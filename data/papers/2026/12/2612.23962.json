@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "id": "2612.23962",
+  "version": 1,
+  "title": "Circuit Optimization for Quantum Oracle Sketching via Address Transformations and ESOP Synthesis",
+  "authors": [
+    "Xue Chen",
+    "Yadong Wu",
+    "Juan Yao"
+  ],
+  "affiliations": [
+    {
+      "name": "Xue Chen",
+      "affiliations": [
+        "Institute for Advanced Study, Tsinghua University, Beijing 100084, China",
+        "Beijing Key Laboratory of Cold Atom Quantum Computation, Tsinghua University, Beijing 100084, China"
+      ]
+    },
+    {
+      "name": "Yadong Wu",
+      "affiliations": [
+        "College of Physics, Sichuan University, Chengdu 610065, China"
+      ]
+    },
+    {
+      "name": "Juan Yao",
+      "affiliations": [
+        "Qosmos Technology (Beijing) Co., Ltd, Beijing 100176, China",
+        "Beijing Key Laboratory of Cold Atom Quantum Computation, Tsinghua University, Beijing 100084, China",
+        "Intelligent Quantum Inception Co., Ltd, Beijing 100083, China"
+      ]
+    }
+  ],
+  "abstract": "Quantum oracle sketching (QOS) enables the construction of approximate quantum oracles from a stream of classical samples without storing the full dataset. However, its direct circuit implementation applies a multi-controlled phase gate for each sample, leading to substantial overhead. We reduce the total control count of QOS circuits by compiling the phase updates in batches. By representing the control conditions within each batch as a Boolean indicator function of the addresses, we jointly search over reversible address transformations and exclusive-or sum-of-products (ESOP) representations of the transformed indicator. Numerical benchmarks on random generated batches for circuits with 16 qubits show that our method reduces the control count by 41.56% whereas ESOP minimization without address transformations achieve at most 15.51%. A simulated 50-qubit QOS experiment with streaming data demonstrates a mean control-count reduction of 32.84%. The proposed approach also extends to quantum circuits that apply the same unitary multiple times on the target register conditioned on a specified set of addresses.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-15T07:59:34Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 34582,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "compilation-architecture",
+        "quantum-algorithms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors reduce the number of controls needed in quantum oracle sketching circuits by compiling the phase updates in batches. Each batch is compiled by searching jointly over reversible address transformations and exclusive-or sum-of-products covers, and the search is benchmarked on random batches and on a simulated 50-qubit stream.",
+    "key_facts": {
+      "main_claim": "Compiling batched phase updates with address transformations before ESOP minimization lowers the total control count of oracle-sketching circuits compared with ESOP minimization alone.",
+      "method": "A best-first search (SATS) over MCX-based address transformations, with each candidate scored by a fast merge or by EXORCISM minimization, evaluated numerically.",
+      "platform_or_code": "Quantum oracle sketching phase-oracle circuits; MCX and ESOP synthesis",
+      "headline_numbers": [
+        {
+          "quantity": "control-count reduction, 16-qubit random batches, SATS",
+          "value": "41.56%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "control-count reduction, 16-qubit random batches, ESOP minimization without address transformations",
+          "value": "15.51%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean control-count reduction, simulated 50-qubit streaming experiment",
+          "value": "32.84%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean control-count reduction, 50-qubit random batches at g=32, SATS(Merge)",
+          "value": "31.49%",
+          "section": "4.2 Random batches"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum oracle sketching",
+      "ESOP synthesis",
+      "address transformation",
+      "control count",
+      "EXORCISM",
+      "batch compilation"
+    ],
+    "builds_on": "Extends the offline phase-fusion of Markidis and the database-reordering ESOP approach of Kimura and Takita by adding reversible address transformations before ESOP minimization."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.100.160501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.78.052310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-12-02-1922"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.07639"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.13549"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1049/el%3a20031202",
+        "10.1049/el:20031202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/8blx-nfcr"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/16/3/033040"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.7566/jpsj.93.054002"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1712.01859"
+      ],
+      "dois": [
+        "10.1088/2058-9565/aad8ca"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/43.277608"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1807.11103"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ismvl.2019.00011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2629543"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/6vm9-21gr"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ismvl.2016.56"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.06578"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-642-14295-6%5f5",
+        "10.1007/978-3-642-14295-6_5"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "id": "2612.23260",
+  "version": 1,
+  "title": "Q-SPARSE: Quantum Subspace Projection with Spectral Filtering for Unknown Eigenstates in Near-Field Range-Angle Estimation",
+  "authors": [
+    "Mostafizur Rahaman Laskar",
+    "Sajad Daei",
+    "Gabor Fodor",
+    "Mikael Skoglund"
+  ],
+  "affiliations": [],
+  "abstract": "Joint range and angle estimation with large antenna arrays is a central problem in near-field integrated sensing and communications (ISAC). Near-field multiple signal classification (NF-MUSIC) achieves super-resolution estimates of these parameters based on eigenvalue decomposition of the sample covariance matrix, at a computational cost that grows with the array size and the grid resolution. Quantum phase estimation (QPE) resolves the eigenvalues of a covariance matrix when an eigenstate is loaded into its input register and a unitary that encodes the matrix can be applied under control. In general, such eigenstates are unknown, and preparing them is a central bottleneck. We propose Q-SPARSE, a quantum subspace projection with spectral filtering that needs no prior knowledge of the eigenstates. It uses the spherical-wave steering state of each candidate location as the QPE input and evaluates its signal-subspace weight through a spectral filter on the phase register. There are two variants: the hard-threshold variant shares the maximizer of normalized MUSIC, and the soft-threshold variant applies a logistic filter. We derive the finite-qubit pseudo-spectrum, its noise-only distribution, and the qubit and shot requirements that preserve the spectral peaks. We show that the quantum processing preserves the Fisher information of the snapshots, so that the stochastic Cramér-Rao bound (CRB) remains the fundamental limit, and that the quantum Cramér-Rao bound (QCRB) of the Q-SPARSE readout exceeds the CRB by an explicit finite-shot term. A complexity analysis identifies the conditions under which the quantum cost is lower than that of NF-MUSIC. Simulations over a range of signal-to-noise ratios (SNRs) show accuracy comparable to that of NF-MUSIC, and an experiment on IBM quantum hardware demonstrates multi-source azimuth estimation.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-14T19:58:44Z",
+  "license": null,
+  "comment": "This version may be revised, replaced, or withdrawn in accordance with the journal's review process and publication policy",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 101804,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-algorithms",
+        "sensing-metrology",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The authors estimate the range and direction of nearby sources seen by an antenna array by running quantum phase estimation on the steering vector of each candidate location, with a filter on the phase register that keeps the signal part of the spectrum, so that no eigenvectors need to be prepared. Simulations give accuracy close to the classical near-field MUSIC benchmark, and a small run on an IBM processor recovers several source azimuths.",
+    "key_facts": {
+      "main_claim": "Quantum phase estimation applied to the steering state, with a spectral filter on the phase register, gives near-field range-angle estimates without prior eigenstates, at accuracy comparable to NF-MUSIC in simulation.",
+      "method": "The steering state of each candidate location is the input to quantum phase estimation, a hard-threshold or logistic filter weights the phase outcomes, and peaks are read from shot statistics; the bounds are derived analytically and a hardware run is compared with noiseless simulation.",
+      "platform_or_code": "IBM ibm_marrakesh quantum processor (156 qubits) for the hardware run; 8-antenna uniform linear array",
+      "headline_numbers": [
+        {
+          "quantity": "Number of antennas in the hardware experiment array",
+          "value": "N=8",
+          "section": "S-III-A Configuration"
+        },
+        {
+          "quantity": "Qubits of the processor used",
+          "value": "156 qubits",
+          "section": "S-III-A Configuration"
+        },
+        {
+          "quantity": "Shots per circuit in the hardware run",
+          "value": "10^4 shots",
+          "section": "S-III-A Configuration"
+        },
+        {
+          "quantity": "Circuits executed in total on hardware",
+          "value": "174",
+          "section": "S-III-A Configuration"
+        },
+        {
+          "quantity": "Phase qubits used for QPE",
+          "value": "3 phase qubits",
+          "section": "S-III-A Configuration"
+        },
+        {
+          "quantity": "Azimuth NMSE of HS-QSPARSE for K=3 at 10^4 shots",
+          "value": "2.2e-5",
+          "section": "S-III-D Hardware Results"
+        }
+      ]
+    },
+    "keywords": [
+      "Q-SPARSE",
+      "quantum phase estimation",
+      "near-field MUSIC",
+      "range-angle estimation",
+      "Marchenko-Pastur threshold",
+      "near-field ISAC",
+      "quantum Cramér-Rao bound"
+    ],
+    "builds_on": "Near-field MUSIC (NF-MUSIC) and quantum MUSIC methods that need eigenstates or learned eigenbases (refs [12], [14], [15]); the paper applies phase estimation to the steering state with a spectral filter and needs no eigenvector preparation."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2609.38500"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/lcomm.2023.3280132"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tap.1986.1143830"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/8.86917"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcomm.2022.3146400"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.10234"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.83.5162"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2023.3271995"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys3029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.012334"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac44dd"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcomm.2022.3167057"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tccn.2025.3570687"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs.2015.54"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-024-59851-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23879"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06096-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-025-28512-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    }
+  ]
+}

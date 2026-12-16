@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "id": "2612.23172",
+  "version": 1,
+  "title": "Ancilla-Free Log-Depth Circuits for Mutually Unbiased Bases and Classical Shadows",
+  "authors": [
+    "Zhiyao Yang",
+    "Huangjun Zhu"
+  ],
+  "affiliations": [
+    {
+      "name": "Zhiyao Yang",
+      "affiliations": [
+        "State Key Laboratory of Surface Physics, Department of Physics, and Center for Field Theory and Particle Physics, Fudan University, Shanghai 200433, China",
+        "Institute for Nanoelectronic Devices and Quantum Computing, Fudan University, Shanghai 200433, China",
+        "Shanghai Research Center for Quantum Sciences, Shanghai 201315, China"
+      ]
+    },
+    {
+      "name": "Huangjun Zhu",
+      "affiliations": [
+        "State Key Laboratory of Surface Physics, Department of Physics, and Center for Field Theory and Particle Physics, Fudan University, Shanghai 200433, China",
+        "Institute for Nanoelectronic Devices and Quantum Computing, Fudan University, Shanghai 200433, China",
+        "Shanghai Research Center for Quantum Sciences, Shanghai 201315, China",
+        "Hefei National Laboratory, Hefei 230088, China"
+      ]
+    }
+  ],
+  "abstract": "Mutually unbiased bases (MUBs) are powerful tools for quantum information, but their efficient measurement on many qubits remains challenging. Using reversible finite-field Fourier transforms on the input register, we construct exact ancilla-free Clifford circuits for measuring in a complete set of $n$-qubit MUBs with optimal worst-case logarithmic depth and $\\mathcal{O}(n\\log n)$ gates under all-to-all connectivity. On $10^6$ qubits, we guarantee measurement circuit depth at most $614$, with classical processing of the measurement outcomes. We further construct a classical-shadow protocol based on pair-superposition measurements within MUBs, with the same asymptotic circuit resources. Its single-shot variance is at most $3\\|O\\|_2^2$ for any state and traceless Hermitian observable $O$, in contrast to the exponential worst-case variance of canonical MUB shadows. To reduce hardware reconfiguration, we reuse the basis-dependent circuit across a block of copies while varying only a final circuit of depth at most $\\lceil\\log_2 n\\rceil+1$. Sharing the basis adds at most $2^{-n}\\|O\\|_2^2$ to the variance of the block average.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-16",
+  "submitted": "2026-12-14T19:01:20Z",
+  "license": null,
+  "comment": "8+29 pages and 5+1 figures; comments and suggestions are very welcome!",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 160442,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-16T06:33:03+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "compilation-architecture",
+        "control-characterisation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors build measurement circuits for a complete set of qubit mutually unbiased bases that use no ancilla qubits and reach logarithmic depth, using reversible finite-field Fourier transforms applied to the input register. They then use superpositions of pairs of basis vectors to build a classical-shadow protocol whose single-shot variance stays bounded for any state, rather than growing exponentially with qubit number. The results are analytical circuit constructions with explicit depth bounds, and no hardware data is reported.",
+    "key_facts": {
+      "main_claim": "A complete set of qubit mutually unbiased bases can be measured with ancilla-free Clifford circuits of logarithmic depth and O(n log n) gates, and a pair-superposition classical shadow has bounded single-shot variance.",
+      "method": "Hankel phases are synthesised by encoding the input register with reversible finite-field Fourier transforms, applying smaller phases in parallel and then undoing the encoding; the pair-shadow estimator is fixed by a reconstruction that keeps only off-diagonal coherences.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "measurement circuit depth bound on 10^6 qubits",
+          "value": "at most 614",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "depth bound at 100 qubits",
+          "value": "54",
+          "section": "Introduction"
+        },
+        {
+          "quantity": "depth bound at 500 qubits",
+          "value": "98",
+          "section": "Introduction"
+        },
+        {
+          "quantity": "single-shot variance bound for traceless observables",
+          "value": "at most 3 ||O||_2^2",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "mutually unbiased bases",
+      "classical shadows",
+      "Hankel phase",
+      "finite-field Fourier transform",
+      "log-depth Clifford circuits",
+      "ancilla-free"
+    ],
+    "builds_on": "The direct MUB shadows with canonical reconstruction, whose worst-case variance grows with the dimension; here a pair-superposition measurement with a tailored estimator keeps the variance bounded."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.105.030406"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00453-002-0980-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.tcs.2014.05.025"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tau.1970.1162132"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04592-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.81.3018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2020.3015683"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.033301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.88.127902"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2410.23977"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.39994"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.97.032318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic16.9-10-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0025-5718-1965-0178586-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature18648"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s0219749910006502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-022-00535-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2017-07-28-22"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2518131"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.109.062415"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.110.143601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1111/j.2517-6161.1958.tb00300.x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.115.090401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.240602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.040328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0305-4470/14/12/019"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.46298/dmtcs.542"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9781611975994.13"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8113/43/27/275305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/isit.2005.1523643"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01456961"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1510.02767"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.65.032320"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-03-04-2011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.100.032316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/oe.19.003542"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.109.062412"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.160801"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2022.3180900"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/9pbp-jzr9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/proc.1968.6477"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.2748617"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf00289470"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.46.4.570"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0305-4470/39/43/009"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.84.042327"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.91.032102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.022311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s1385-7258%2866%2950038-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.109.062406"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2311.11698"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/92ky-ln8f"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic16.15-16-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0003-4916%2889%2990322-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/wfqb-rfl9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/g4lh-56r1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0226-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.21.064001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-06-29-1044"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.052346"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.90.012115"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.96.062336"
+      ]
+    }
+  ]
+}

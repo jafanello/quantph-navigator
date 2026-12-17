@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "id": "2612.25317",
+  "version": 1,
+  "title": "Shuttling Compilation for Dynamic Quantum Programs on QCCD Architectures",
+  "authors": [
+    "Linus Schulte",
+    "Robert Wille"
+  ],
+  "affiliations": [],
+  "abstract": "Dynamic quantum programs use branches and loops, e.g., to react to mid-circuit measurements, a capability required by many fault-tolerant protocols. On Quantum Charge-Coupled Device (QCCD) architectures, this control flow also determines when and where ions must be transported, since gates, measurements, and resets can only be executed in localized processing zones. However, existing general-purpose shuttling compilers target static circuits and thus do not natively support such programs. In this work, we comprehensively discuss how such compilers can nevertheless realize dynamic programs by resolving the control flow at compile time. We show that basic approaches cause either exponential compilation effort (to the point where compilations would take years) or substantial avoidable transport overhead, and that maintaining reliability with bounded conditional loops creates a scalability barrier. Building on these insights, we then present the first open ahead-of-time shuttling compiler for general QCCD architectures that preserves nested control flow and thereby avoids both overheads and this barrier. Evaluations on relevant fault-tolerant protocols confirm the analysis. In adaptive error correction, the presented compiler avoids the exponential compilation effort and the unnecessary transport overhead. In repeat-until-success state preparation, it natively supports the conditional loop and thus avoids the scalability barrier. The implementation is publicly available at this https URL.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-15T19:00:07Z",
+  "license": null,
+  "comment": "7 pages, 3 figures, 1 table",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 32444,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture",
+        "error-correction",
+        "hardware-trapped-ions"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors examine how shuttling compilers for trapped-ion QCCD machines can handle programs whose branches and loops depend on mid-circuit measurements. They introduce an ahead-of-time compiler that keeps the control flow and compiles each circuit block separately, and compare it with flattening the program into static circuits. On adaptive error correction and repeat-until-success state preparation, the compiler avoids both exponential compile effort and extra transport.",
+    "key_facts": {
+      "main_claim": "Preserving the control flow of a dynamic program, instead of flattening it, avoids both the exponential compile cost and the avoidable ion transport of the two standard flattening approaches, and removes the need to bound conditional loops.",
+      "method": "A compilation pipeline that splits the program into circuit blocks with fixed ion positions at their boundaries, compiles each block with an existing static shuttling backend, and evaluates it against path enumeration and unconditional transport.",
+      "platform_or_code": "Trapped-ion QCCD architectures (linear, ring and grid layouts); MQT IonShuttler backend within the Munich Quantum Toolkit",
+      "headline_numbers": [
+        {
+          "quantity": "Compile time reduction of control-flow-preserving compilation relative to unconditional transport",
+          "value": "62%",
+          "section": "V-B Adaptive Flag-Based Error Correction"
+        },
+        {
+          "quantity": "Schedule length reduction relative to unconditional transport",
+          "value": "29%",
+          "section": "V-B Adaptive Flag-Based Error Correction"
+        },
+        {
+          "quantity": "Extrapolated path-enumeration compile time for the linear architecture at d=9",
+          "value": "≈ 2·10^6 y",
+          "section": "Table I"
+        }
+      ]
+    },
+    "keywords": [
+      "dynamic quantum programs",
+      "shuttling compilation",
+      "QCCD",
+      "control-flow preservation",
+      "adaptive flag-based error correction",
+      "repeat-until-success state preparation",
+      "MLIR"
+    ],
+    "builds_on": "Static QCCD shuttling compilers and the MQT IonShuttler backend, which accept only flat circuits; this work resolves the control flow at compile time or preserves it, instead of flattening it as in path enumeration or unconditional transport."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.16171"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2208.01863"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2302.03029"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2310.12106"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.08075"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.08368"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.12146"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.24685877"
+      ]
+    }
+  ]
+}

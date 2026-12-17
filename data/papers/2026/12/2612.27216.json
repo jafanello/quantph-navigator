@@ -1,0 +1,837 @@
+{
+  "schema_version": 1,
+  "id": "2612.27216",
+  "version": 1,
+  "title": "Experimental advantages from tunable space-time tradeoffs in quantum circuits",
+  "authors": [
+    "David T. Stephen",
+    "Oliver Hart",
+    "Daniel Mills",
+    "Alexey V. Gorshkov",
+    "Dominik Hangleiter",
+    "Michael J. Gullans",
+    "Andrew C. Potter",
+    "Michael Foss-Feig"
+  ],
+  "affiliations": [
+    {
+      "name": "David T. Stephen",
+      "affiliations": [
+        "Quantinuum, 303 S Technology Ct, Broomfield, CO 80021, USA"
+      ]
+    },
+    {
+      "name": "Oliver Hart",
+      "affiliations": [
+        "Quantinuum, Terrington House, 13–15 Hills Road, Cambridge CB2 1NL, UK"
+      ]
+    },
+    {
+      "name": "Daniel Mills",
+      "affiliations": [
+        "Quantinuum, Terrington House, 13–15 Hills Road, Cambridge CB2 1NL, UK"
+      ]
+    },
+    {
+      "name": "Alexey V. Gorshkov",
+      "affiliations": [
+        "Joint Center for Quantum Information and Computer Science, NIST/University of Maryland, College Park, MD 20742, USA",
+        "Joint Quantum Institute, NIST/University of Maryland, College Park, MD 20742, USA"
+      ]
+    },
+    {
+      "name": "Dominik Hangleiter",
+      "affiliations": [
+        "Institute for Theoretical Physics, ETH Zürich, 8093 Zürich, Switzerland",
+        "Simons Institute for the Theory of Computing, University of California at Berkeley, Berkeley, CA 94720, USA"
+      ]
+    },
+    {
+      "name": "Michael J. Gullans",
+      "affiliations": [
+        "Joint Center for Quantum Information and Computer Science, NIST/University of Maryland, College Park, MD 20742, USA",
+        "National Institute of Standards and Technology, Gaithersburg, MD 20899, USA"
+      ]
+    },
+    {
+      "name": "Andrew C. Potter",
+      "affiliations": [
+        "Quantinuum, 303 S Technology Ct, Broomfield, CO 80021, USA"
+      ]
+    },
+    {
+      "name": "Michael Foss-Feig",
+      "affiliations": [
+        "Quantinuum, 303 S Technology Ct, Broomfield, CO 80021, USA"
+      ]
+    }
+  ],
+  "abstract": "Adaptive quantum circuits use ancilla qubits, mid-circuit measurements, and classical feedforward to reshape quantum logic. However, the additional qubits and operations required to implement adaptive circuits can outweigh their benefits at experimentally relevant scales. Building on the principles of measurement-based quantum computation, we introduce Quantum Universal Adaptive Circuits (QUACs), a unifying framework for compiling arbitrary unitary circuits into logically equivalent adaptive circuits with a specified number of ancilla qubits. By adjusting the number of ancilla qubits, QUACs enable tunable space-depth tradeoffs, and we use a mapping to matrix product states to prove that entangling gate depth scales inversely with ancilla count. We apply QUACs to a suite of real-world algorithms, observing a universal scaling law for space-depth tradeoffs and identifying simple circuit parameters that predict the performance of QUACs. We then demonstrate the experimental advantages of QUACs on a 98-qubit trapped-ion quantum processor. On benchmark circuits representing digitized time evolution on 64 qubits, we observe that QUACs can simultaneously halve the circuit runtime and error per time-evolution step using only 8 ancilla qubits. By combining QUACs with hybrid quantum-classical circuit compression techniques, we also sample from deep 500-qubit circuits with up to 100 T gates with high fidelity [estimated $\\overline{\\text{XEB}} = 0.36(7)$]. Finally, we use QUACs to rederive and extend existing low-depth adaptive circuit constructions, prove new bounds on the space and depth requirements of measurement-based quantum computation, and identify opportunities for more flexible compilation in fault-tolerant architectures.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-16T18:58:13Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 135354,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "compilation-architecture",
+        "hardware-trapped-ions"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors compile ordinary unitary circuits into adaptive circuits that use a chosen number of ancilla qubits, so that extra qubits trade against circuit depth. They prove a depth bound through a matrix product state mapping and run the compiled circuits on a 98-qubit trapped-ion processor, where the adaptive versions are faster and less error-prone on time-evolution benchmarks.",
+    "key_facts": {
+      "main_claim": "Adaptive circuits compiled with a tunable ancilla budget run faster and with lower error per step than unitary circuits on the 98-qubit trapped-ion processor.",
+      "method": "Non-Clifford rotations are replaced by measurement gadgets, the encoder is resynthesised with graph decimation or Pauli gadget reordering, and the resulting circuits are run on hardware and checked with an efficient cross-entropy estimator.",
+      "platform_or_code": "Helios 98-qubit trapped-ion quantum processor",
+      "headline_numbers": [
+        {
+          "quantity": "Qubits in the trapped-ion processor",
+          "value": "98-qubit",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Size of the time-evolution benchmark circuits",
+          "value": "64 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Ancilla qubits used for the time-evolution benchmark",
+          "value": "8 ancilla qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Size of the sampled deep circuits",
+          "value": "500-qubit circuits with up to 100 T gates",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Estimated cross-entropy benchmark score of the sampled circuits",
+          "value": "0.36(7)",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "adaptive quantum circuits",
+      "measurement-based quantum computation",
+      "space-depth tradeoff",
+      "matrix product states",
+      "graph decimation",
+      "cross-entropy benchmark",
+      "trapped-ion processor"
+    ],
+    "builds_on": "Extends the graph-decimation resynthesis of Ref. [42] and the hybrid circuit compression of earlier work to a tunable ancilla budget for arbitrary unitary circuits, instead of fixed graph-state resource states used in prior measurement-based schemes."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.7717/peerj-cs.1516"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-08-07-305"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1810.03912"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2013.2244643"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1666-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-03-25-421"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2107.00885"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.030339"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.03194"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2211.07629"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06927-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2205.01933"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.6.021043"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.101.010502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-06-13-1372"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.tcs.2008.12.046"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.02257"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/9/8/250"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-12-09-1552"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.83.042314"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.28627"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0021-8693%2876%2990105-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.070503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.109.075116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.abn1717"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.23892"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.100501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2007.10515"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rsta.2017.0325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.74.052310"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2504.00291"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.15.021052"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.104.035118"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.17743"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-06-04-279"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.111.012627"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.108.240505"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0406168"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.230501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.033002"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2302.03029"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1210.4626"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/aa676a"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1905.08916"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-06-18-74"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1308.4134"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-14-1589"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.98.220503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.012318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-024-01698-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06934-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ad802b"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.05404"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac5d20"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1070/rm1997v052n06abeh002155"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ad1f39"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2402.05874"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-03-05-128"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/p8dn-glcw"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.132.040404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21105/joss.09889"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0412071"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.114.120506"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.91.052302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.010310"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.02377"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.15266"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.220503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2204.07568"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.150502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10676-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.71.062313"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.86.5188"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.68.022312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.98.190504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic16.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.95.110503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.54.2614"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-02-09-2001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab8e92"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.030344"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.08925"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.13753"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-05-20-142"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.010504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.109.165149"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.14.021040"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.060405"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.19481"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.108.042408"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.69.022316"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2112.03061"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.94.140601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.180501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2308.08648"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.03094"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.96.170503"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1903.12456"
+      ],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "id": "2612.26572",
+  "version": 1,
+  "title": "Early measurement and truncation of QAOA light cones: exact rules and worst-case error bounds",
+  "authors": [
+    "Quoc Chuong Nguyen"
+  ],
+  "affiliations": [
+    {
+      "name": "Quoc Chuong Nguyen",
+      "affiliations": [
+        "Institute of Fundamental and Applied Sciences, Duy Tan University, Ho Chi Minh City 700000, Vietnam",
+        "Faculty of Natural Sciences, Duy Tan University, Da Nang 550000, Vietnam"
+      ]
+    }
+  ],
+  "abstract": "In the quantum approximate optimization algorithm (QAOA) for Max-Cut, the probability that an edge is cut depends only on its light cone, the nodes within distance $p$, where $p$ is the depth. We study the error made when nodes of the light cone are replaced by classical bits too early. Our main results are worst-case error bounds with explicit constants for two such rules, for nodes at any distance and for weighted graphs. The first rule replaces a node by a classical Markov chain and is a form of Pauli-path truncation; the second deletes the later links of the node. The bounds show a simple mechanism: at fixed angles, every neighbour in the outer shell that has no other link into the light cone records the bit of the node and multiplies the Markov error by $|\\cos\\gamma_1|$, where $\\gamma_1$ is the first cost angle. Explicit examples on three and four nodes attain both bounds at $p=2$. The exact rule behind the truncation is known: a node at distance $r$ can be measured right after mixer layer $p-r$. At $p=2$ the register then depends on how the neighbours of the edge are linked to each other, not on their degrees, and our schedule needs at most 7 qubits per edge on four of five test graphs and 21 on the fifth. At $p=3$ it needs far more on a graph with hubs. The bounds are often loose, rarely certify a useful truncation, and should not be used to choose between the two rules. All theorems, propositions and corollaries are formally verified in the proof assistant Lean.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-16T13:38:11Z",
+  "license": null,
+  "comment": "24 pages, 2 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 78431,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "classical-simulation",
+        "compilation-architecture"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The paper studies what happens when some nodes in the light cone of a QAOA edge term are replaced by classical bits before the circuit reaches them, for Max-Cut. It gives closed-form worst-case error bounds for two such truncation rules, and an exact early-measurement schedule whose qubit count depends on how the neighbours of an edge are linked. The bounds are often loose, so they rarely justify a useful truncation.",
+    "key_facts": {
+      "main_claim": "Two early-truncation rules for QAOA light-cone nodes have worst-case error bounds in closed form, and an exact early-measurement schedule needs few qubits per edge on sparse graphs.",
+      "method": "The edge expectation is written as a path sum over the truncated nodes, and each rule's error is bounded using operator-norm estimates; all statements are checked in Lean 4.",
+      "platform_or_code": "QAOA for Max-Cut; no hardware platform",
+      "headline_numbers": [
+        {
+          "quantity": "qubits per edge needed by the schedule at p = 2",
+          "value": "at most 7 on four of five test graphs and 21 on the fifth",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "qubits needed on the Barabási–Albert graph with 1000 nodes at p = 2",
+          "value": "at most 6",
+          "section": "Register size at p = 2"
+        },
+        {
+          "quantity": "extra error from a readout error of 1 percent",
+          "value": "at most 0.017",
+          "section": "The price of the small register"
+        }
+      ]
+    },
+    "keywords": [
+      "QAOA",
+      "Max-Cut",
+      "light cone",
+      "Pauli propagation",
+      "qubit reuse",
+      "pathwidth",
+      "Lean formal verification"
+    ],
+    "builds_on": "Extends the light-cone analysis of QAOA and the Pauli-path truncation of Pauli propagation; the closest error analysis, the shaded light cone of Eddins, Tran and Rall [22], bounds errors by numerically computed commutator norms rather than by degrees and angles."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.05610"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.20212"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.11385"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.22712"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2211.01925"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.38322"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2507.06649"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.04401"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2210.17037"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

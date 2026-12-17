@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "id": "2612.27102",
+  "version": 1,
+  "title": "SimplexFlow: Efficient Quantum Measurements at Scale",
+  "authors": [
+    "Qi Camm Huang",
+    "Tianyi Li",
+    "Bujiao Wu",
+    "Xiao Yuan"
+  ],
+  "affiliations": [
+    {
+      "name": "Qi Camm Huang",
+      "affiliations": [
+        "Department of Physics, National University of Singapore, Singapore 117551",
+        "Centre for Quantum Technologies, National University of Singapore, Singapore 117543"
+      ]
+    },
+    {
+      "name": "Tianyi Li",
+      "affiliations": [
+        "Center on Frontiers of Computing Studies, School of Computer Science, Peking University, Beijing 100871, China"
+      ]
+    },
+    {
+      "name": "Bujiao Wu",
+      "affiliations": [
+        "International Quantum Academy, Shenzhen 518048, China"
+      ]
+    },
+    {
+      "name": "Xiao Yuan",
+      "affiliations": [
+        "Center on Frontiers of Computing Studies, School of Computer Science, Peking University, Beijing 100871, China"
+      ]
+    }
+  ],
+  "abstract": "Efficient extraction of physical information from quantum systems is essential for realizing quantum advantage, yet estimating complex observables, such as molecular Hamiltonians, can incur prohibitive sampling costs. Despite substantial progress in reducing these costs, the required quantum resources remain considerable, while the classical optimization of measurement strategies can become challenging even for systems of a few tens of qubits. Here, we develop a scalable framework that addresses this dual challenge by formulating observable estimation as a resource allocation problem. Exploiting the structure of an estimation error bound and the information shared among compatible observables, we introduce SimplexFlow, an algorithm that determines how to allocate a fixed measurement budget to improve estimation precision. Our framework further provides a rigorous state-agnostic certificate quantifying the deviation from optimality within a given collection of measurement settings. Numerical benchmarks on molecular Hamiltonians demonstrate improved sampling efficiency over state-of-the-art approaches and, importantly, establish the scalability of our method to a system of 100 qubits involving 8.7 million Pauli terms. By simultaneously addressing quantum sampling costs and classical optimization challenges, our work provides a scalable route toward efficient information extraction and the realization of practical quantum advantage.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-16T18:12:17Z",
+  "license": null,
+  "comment": "7+10 pages, 4 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 68506,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "control-characterisation"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": [
+        "batteries-energy"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors treat the allocation of a fixed number of measurement shots across measurement settings as a convex resource-allocation problem and derive a certificate of near-optimality for integer allocations. Their SimplexFlow procedure moves shots between settings by comparing marginal gains in mini-batches, and it is tested by simulation on molecular Hamiltonians. Projected shot counts fall relative to recent grouping-based methods, and the approach is shown to scale to a 100-qubit molecular Hamiltonian.",
+    "key_facts": {
+      "main_claim": "Shot allocation over measurement settings can be optimised with a state-agnostic loss, reducing the projected shot count for molecular energy estimation and scaling to a 100-qubit Hamiltonian.",
+      "method": "A convex relaxation of the integer allocation problem gives an optimality certificate, and a gradient-based integer update is benchmarked by numerical simulation on molecular ground states and Hartree-Fock states.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "system size of the largest molecular Hamiltonian",
+          "value": "100 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "number of Pauli terms in the largest Hamiltonian",
+          "value": "8.7 million",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "projected shots for diethyl carbonate with generally commuting grouping",
+          "value": "1.27 x 10^9 shots",
+          "section": "Quantum chemistry benchmark"
+        },
+        {
+          "quantity": "projected shots for CO2 with qubit-wise commuting grouping",
+          "value": "5.29 x 10^8 shots",
+          "section": "Quantum chemistry benchmark"
+        },
+        {
+          "quantity": "projected shots for CO2 with generally commuting grouping",
+          "value": "9.77 x 10^6 shots",
+          "section": "Quantum chemistry benchmark"
+        },
+        {
+          "quantity": "reduction in projected shots, generally commuting versus qubit-wise commuting",
+          "value": "factors of 2.6 to 54",
+          "section": "Quantum chemistry benchmark"
+        }
+      ]
+    },
+    "keywords": [
+      "shot allocation",
+      "measurement optimisation",
+      "Pauli terms",
+      "KKT optimality certificate",
+      "qubit-wise commuting grouping",
+      "molecular Hamiltonian",
+      "lithium-ion electrolyte components"
+    ],
+    "builds_on": "Extends the grouping and classical-shadow schemes of ShadowGrouping [10] and related methods (OGM, AEQuO), which the paper benchmarks against, by replacing heuristic shot allocations with a loss-minimising optimisation that has a certificate."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/acprof%3aoso/9780199535255.001.0001",
+        "10.1093/acprof:oso/9780199535255.001.0001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.8b00803"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.23827"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2208.06563"
+      ],
+      "dois": [
+        "10.1021/acs.jctc.2c00837"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1908.06942"
+      ],
+      "dois": [
+        "10.22331/q-2021-01-20-385"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.07497"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-022-00535-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2020.3035814"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2012.04001"
+      ],
+      "dois": [
+        "10.1103/physrevresearch.4.033154"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2301.03385"
+      ],
+      "dois": [
+        "10.1038/s41467-024-54859-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.01730"
+      ],
+      "dois": [
+        "10.1021/acs.jctc.5c00370"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2006.15788"
+      ],
+      "dois": [
+        "10.1007/s00220-022-04343-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2105.12207"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-0284-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2105.06932"
+      ],
+      "dois": [
+        "10.1109/qce52317.2021.00018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/01621459.1963.10500830"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.202500871"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2002.08953"
+      ],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2103.07510"
+      ],
+      "dois": [
+        "10.1103/physrevlett.127.030503"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1907.13117"
+      ],
+      "dois": [
+        "10.1038/s41534-020-00341-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.10339"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.02794"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1907.07859"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.20029"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23879"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2406.17252"
+      ],
+      "dois": [
+        "10.22331/q-2025-04-07-1694"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.17178"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.92.015003"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2203.03646"
+      ],
+      "dois": [
+        "10.1038/s41534-024-00901-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.11980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.5c00055"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ejor.2005.09.014"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1406.4920"
+      ],
+      "dois": [
+        "10.26421/qic15.5-6-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0044068"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.07156"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2110.15339"
+      ],
+      "dois": [
+        "10.22331/q-2023-01-26-906"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2403.07068"
+      ],
+      "dois": [
+        "10.1103/physrevlett.134.030801"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1907.03358"
+      ],
+      "dois": [
+        "10.1063/1.5141458"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1312.1695"
+      ],
+      "dois": [
+        "10.1103/physreva.90.022305"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2105.13091"
+      ],
+      "dois": [
+        "10.22331/q-2023-01-13-896"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/cr030203g"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2406.17248"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2201.01471"
+      ],
+      "dois": [
+        "10.1038/s41534-023-00683-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040320"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.0c00008"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.16866"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2305.02439"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.14986"
+      ],
+      "dois": []
+    }
+  ]
+}

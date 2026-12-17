@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "id": "2612.26838",
+  "version": 1,
+  "title": "Clifford simulator for quantum error correction under non-Pauli device noise",
+  "authors": [
+    "Manav Seksaria",
+    "Anil Prabhakar"
+  ],
+  "affiliations": [
+    {
+      "name": "Manav Seksaria",
+      "affiliations": [
+        "Department of Electrical Engineering, Indian Institute of Technology Madras, Chennai, India"
+      ]
+    },
+    {
+      "name": "Anil Prabhakar",
+      "affiliations": [
+        "Department of Electrical Engineering, Indian Institute of Technology Madras, Chennai, India"
+      ]
+    }
+  ],
+  "abstract": "Quantum error correction workflows face two persistent bottlenecks: a physics gap, where fast Pauli-frame simulators rely on distorting Pauli twirls to approximate realistic non-Pauli device noise, and a fragmentation gap across separate simulators, detector error model (DEM) builders, decoders, and noise-calibration tools. We present \\texttt{qliff}, a library that compiles a Clifford circuit and its physical noise model once into a unified program. Without twirling, its frame sampler tracks reset branches (amplitude damping), leakage, atom loss, hidden-state correlated noise, and coherent over-rotations up to fourth order, falling back to a stratified quasi-probability tableau sampler for signed-weight channels. The same program drives twirl-free DEM generation with reusable structure across parameter updates, multiple integrated decoders, rare-event estimators, fault analysis and circuit rewriting, and we use it to fit noise models to the shots of devices. On single-threaded benchmarks for a distance-11, 11-round surface-code memory, \\texttt{qliff} outperforms reference implementations across every stage: frame sampling is $7.3\\times$ faster than \\texttt{Stim}; matching decoders are up to $2\\times$ faster than \\texttt{PyMatching}; BP+OSD is $39\\times$ faster than \\texttt{ldpc}; and $A^*$ search is $35\\times$ faster than \\texttt{tesseract-decoder}. At distance 7, its fault-distance search is $180\\times$ faster than \\texttt{Stim}, establishing a unified, high-throughput foundation for realistic fault-tolerance studies.",
+  "categories": [
+    "quant-ph",
+    "cs.MS",
+    "physics.comp-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-16T15:50:17Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 35931,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "error-correction",
+        "classical-simulation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors present qliff, a software library that compiles a Clifford circuit and its physical noise into one program, so that sampling, detector error model construction, decoding and fault analysis all read the same noise. Its frame sampler handles non-Pauli effects such as reset branches, leakage, atom loss and coherent over-rotations without a Pauli twirl, falling back to a tableau sampler for signed weights. On single-threaded surface-code benchmarks at distance 11, it reports speed-ups over Stim, PyMatching, ldpc and tesseract-decoder.",
+    "key_facts": {
+      "main_claim": "A single compiled program can represent Pauli and non-Pauli noise for Clifford-based error correction studies and gives faster sampling, decoding and fault-distance search than the reference tools.",
+      "method": "A Python front end and Rust core implement frame and tableau samplers, twirl-free detector error model generation, and several decoders, benchmarked against reference packages on one thread.",
+      "platform_or_code": "Surface-code memory experiments; qliff software library",
+      "headline_numbers": [
+        {
+          "quantity": "frame sampling speed-up relative to Stim",
+          "value": "7.3×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "BP+OSD decoding speed-up relative to ldpc",
+          "value": "39×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "A* search speed-up relative to tesseract-decoder",
+          "value": "35×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "fault-distance search speed-up relative to Stim at distance 7",
+          "value": "180×",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "Clifford simulator",
+      "Pauli frame sampler",
+      "non-Pauli noise",
+      "detector error model",
+      "twirl-free",
+      "belief propagation with OSD",
+      "fault distance"
+    ],
+    "builds_on": "Builds on the Pauli-frame sampling and detector error model construction of Stim, and on the decoders of PyMatching, ldpc and tesseract-decoder; it removes the Pauli twirl and places these tools in one program."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1310.0863"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-63214-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.10988"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/hgnj-v4j7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.18457"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.062337"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.24639"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2012.02.021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.15975"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05434-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.05474"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-017-0039-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-10-13-1884"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.07304"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2063384.2063405"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010347"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-12-02-595"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.90.032326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.88.062308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-11-06-1905"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic6.2-1"
+      ]
+    }
+  ]
+}

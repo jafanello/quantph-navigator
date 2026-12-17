@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "id": "2612.26592",
+  "version": 1,
+  "title": "Mean-field quantum algorithm for the nonlinear lattice Boltzmann method",
+  "authors": [
+    "Lukas C. Birk",
+    "Josef M. Winter",
+    "Felix Tennie",
+    "Daniel Berger",
+    "Nikolaus A. Adams"
+  ],
+  "affiliations": [
+    {
+      "name": "Lukas C. Birk",
+      "affiliations": [
+        "Technical University of Munich, School of Engineering and Design, Department of Engineering Physics and Computation, Chair of Aerodynamics, Boltzmannstr. 15, Garching, 85748, Bavaria, Germany"
+      ]
+    },
+    {
+      "name": "Josef M. Winter",
+      "affiliations": [
+        "Technical University of Munich, School of Engineering and Design, Department of Engineering Physics and Computation, Chair of Aerodynamics, Boltzmannstr. 15, Garching, 85748, Bavaria, Germany"
+      ]
+    },
+    {
+      "name": "Felix Tennie",
+      "affiliations": [
+        "City St George’s, University of London, Department of Engineering, Northampton Square, London, EC1V 0HB, United Kingdom",
+        "Imperial College London, Department of Aeronautics, Exhibition Road, London, SW7 2BX, United Kingdom"
+      ]
+    },
+    {
+      "name": "Daniel Berger",
+      "affiliations": [
+        "Siemens Digital Industries Software, Siemenspromenade 18, Erlangen, 91058, Germany"
+      ]
+    },
+    {
+      "name": "Nikolaus A. Adams",
+      "affiliations": [
+        "Technical University of Munich, School of Engineering and Design, Department of Engineering Physics and Computation, Chair of Aerodynamics, Boltzmannstr. 15, Garching, 85748, Bavaria, Germany"
+      ]
+    }
+  ],
+  "abstract": "Quantum computers can encode a flow field on $N$ lattice nodes using only $\\mathcal{O}(\\log N)$ qubits. A promising candidate for quantum computational fluid dynamics is the lattice Boltzmann method (LBM) because of its mesoscopic formulation. Its collision is nonlinear, whereas quantum evolution is linear. Existing quantum LBM approaches therefore either restrict themselves to linear dynamics, such as advection-diffusion, or handle nonlinearity through truncated linearisation, intermediate measurements, or postselection. Carleman linearisation must truncate an infinite hierarchy of tensor powers and remains accurate only for weak nonlinearities. Hybrid schemes measure and re-encode at each time step, potentially compromising the quantum advantage. Postselected non-unitary collisions lose success probability at every step. We present a quantum algorithm that realises the full nonlinear collision, including the quadratic incompressible and cubic weakly compressible Boltzmann-equilibrium terms, over multiple time steps within a single quantum circuit. It builds on the mean-field embedding, which represents lattice-state dynamics through $n$ linearly evolving replicas. Its first key element is equilibrium injection, which rotates amplitude from an equilibrium source into the stresses, controlled on the momentum state of partner replicas. The equilibrium is thus never evaluated but arises from the control probabilities. No information needs to be extracted between time steps, and the cost per time step grows only polylogarithmically in $N$. Its second key element is Richardson extrapolation in the number of replicas, which largely removes the remaining finite-$n$ error. Gate-level simulations with up to $29$ qubits and an emulator with up to $16$ replicas confirm the algorithm's functionality for a one-dimensional benchmark. Extensions to two and three dimensions are outlined.",
+  "categories": [
+    "physics.comp-ph",
+    "quant-ph"
+  ],
+  "primary_category": "physics.comp-ph",
+  "is_cross_list": true,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-09T08:30:25Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 65060,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "differential-equations"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors design a quantum circuit for one nonlinear lattice Boltzmann fluid step, in which the nonlinear collision arises from interactions among several linearly evolving copies of the lattice state. The circuit runs several time steps without intermediate measurements, and its cost per step grows polylogarithmically with the number of nodes. Gate-level and emulator results on a one-dimensional standing wave show the nonlinear behaviour converging as the number of copies grows, with Richardson extrapolation reducing the remaining error.",
+    "key_facts": {
+      "main_claim": "The full nonlinear lattice Boltzmann collision can be realised within a single quantum circuit over multiple time steps, without extracting information between steps.",
+      "method": "Replicas of the lattice state evolve linearly under controlled pair rotations that inject the equilibrium, and Richardson extrapolation in the replica number removes the leading finite-replica error.",
+      "platform_or_code": "Qiskit Aer statevector simulator and a custom symmetric-subspace emulator",
+      "headline_numbers": [
+        {
+          "quantity": "qubits in gate-level simulation",
+          "value": "29 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "replicas in emulator",
+          "value": "16 replicas",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "lattice Boltzmann method",
+      "mean-field embedding",
+      "nonlinear quantum algorithm",
+      "equilibrium injection",
+      "Richardson extrapolation",
+      "D1Q3"
+    ],
+    "builds_on": "Extends the mean-field nonlinear embedding of Lloyd et al. to the lattice Boltzmann collision, where earlier quantum LBM work used Carleman linearisation or linear collisions."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.150502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-017-3002-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0812.4423"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2026805118"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02546499"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ac3eff"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.63.046702"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jcp.2020.109347"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jcp.2024.112816"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-021-02996-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2025.109856"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/fluids7010024"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1116/5.0195549"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/xysy-q3fp"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.32310"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01142-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/nme.70286"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2026.110513"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2011.06571"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-024-00799-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.25429"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.94.511"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.61.6546"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic5.6-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-319-44649-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.compfluid.2005.08.008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/acfc62"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.100.033305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1023/b:joss.0000015179.12689.e4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/conm/305/05215"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-019-2565-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rsta.1911.0009"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1353/ajm.2015.0040"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2140/paa.2021.3.677"
+      ]
+    }
+  ]
+}

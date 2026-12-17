@@ -1,0 +1,523 @@
+{
+  "schema_version": 1,
+  "id": "2612.25270",
+  "version": 1,
+  "title": "Calibrating Rydberg atom quantum simulator from many-body dynamics using diffusion transformer",
+  "authors": [
+    "Tianyi Yan",
+    "Feng-Yuan Kuang",
+    "Weibin Li"
+  ],
+  "affiliations": [
+    {
+      "name": "Tianyi Yan",
+      "affiliations": [
+        "School of Physics and Astronomy and Centre for the Mathematics and Theoretical Physics of Quantum Non-equilibrium Systems, University of Nottingham, Nottingham NG7 2RD, United Kingdom",
+        "Shanghai Zhongqi Wuliang Quantum Technology Co. Ltd., Shanghai, China"
+      ]
+    },
+    {
+      "name": "Feng-Yuan Kuang",
+      "affiliations": [
+        "National Gravitation Laboratory, MOE Key Laboratory of Fundamental Physical Quantities Measurement, and School of Physics, Huazhong University of Science and Technology, Wuhan, Hubei 430074, People’s Republic of China"
+      ]
+    },
+    {
+      "name": "Weibin Li",
+      "affiliations": [
+        "School of Physics and Astronomy and Centre for the Mathematics and Theoretical Physics of Quantum Non-equilibrium Systems, University of Nottingham, Nottingham NG7 2RD, United Kingdom"
+      ]
+    }
+  ],
+  "abstract": "The interatomic distances of a programmable Rydberg atom array fix the interaction strengths in its many-body Hamiltonian, yet verifying them by imaging becomes increasingly demanding as array size grows. Here we show that the geometry of a one-dimensional Rydberg atom chain can instead be read out from the many-body dynamics that the geometry itself generates. A conditional diffusion transformer (DiT) infers all nearest-neighbor bond lengths from site-resolved occupation time series following a quench from the all-ground state $|\\mathbf{0}\\rangle$, assuming only the known form of the Hamiltonian. The interaction strength $C_6$ is never supplied, even though training spans more than two orders of magnitude in $C_6$. A model trained on chains of $L=3$-$7$ recovers bond lengths for displacements as small as $0.5~\\mu$m ($\\approx6\\%$ of the nominal lattice spacing), including multiple simultaneous defects. For single-defect tests, median absolute errors over distorted bonds at $L=5,6,7$ are $0.059$, $0.069$, $0.066~\\mu\\mathrm{m}$ (weak) and $0.058$, $0.301$, $0.050~\\mu\\mathrm{m}$ (intermediate). Temporal rotary positional embeddings (RoPE) and spatial attention with linear biases (ALiBi) enable inference at $L=8$-$11$ without retraining; at weak interactions the single-defect error rises from $0.069~\\mu\\mathrm{m}$ at $L=8$ to $0.152~\\mu\\mathrm{m}$ at $L=11$. Blockade-subspace leakage is crucial and distortion-dependent at weak and intermediate $C_6$ (where recovery is good) but strongly suppressed under strong blockade, where kinetically constrained dynamics become insensitive to bond length. Success and failure of the inference are thus set by how much geometric information the dynamics retain. These results identify the dynamical window between strong blockade and the interaction-free regime in which a neutral-atom array can calibrate its own geometry.",
+  "categories": [
+    "cond-mat.quant-gas",
+    "quant-ph"
+  ],
+  "primary_category": "cond-mat.quant-gas",
+  "is_cross_list": true,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-15T10:27:49Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 54105,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "hardware-neutral-atoms",
+        "quantum-simulation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "A conditional diffusion transformer infers all nearest-neighbour bond lengths of a one-dimensional Rydberg atom chain from site-resolved occupation dynamics after a quench, without being given the interaction strength C6. Trained on chains of 3 to 7 sites, it recovers displacements of about 0.5 um and extrapolates without retraining to chains of up to 11 sites. Accuracy is good at weak and intermediate interactions and degrades under strong blockade, where the dynamics lose sensitivity to bond length.",
+    "key_facts": {
+      "main_claim": "Rydberg chain geometry can be read out from the many-body occupation dynamics the geometry generates, within a window of interaction strengths between strong blockade and the interaction-free regime.",
+      "method": "A conditional diffusion transformer with rotary temporal and linearly biased spatial attention is trained on noiseless exact-diagonalisation occupation records and sampled with deterministic DDIM denoising.",
+      "platform_or_code": "Programmable neutral-atom Rydberg array, one-dimensional chain with van der Waals interactions",
+      "headline_numbers": [
+        {
+          "quantity": "training chain lengths",
+          "value": "L=3-7",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "smallest bond displacement recovered",
+          "value": "0.5 μm",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "median absolute bond error, single defect, L=5, weak interactions",
+          "value": "0.059 μm",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "median absolute bond error, single defect, L=6, intermediate interactions",
+          "value": "0.301 μm",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "median absolute bond error, single defect, L=11, weak interactions",
+          "value": "0.152 μm",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "diffusion transformer",
+      "Rydberg blockade",
+      "bond length inference",
+      "geometry calibration",
+      "ALiBi",
+      "RoPE"
+    ],
+    "builds_on": "The studies that learn couplings or reconstruct states from Rydberg occupation records; the present work infers the classical geometry that sets the Hamiltonian, which those studies do not address."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6455/ab52ef"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.112.183002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aah3778"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-018-0450-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.110.263201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature24622"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-45468-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0733-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.053518"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09596-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/josab.27.00a208"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/jr7l-2cfb"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aav9105"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.113602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-03582-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aah3752"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.011006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys1183"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-022-00552-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.090503"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2006.12326"
+      ],
+      "dois": [
+        "10.22331/q-2020-09-21-327"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2006.11239"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.85.2208"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01357-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1070-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.14.011025"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature18274"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.041601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.025301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.170503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.160502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021070"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.87.037901"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09641-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.118.063606"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1116/5.0036562"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.111.043319"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.022605"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2212.09748"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/x88t-j8k9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2108.12409"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.82.2313"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-03585-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.16.034013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abi8794"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01230-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0211071"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2017.06.015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/f58h-zxs3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0953-4075/38/2/021"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2010.02502"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neucom.2023.127063"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.230504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.98.155134"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-018-0137-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys1178"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.023302"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1706.03762"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys4074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.l022035"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.10357"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae6fe3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.104.010502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1674-1056/abd76f"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2306.11727"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.080401"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.02753"
+      ],
+      "dois": []
+    }
+  ]
+}

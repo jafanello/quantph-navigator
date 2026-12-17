@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "id": "2612.25784",
+  "version": 1,
+  "title": "Trained IQP Born machines are classically sampleable at their training precision",
+  "authors": [
+    "Jian Xu",
+    "Chao Li",
+    "Delu Zeng",
+    "Qibin Zhao"
+  ],
+  "affiliations": [
+    {
+      "name": "Jian Xu",
+      "affiliations": [
+        "RIKEN Interdisciplinary Theoretical and Mathematical Sciences Program (iTHEMS), Wako, Saitama 351-0198, Japan",
+        "RIKEN Center for Advanced Intelligence Project, Tokyo, Japan"
+      ]
+    },
+    {
+      "name": "Chao Li",
+      "affiliations": [
+        "RIKEN Center for Advanced Intelligence Project, Tokyo, Japan"
+      ]
+    },
+    {
+      "name": "Delu Zeng",
+      "affiliations": [
+        "South China University of Technology, Guangzhou, China"
+      ]
+    },
+    {
+      "name": "Qibin Zhao",
+      "affiliations": [
+        "RIKEN Center for Advanced Intelligence Project, Tokyo, Japan"
+      ]
+    }
+  ],
+  "abstract": "Classically trained, quantum deployed generative models built on instantaneous quantum polynomial (IQP) circuits now reach a thousand qubits, on the premise that quantum hardware is needed to sample from the trained circuit. For circuits with one- and two-body gates we give a closed-form classical sampler that reads only the trained parameters and needs neither data nor training. It matches every parity moment up to $4\\sum_{i<j\\in S}\\theta_{ij}^2$, and for dense couplings of order $n^{-1/2}$, the regime trained models occupy, its kernel discrepancy decays as $n^{-2}$, with an exact prefactor for random couplings. Every marginal on $k$ qubits agrees with the circuit's in total variation up to $O(k^2/n)$, so every training objective that is Lipschitz in few-qubit marginals is reproduced, while a global parity can tell the two apart. On four public models with 484 to 1000 qubits it reaches MMD$^2$ between $10^{-7}$ and $4\\times10^{-6}$.",
+  "categories": [
+    "quant-ph",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-16T02:50:42Z",
+  "license": null,
+  "comment": "3 figures; includes supplemental material",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 38952,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "classical-simulation",
+        "complexity"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors build an explicit classical sampler from the trained parameters of IQP circuits that serve as quantum generative models. Each bit is drawn from a single-qubit rotation conditioned on random classical signs standing in for the coupled partners, so no data or training is needed. The sampler provably reproduces low-order parity moments and few-qubit marginals, and on four public models its kernel discrepancy to the trained circuit is very small.",
+    "key_facts": {
+      "main_claim": "A training-free classical sampler built from the trained parameters of two-body IQP circuits reproduces their low-order moments and local marginals, so quantum deployment alone does not show an advantage.",
+      "method": "Each qubit is sampled independently, conditioned on random classical signs for its partners; the error is bounded analytically and checked numerically on the released public models.",
+      "platform_or_code": "IQP Born machines; public trained models of 484 to 1000 qubits",
+      "headline_numbers": [
+        {
+          "quantity": "qubit count of the public trained models",
+          "value": "484 to 1000 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "kernel MMD^2 of the classical sampler against the circuit",
+          "value": "between 10^-7 and 4x10^-6",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "IQP circuits",
+      "Born machine",
+      "mean-field sampler",
+      "kernel MMD",
+      "parity moments",
+      "classical sampling"
+    ],
+    "builds_on": "Extends the train-classically, deploy-quantumly IQP Born machines of Ref. [8] and the spoofing work of Crognaletti et al. [12] and Kurkin et al. [13]; here an explicit sampler is derived from the trained parameters instead of fitting a mixture or restricting to a near-uniform regime."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2010.0301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.02934"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2501.04776"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0911.1624"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.00529"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.02404"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.31117"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.35163"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.14576"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.08476"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

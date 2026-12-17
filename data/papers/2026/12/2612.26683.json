@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "id": "2612.26683",
+  "version": 1,
+  "title": "Efficient Quantum Time Evolution of Burgers' and Navier-Stokes Equations via Tensor Networks",
+  "authors": [
+    "Moshe Inger",
+    "Steven Frankel"
+  ],
+  "affiliations": [],
+  "abstract": "Simulating the nonlinear, non-unitary convection of fluid flow on quantum hardware is fundamentally hindered by exponential state preparation costs and the incompatibility of convective advection with unitary quantum mechanics. We propose an end-to-end quantum algorithmic framework for the incompressible Navier-Stokes equations that addresses these bottlenecks, and we also validate many of its components. By utilizing a Matrix Product State (MPS) architecture with sequential Singular Value Decomposition (SVD) truncation, we bound global entanglement and reduce the circuit complexity of dense fluid state preparation. The core nonlinear evolution is developed and validated on the two dimensional Burgers' equation, where spatial derivatives are discretized, block-encoded as Matrix Product Operators (MPOs), and advanced via a Trotterized Linear Combination of Unitaries (LCU). To lift this scheme to a fully coherent Navier-Stokes solver, we enforce fluid incompressibility using the Harrow-Hassidim-Lloyd (HHL) algorithm for the pressure Poisson equation, which we test numerically and validate, and execute the fractional-step update through a purely coherent LCU state-addition circuit. Stabilized by Fixed-Point Amplitude Amplification (FPAA) to prevent exponential success probability decay, our proposed framework tracks convective nonlinearities and viscous dissipation across multiple time steps. This approach could achieve significant memory compression while controlling circuit depth, establishing a pathway for computational fluid dynamics on fault-tolerant quantum architectures, which becomes scalable conditional on developing a fast-forwarding algorithm and preconditioning of the pressure solve.",
+  "categories": [
+    "quant-ph",
+    "physics.comp-ph",
+    "physics.flu-dyn"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-16T14:41:04Z",
+  "license": null,
+  "comment": "17 pages, 7 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 51763,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "resource-estimation"
+      ],
+      "application_area": [
+        "differential-equations"
+      ],
+      "impact_field": [
+        "aerospace-engineering"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors propose a quantum algorithmic pipeline for the incompressible Navier-Stokes equations, combining matrix product state preparation, a tensor-network block-encoded LCU update for the convective and viscous terms, an HHL pressure solve and fixed-point amplitude amplification. The Burgers and lid-driven cavity tests are classical emulations, and the resource estimates show that the scheme is scalable only if a fast-forwarding oracle and a pressure preconditioner can be constructed.",
+    "key_facts": {
+      "main_claim": "An end-to-end quantum algorithmic framework for the incompressible Navier-Stokes equations is proposed, with its components validated numerically, and it is scalable only conditional on a fast-forwarding algorithm and a preconditioned pressure solve.",
+      "method": "Matrix product state encoding with SVD truncation, MPO-based Hadamard tests and LCU evolution validated on Burgers and lid-driven cavity cases, with HHL and fixed-point amplitude amplification analysed and emulated.",
+      "platform_or_code": "Fault-tolerant quantum computer (algorithm design, no specific device)",
+      "headline_numbers": [
+        {
+          "quantity": "Grid and qubit count of the Taylor-Green state preparation test",
+          "value": "8 qubits (16x16 grid)",
+          "section": "2 Quantum State Preparation via Matrix Product States"
+        },
+        {
+          "quantity": "Circuit layers at maximum bond dimension 3",
+          "value": "176 circuit layers",
+          "section": "2 Quantum State Preparation via Matrix Product States"
+        },
+        {
+          "quantity": "CNOT gates at maximum bond dimension 3",
+          "value": "87 CNOT gates",
+          "section": "2 Quantum State Preparation via Matrix Product States"
+        },
+        {
+          "quantity": "Clock qubits in the emulated HHL pressure solve",
+          "value": "N_C=10 clock qubits",
+          "section": "4.2 LCU State Addition with Fixed-Point Amplitude Amplification"
+        }
+      ]
+    },
+    "keywords": [
+      "matrix product state",
+      "matrix product operator",
+      "LCU",
+      "HHL",
+      "fixed-point amplitude amplification",
+      "Burgers equation",
+      "Navier-Stokes",
+      "computational fluid dynamics"
+    ],
+    "builds_on": "Builds on the variational Burgers time-propagation and the Meena et al. MPO-based nonlinear update; here the nonlinear step is extended to a coherent Navier-Stokes solver with an HHL pressure solve and an FPAA-stabilised state-addition circuit, instead of a classical projection."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.23057"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2111.11327"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-022-14906-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.013112"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.95.110503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.75.032311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2514/6.2026-1932"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-00302-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms1147"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1807.09693"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.210501"
+      ]
+    }
+  ]
+}

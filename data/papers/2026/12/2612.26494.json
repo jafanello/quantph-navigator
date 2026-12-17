@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "id": "2612.26494",
+  "version": 1,
+  "title": "Q-MORBO-Mix: A Hybrid Quantum-Classical, GPU-Accelerated Framework for High-Dimensional, Low-Data, Mixed-Variable Multi-Objective Bayesian Optimization",
+  "authors": [
+    "Shang-Chih Lin",
+    "Ray-Bing Chen",
+    "Chih-Yung Wu"
+  ],
+  "affiliations": [],
+  "abstract": "Expensive engineering simulations in aerospace, turbomachinery, and computer experiments frequently combine heterogeneous mixed variables (continuous, ordinal integer, unordered categorical, and binary), non-convex multi-objective Pareto fronts, dimensionalities D = 2-200+, and tight budgets (N = 10-100). Existing Bayesian optimization (BO) and QUBO methods fail when all six demands coexist due to high-dimensional distance concentration, bit explosion from binary-expanding continuous coordinates, O(2^n) statevector QAOA memory walls, and non-convex Pareto omission under linear scalarization. We introduce Q-MORBO-Mix, a unified PyTorch CUDA framework integrating: (i) a four-type variable space with a Mercer-PSD three-scale mixed kernel under dimension-scaled LogNormal priors (DSP-MixedGP) and an automatic Bayesian Factorization Machine (BFM-QUBO) branch for D_disc >= 100; (ii) parallel dual-space (Euclidean + Hamming) trust regions; (iii) two-stage decoupled acquisition pairing normalized Augmented Tchebycheff batch QUBO solving with GPU projected Adam continuous refinement, feasibility repair, and exact qLogNEHVI/qLogNParEGO screening with Phase-I recovery; and (iv) a ComputeRouter spanning CPU small-sample GP fitting (N <= 128), GPU Exact Enumeration (n <= 16), CUDA Simulated Bifurcation (16 < n <= 4096), and VRAM-guarded QAOA/Sub-QUBO plugins. Across a B1-B9 suite (14 benchmarks, 8 seeds) on an NVIDIA GeForce RTX 3090, Q-MORBO-Mix passes 9/9 gates (0 crashes, 0% duplicates), outperforms BoTorch on 4D ZDT1/ZDT2 (+5.0%/+9.1%) and ctGP on 5D mixed design (+3.7%), boosts HV by +46.1% (200D) and +21.3% (80D 4M mixed), cuts evaluations by 61.9% vs random search (ratio 0.381), and delivers up to 21.3x GPU-SB speedup (0.00% median gap to exact/best-found; up to 2.13% over CPU-SA) within 24.0 MB default B1-B9 peak VRAM (1316 MB / 1.29 GiB under 8192-cand. stress).",
+  "categories": [
+    "cs.LG",
+    "quant-ph"
+  ],
+  "primary_category": "cs.LG",
+  "is_cross_list": true,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-16T12:41:03Z",
+  "license": null,
+  "comment": "17 pages, 8 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 42897,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-algorithms",
+        "other"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": [
+        "aerospace-engineering"
+      ]
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors present a GPU-based framework for optimizing expensive black-box functions that mix continuous, integer, categorical and binary inputs and have several objectives. Its surrogate uses a dimension-aware kernel with trust regions, and the discrete subproblems go to an exact solver, a simulated bifurcation solver or a QAOA simulator depending on their size. Across 14 benchmarks it beats several baselines on hypervolume and needs far fewer evaluations than random search.",
+    "key_facts": {
+      "main_claim": "A unified GPU framework for mixed-variable, high-dimensional, low-data multi-objective Bayesian optimization outperforms several baselines on a benchmark suite.",
+      "method": "Mixed-kernel Gaussian process surrogates with dual-space trust regions, batch QUBO acquisition solved on the GPU, and a router that picks the solver by problem size.",
+      "platform_or_code": "NVIDIA GeForce RTX 3090 GPU with PyTorch CUDA code",
+      "headline_numbers": [
+        {
+          "quantity": "acceptance gates passed",
+          "value": "9/9",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "hypervolume gain on 200D continuous problem",
+          "value": "+46.1%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in evaluations versus random search",
+          "value": "61.9%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "GPU simulated bifurcation speedup",
+          "value": "21.3x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "peak VRAM in default benchmark runs",
+          "value": "24.0 MB",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "Bayesian optimization",
+      "mixed-variable optimization",
+      "simulated bifurcation",
+      "QUBO",
+      "multi-objective optimization",
+      "trust regions",
+      "aerospace design"
+    ],
+    "builds_on": "Extends the BoTorch qLogNEHVI acquisition and MORBO trust-region methods with a four-type mixed kernel and a QUBO stage that avoids binary expansion of continuous variables."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.52202/075280-0904"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-24907-5%5f47"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1910.06403"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1806.08838"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2024.03.002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.52202/075280-0886"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2006.05078"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2105.08195"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2109.10964"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.52202/068431-0927"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/4235.996017"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.01774"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-026-77520-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-06-17-479"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2103.00349"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1910.01739"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2002.08526"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.abe7953"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.aav2372"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2402.02229"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.023062"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.013319"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tevc.2005.851274"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2001.11659"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00224065.2024.2359431"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-022-16149-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2501.04225"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.52202/068431-0842"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.52202/075280-0086"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.03208"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-023-00138-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icdm.2010.127"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1906.08878"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-55346-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2209.01016"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00158-022-03382-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00401706.2024.2320211"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0275450"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-49287-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2102.07188"
+      ],
+      "dois": []
+    }
+  ]
+}

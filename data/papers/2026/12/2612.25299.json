@@ -1,0 +1,699 @@
+{
+  "schema_version": 1,
+  "id": "2612.25299",
+  "version": 1,
+  "title": "Observing many-body dynamics of a $3+1$D lattice gauge theory on a quantum computer",
+  "authors": [
+    "Umberto Borla",
+    "Naïm E. Mackel",
+    "Kaidi Xu",
+    "Sheng-Hsuan Lin",
+    "Kevin Hémery",
+    "Henrik Dreyer",
+    "Enrico Rinaldi",
+    "Jad C. Halimeh"
+  ],
+  "affiliations": [
+    {
+      "name": "Umberto Borla",
+      "affiliations": [
+        "Max Planck Institute of Quantum Optics, 85748 Garching, Germany",
+        "Department of Physics and Arnold Sommerfeld Center for Theoretical Physics (ASC), Ludwig Maximilian University of Munich, 80333 Munich, Germany",
+        "Munich Center for Quantum Science and Technology (MCQST), 80799 Munich, Germany"
+      ]
+    },
+    {
+      "name": "Naïm E. Mackel",
+      "affiliations": [
+        "Department of Physics and Arnold Sommerfeld Center for Theoretical Physics (ASC), Ludwig Maximilian University of Munich, 80333 Munich, Germany",
+        "Munich Center for Quantum Science and Technology (MCQST), 80799 Munich, Germany"
+      ]
+    },
+    {
+      "name": "Kaidi Xu",
+      "affiliations": [
+        "Max Planck Institute of Quantum Optics, 85748 Garching, Germany",
+        "Department of Physics and Arnold Sommerfeld Center for Theoretical Physics (ASC), Ludwig Maximilian University of Munich, 80333 Munich, Germany",
+        "Munich Center for Quantum Science and Technology (MCQST), 80799 Munich, Germany"
+      ]
+    },
+    {
+      "name": "Sheng-Hsuan Lin",
+      "affiliations": [
+        "Quantinuum, Leopoldstr. 180, 80804 Munich, Germany"
+      ]
+    },
+    {
+      "name": "Kevin Hémery",
+      "affiliations": [
+        "Quantinuum, Leopoldstr. 180, 80804 Munich, Germany"
+      ]
+    },
+    {
+      "name": "Henrik Dreyer",
+      "affiliations": [
+        "Quantinuum, Leopoldstr. 180, 80804 Munich, Germany"
+      ]
+    },
+    {
+      "name": "Enrico Rinaldi",
+      "affiliations": [
+        "Quantinuum, Partnership House, Carlisle Place, London SW1P 1BX, UK",
+        "RIKEN Center for Quantum Computing (RQC), RIKEN, Wako, Saitama 351-0198, Japan",
+        "School of Mathematical Sciences, Queen Mary University of London, Mile End Road, London, E1 4NS, UK"
+      ]
+    },
+    {
+      "name": "Jad C. Halimeh",
+      "affiliations": [
+        "Department of Physics and Arnold Sommerfeld Center for Theoretical Physics (ASC), Ludwig Maximilian University of Munich, 80333 Munich, Germany",
+        "Max Planck Institute of Quantum Optics, 85748 Garching, Germany",
+        "Munich Center for Quantum Science and Technology (MCQST), 80799 Munich, Germany"
+      ]
+    }
+  ],
+  "abstract": "Spatial dimensionality determines which excitations can emerge in quantum many-body systems and how extended objects decay. Advancing large-scale quantum simulations of real-time lattice gauge dynamics from $1{+}1$D and $2{+}1$D to $3{+}1$D, however, has remained a major challenge. Here we simulate a $3{+}1$D $\\mathbb{Z}_2$ lattice gauge theory with dynamical matter on the \\texttt{Quantinuum Helios} trapped-ion processor. We encode a periodic lattice of $4\\times4\\times2$ matter sites in $96$ link qubits. By parallelizing four- and six-body interactions, we schedule $512$ two-qubit gates in $16$ layers per additional time step, a depth independent of lattice volume. In this theory, electric strings can end on point charges, whereas magnetic flux forms loops that bound surfaces called membranes. To probe the role of excitation geometry, we quench a toric-code ground state, matching the energies and local amplitudes for creating charge pairs and elementary flux loops. We observe that electric strings partly regain the length they initially lose while magnetic membranes do not recover, a fundamentally $3{+}1$D asymmetry. In our $2{+}1$D control, where both charges and fluxes are pointlike, electric and magnetic strings shrink and regrow together. In separate quenches exploring the confined and Higgs regimes, we observe signatures of string breaking by charge-pair creation and of membrane puncturing by flux-loop nucleation, a decay channel absent in $2{+}1$D. These experiments set a new benchmark for digital quantum simulation in the full $3{+}1$ dimensions of spacetime, opening a route to studying the thermal stability of topological order in quantum matter and providing lattice analogues of proposed decay mechanisms for cosmic strings and domain walls.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.quant-gas",
+    "cond-mat.str-el",
+    "hep-lat",
+    "nucl-th"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-15T19:00:02Z",
+  "license": null,
+  "comment": "$12+21$ pages, $4+12$ figures, $0+5$ tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 120823,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-simulation",
+        "hardware-trapped-ions",
+        "error-mitigation"
+      ],
+      "application_area": [
+        "high-energy-nuclear"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors run real-time dynamics of a 3+1D Z2 lattice gauge theory with dynamical matter on a trapped-ion processor, using up to 96 qubits and a Trotter circuit whose two-qubit depth does not grow with lattice volume. Three quench protocols probe how electric strings and magnetic membranes shrink, regrow, puncture or break. Electric strings partly recover their length while magnetic membranes do not, an asymmetry with no counterpart in 2+1D.",
+    "key_facts": {
+      "main_claim": "Electric strings partly regain their length after a toric-code quench while magnetic membranes do not, a 3+1D asymmetry absent in the 2+1D control.",
+      "method": "Trotterized time evolution on the Quantinuum Helios trapped-ion processor with all-to-all gates, combined with zero-noise extrapolation and leakage regression.",
+      "platform_or_code": "Quantinuum Helios trapped-ion processor",
+      "headline_numbers": [
+        {
+          "quantity": "link qubits encoding the matter lattice",
+          "value": "96 link qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "two-qubit gates per additional time step",
+          "value": "512 two-qubit gates",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "layers per additional time step",
+          "value": "16 layers",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "two-qubit gates in the four-step circuit including state preparation",
+          "value": "2,387 two-qubit gates",
+          "section": "Introduction"
+        },
+        {
+          "quantity": "layers in the four-step circuit including state preparation",
+          "value": "77 layers",
+          "section": "Introduction"
+        },
+        {
+          "quantity": "qubits on the trapped-ion device",
+          "value": "98 qubits",
+          "section": "Quenching the toric code"
+        }
+      ]
+    },
+    "keywords": [
+      "3+1D lattice gauge theory",
+      "Z2 gauge theory",
+      "toric code quench",
+      "string breaking",
+      "membrane puncturing",
+      "zero-noise extrapolation",
+      "Trotter circuit"
+    ],
+    "builds_on": "Extends the 2+1D string-breaking and toric-code quench experiments of Ref. [88] to three spatial dimensions, using a reordered Trotter product and a fused six-body star circuit construction."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.081602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.017001"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.03193"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0370-1573%2883%2990080-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.10498928"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.71.114513"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6633/ab6311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.027001"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2306.16372"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aadb71"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.116.250501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.045005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.78.155120"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.103.094501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.28752"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.111.054501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2507.08088"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-08999-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.42.1390"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.21.1006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/w6b3-p6kp"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-026-03422-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.106.054508"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.43.2046"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.037001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00018732.2016.1198134"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.031027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.109.114510"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-026-03436-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02650179"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.19.3682"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.19601"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.86.153"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09051-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21105/joss.00819"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10445-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02721-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.03586"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.72.035307"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-540-85054-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/3rwf-f844"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1040-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.020358"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.26.435"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06096-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0003-4916%2802%2900018-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.032331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.11.395"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3297858.3304023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.021050"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.36608"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.75"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.273.5278.1073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature18318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.102.094501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-025-02797-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.041052"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2014.06.013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2019.167998"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.47.2324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.190402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10676-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.6.6.078"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.03300"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0034-4885/80/1/016502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abi8794"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.041008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.50.888"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-020-2667-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.180509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.98.070602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.82.085114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.102.014308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1665530"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.10.2445"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.108.184416"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-020-2910-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.108.l031504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abl6277"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "2612.26842",
+  "version": 1,
+  "title": "Improving Shot Efficiency of a Perceptron-inspired Quantum Neural Network",
+  "authors": [
+    "Emiliano Tolotti",
+    "Sebastian Nagies",
+    "Enrico Blanzieri"
+  ],
+  "affiliations": null,
+  "abstract": "The output of a quantum neural network (QNN) is typically an expectation value estimated from a finite number of measurement repetitions, or shots, making the required shot count a central practical cost. How this cost depends on the architecture has received far less attention than expressivity or trainability. We study it for perceptron-like QNNs that use the SWAP test to measure the similarity between an encoded input and trainable weights on a single auxiliary qubit. We show that their poor low-shot performance stems not from limited expressivity but from a built-in signal-to-noise problem: the measured probability never drops below one half, so weakly overlapping inputs, the typical case, land where shot noise is largest. We remove this bottleneck by entangling the input and weight states before readout, which unlocks the full output range, and by adding a structured circuit layer that exposes phase and population information the standard SWAP test discards. On spiral and Iris classification benchmarks, the modified architecture reaches the original's accuracy with up to two orders of magnitude fewer shots, and its best configurations match or exceed standard variational quantum circuits, at the cost of additional circuit depth. More broadly, our results show that shot efficiency can be built into QNN architectures and should be weighed alongside expressivity in their design.",
+  "categories": [
+    "quant-ph",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-16T15:51:37Z",
+  "license": null,
+  "comment": "23 pages, 13 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "abstract",
+  "fulltext_chars": null,
+  "truncated": null,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors examine why perceptron-like quantum neural networks that use a SWAP test need many measurement shots at low shot counts. They attribute this to a readout whose probability never falls below one half, which makes weakly overlapping inputs noisy. Entangling the input and weight states before readout and adding a structured layer that exposes phase information improve shot efficiency on spiral and Iris classification, at the cost of extra circuit depth.",
+    "key_facts": {
+      "main_claim": "The shot cost of perceptron-like quantum neural networks comes from a built-in signal-to-noise limit of the SWAP-test readout, and it can be reduced by changing the architecture.",
+      "method": "Architectural modification of a SWAP-test quantum neural network, evaluated on spiral and Iris classification benchmarks against the original and against standard variational circuits.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "reduction in shots to reach the original accuracy",
+          "value": "up to two orders of magnitude",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum neural network",
+      "SWAP test",
+      "shot efficiency",
+      "perceptron-like circuit",
+      "spiral benchmark",
+      "Iris classification"
+    ],
+    "builds_on": "Modifies the SWAP-test perceptron-like quantum neural network by entangling input and weight states before readout and adding a structured phase-sensitive layer, where the original reads only the overlap."
+  },
+  "references": []
+}

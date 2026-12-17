@@ -1,0 +1,590 @@
+{
+  "schema_version": 1,
+  "id": "2612.25409",
+  "version": 1,
+  "title": "The power of fractional IQP circuits",
+  "authors": [
+    "Bence Bakó",
+    "Zoltán Kolarovszki",
+    "Zsófia Kallus",
+    "Zoltán Zimborás"
+  ],
+  "affiliations": [
+    {
+      "name": "Bence Bakó",
+      "affiliations": [
+        "HUN-REN Wigner Research Centre for Physics, Budapest, Hungary",
+        "Eötvös Loránd University, Budapest, Hungary"
+      ]
+    },
+    {
+      "name": "Zoltán Kolarovszki",
+      "affiliations": [
+        "HUN-REN Wigner Research Centre for Physics, Budapest, Hungary",
+        "Eötvös Loránd University, Budapest, Hungary"
+      ]
+    },
+    {
+      "name": "Zsófia Kallus",
+      "affiliations": [
+        "Ericsson Research, Budapest, Hungary"
+      ]
+    },
+    {
+      "name": "Zoltán Zimborás",
+      "affiliations": [
+        "University of Helsinki, Yliopistonkatu 4 00100 Helsinki, Finland",
+        "HUN-REN Wigner Research Centre for Physics, Budapest, Hungary",
+        "Algorithmiq Ltd, Kanavakatu 3C 00160 Helsinki, Finland"
+      ]
+    }
+  ],
+  "abstract": "Instantaneous quantum polynomial-time (IQP) circuits are a well-understood family of non-universal quantum circuits built from commuting gates. While sampling from them is believed to be hard, their expectation values can be estimated efficiently classically, which enables applications such as generative modeling and the validation of devices. In this work, we study how a continuous generalization of the IQP circuit class affects its most important properties. Namely, we replace the simple Hadamard transform by its fractional counterpart, whose orders interpolate between trivial and ordinary IQP circuits, opening up a natural resource-theoretic perspective. We show that the hardness of computing output probabilities carries over to every fixed nonzero order, and that for circuits of $Z$ and $CZ$ gates, which are classically simulable at the IQP order, approximating output probabilities becomes $\\#\\mathsf P$-hard. Consequently, these circuits admit no efficient classical sampler with constant multiplicative error, unless the polynomial hierarchy collapses. Fractional orders also make the circuits strictly more expressive, a separation that persists for one- and two-qubit gates with any number of hidden qubits. This comes at a cost in classical estimation: at generic orders, the natural generalization of the IQP estimator for the Fourier coefficients of the output distribution requires a number of samples that grows exponentially with the support of the observable, and thus remains efficient only for observables of logarithmic support. Marginal probabilities, however, can be estimated as efficiently as for ordinary IQP circuits at every order, which gives polynomial-time classical estimates of the squared maximum mean discrepancy with a Gaussian kernel, and thereby enables the classical training of the associated generative models and the validation of imperfect devices.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-15T19:48:22Z",
+  "license": null,
+  "comment": "32 pages, 7 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 166197,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "complexity",
+        "quantum-machine-learning"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors generalise IQP circuits by replacing their Hadamard layers with fractional Fourier transforms whose order is tunable, which interpolates between a trivial circuit and an ordinary IQP circuit. Output probabilities remain hard to compute at every nonzero order, the circuits become more expressive, and marginal probabilities can still be estimated classically in polynomial time. That last result gives classical estimates of the squared maximum mean discrepancy with a Gaussian kernel, which can be used to train generative models and to validate devices.",
+    "key_facts": {
+      "main_claim": "Fractional IQP circuits keep the hardness of computing output probabilities at every nonzero order and are strictly more expressive, while marginal probabilities and the squared MMD with a Gaussian kernel can still be estimated classically in polynomial time.",
+      "method": "Reductions from gaps of cubic polynomials and Boolean polynomial representations of the circuits, combined with a Kushilevitz-Mansour style search and a multilevel Monte Carlo estimator for classical estimation.",
+      "platform_or_code": null,
+      "headline_numbers": []
+    },
+    "keywords": [
+      "IQP circuits",
+      "fractional Fourier transform",
+      "partial coherence",
+      "MMD2 estimation",
+      "Gaussian kernel",
+      "generative modelling",
+      "#P-hardness"
+    ],
+    "builds_on": "Extends standard IQP circuits of Shepherd and Bremner by making the Hadamard layers fractional, and uses the classical Fourier-coefficient estimation of earlier correlation-based validation and train-on-classical generative model work."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2008.0443"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2010.0301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aa5fdb"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/aa565f"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.080501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2017-04-25-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/srep25598"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9781611978322.30"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06927-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.020338"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-05-06-1337"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic11.9-10-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-01-13-223"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-09-11-1107"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.020314"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.02934"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.13844"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.11195"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.11014"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.01845"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.08793"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.28483"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.26577"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.16784"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.108.042406"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.08476"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.06675"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.28236"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/imamat/25.3.241"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tassp.1982.1163843"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/ol.22.001047"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/78.839980"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.67.010302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/fractalfract7100743"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms11027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.202400337"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2411.02369"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.140401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.89.041003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00902-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00224-018-9872-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-020-0186-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.010201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.035001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.020315"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.39918"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4204/eptcs.266.14"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/2/1/015004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021060"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.210502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-018-0124-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1666-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/18/3/032001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-09-19-1479"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.15258"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0157-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.062324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-00288-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2507.10851"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/50/4/045301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1709.01805"
+      ],
+      "dois": [
+        "10.4230/lipics.ccc.2018.21"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0214060"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.27735"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.27883"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0222080"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1310.6749"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/opre.1070.0496"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.00529"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.02404"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.01736"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2501.04776"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae73b0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/ab5d4d"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.11042"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.14576"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.24801"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.12.021037"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0220053"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/73007.73010"
+      ]
+    }
+  ]
+}

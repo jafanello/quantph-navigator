@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "id": "2612.25171",
+  "version": 1,
+  "title": "Local Cost Observable Circuits for Loss Signal Supervision in Quantum Siamese Networks",
+  "authors": [
+    "Soham Pawar",
+    "Madhav Patil",
+    "Parthsarathi Samanta",
+    "Aryan Sujay",
+    "Abhirath Adamane",
+    "Ved Savjani",
+    "Aryan Bansal"
+  ],
+  "affiliations": [],
+  "abstract": "Quantum siamese networks provide a parameter-efficient way to learn pairwise similarity, but switch-multiplexed designs trained only with final global measurements can lose useful VQC-dependent signal or rely on post-quantum classical heads. We propose a local-cost-supervised quantum siamese architecture. The method introduces switch-controlled local observable blocks for intermediate quantum embeddings distance/overlap supervision and a weighted aggregation circuit that estimates a combined local-global cost term using a single circuit run. This would otherwise have required multiple circuit runs for each of the local cost terms as the state of the circuit collapses after each measurement for the local cost terms. On the BindingDB drug-protein interaction benchmark using the Gao/BridgeDPI split, our method improves unseen-protein generalization without a post-quantum classical head, achieving 89.99 ACC and 94.54 AUROC as compared to 87.71 ACC and 93.11 AUROC for the best Qiamese with post-quantum classical head baseline. We also conduct testing on the PneumoniaMNIST dataset and achieve best metrics of 86.80 ACC and 90.24 AUROC. The results suggest that local observable supervision can improve trainability and reduce dependence on classical post-processing in quantum siamese models.",
+  "categories": [
+    "quant-ph",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-10-13T11:02:07Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 37090,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "drug-design",
+        "navigation-sensing"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "A quantum siamese network is extended with circuit blocks that measure overlaps between intermediate embeddings, and a weighted aggregation circuit combines these local costs with the global cost in a single circuit run. In noiseless simulation on drug-protein interaction and pneumonia chest X-ray pair tasks, the variant without a classical head outperforms the best baseline on unseen proteins, while deeper variants degrade under simulated device noise.",
+    "key_facts": {
+      "main_claim": "Supervising intermediate quantum embeddings with local observable costs improves unseen-protein generalisation of a quantum siamese model without a post-quantum classical head.",
+      "method": "Switch-controlled local observable blocks and a weighted aggregation circuit are added to the switch-multiplexed siamese circuit, and the models are trained and tested in simulation.",
+      "platform_or_code": "Qiamese switch-multiplexed siamese circuit; TensorCircuit-ng simulation with PyTorch and JAX",
+      "headline_numbers": [
+        {
+          "quantity": "accuracy on unseen-protein pairs, BindingDB, proposed model",
+          "value": "89.99 ACC",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "AUROC on unseen-protein pairs, BindingDB, proposed model",
+          "value": "94.54 AUROC",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "accuracy of best baseline with post-quantum classical head",
+          "value": "87.71 ACC",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "accuracy on PneumoniaMNIST test set",
+          "value": "86.80 ACC",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "AUROC on PneumoniaMNIST test set",
+          "value": "90.24 AUROC",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "maximum number of qubits in the simulated circuit",
+          "value": "13 qubits",
+          "section": "IV-A Data Encoding"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum siamese network",
+      "local cost observable",
+      "weighted aggregation circuit",
+      "switch-multiplexed circuit",
+      "drug-protein interaction",
+      "BindingDB",
+      "PneumoniaMNIST"
+    ],
+    "builds_on": "Extends the switch-multiplexed Qiamese design [6] by measuring intermediate overlaps with local observable blocks, instead of relying only on final global measurements and a post-quantum classical head."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/bioinformatics/btac155"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41597-022-01721-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2410.09121"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.14295"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1912.08278"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qcnc69040.2026.00165"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

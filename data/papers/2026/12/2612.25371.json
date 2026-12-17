@@ -1,0 +1,535 @@
+{
+  "schema_version": 1,
+  "id": "2612.25371",
+  "version": 1,
+  "title": "Constraint preserving quantum circuits for credit line optimization",
+  "authors": [
+    "Andras Ferenczi",
+    "Dagen Wang",
+    "Mariya Bessonova",
+    "Guillermo Mijares Vilariño",
+    "Alberto Maldonado Romo",
+    "Vaibhaw Kumar",
+    "Amol Deshmukh"
+  ],
+  "affiliations": [
+    {
+      "name": "Andras Ferenczi",
+      "affiliations": [
+        "American Express"
+      ]
+    },
+    {
+      "name": "Dagen Wang",
+      "affiliations": [
+        "American Express"
+      ]
+    },
+    {
+      "name": "Mariya Bessonova",
+      "affiliations": [
+        "American Express"
+      ]
+    },
+    {
+      "name": "Guillermo Mijares Vilariño",
+      "affiliations": [
+        "IBM Quantum"
+      ]
+    },
+    {
+      "name": "Alberto Maldonado Romo",
+      "affiliations": [
+        "IBM Quantum"
+      ]
+    },
+    {
+      "name": "Vaibhaw Kumar",
+      "affiliations": [
+        "IBM Quantum"
+      ]
+    },
+    {
+      "name": "Amol Deshmukh",
+      "affiliations": [
+        "IBM Quantum"
+      ]
+    }
+  ],
+  "abstract": "In the banking sector, credit line optimization can be formulated as a constrained combinatorial optimization problem. Here, customers are assigned credit levels subject to budget, risk, and return constraints. The resulting models are typically solved with classical optimization solvers, such as CPLEX. However, as the number of customers grows, classical solvers can struggle to find optimal credit level assignments. Here, we show a full end-to-end pipeline to tackle these constrained optimization problems with quantum computers. In particular, we combine multiple constraint encoding strategies, such as one-hot encodings with iterative XY-mixers, and unbalanced penalization to handle each constraint in a hardware-friendly fashion. We show on quantum hardware with up to 120 qubits that our unbalanced penalization, supporting multiple penalty factors, beats a hinge-loss encoding. Our results show that credit line optimization may be an interesting problem to investigate further to seek a practical quantum advantage.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-15T19:18:33Z",
+  "license": null,
+  "comment": "18 pages",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 71725,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-algorithms",
+        "compilation-architecture",
+        "error-mitigation"
+      ],
+      "application_area": [
+        "optimisation",
+        "finance"
+      ],
+      "impact_field": [
+        "finance"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors recast credit-line allocation for a bank's customers as a constrained combinatorial problem and build a QAOA circuit with XY mixers that keeps one-hot assignments feasible. Circuit angles are trained on small instances in a tensor-network simulator, reused for larger runs on IBM Heron hardware, and followed by a classical repair step. On a 30-customer instance, unbalanced penalties gave a lower approximation ratio than hinge-loss penalties.",
+    "key_facts": {
+      "main_claim": "An end-to-end quantum pipeline for credit-line optimization runs on up to 120 qubits of IBM Heron hardware, and unbalanced penalization outperforms a hinge-loss encoding.",
+      "method": "A constraint-preserving QAOA circuit with one-hot encoding, XY mixers and RBS-gate initial states, with angles transferred from simulated small instances and a classical self-consistent recovery step on the samples.",
+      "platform_or_code": "IBM Heron processors (ibm_fez connectivity); QAOA with XY mixers",
+      "headline_numbers": [
+        {
+          "quantity": "qubits used on quantum hardware",
+          "value": "up to 120 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "qubits in the 30-customer comparison instance",
+          "value": "90 qubits",
+          "section": "IV.3 Unbalanced Penalization versus Hinge Loss"
+        },
+        {
+          "quantity": "mean feasible approximation ratio, unbalanced penalization",
+          "value": "1.628",
+          "section": "IV.3 Unbalanced Penalization versus Hinge Loss"
+        },
+        {
+          "quantity": "mean feasible approximation ratio, hinge loss",
+          "value": "1.845",
+          "section": "IV.3 Unbalanced Penalization versus Hinge Loss"
+        },
+        {
+          "quantity": "runs with zero feasible solutions, hinge loss",
+          "value": "2 / 33",
+          "section": "IV.3 Unbalanced Penalization versus Hinge Loss"
+        },
+        {
+          "quantity": "gap to CPLEX optimum under the hinge-loss encoding",
+          "value": "5%",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "credit line optimization",
+      "QAOA",
+      "XY mixer",
+      "unbalanced penalization",
+      "hinge loss",
+      "self-consistent recovery",
+      "angle transfer"
+    ],
+    "builds_on": "Extends the unbalanced-penalization encoding [45] and the self-consistent recovery of [50] to a Hamming-weight-preserving XY-mixer circuit with angle transfer from MPS-simulated instances."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-024-00770-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.17016/2380-7172.3100"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3292500.3330701"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01067-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac3e54"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-04-20-256"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-024-00709-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-25027-0%5f9",
+        "10.1007/978-3-030-25027-0_9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce49297.2020.00020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2021.3063635"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1812.04170"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ae8ea2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1811.08419"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/9rc4-vj11"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2020.3030314"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tc.2020.3038063"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-06-17-479"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.20.064027"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.25117"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2203.06095"
+      ],
+      "dois": [
+        "10.3390/a15060202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10479-022-04634-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.05311"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1709.03489"
+      ],
+      "dois": [
+        "10.3390/a12020034"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2305.03857"
+      ],
+      "dois": [
+        "10.1038/s41534-023-00787-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.93.062312"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.11153"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2202.00054"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06096-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-022-01914-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-026-00991-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01192-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.26047"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2014.00005"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2404.01412"
+      ],
+      "dois": [
+        "10.22331/q-2025-11-06-1906"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.09368"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.06171"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01082-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-025-04743-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ad35e4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2206.06290"
+      ],
+      "dois": [
+        "10.1038/s41598-022-20853-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-32041-5%5f13",
+        "10.1007/978-3-031-32041-5_13"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.121.220502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-94-015-8330-5%5f4",
+        "10.1007/978-94-015-8330-5_4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adu9991"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.013243"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-43908-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.013223"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ejor.2011.01.023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.180509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/inte.33.5.4.19245"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-023-02042-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41592-019-0686-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052325"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1904.09314"
+      ],
+      "dois": [
+        "10.1103/physreva.101.012320"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-12-07-870"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.09704"
+      ],
+      "dois": []
+    }
+  ]
+}

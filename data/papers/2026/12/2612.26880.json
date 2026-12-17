@@ -1,0 +1,533 @@
+{
+  "schema_version": 1,
+  "id": "2612.26880",
+  "version": 1,
+  "title": "Learning Quantum Dot Arrays From Sets of Charge Stability Diagrams",
+  "authors": [
+    "Bartosz Kreft",
+    "Evert van Nieuwenburg",
+    "Jan A. Krzywda"
+  ],
+  "affiliations": [
+    {
+      "name": "Bartosz Kreft",
+      "affiliations": [
+        "Instituut-Lorentz, Universiteit Leiden, Niels Bohrweg 2, 2333 CA Leiden, The Netherlands"
+      ]
+    },
+    {
+      "name": "Evert van Nieuwenburg",
+      "affiliations": [
+        "Instituut-Lorentz, Universiteit Leiden, Niels Bohrweg 2, 2333 CA Leiden, The Netherlands",
+        "⟨ a ​ Q ​ a L ⟩ \\langle aQa^{L}\\rangle Applied Quantum Algorithms, Leiden University, The Netherlands",
+        "Leiden Institute of Advanced Computer Science, Leiden University, The Netherlands"
+      ]
+    },
+    {
+      "name": "Jan A. Krzywda",
+      "affiliations": [
+        "Instituut-Lorentz, Universiteit Leiden, Niels Bohrweg 2, 2333 CA Leiden, The Netherlands",
+        "⟨ a ​ Q ​ a L ⟩ \\langle aQa^{L}\\rangle Applied Quantum Algorithms, Leiden University, The Netherlands",
+        "Leiden Institute of Advanced Computer Science, Leiden University, The Netherlands",
+        "SURF B.V., Utrecht, The Netherlands"
+      ]
+    }
+  ],
+  "abstract": "Tuning arrays of gate-defined quantum dots is a high-dimensional optimisation problem that needs to be accelerated before a semiconductor quantum processor can operate at scale. Automated tuning so far analyses one charge stability diagram (CSD) at a time, usually sequentially extracting information from isolated double dot voltage sweeps. Additional dots besides the chosen pair add and bend transition lines, so that the CSDs of pairs of dots on one device are correlated. Our model uses these correlations by reading a set of CSDs (of one multi-dot device), each labelled with the two gates it sweeps and the corresponding voltage window. It predicts the charging energies, lever arms and tunnel couplings of all dots in one forward pass. The model is trained on simulated CSDs, with the constant-interaction model plus tunnelling, finite temperature and a charge sensor, and tested on newly simulated devices. It predicts charging energies and lever arms with $R^2\\ge0.96$ and nearest-neighbour tunnel couplings, read from the curvature of the transitions, with $R^2\\ge0.92$. In addition, by training a network on three-dot sub-systems, we reconstruct a five-dot array without retraining by tiling it with overlapping patches. The predictions stay useful under charge noise on the sensor dot, and with just 11% of the pixels measured. Virtual gates built from the predicted lever arms reduce the median line tilt from $15^\\circ$ to $0.5^\\circ$. This is a first step toward learned, global tuning of large spin-qubit arrays.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.mes-hall"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-16T16:18:23Z",
+  "license": null,
+  "comment": "21 pages, 12 figures, 6 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 83706,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "hardware",
+      "nature": "theory",
+      "research_area": [
+        "control-characterisation",
+        "hardware-spins",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors train a set-transformer network on simulated charge stability diagrams of gate-defined quantum dot arrays. The network reads several voltage scans of one device together and predicts charging energies, lever arms and tunnel couplings in a single pass. Trained on three-dot subsystems, it also tiles a five-dot array without retraining, with high accuracy on simulated data.",
+    "key_facts": {
+      "main_claim": "A network that reads a set of charge stability diagrams of one device predicts the charging energies, lever arms and tunnel couplings of all dots at once, with R^2 of at least 0.96 for charging energies and lever arms.",
+      "method": "A convolutional encoder applied to each diagram, followed by set-attention across all diagrams and query-based decoders, trained on simulated devices.",
+      "platform_or_code": "Gate-defined silicon and germanium spin-qubit quantum dot arrays, simulated with the QDarts simulator",
+      "headline_numbers": [
+        {
+          "quantity": "R^2 of predicted charging energies and lever arms",
+          "value": "at least 0.96",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "R^2 of predicted nearest-neighbour tunnel couplings",
+          "value": "at least 0.92",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Fraction of pixels measured in the sparse-sampling test",
+          "value": "11%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Median line tilt before and after virtual gates",
+          "value": "15 degrees to 0.5 degrees",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "charge stability diagram",
+      "quantum dot array tuning",
+      "set transformer",
+      "virtual gates",
+      "constant-interaction model",
+      "tunnel coupling",
+      "QDarts"
+    ],
+    "builds_on": "Single-diagram tuning methods, such as the transformer-based triple-point detector of Ref. [20] and the sequential virtualisation of MAViS [8]; here one network reads a set of diagrams of the same device at once."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.025003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41565-023-01491-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.nanolett.4c05205"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.01063"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10754-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.011006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41928-025-01562-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.15.021034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4952624"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.102.085301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.19.054077"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-018-0118-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.13.034075"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.13.054005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.13.054019"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/ac34db"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/ad88d5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2025.3596392"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/ae7cda"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2508.15710"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/ae8070"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-020-17835-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5088412"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0111128"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.23.014072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/vbtg-fws9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-024-67787-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.020335"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.20.034067"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.18.064040"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0146-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.59.2070"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.75.085324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.92.226801"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5031034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.35"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2024.3445967"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-03819-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.43"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41578-020-00262-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.75.1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.76.075306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/electronics11152327"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.13.4.084"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.79.1217"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/9780470434697"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1162/neco.1989.1.4.541"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/5.726791"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1806.01261"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1710.10903"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1711.02257"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0088229"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.16363472"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-08744-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cvpr52729.2023.01499"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1606.08415"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1412.6980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5121444"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/34.85668"
+      ]
+    }
+  ]
+}

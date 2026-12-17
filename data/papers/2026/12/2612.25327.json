@@ -1,0 +1,584 @@
+{
+  "schema_version": 1,
+  "id": "2612.25327",
+  "version": 1,
+  "title": "Learning and mitigating non-Markovian noise in quantum processors",
+  "authors": [
+    "Antoine Brillant",
+    "Ewout van den Berg",
+    "Kevin C. Smith",
+    "Alireza Seif",
+    "Moein Malekakhlagh"
+  ],
+  "affiliations": [
+    {
+      "name": "Antoine Brillant",
+      "affiliations": [
+        "Pritzker School of Molecular Engineering, University of Chicago, Chicago, IL, USA"
+      ]
+    },
+    {
+      "name": "Ewout van den Berg",
+      "affiliations": [
+        "IBM Quantum, IBM T. J. Watson Research Center, Yorktown Heights, NY 10598, USA"
+      ]
+    },
+    {
+      "name": "Kevin C. Smith",
+      "affiliations": [
+        "IBM Quantum, IBM T. J. Watson Research Center, Yorktown Heights, NY 10598, USA"
+      ]
+    },
+    {
+      "name": "Alireza Seif",
+      "affiliations": [
+        "IBM Quantum, IBM T. J. Watson Research Center, Yorktown Heights, NY 10598, USA"
+      ]
+    },
+    {
+      "name": "Moein Malekakhlagh",
+      "affiliations": [
+        "IBM Quantum, IBM T. J. Watson Research Center, Yorktown Heights, NY 10598, USA"
+      ]
+    }
+  ],
+  "abstract": "Noise in current quantum processors often exhibits temporal correlations, posing challenges for benchmarking, error correction, and error mitigation protocols that typically rely on Markovian noise models. Here, we introduce a framework for characterizing and mitigating non-Markovian noise based on a generalized Pauli-Lindblad model that incorporates quasistatic fluctuators associated with individual qubits and their couplings. These fluctuators capture noise sources, such as two-level systems or leakage, whose states remain fixed during a circuit execution but vary from shot to shot. We show that the model can be learned from the decay of Pauli expectation values under repeated gate layers through a scalable fitting procedure. Experiments on the \\texttt{ibm\\_aachen} processor demonstrate that our model predicts expectation values of observables in noisy quantum circuits more accurately than conventional Markovian models. To further demonstrate the utility of the model, we develop a probabilistic error cancellation protocol based on Neumann series inversion of individual noise sources, achieving improved mitigation accuracy over conventional approaches with only modest additional sampling overhead. Our results establish a practical framework for incorporating temporal noise correlations into the modeling and management of errors in quantum processors.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-15T19:00:18Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 112123,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "error-mitigation",
+        "open-systems",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors extend the standard Pauli-Lindblad noise model with binary quasistatic fluctuators on each qubit and each coupled pair, so that errors become correlated across circuit layers. They learn the parameters from decay curves on a 12-qubit ring of a superconducting processor and check the model on held-out circuits. Using the model for probabilistic error cancellation gives more accurate expectation values than two Markovian models, at a higher sampling cost.",
+    "key_facts": {
+      "main_claim": "A quasistatic fluctuator extension of the Pauli-Lindblad model predicts held-out circuit observables more accurately than Markovian models and supports more accurate probabilistic error cancellation, at a larger sampling overhead.",
+      "method": "Fluctuator parameters are fitted to Pauli-fidelity decay curves through an initialisation followed by growing local fits, then validated on mirrored Clifford circuits and used for probabilistic error cancellation with Neumann-series sampling on the device.",
+      "platform_or_code": "ibm_aachen superconducting Heron processor, 12-qubit ring",
+      "headline_numbers": [
+        {
+          "quantity": "Qubits in the ring used for learning, validation and PEC",
+          "value": "12",
+          "section": "Scalable noise learning and validation"
+        },
+        {
+          "quantity": "Median ratio of data to model for the non-Markovian model",
+          "value": "1.001±0.002",
+          "section": "Scalable noise learning and validation"
+        },
+        {
+          "quantity": "Fraction of Z observables predicted within 5% by the non-Markovian model",
+          "value": "(96.8±1.0)%",
+          "section": "Scalable noise learning and validation"
+        },
+        {
+          "quantity": "Shot overhead of non-Markovian PEC",
+          "value": "12.7",
+          "section": "Probabilistic error cancellation"
+        }
+      ]
+    },
+    "keywords": [
+      "non-Markovian noise",
+      "quasistatic fluctuators",
+      "Pauli-Lindblad model",
+      "probabilistic error cancellation",
+      "Neumann sampling",
+      "edge-based post-selection",
+      "two-level systems",
+      "mirrored Clifford circuits"
+    ],
+    "builds_on": "The standard sparse Pauli-Lindblad model learned from Markovian decay curves; here each qubit and coupled pair carries an independent shot-to-shot fluctuator, which makes errors correlated across layers."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6633/ab3a7e"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.121.090502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.190502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-62820-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-21982-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.21578"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.16509"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.010334"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07173-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1703.09747"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.022326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/tmfd-qc5q"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.12054"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040351"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.23810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.16887"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.19871"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.045005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-023-02042-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.180509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.031027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.76.722"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0404104"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjd/e2004-00196-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.88.012314"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06096-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3408039"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0992-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.25998"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/77n6-slpf"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/lx8x-z29x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2412.11220"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/2n23-4qg8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.97.012127"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-020-20113-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.220502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.6.064007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.10.054062"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.120504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.240503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.021058"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.080505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.22629"
+      ],
+      "dois": [
+        "10.1103/69wc-gzl6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.02481"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.13145"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01345-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-11-06-1905"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-023-02042-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.13145"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01345-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.02481"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-35759-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.76.722"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0404104"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjd/e2004-00196-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.88.012314"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.032620"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.12054"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2212.07500"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2412.11220"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.25998"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3408039"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0992-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.042605"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/69wc-gzl6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.180509"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.16509"
+      ],
+      "dois": []
+    }
+  ]
+}

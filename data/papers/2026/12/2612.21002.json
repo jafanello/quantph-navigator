@@ -1,0 +1,471 @@
+{
+  "schema_version": 1,
+  "id": "2612.21002",
+  "version": 2,
+  "title": "Quantum Implementations of Social-Norm Filters for Equality in Multiagent Bargaining",
+  "authors": [
+    "Guy Gedalya",
+    "Eliahu Cohen",
+    "Sarit Kraus"
+  ],
+  "affiliations": [],
+  "abstract": "Classical bargaining predicts that self-interested agents exploit proposal power, whereas human bargaining is often less unequal. We ask whether a protocol can impose norm-like pressure toward equality without changing agents' utilities, internal architectures, or classical bargaining actions. We introduce an \\emph{implementation filter}: after a protocol selects or accepts an allocation $a$, a fixed, nonstrategic unit implements it with public probability $p_\\nu(a)$; otherwise, the original continuation or failure rule applies. This poses two challenges. First, $p_\\nu(a)$ must reshape equilibrium incentives. We construct calibrated filters for dictator allocation, Rubinstein alternating-offers bargaining, and $N$-player unanimity bargaining. Within the stated proposal domains and equilibrium classes, $\\nu=0$ reproduces the corresponding classical equilibrium allocation, increasing $\\nu$ monotonically reduces dictator or proposer advantage, and $\\nu=1$ yields equal division. Second, agents must know $p_\\nu(a)$ but not the realized filter outcome when acting; the implementation should also support distributed execution and statistical auditing. We design entanglement-based realizations of the three filters. Under the stated assumptions, entanglement makes outcomes unpredictable when agents act and enables partial physical audits through Bell and multipartite-state tests. Component-level IBM experiments for the alternating-offers and unanimity filters broadly preserve the predicted ordering of pass probabilities. They validate implementation components, not complete bargaining games or strategic behavior. The framework provides a mechanism-design primitive for norm-aligned multiagent systems and human--agent negotiation.",
+  "categories": [
+    "cs.GT",
+    "quant-ph"
+  ],
+  "primary_category": "cs.GT",
+  "is_cross_list": true,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-13T17:48:15Z",
+  "license": null,
+  "comment": "Accepted to The 41st Annual AAAI Conference on Artificial Intelligence",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 110121,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "other",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "low",
+      "nature": "low"
+    },
+    "summary": "The authors propose a filter applied after a classical bargaining protocol accepts an allocation: a quantum test implements that allocation with a probability that falls as the proposer's share rises, which pushes equilibrium allocations toward equality. They calibrate such filters for dictator, alternating-offers and N-player unanimity games and design entanglement-based circuits for them. Component circuits for two of the filters were run on an IBM superconducting processor, with measured pass probabilities close to the predicted values.",
+    "key_facts": {
+      "main_claim": "A public probabilistic filter on accepted allocations reproduces the classical equilibrium at zero filter strength and gives equal division at full strength in three bargaining games.",
+      "method": "Equilibrium analysis of stationary subgame-perfect strategies with calibrated pass-probability functions, realised as Bell-state and GHZ-state projection circuits and checked with 4000-shot runs on IBM hardware.",
+      "platform_or_code": "IBM superconducting processor ibm_marrakesh, for component-level circuit runs",
+      "headline_numbers": [
+        {
+          "quantity": "shots per circuit in the IBM runs",
+          "value": "4000",
+          "section": "10 Component-Level Quantum Validation"
+        },
+        {
+          "quantity": "maximum absolute error, two-qubit acceptance grid (Game II)",
+          "value": "0.00684",
+          "section": "10 Component-Level Quantum Validation"
+        },
+        {
+          "quantity": "mean absolute error, GHZ component (Game III)",
+          "value": "0.01315",
+          "section": "10 Component-Level Quantum Validation"
+        },
+        {
+          "quantity": "proposer share at nu = 0 for N = 5 and delta = 0.8, unanimity model",
+          "value": "0.36",
+          "section": "8 Cross-Game Comparison"
+        },
+        {
+          "quantity": "expected attempts as nu goes from 0 to 1 (N = 5, delta = 0.8)",
+          "value": "7.11 to 10.47",
+          "section": "11 Discussion and Limitations"
+        }
+      ]
+    },
+    "keywords": [
+      "implementation filter",
+      "social-norm equality",
+      "bargaining",
+      "GHZ state",
+      "Bell test",
+      "mechanism design",
+      "IBM hardware"
+    ],
+    "builds_on": "Extends Rubinstein alternating-offers bargaining and Baron-Ferejohn unanimity bargaining by making the implementation probability depend on the allocation, rather than changing the classical bargaining actions."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jpubeco.2014.06.006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10683-018-9571-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0304-4068%2874%2990037-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.13914"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.ade9097"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s40881-015-0011-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/1961664"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physicsphysiquefizika.1.195"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/2555382"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10588-006-9537-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1257/aer.90.1.166"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.18653/v1/2023.emnlp-main.808"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sp46215.2023.10179419"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.23.880"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.83.3077"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1257/jep.3.4.99"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10683-011-9283-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1162/003355399556151"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s0219477502000981"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.18653/v1/2020.emnlp-main.48"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/1914304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/game.1994.1021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0004-3702%2802%2900274-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0167-2681%2882%2990011-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.artint.2023.104050"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/s0140525x05000142"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s0219749907003183"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1023/b%3aqinp.0000042201.34328.61"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1023/a%3a1008746126376"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.artint.2007.05.007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0004-3702%2894%2900021-r"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1111/jeea.12006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s0219749905000724"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1629175.1629199"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-01147-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.82.1052"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11127-011-9866-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/1913154"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/game.1999.0790"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.170502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature09008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/1912531"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sp40000.2020.00003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-01153-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0004-3702%2894%2900007-n"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/e28010051"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-09-30-337"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.18653/v1/2024.findings-acl.526"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.032343"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.030506"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.010505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.18653/v1/2023.acl-long.429"
+      ]
+    }
+  ]
+}

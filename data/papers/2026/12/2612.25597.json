@@ -1,0 +1,499 @@
+{
+  "schema_version": 1,
+  "id": "2612.25597",
+  "version": 1,
+  "title": "Efficient Classical Simulation of Quantum Kernels Based on Instantaneous Quantum Polynomial Embeddings",
+  "authors": [
+    "Sebastian Egginger",
+    "Alexander Mandl",
+    "Richard Kueng",
+    "Johannes Kofler"
+  ],
+  "affiliations": [
+    {
+      "name": "Sebastian Egginger",
+      "affiliations": [
+        "1 Department for Quantum Information and Computation at Kepler (QUICK), Johannes Kepler University Linz, Linz, Austria"
+      ]
+    },
+    {
+      "name": "Alexander Mandl",
+      "affiliations": [
+        "1 Department for Quantum Information and Computation at Kepler (QUICK), Johannes Kepler University Linz, Linz, Austria"
+      ]
+    },
+    {
+      "name": "Richard Kueng",
+      "affiliations": [
+        "1 Department for Quantum Information and Computation at Kepler (QUICK), Johannes Kepler University Linz, Linz, Austria"
+      ]
+    },
+    {
+      "name": "Johannes Kofler",
+      "affiliations": [
+        "1 Department for Quantum Information and Computation at Kepler (QUICK), Johannes Kepler University Linz, Linz, Austria",
+        "2 Software Competence Center Hagenberg GmbH, Hagenberg, Austria"
+      ]
+    }
+  ],
+  "abstract": "Instantaneous Quantum Polynomial (IQP) circuits are a prominent family of quantum circuits which are conjectured to be hard to simulate classically. As such, they form essential building blocks in the quest for quantum advantage. In quantum machine learning, IQP embeddings are widely used to encode classical data into $n$-qubit circuits and quantum states. In this work, we exploit the specific product form present in parametrized IQP embeddings, which makes them more structured than general IQP circuits. For quantum kernel methods based on these embeddings, we derive a provably efficient classical simulation protocol via Fourier-based Linear Combination of Unitaries. We subsequently use importance sampling to further improve resource requirements and complement these theoretical results with empirical evaluations of IQP kernel functions for up to 300 qubits. While our findings do put into question the widespread use of structured IQP embeddings (in their current form) in quantum machine learning, they do not threaten the classical hardness of general IQP circuits.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-15T23:05:38Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 144107,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "quantum-machine-learning"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The authors present a classical algorithm that computes quantum kernel values for two-layer IQP feature maps by rewriting each entangling layer as a Fourier-weighted sum of unentangled layers. A randomised importance-sampling variant reduces the cost further, and both are tested numerically on up to 300 qubits and several classification datasets. The result suggests that the structured IQP embeddings common in quantum machine learning can be simulated classically, while general IQP circuits are not affected.",
+    "key_facts": {
+      "main_claim": "Structured IQP embeddings used in quantum kernel methods admit a provably efficient classical simulation, whereas general IQP circuits with non-product coupling are unaffected.",
+      "method": "A Fourier-based linear combination of unitaries rewrites the entangling ZZ layer as a sum of single-qubit layers, which is evaluated exactly or sampled by importance sampling.",
+      "platform_or_code": "IQP embedding circuits; timing runs on IBM Quantum ibm_fez",
+      "headline_numbers": [
+        {
+          "quantity": "number of qubits in the classical kernel simulations",
+          "value": "up to 300 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "operations for the exact classical kernel evaluation",
+          "value": "O(n^5)",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "IQP embedding",
+      "quantum kernel methods",
+      "classical simulation",
+      "dequantization",
+      "importance sampling",
+      "Fourier-based LCU"
+    ],
+    "builds_on": "Extends the IQP-embedding kernels of Havlicek et al., whose two-layer hardness was conjectured, by showing that the product-form ZZ couplings can be simulated classically, unlike the general IQP circuits underlying the hardness assertions."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0980-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.040504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-83098-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-022-00311-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-22539-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01287-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-021-00498-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-023-02340-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-49287-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01154-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-36159-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2206.06686"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-022-00511-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2008.0443"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2010.0301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.035001"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.00529"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2208.01203"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.042407"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.107.062417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-05-31-1023"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2403.07059"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.07896"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.23692"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.18985"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.3.77"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0156657"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.47.5138"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.82.1835"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.82.1971"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.90.035005"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.02934"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0911.1624"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.29422"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1910.10543"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1909.05880"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-022-00535-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.070503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040305"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1811.04968"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2210.06971"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.04190"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10676-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04435-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/w6t7-9txs"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.153.3731.34"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/99.660313"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/5.726791"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1708.07747"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1812.01718"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1810.00001"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.042431"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

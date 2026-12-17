@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "id": "2612.26973",
+  "version": 1,
+  "title": "Classical algorithm for Hamiltonian dynamics with Long-Range interactions",
+  "authors": [
+    "Junxiang Huang",
+    "Chuan Wang",
+    "Yusen Wu"
+  ],
+  "affiliations": [
+    {
+      "name": "Junxiang Huang",
+      "affiliations": [
+        "School of Computer Science, Center on Frontiers of Computing Studies, Peking University, Beijing 100871, China"
+      ]
+    },
+    {
+      "name": "Chuan Wang",
+      "affiliations": [
+        "School of Artificial Intelligence, Beijing Normal University, Beijing 100875, China"
+      ]
+    },
+    {
+      "name": "Yusen Wu",
+      "affiliations": [
+        "School of Artificial Intelligence, Beijing Normal University, Beijing 100875, China"
+      ]
+    }
+  ],
+  "abstract": "Long-range interactions are ubiquitous in quantum many-body systems, and characterizing their global properties--such as return probabilities and excitation-number generating functions--provides essential insight into the underlying quantum dynamics. Yet simulating these quantities poses a fundamental challenge: long-range interactions induce dense interaction graphs that degrade the efficiency of standard locality-based methods, such as cluster expansions and Lieb-Robinson bounds. Moreover, because these global observables often decay exponentially with system size, estimating them requires relative-precision guarantees, which is substantially more demanding than achieving additive error. To probe the boundary between classical simulability and potential quantum advantage, we present the first efficient classical algorithm for global quantum mean values driven by short-time Hamiltonian dynamics with long-range interactions. The fundamental idea is to decompose the logarithm of the global expectation value into connected local dynamical contributions, and the resulting spanning-tree structure enables efficient sampling. Our classical simulation framework naturally incorporates interleaved product quantum channels and, given a uniform positive lower bound on zero-time local outcome probabilities, supports polynomial-time approximate sampling via next-bit conditional log-ratios. This broadens short-time classical relative estimation to summable long-range models and generalizes tree-based cumulant estimation from thermal states to noncommuting dynamics, with numerical benchmarks on quantum systems up to 128 qubits.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-16T17:09:07Z",
+  "license": null,
+  "comment": "31 pages, 5 figures, 5 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 123236,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "many-body-physics"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors give a randomized classical algorithm that estimates global observables, such as return probabilities and excitation-number generating functions, after short-time dynamics with long-range interactions. It works with the logarithm of the expectation value, expands it into connected clusters, and samples those clusters along random spanning trees. Relative precision is guaranteed when the summed interaction strength per site is small, and numerical checks against exact references up to 128 qubits agree with the analytic expansion.",
+    "key_facts": {
+      "main_claim": "Global expectation values of short-time dynamics with long-range interactions can be estimated to relative precision by a classical algorithm when the cumulative interaction strength at each site is sufficiently small, regardless of the number of interactions per site.",
+      "method": "Connected cumulant expansion of the logarithm of the normalised expectation value, with importance sampling over spanning trees of the overlap graph and tree-count correction, checked against exact reference calculations.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "Largest system in the numerical benchmarks",
+          "value": "128 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Largest inverse-square chain with exact-reference checks",
+          "value": "12 qubits",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "Smallest zero-time signal in the benchmarks",
+          "value": "2^-128",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "cumulant expansion",
+      "spanning-tree sampling",
+      "long-range interactions",
+      "relative estimation",
+      "return probability",
+      "excitation-number generating function",
+      "classical simulability"
+    ],
+    "builds_on": "Extends the tree-based cumulant estimator of Ref. [41] from thermal states to noncommuting real-time dynamics, and the short-time Loschmidt estimates of Wild and Alhambra [39] from bounded overlap degree to dense summable long-range interactions."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.035002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.93.025001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-conmatphys-032822-045619"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0733-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08353-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09641-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02453-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2006.09.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.110.135704"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6633/aaaf9a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.81.1665"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/gyvf-s5bd"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/f3c4-n21z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.81.022113"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01645779"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.040502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.97.157202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.82.277"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.98.140506"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/18/8/083026"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.050501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.031010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.160401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2024.04.005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-01109-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3618260.3649638"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.02146"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.00548"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.04161"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3357713.3384322"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0013689"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-022-01742-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.03893"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.12010"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.21140"
+      ],
+      "dois": [
+        "10.1103/45rz-42gr"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.020340"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/cww3-j1vd"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.28536"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1143/jpsj.17.1100"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01211762"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "math-ph/0304003"
+      ],
+      "dois": [
+        "10.17323/1609-4514-2004-4-2-511-522"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.nuclphysb.2018.06.015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.97.187202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.112.170601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.9.3.031"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.phpro.2010.09.034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.045701"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.91.045138"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.105.245101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/sdlx-d3tn"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04940-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-319-46822-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-09-11-318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3564246.3585234"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.120603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/xct1-7kf2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.06324"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.06328"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/lh6x-7rc3"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "id": "2612.26737",
+  "version": 1,
+  "title": "A Variational Quantum Eigensolver for Electromagnetic Modes in Cold-Plasma-Filled Waveguides",
+  "authors": [
+    "J. M. Sánchez Melián",
+    "G. Amor Roca",
+    "M. J. Mantsinen",
+    "E. Cabrera"
+  ],
+  "affiliations": [
+    {
+      "name": "J. M. Sánchez Melián",
+      "affiliations": [
+        "Barcelona Supercomputing Center, Barcelona, Spain"
+      ]
+    },
+    {
+      "name": "G. Amor Roca",
+      "affiliations": [
+        "Universitat Politècnica de Catalunya, Barcelona, Spain"
+      ]
+    },
+    {
+      "name": "M. J. Mantsinen",
+      "affiliations": [
+        "Barcelona Supercomputing Center, Barcelona, Spain",
+        "ICREA, Barcelona, Spain"
+      ]
+    },
+    {
+      "name": "E. Cabrera",
+      "affiliations": [
+        "Universitat Autònoma de Barcelona, Barcelona, Spain"
+      ]
+    }
+  ],
+  "abstract": "We develop a variational quantum eigensolver (VQE) formulation for electromagnetic cutoff modes in cold, magnetized, inhomogeneous plasmas: the eigenmodes at which the propagation constant along the guide vanishes, marking the transition from propagating to evanescent waves. For ordinary (O) modes the electron density enters as a position-diagonal potential. For extraordinary (X) modes we keep the full inverse transverse dielectric tensor, derive the boundary condition at a conducting wall, and obtain a Hermitian operator whose frequency-dependent coefficients make the eigenproblem nonlinear. Because the X-mode operator depends on the frequency being sought, we guess a frequency, compute the corresponding eigenvalue with VQE, and repeatedly halve an interval known to contain the solution until the eigenvalue and the guessed frequency agree. In noiseless statevector simulations with a Gaussian density profile, VQE frequencies match the discrete classical references to within 6x10^-4 % for the first three O and X modes. Field residuals for those modes are at most 0.93% and 0.75%, respectively, and at most 1.9% throughout the scans. The results establish the accuracy and convergence requirements of the formulation in ideal statevector simulations, while finite-shot measurement costs, hardware noise and computational resource scaling remain to be assessed.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-16T15:07:05Z",
+  "license": null,
+  "comment": "22 pages, 6 figures, 2 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 42191,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "differential-equations"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors extend a variational eigensolver to find cutoff modes of electromagnetic waves in a rectangular guide filled with a magnetized, nonuniform plasma. Ordinary modes enter as a diagonal potential, while extraordinary modes need a frequency-dependent operator, which is handled by an outer bisection on frequency. Noiseless statevector simulations reproduce classical frequencies to about 6x10^-4 percent for the first three ordinary and extraordinary modes, with field residuals below 1 percent.",
+    "key_facts": {
+      "main_claim": "The variational eigensolver reproduces classical cutoff frequencies of ordinary and extraordinary plasma-waveguide modes to within 6x10^-4 percent in noiseless simulation, with field residuals of at most 0.93% and 0.75%.",
+      "method": "Each eigenproblem is encoded on amplitude-encoded qubits with a finite-difference operator, solved by a variational ansatz with deflation penalties, and for extraordinary modes wrapped in a bisection on frequency.",
+      "platform_or_code": "Statevector simulation of a variational quantum eigensolver; no hardware platform",
+      "headline_numbers": [
+        {
+          "quantity": "Frequency error relative to classical reference, first three O and X modes",
+          "value": "6x10^-4 %",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Field residual for ordinary modes",
+          "value": "at most 0.93%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Field residual for extraordinary modes",
+          "value": "at most 0.75%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Grid used for ordinary-mode calculations",
+          "value": "16x8 grid, seven spatial qubits",
+          "section": "4.1 Numerical setup and reference solutions"
+        }
+      ]
+    },
+    "keywords": [
+      "variational quantum eigensolver",
+      "cold plasma",
+      "waveguide cutoff modes",
+      "ordinary and extraordinary modes",
+      "nonlinear eigenvalue problem",
+      "deflation",
+      "statevector simulation"
+    ],
+    "builds_on": "The VQE waveguide formulation of Ewe et al. [7] for hollow metallic guides, extended here to plasma-filled guides with a density profile and a frequency-dependent tensor for extraordinary modes."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0916069"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jmmct.2025.3531134"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.23919/eucap60739.2024.10501444"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tmtt.2023.3339243"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0056974"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tmtt.2022.3151510"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.150502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-01-156"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9780898717839"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/18/2/023023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/acprof%3aoso/9780198508885.001.0001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.062444"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.104.052409"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

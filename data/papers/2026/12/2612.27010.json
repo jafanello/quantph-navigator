@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "id": "2612.27010",
+  "version": 1,
+  "title": "ASQCI: Accumulated Sample Quantum Configuration Interaction",
+  "authors": [
+    "Jeremiah Rowland",
+    "Mafalda Ramoa",
+    "J. Wayne Mullinax",
+    "Stefan Leichenauer",
+    "Grant M. Rotskoff",
+    "Norm M. Tubman",
+    "Sophia E. Economou",
+    "Brenda Rubenstein",
+    "Ryan LaRose"
+  ],
+  "affiliations": [
+    {
+      "name": "Jeremiah Rowland",
+      "affiliations": [
+        "Department of Physics and Astronomy, Michigan State University, East Lansing, MI 48824, USA",
+        "Center for Quantum Computing, Science, and Engineering, Michigan State University, East Lansing, MI 48824, USA",
+        "SandboxAQ, Palo Alto, CA, USA"
+      ]
+    },
+    {
+      "name": "Mafalda Ramôa",
+      "affiliations": [
+        "Department of Physics, Virginia Tech, Blacksburg, VA 24061",
+        "Virginia Tech Center for Quantum Information Science and Engineering, Blacksburg, VA 24061"
+      ]
+    },
+    {
+      "name": "J. Wayne Mullinax",
+      "affiliations": [
+        "KBR, Inc., Intelligent Systems Division, NASA Ames Research Center, Moffett Field, CA 94035, USA"
+      ]
+    },
+    {
+      "name": "Stefan Leichenauer",
+      "affiliations": [
+        "SandboxAQ, Palo Alto, CA, USA"
+      ]
+    },
+    {
+      "name": "Grant M. Rotskoff",
+      "affiliations": [
+        "Department of Chemistry, Stanford University",
+        "Institute for Computational and Mathematical Engineering, Stanford University"
+      ]
+    },
+    {
+      "name": "Norm M. Tubman",
+      "affiliations": [
+        "Applied Physics Group, NASA Ames Research Center"
+      ]
+    },
+    {
+      "name": "Sophia E. Economou",
+      "affiliations": [
+        "Department of Physics, Virginia Tech, Blacksburg, VA 24061",
+        "Virginia Tech Center for Quantum Information Science and Engineering, Blacksburg, VA 24061"
+      ]
+    },
+    {
+      "name": "Brenda Rubenstein",
+      "affiliations": [
+        "Department of Chemistry, Brown University, Providence, RI, USA, 02912",
+        "Department of Physics, Brown University, Providence, RI, USA, 02912",
+        "Data Science Institute, Brown University, Providence, RI, USA, 02912"
+      ]
+    },
+    {
+      "name": "Ryan LaRose",
+      "affiliations": [
+        "Department of Computational Mathematics, Science, and Engineering, Michigan State University, East Lansing, MI 48824, USA",
+        "Department of Electrical and Computer Engineering, Michigan State University, East Lansing, MI 48824, USA",
+        "Department of Physics and Astronomy, Michigan State University, East Lansing, MI 48824, USA",
+        "Center for Quantum Computing, Science, and Engineering, Michigan State University, East Lansing, MI 48824, USA"
+      ]
+    }
+  ],
+  "abstract": "We introduce Accumulated Sample Quantum Configuration Interaction (ASQCI), a hybrid quantum-classical algorithm for ground-state energy estimation. Building on Quantum Selected Configuration Interaction (QSCI), our algorithm accumulates bitstrings from successive iterations of a depth-increasing variational ansatz, such as ADAPT, and uses them to define the subspace in which the Hamiltonian is classically diagonalized. Unlike Krylov sample-based quantum diagonalization, which accumulates samples from states generated through Hamiltonian time evolution, our algorithm avoids potentially deep Trotter circuits and takes a more direct path to the ground state. Leveraging the compactness of ADAPT circuits and retaining configurations sampled at shallower depths, ASQCI exploits the increased expressivity of deeper circuits while mitigating the impact of hardware noise. We establish sufficient conditions under which the ASQCI energy estimate converges to the ground-state energy with probability one, with the expected error after $p$ ADAPT iterations scaling as $O(e^{-cp} + 1 / p)$ for a constant $c>0$. We further establish conditions under which ASQCI achieves a lower expected energy error than QSCI applied to any individual circuit in the sequence under the same total shot budget. We identify two Hamiltonian families satisfying these conditions: a spin-1/2 model on a star network and a chain of weakly coupled H$_2$ molecules. Further, we prove that with depolarizing noise, there exists a minimum iteration $p$ beyond which ASQCI produces a lower expected energy error than QSCI under the same shot budget, and we illustrate this advantage in noisy simulations for a variety of molecules.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-16T17:28:21Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 83977,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "quantum-simulation"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors propose a hybrid method for estimating ground-state energies that collects measured bitstrings from every stage of a growing ADAPT-style circuit and diagonalises the Hamiltonian in the subspace those bitstrings span. They prove that the estimate converges and that, for a fixed shot budget, pooling across depths can beat sampling from any single circuit, including under depolarising noise. Numerical simulations on model Hamiltonians and small molecules support these claims.",
+    "key_facts": {
+      "main_claim": "Pooling bitstrings from successive ADAPT-VQE iterations gives a provably convergent ground-state energy estimate that can beat single-circuit QSCI at the same total shot count.",
+      "method": "Analytical convergence and advantage proofs, followed by noisy numerical simulations on model Hamiltonians and molecules.",
+      "platform_or_code": "ADAPT-VQE ansatz with QSCI-style computational-basis sampling; no specific hardware platform",
+      "headline_numbers": [
+        {
+          "quantity": "Qubits in the water molecule example (STO-3G)",
+          "value": "14 qubits",
+          "section": "Noisy advantage"
+        },
+        {
+          "quantity": "Per-layer depolarising noise parameter f",
+          "value": "0.99",
+          "section": "Noisy advantage"
+        },
+        {
+          "quantity": "Shots per ADAPT iteration in the water example",
+          "value": "N = 100",
+          "section": "Noisy advantage"
+        },
+        {
+          "quantity": "Independent runs used for error bars",
+          "value": "256",
+          "section": "Noisy advantage"
+        },
+        {
+          "quantity": "Chemical accuracy target",
+          "value": "1.6 mHa",
+          "section": "Noisy advantage"
+        },
+        {
+          "quantity": "Short bond length in the H2 chain",
+          "value": "1.3 Å",
+          "section": "Noiseless advantage"
+        }
+      ]
+    },
+    "keywords": [
+      "ASQCI",
+      "QSCI",
+      "ADAPT-VQE",
+      "sample-based diagonalization",
+      "configuration interaction",
+      "depolarizing noise"
+    ],
+    "builds_on": "Extends quantum selected configuration interaction (QSCI) and Krylov sample-based diagonalization by pooling samples from a depth-increasing ADAPT-VQE ansatz rather than from time-evolved states."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2306.03227"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2411.00468"
+      ],
+      "dois": [
+        "10.1088/2058-9565/adb781"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-026-58228-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6c00526"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-01-03-889"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-01-20-385"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.11840"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00808-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-79876-5%5f37"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41524-026-02059-0"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.07497"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.020503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.033154"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-023-00681-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-019-10988-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-00341-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.05939"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.18434/t47c7z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.09209"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/dmn4-snfx"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.09857"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.01138"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2412.13839"
+      ],
+      "dois": [
+        "10.1103/75pv-hbrx"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.06292"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2508.02578"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01039-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ad904e"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2212.04323"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c00375"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adu9991"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.07156"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2408.11898"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2306.13126"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6c00364"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2511.00224"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.020348"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2412.07218"
+      ],
+      "dois": [
+        "10.1039/d5cp02202a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.020310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3372885.3373824"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.022060"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5141458"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2603914123"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-021-00730-0"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2501.09702"
+      ],
+      "dois": []
+    }
+  ]
+}

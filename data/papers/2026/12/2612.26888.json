@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "id": "2612.26888",
+  "version": 1,
+  "title": "A trapped-ion simulation stack driven by timing-accurate ARTIQ emulation",
+  "authors": [
+    "Duanyang Wang",
+    "Lu Qi",
+    "Yuanheng Xie",
+    "Norbert M. Linke",
+    "Kenneth R. Brown"
+  ],
+  "affiliations": [
+    {
+      "name": "Duanyang Wang",
+      "affiliations": [
+        "Duke Quantum Center, Duke University, Durham, North Carolina, 27701",
+        "Department of Physics, Duke University, Durham, North Carolina, 27708"
+      ]
+    },
+    {
+      "name": "Lu Qi",
+      "affiliations": [
+        "Duke Quantum Center, Duke University, Durham, North Carolina, 27701",
+        "Department of Electrical and Computer Engineering, Duke University, Durham, North Carolina, 27708"
+      ]
+    },
+    {
+      "name": "Yuanheng Xie",
+      "affiliations": [
+        "Joint Quantum Institute, University of Maryland, College Park, Maryland, 20742",
+        "Department of Physics, University of Maryland, College Park, Maryland, 20742",
+        "National Quantum Laboratory (QLab), University of Maryland, College Park, Maryland, 20742"
+      ]
+    },
+    {
+      "name": "Norbert M. Linke",
+      "affiliations": [
+        "Duke Quantum Center, Duke University, Durham, North Carolina, 27701",
+        "Department of Physics, Duke University, Durham, North Carolina, 27708",
+        "Joint Quantum Institute, University of Maryland, College Park, Maryland, 20742",
+        "Department of Physics, University of Maryland, College Park, Maryland, 20742",
+        "National Quantum Laboratory (QLab), University of Maryland, College Park, Maryland, 20742"
+      ]
+    },
+    {
+      "name": "Kenneth R. Brown",
+      "affiliations": [
+        "Duke Quantum Center, Duke University, Durham, North Carolina, 27701",
+        "Department of Physics, Duke University, Durham, North Carolina, 27708",
+        "Department of Electrical and Computer Engineering, Duke University, Durham, North Carolina, 27708",
+        "Department of Chemistry, Duke University, Durham, North Carolina, 27708"
+      ]
+    }
+  ],
+  "abstract": "Predicting the behavior of a trapped-ion quantum processor requires modeling not only the atomic dynamics, but also the timing and internal state evolution of the control system. While ARTIQ (Advanced Real-Time Infrastructure for Quantum physics) is a widely used control system, existing simulators of its programs treat control sequences functionally and omit real-time device-level states that can alter the fields delivered to the ions. Here, we present a hardware-accurate trapped-ion simulation stack that combines cycle-level emulation of compiled ARTIQ control programs with reusable physical models parameterized by independent apparatus calibrations. We validate this framework against hardware logic records and the signals from a single $^{171}$Yb$^{+}$ ion, reproducing Ramsey phase shifts across synthesizer frequency steps and resets, multilevel off-resonant light shifts, coherent rotation errors, and photon-count statistics in measurement-based feedback loops. We extend this program to sequence design on a simulated $^{40}$Ca$^{+}$ system, by using a detailed description of joint internal-motional gate dynamics to diagnose and compensate coherent light-shift errors in a Mølmer-Sørensen gate and simulate a complete seven-qubit Steane code error-correction round. We show that control decoherence channels and shelving errors dominate the logical failure probability over entangling-gate infidelities, and that a stochastic Pauli approximation underestimates the cost of omitting the program's phase corrections. Finally, by deploying large-language-model agents on the stack, we demonstrate a workflow for parallel, hardware-free experimental development and protocol verification.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-16T16:23:04Z",
+  "license": null,
+  "comment": "17 pages, 6 figures, including Supplemental Material",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 68359,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "hardware-trapped-ions",
+        "control-characterisation",
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors build a simulator that executes compiled ARTIQ control programs at the level of individual clock cycles and feeds the resulting device timelines into physical models of trapped-ion dynamics. They check the predictions against measurements on a single ytterbium ion, then use the same stack to model a seven-qubit Steane correction round on simulated calcium ions. In that round, decoherence during operations and shelving errors dominate the logical failure rate, and a Pauli approximation misses the effect of omitted phase corrections.",
+    "key_facts": {
+      "main_claim": "A cycle-accurate emulation of the ARTIQ control system, combined with calibrated ion models, predicts trapped-ion experimental responses and reveals which physical errors dominate a simulated seven-qubit error-correction round.",
+      "method": "Cycle-level emulation of compiled ARTIQ programs supplies device histories to reusable atomic models, which are validated against single-ion data and then applied to multi-ion gates and a Steane correction round.",
+      "platform_or_code": "Trapped 171Yb+ ion experiment and simulated 40Ca+ ion chain; ARTIQ control system; seven-qubit Steane code",
+      "headline_numbers": [
+        {
+          "quantity": "measured Ramsey fringe phase slope versus reset interval",
+          "value": "-1.2568±0.0004 rad/ns",
+          "section": "III.1 Control history and Ramsey phase"
+        },
+        {
+          "quantity": "logical failure probability of the simulated correction round",
+          "value": "2.9910%",
+          "section": "IV.2 Physical errors in a correction round"
+        },
+        {
+          "quantity": "logical failure probability without the phase corrections",
+          "value": "4.0488%",
+          "section": "IV.2 Physical errors in a correction round"
+        },
+        {
+          "quantity": "total duration of the correction schedule",
+          "value": "7.527 ms",
+          "section": "IV.2 Physical errors in a correction round"
+        },
+        {
+          "quantity": "residual motional displacement magnitude at the gate endpoint, before and after light-shift compensation",
+          "value": "0.231 to 0.0014",
+          "section": "IV.1 Multilevel dynamics of an entangling gate"
+        },
+        {
+          "quantity": "endpoint half diamond distance to the target gate, before and after compensation",
+          "value": "0.757 to 0.0142",
+          "section": "IV.1 Multilevel dynamics of an entangling gate"
+        }
+      ]
+    },
+    "keywords": [
+      "ARTIQ",
+      "cycle-level emulation",
+      "Unicorn 2 processor emulator",
+      "Mølmer-Sørensen gate",
+      "light shift",
+      "Pauli approximation",
+      "Steane code",
+      "shelving errors"
+    ],
+    "builds_on": "The DAX.sim functional simulator of ARTIQ programs, which models device signals on the program timeline but not the real-time input/output engine; this work adds cycle-level emulation of that engine."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2105.09902"
+      ],
+      "dois": [
+        "10.22331/q-2022-01-24-630"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.107.042422"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/quantum.2020.qtu8b.14"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/15/12/123012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce53715.2022.00127"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2310.12106"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.09779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2210.14364"
+      ],
+      "dois": [
+        "10.1109/qce53715.2022.00076"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2111.01913"
+      ],
+      "dois": [
+        "10.1103/physreva.105.022437"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2404.17478"
+      ],
+      "dois": [
+        "10.1103/prxquantum.6.010328"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1705.02771"
+      ],
+      "dois": [
+        "10.1103/physrevx.7.041061"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1710.01378"
+      ],
+      "dois": [
+        "10.1088/1367-2630/aab341"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.28536"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.13546"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2103.02202"
+      ],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1501.00068"
+      ],
+      "dois": [
+        "10.1103/physreva.91.022335"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2508.14227"
+      ],
+      "dois": [
+        "10.1103/ktb3-gcxr"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.08767"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.793"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.16048"
+      ],
+      "dois": [
+        "10.1103/srq8-cgnt"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.76.052314"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.62.022311"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2107.07505"
+      ],
+      "dois": [
+        "10.1103/physrevx.11.041058"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.09745"
+      ],
+      "dois": [
+        "10.1103/prxquantum.5.030326"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2012.11366"
+      ],
+      "dois": [
+        "10.22331/q-2021-06-29-487"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.27231"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.35.198"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4086/toc.2009.v005a011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.020343"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1609.04177"
+      ],
+      "dois": [
+        "10.1103/physreva.95.053415"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4086/cjtcs.2013.008"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "id": "2612.26794",
+  "version": 1,
+  "title": "The Bootstrap decoder for logical SU(2) gates in transversal quantum architectures",
+  "authors": [
+    "Michael A. Perlin",
+    "Yuwei Jin"
+  ],
+  "affiliations": [
+    {
+      "name": "Michael A. Perlin",
+      "affiliations": [
+        "Global Technology Applied Research, JPMorganChase, New York, NY 10017, USA"
+      ]
+    },
+    {
+      "name": "Yuwei Jin",
+      "affiliations": [
+        "Global Technology Applied Research, JPMorganChase, New York, NY 10017, USA"
+      ]
+    }
+  ],
+  "abstract": "Single-qubit SU(2) gates are ubiquitous in quantum algorithms. Synthesizing a fault-tolerant SU(2) gate from a Clifford+$T$ gate set requires decoding $T$-gate injections in real time. We present the Bootstrap decoder for a logical SU(2) gate in a transversal quantum architecture based on self-dual codes. Bootstrap builds on an \"inner\" minimum-weight code-capacity decoder that corrects all Pauli errors up to weight $t$ on a single code block. A \"flip uniqueness\" property guarantees that all Pauli faults that (a) are consistent with the recently measured syndromes and (b) contain at most $t$ errors in every $O(\\log t)$ consecutive injections imply the same logical flip. Bootstrap determines this flip from $O(t^{1.45})$ queries to the inner decoder, or raises an erasure flag when it finds that no such fault exists. Bootstrap can thereby serve as the first stage of a hierarchical decoder. Our work enables near-term implementations of logical SU(2) gates in quantum architectures based on trapped ion and neutral atom hardware.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-16T15:31:42Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 143073,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors give a real-time decoder for the logical measurements that arise when a single-qubit SU(2) gate is synthesised from a chain of T-gate injections in a transversal code. The method reads recent syndromes, queries a simple minimum-weight decoder on sums of them, and returns the logical flip or raises an erasure flag for a slower fallback. Numerical checks on two small codes indicate that circuit distance is preserved.",
+    "key_facts": {
+      "main_claim": "For sparse faults, a flip-uniqueness property lets a decoder fix the logical flip of each injection round from recent syndromes, and it signals an erasure when no sparse fault fits the syndromes.",
+      "method": "A detector error model for the T-gate injection chain was built with Stim, a flip-uniqueness theorem was proved for windows of syndromes, and the decoder was checked numerically for circuit-distance preservation on two small codes.",
+      "platform_or_code": "Self-dual CSS codes, including the Steane code and color codes",
+      "headline_numbers": [
+        {
+          "quantity": "queries to the inner decoder",
+          "value": "O(t^{1.45})",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "exponent of queries to the inner decoder, golden-ratio form",
+          "value": "log_φ 2 ≈ 1.4404",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "window size W and lookback R* for t = 1, 2, 3",
+          "value": "(4,3), (5,4), (6,4)",
+          "section": "III.2 Flip uniqueness"
+        }
+      ]
+    },
+    "keywords": [
+      "Bootstrap decoder",
+      "T-gate injection",
+      "flip uniqueness",
+      "self-dual codes",
+      "detector error model",
+      "hierarchical decoding"
+    ],
+    "builds_on": "Extends the code-capacity decoder used for Steane-type and Knill error correction (ref. [34]) to the T-gate injection sequence, where feedforward S gates mix the X and Z sectors, by also using the syndrome history."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41928-024-01319-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2401.12017"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06927-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09848-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.04846"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.71.022316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-06-13-1372"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.13587"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.240602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ace64d"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/dck4-x9c2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2001.11427"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.102.110502"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.08813"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.15917"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05434-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/46503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3770743.3804212"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3779212.3790210"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.20676"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.090505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-12-18-1208"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.13087"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09061-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.24077"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.20513"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.22035"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.118.010501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2404.08616"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.13839"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.042316"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.05320"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.01149"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/gnq3-c2df"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.19574"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04721-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3575693.3575733"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.17181"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aee7961"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic16.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.041058"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09367-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic15.1-2-10"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/sk5y-25b1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.1996.548464"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-42482-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.19.034050"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.78.2252"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/pjf9-p4tw"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/nx6p-hjqy"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2412.05115"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.06598"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.03073"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.04892"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09543-5"
+      ]
+    }
+  ]
+}

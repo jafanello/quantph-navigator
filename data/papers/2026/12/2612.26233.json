@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "id": "2612.26233",
+  "version": 1,
+  "title": "QoolQit: a Python library for algorithm development in the Rydberg analog model",
+  "authors": [
+    "Alessandro Santini",
+    "Stefano Grava",
+    "Francesco Ferrulli",
+    "Vittorio Vitale"
+  ],
+  "affiliations": [],
+  "abstract": "Arrays of neutral atoms excited to Rydberg states can realize programmable quantum spin models and can be operated as both digital and analog quantum processors. We present QoolQit, an open-source Python library for writing, compiling and executing analog quantum algorithms on such processors. A QoolQit program consists of a register containing the atomic positions and a global time-dependent drive with an optional local detuning, both expressed in dimensionless units. A compilation step then maps the program to physical units for a given target device, so that the same program can run on different backends, including emulators and quantum processing units. The library is aimed at algorithm and software developers working at the level of the Hamiltonian. We illustrate it with a complete example and two applications to many-body physics, run on neutral-atom quantum processors.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.mtrl-sci",
+    "cond-mat.stat-mech"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-17",
+  "submitted": "2026-12-16T09:41:56Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 63298,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-17T06:37:14+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-simulation",
+        "hardware-neutral-atoms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors present an open-source Python library for writing analog programs for neutral-atom processors in dimensionless units, which a compiler converts to the physical units of a chosen device. They run two many-body examples on neutral-atom quantum processors: an ordered antiferromagnetic state of a 64-atom triangular lattice prepared by a detuning sweep, and a quench on a 32-atom ring that shows spreading correlations.",
+    "key_facts": {
+      "main_claim": "A program written once in dimensionless units can be compiled to different neutral-atom devices, and its runs on two quantum processors reproduce the expected ordered state and correlation patterns.",
+      "method": "Software design with a compilation step that uses a maximum-energy profile, with execution on local and remote emulators and on two quantum processors.",
+      "platform_or_code": "Pasqal neutral-atom QPUs FC1 and FS1, with Pulser and emu-mps emulators; QoolQit 1.8.0",
+      "headline_numbers": [
+        {
+          "quantity": "atoms in the triangular register",
+          "value": "64 atoms",
+          "section": "4.1"
+        },
+        {
+          "quantity": "atoms in the ring for the quench",
+          "value": "32 atoms",
+          "section": "4.2"
+        },
+        {
+          "quantity": "repetitions per QPU in the triangular-lattice run",
+          "value": "4096",
+          "section": "4.1"
+        },
+        {
+          "quantity": "duration of the compiled sequence",
+          "value": "2.5 μs on FS1, 4.0 μs on FC1",
+          "section": "4.1"
+        },
+        {
+          "quantity": "agreement of atom occupations between the two QPUs",
+          "value": "about 0.07",
+          "section": "4.1"
+        }
+      ]
+    },
+    "keywords": [
+      "QoolQit",
+      "Rydberg analog model",
+      "dimensionless units",
+      "compilation",
+      "maximum independent set",
+      "quench",
+      "light cone",
+      "emu-mps"
+    ],
+    "builds_on": "Extends the Pulser pulse-level SDK of Ref. [57], which works in physical device units, by adding a dimensionless programming layer and a device-specific compiler on top of it."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.107.042615"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.050405"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aah3778"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature24622"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.09813"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0733-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.96.136801"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/8gjv-ll1f"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/3sjz-gfmr"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature10748"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0012-365x%2890%2990358-o"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22323/9788898587049"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.28364"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epja/s10050-024-01385-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.010301"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.04068"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/xybw-6sch"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abo6587"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-03582-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aah3752"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/spe.4380211102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys1183"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rsta.2025.0085"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.94.165116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.25080/tcwv9851"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-09-21-327"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.104.032416"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.85.2208"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2012.02.021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2012.11.019"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys3934"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2407.02553"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature18274"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2025.10.001"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.20372"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01645779"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021070"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.023621"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.150601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.87.037901"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.99.180302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1116/5.0036562"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.012434"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.010316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0003-4916%2870%2990270-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1808.10816"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.104.043002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.25241997"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.111.024304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.82.2313"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1258351"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-03585-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-01-24-629"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys1178"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce53715.2022.00038"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41592-019-0686-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2306.11727"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s0217751x8900176x"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "id": "2612.29058",
+  "version": 1,
+  "title": "Coherent-core simulation of interacting fermionic dynamics",
+  "authors": [
+    "Pablo Bermejo",
+    "M. Cerezo"
+  ],
+  "affiliations": [
+    {
+      "name": "Pablo Bermejo",
+      "affiliations": [
+        "Donostia International Physics Center, Paseo Manuel de Lardizabal 4, E-20018 San Sebastián, Spain",
+        "Department of Applied Physics, University of the Basque Country (UPV/EHU), 20018 San Sebastián, Spain"
+      ]
+    },
+    {
+      "name": "M. Cerezo",
+      "affiliations": [
+        "Information Sciences, Los Alamos National Laboratory, Los Alamos, NM 87545, USA"
+      ]
+    }
+  ],
+  "abstract": "We use our coherent-core simulation (CCS) framework to simulate the dynamics of one- and two-dimensional Fermi-Hubbard models studied on IBM and Google's Willow quantum processors, respectively, with up to 120 qubits. Rather than evolving the entire lattice, we exploit its geometry and the conservation of particle number to perform calculations on different coherent subsystems and combine their predictions to account for correlations between them. For the 120-mode chain, we calculate all one- and two-mode occupation correlators in approximately 4.97-6.56 seconds on a laptop GPU, over 5400 and 490 times faster than matrix product operator and temporal matrix product state simulations, respectively, and 25-33 times faster than the reported IBM quantum device execution time. For the two-dimensional model, we calculate all one- and two-mode occupation correlators for lattices of up to 72 fermionic modes. On the 32-mode benchmark, CCS reduces the error in the staggered magnetization by factors of approximately 114 and 6 relative to Majorana propagation and Patchwork Propagation, respectively, while using substantially less reported memory. Interestingly, for the one-dimensional chain CCS reproduces a late-time increase in the magnetization observed experimentally but missed by lower-bond-dimension tensor-network simulations. Conversely, for the two-dimensional lattice both CCS and Patchwork Propagation predict an increase absent from the experimental data. Our results demonstrate the potential of CCS for studying interacting fermionic dynamics and assessing the accuracy of large quantum simulations.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.mtrl-sci",
+    "cond-mat.str-el"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-17T16:18:58Z",
+  "license": null,
+  "comment": "16+7 pages, 12+4 figures, 2+2 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 89492,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "quantum-simulation"
+      ],
+      "application_area": [
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors use a classical method that splits a lattice into overlapping coherent subsystems, evolves each one exactly, and recombines the results with an inclusion-exclusion expansion. They apply it to the digitized dynamics of one- and two-dimensional Fermi-Hubbard chains that were run on IBM and Google Willow processors, and it reproduces many occupation correlators at a small fraction of the cost of earlier tensor-network methods. The method matches the exact circuit results closely on 32 modes and tracks the experimental magnetization well, though it shows a late-time increase in the two-dimensional case that the experiment does not.",
+    "key_facts": {
+      "main_claim": "Coherent-core simulation reproduces the occupation correlators of 120-mode and 72-mode Fermi-Hubbard dynamics at lower cost than prior classical methods.",
+      "method": "Exact evolution of overlapping subsystems selected by lattice geometry and particle-number sectors, combined through a numerical linked-cluster style expansion.",
+      "platform_or_code": "IBM and Google Willow quantum processor data, as classical benchmarks",
+      "headline_numbers": [
+        {
+          "quantity": "Time to calculate all one- and two-mode occupation correlators of the 120-mode chain on a laptop GPU",
+          "value": "4.97-6.56 seconds",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Speed-up over matrix product operator simulations for the 120-mode chain",
+          "value": "over 5400 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Speed-up over temporal matrix product state simulations for the 120-mode chain",
+          "value": "490 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Speed-up over the reported IBM quantum device execution time for the 120-mode chain",
+          "value": "25-33 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Reduction of error in the staggered magnetization on the 32-mode benchmark relative to Majorana propagation",
+          "value": "approximately 114 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Largest two-dimensional lattice treated, in fermionic modes",
+          "value": "72 fermionic modes",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "coherent-core simulation",
+      "Fermi-Hubbard model",
+      "classical simulation",
+      "linked-cluster expansion",
+      "occupation correlators",
+      "Patchwork Propagation",
+      "Willow"
+    ],
+    "builds_on": "Extends the authors' companion coherent-core simulation framework, and compares against the TDVP, matrix product operator and Patchwork Propagation classical methods used for the IBM and Willow Fermi-Hubbard experiments."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.062318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-25196-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.043018"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2406.06625"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-conmatphys-031620-102024"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-conmatphys-090921-033948"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.04025"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.04771"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.13805"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.26845"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.06180"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.17309"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.17283"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.25068"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.74.035322"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.78.085315"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.97.187202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.070603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.013318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.9.3.031"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.105.l220405"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0003-4916(63)90068-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00018730902850504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.17881822"
+      ]
+    }
+  ]
+}

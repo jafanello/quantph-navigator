@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "id": "2612.27536",
+  "version": 1,
+  "title": "Application of gate-based quantum computing for site energy dispatch optimization",
+  "authors": [
+    "Karen Wintersperger",
+    "Hila Safi",
+    "David Almagro Cabrera",
+    "Jeremy Wiles",
+    "Brian Schmidly"
+  ],
+  "affiliations": [],
+  "abstract": "The growing penetration of distributed and renewable generation increases the need for flexible and efficient microgrid operation. Quantum optimization offers a potential approach for solving such problems, but realistic scheduling formulations typically require more qubits than are available on current hardware. This work investigates how a realistic microgrid scheduling problem can be adapted and executed on current gate-based quantum hardware using the Quantum Approximate Optimization Algorithm (QAOA) and a variant without parameter optimization, highlighting practical considerations. To reduce the problem size, the scheduling horizon is represented through averaged time-step data, enabling smaller instances that preserve the main characteristics of the original problem. Particular attention is given to reducing the number of quantum processing unit (QPU) evaluations while maintaining solution quality under hardware noise. We introduce a hybrid classical optimizer combining features of ADAM and SPSA for noisy variational optimization. In addition, parameters obtained from a smaller averaged instance are used to initialize larger problem instances, reducing the required optimization effort. The resulting quantum solutions are evaluated on real quantum hardware from Rigetti and IQM and compared with noiseless simulation and a classical mixed-integer linear programming (MILP) benchmark. While the results from the quantum hardware are not yet sufficient, the developed parameter and optimizer settings will be useful for future applications of quantum computers.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-16T21:09:45Z",
+  "license": null,
+  "comment": "Accepted and presented at 2026 IECON, 52nd Annual Conference of the IEEE Industrial Electronics Society",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 35000,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-algorithms",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": [
+        "batteries-energy"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors encode a battery, PV and grid dispatch problem for a single microgrid as a QUBO and run QAOA, and a variant without parameter optimisation, on two superconducting cloud processors. They use averaged time series to shrink the instance to 24 qubits and reuse parameters from a smaller instance as starting values. The hardware solutions are far from the optimum that a classical MILP solver finds.",
+    "key_facts": {
+      "main_claim": "On current superconducting hardware, QAOA and a no-optimisation variant give microgrid dispatch solutions that are well short of the classical optimum, with the IQM device performing better than the Rigetti device.",
+      "method": "The microgrid problem is reduced by averaging time steps, encoded as a QUBO, and solved with QAOA using a hybrid ADAM and SPSA optimiser, then compared with a statevector simulation and a MILP benchmark.",
+      "platform_or_code": "Rigetti Cepheus-1-108Q and IQM Emerald superconducting processors accessed through AWS Braket, with QAOA",
+      "headline_numbers": [
+        {
+          "quantity": "qubits of the largest instance run on hardware",
+          "value": "24 qubits",
+          "section": "IV-B Input data preparation"
+        },
+        {
+          "quantity": "qubits of the IQM device",
+          "value": "54 qubits",
+          "section": "IV-A Devices used"
+        },
+        {
+          "quantity": "qubits of the Rigetti device",
+          "value": "108-qubit",
+          "section": "IV-A Devices used"
+        },
+        {
+          "quantity": "gate limit per circuit on the Rigetti device via AWS",
+          "value": "20,000 gates per circuit",
+          "section": "IV-A Devices used"
+        },
+        {
+          "quantity": "failed IQM trials",
+          "value": "out of 16 trials, 7 failed",
+          "section": "V-C Results for 24 qubit instance on hardware"
+        },
+        {
+          "quantity": "maximum IQM queuing time",
+          "value": "up to 4h",
+          "section": "V-C Results for 24 qubit instance on hardware"
+        }
+      ]
+    },
+    "keywords": [
+      "QAOA",
+      "trotterized adiabatic evolution",
+      "microgrid dispatch",
+      "QUBO",
+      "adam_spsa optimiser",
+      "Rigetti",
+      "IQM",
+      "energy dispatch"
+    ],
+    "builds_on": "Extends the QUBO and QAOA energy-community scheduling of Alonso et al., which ran on superconducting hardware, to a behind-the-meter microgrid with islanding constraints and focuses on reducing the number of quantum objective-function evaluations."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tpel.2016.2581021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-025-28469-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.apenergy.2021.117435"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.adapen.2021.100063"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2139/ssrn.5784128"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/access.2025.3578780"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/saner53432.2022.00148"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce60285.2024.00035"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/igsc48788.2019.8957201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qsw59989.2023.00022"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41592-019-0686-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.021067"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1412.6980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-024-66625-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/9.119632"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.13325"
+      ],
+      "dois": []
+    }
+  ]
+}

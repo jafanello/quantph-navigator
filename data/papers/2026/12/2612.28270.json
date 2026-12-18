@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "id": "2612.28270",
+  "version": 1,
+  "title": "Krylov-based Quantum Sampling for Combinatorial Optimization",
+  "authors": [
+    "Changjae Im",
+    "Daniel K. Park"
+  ],
+  "affiliations": [
+    {
+      "name": "Changjae Im",
+      "affiliations": [
+        "Department of Statistics and Data Science, Yonsei University"
+      ]
+    },
+    {
+      "name": "Daniel K. Park",
+      "affiliations": [
+        "Department of Statistics and Data Science, Yonsei University",
+        "Department of Applied Statistics, Yonsei University",
+        "Department of Quantum Information, Yonsei University"
+      ]
+    }
+  ],
+  "abstract": "Combinatorial optimization underpins a wide range of scientific and industrial applications, yet finding high-quality solutions remains computationally challenging. Quantum computing has been explored to address these problems, but variational approaches such as the quantum approximate optimization algorithm (QAOA) face costly parameter optimization and trainability challenges. Quantum Krylov subspace methods offer a non-variational approach with rigorous convergence bounds under suitable conditions, but their direct use for combinatorial optimization is ineffective, as evolution under a diagonal cost Hamiltonian leaves computational-basis measurement probabilities unchanged. Here, we introduce Iterative Krylov-based Quantum Sampling (IKQS). By generating Krylov states with a problem-informed non-diagonal Hamiltonian and iteratively updating the reference state, IKQS biases sampling toward high-quality solutions without iterative variational parameter optimization. We derive a conditional theoretical guarantee on the probability of sampling near-optimal solutions. We further combine classically optimized instantaneous quantum polynomial-time circuits with Krylov dynamics, improving solution quality under fixed sampling budgets. Experiments on weighted MaxCut, MIS, and Max-$2$-SAT problems using IBM quantum processors with up to 154 qubits demonstrate competitive optimization performance, with IKQS outperforming the evaluated QAOA baselines in most tested settings.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-17T09:41:16Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 94844,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-algorithms",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors sample computational-basis configurations from Krylov states generated under a cost Hamiltonian augmented with a transverse-field mixing term, and feed the best sampled bitstring back as the next reference state. Tested on weighted MaxCut, maximum independent set and Max-2-SAT, including runs on IBM processors, the method beats the QAOA baselines in most tested cases.",
+    "key_facts": {
+      "main_claim": "A non-diagonal sampling Hamiltonian combined with iterative reference-state updates biases sampling toward high-quality solutions without variational parameter optimisation.",
+      "method": "Krylov states are generated under a sampling Hamiltonian, measured in the computational basis, and the lowest-cost sampled configuration seeds the next iteration; the reference state can be an IQP state optimised classically.",
+      "platform_or_code": "IBM quantum processors",
+      "headline_numbers": [
+        {
+          "quantity": "largest problem instance size on quantum hardware",
+          "value": "154 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Spearman correlation between ground-state probability and MaxCut objective (n=10 instance)",
+          "value": "0.841",
+          "section": "III.1.1 Sampling Hamiltonian"
+        }
+      ]
+    },
+    "keywords": [
+      "Krylov quantum sampling",
+      "iterative reference-state update",
+      "transverse-field mixing",
+      "IQP circuits",
+      "MaxCut",
+      "maximum independent set",
+      "Max-2-SAT"
+    ],
+    "builds_on": "Sample-based Krylov quantum diagonalization of ref. [23], adapted to optimisation by replacing the diagonal cost Hamiltonian with a non-diagonal one and updating the reference state each iteration; QAOA is the variational baseline."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2014.00005"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1811.11538"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1506.08479"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01585178"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s004930170004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/227683.227684"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-1-4684-2001-2_9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.58.5355"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.94.015004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.90.015002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.3.041013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23460"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-21728-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.120502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-10-05-558"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1909.08925"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.022417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-59716-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2501.09702"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9511026"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.83.5162"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2022.08.003"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2501.04776"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.220.4598.671"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2508.05883"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce52317.2021.00034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/frqst.2023.1200975"
+      ]
+    }
+  ]
+}

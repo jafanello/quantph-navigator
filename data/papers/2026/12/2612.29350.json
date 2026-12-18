@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "2612.29350",
+  "version": 1,
+  "title": "Certified mirror randomized benchmarking without assuming exponential decay",
+  "authors": [
+    "Nicolo Colombo"
+  ],
+  "affiliations": null,
+  "abstract": "Mirror randomized benchmarking (MRB) underlies several error metrics hardware developers report, such as layer error rates, layer fidelities, and errors per layered gate. Computing their uncertainty requires assuming the process polarization decays exponentially with the circuit depth. The assumption rarely holds in real-world hardware. We compute error bars that are valid without it and for a finite number of circuits. The distribution of the random circuits is also arbitrary and can be fixed in advance. We only require that the circuits are sampled independently: the device may drift during a run, and the guarantees then hold for its performance averaged over the run. Focusing on MRB, we obtain our certified confidence intervals for the process polarization using a recent testing-by-betting statistical approach. The intervals hold simultaneously for every depth range. To compare with standard RB all-depth average error rates, we use the certified intervals to design a test of the exponential decay assumption. When the test rejects the assumption, we quantify the departure from an exponential decay within the certified intervals for all depths. We prove our claims theoretically and test them against traditional approaches, such as $\\chi^2$ and bootstrap, on simulations matched to, and runs on, Rigetti and IBM superconducting processors. Remarkably, we rejected the exponential-decay hypothesis in all our hardware runs, showing the practical need for assumption-free certification.",
+  "categories": [
+    "quant-ph",
+    "math.ST",
+    "stat.ME"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-17T18:38:12Z",
+  "license": null,
+  "comment": "13 pages, 2 figures, 6 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "abstract",
+  "fulltext_chars": null,
+  "truncated": null,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "hardware",
+      "nature": "experiment",
+      "research_area": [
+        "control-characterisation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The paper gives uncertainty bounds for the error metrics that hardware teams derive from mirror randomized benchmarking, valid for a finite set of random circuits without assuming exponential decay of the process polarization. It uses a testing-by-betting method and also provides a test of the exponential-decay assumption that quantifies departures from it. On superconducting processors from two vendors the decay assumption was rejected in every run, which supports assumption-free certification.",
+    "key_facts": {
+      "main_claim": "Error bars for mirror randomized benchmarking metrics can be certified without assuming exponential decay of the process polarization, and the exponential-decay hypothesis was rejected in all hardware runs.",
+      "method": "Confidence intervals for the process polarization are built with a testing-by-betting statistical approach that holds for a finite number of independently sampled circuits and for all depth ranges at once, then compared with chi-squared and bootstrap intervals on simulations and on Rigetti and IBM superconducting processors.",
+      "platform_or_code": "Rigetti and IBM superconducting processors",
+      "headline_numbers": []
+    },
+    "keywords": [
+      "mirror randomized benchmarking",
+      "certified confidence intervals",
+      "testing by betting",
+      "exponential decay assumption",
+      "process polarization",
+      "layer fidelity"
+    ],
+    "builds_on": "Standard mirror randomized benchmarking error bars, which assume exponential decay of the process polarization and rely on chi-squared and bootstrap intervals; here that assumption is dropped."
+  },
+  "references": []
+}

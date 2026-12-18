@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "id": "2612.29192",
+  "version": 1,
+  "title": "Event-chain Monte Carlo for path-integral quantum mechanics",
+  "authors": [
+    "Rachel Kane",
+    "James P. Edwards",
+    "Michael F. Faulkner"
+  ],
+  "affiliations": [
+    {
+      "name": "Rachel Kane",
+      "affiliations": [
+        "School of Engineering, University of Warwick, Coventry CV4 7AL, United Kingdom"
+      ]
+    },
+    {
+      "name": "James P. Edwards",
+      "affiliations": [
+        "Mathematical Sciences Department, University of Plymouth, Drake Circus, Plymouth PL4 8AA, United Kingdom"
+      ]
+    },
+    {
+      "name": "Michael F. Faulkner",
+      "affiliations": [
+        "School of Engineering, University of Warwick, Coventry CV4 7AL, United Kingdom"
+      ]
+    }
+  ],
+  "abstract": "Numerical methods for path-integral quantum mechanics are often based on reversible Markov chains. These techniques provide a route to simulating quantum mechanical systems by generating samples of time-discretised quantum trajectories. This is achieved by discretising time into $N_{\\tau}$ intervals, but simulations can break down in the approach to the continuum-time limit due to a divergent correlation length along the resultant time lattice. This makes it increasingly difficult to generate independent trajectories with increasing $N_{\\tau}$ - as characterised by the Metropolis Monte Carlo and Hamiltonian Monte Carlo algorithms requiring, respectively, $\\mathcal{O}(N_{\\tau}^3)$ and $\\mathcal{O}(N_{\\tau}^{9/4})$ CPU operations to generate independent samples. Recent developments in statistical physics and Bayesian computation have led, however, to a new class of non-reversible Monte Carlo algorithms with the capacity to mitigate the divergent correlation length. Here we present one such algorithm, event-chain Monte Carlo, for path-integral quantum mechanics. We devise a sampling strategy that requires only $\\mathcal{O}(N_{\\tau}^{3/2})$ CPU operations to generate independent samples when applied to a variety of one-dimensional quantum oscillators. We discuss our results in the context of non-relativistic quantum mechanics and quantum chemistry. We conclude by considering the additional structure required to promote our approach from non-relativistic quantum mechanics to the worldline formalism of quantum field theory and discuss the potential of our method to circumvent its well-known undersampling problem at late times.",
+  "categories": [
+    "cond-mat.stat-mech",
+    "physics.comp-ph",
+    "quant-ph"
+  ],
+  "primary_category": "cond-mat.stat-mech",
+  "is_cross_list": true,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-17T17:23:23Z",
+  "license": null,
+  "comment": "20 pages, 11 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 77620,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors adapt event-chain Monte Carlo, a non-reversible sampler from statistical physics, to sample the imaginary-time path integral of one-dimensional quantum oscillators. The cost of obtaining independent samples grows more slowly with the number of time slices than for Metropolis or Hamiltonian Monte Carlo. The method reproduces the exact harmonic-oscillator results and gives the same distribution as Metropolis for an anharmonic oscillator.",
+    "key_facts": {
+      "main_claim": "Event-chain Monte Carlo generates independent path-integral samples with a cost that scales more favourably with the number of time slices than Metropolis or Hamiltonian Monte Carlo.",
+      "method": "A factorised event-chain sampler with asymmetric lifting is built for the time-discretised Euclidean action and its performance is measured on harmonic and anharmonic oscillators.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "Computational cost of independent samples for event-chain Monte Carlo",
+          "value": "O(N_tau^3/2) CPU operations",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Computational cost of independent samples for Metropolis Monte Carlo",
+          "value": "O(N_tau^3) CPU operations",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Computational cost of independent samples for Hamiltonian Monte Carlo",
+          "value": "O(N_tau^9/4) CPU operations",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "event-chain Monte Carlo",
+      "path-integral quantum mechanics",
+      "non-reversible Markov chain",
+      "critical slowing down",
+      "quantum harmonic oscillator",
+      "worldline formalism"
+    ],
+    "builds_on": "Applies the event-chain Monte Carlo framework from statistical physics to path-integral sampling, where it replaces the random-walk Metropolis and the Newtonian-dynamics Hamiltonian Monte Carlo used in earlier work."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "hep-ph/9205205"
+      ],
+      "dois": [
+        "10.1016/0550-3213(92)90098-v"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.80.440"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.66.1669"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0550-3213(92)90134-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.92.022001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.82.1349"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "hep-ph/0205181"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2406.19780"
+      ],
+      "dois": [
+        "10.1016/j.ppnp.2024.104153"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0550-3213(01)00377-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "hep-ph/0112198"
+      ],
+      "dois": [
+        "10.1142/s0217751x02010388"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1126-6708/2003/06/018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.74.045002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.2751955"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.042826"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.108.065306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2019.167966"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.24942"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0003-4916(81)90074-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.55.2471"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.471221"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1119/1.5024926"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6404/ab9a66"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.42.1390"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.20.1915"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.21.3360"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1743957"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0370-2693(87)91197-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0550-3213(01)00129-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3150/12-bej414"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jcp.2026.115478"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.465188"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3489925"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1126-6708/2009/08/010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.80.056704"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.85.026703"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4863991"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/01621459.2017.1294075"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/18-aos1715"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4929529"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2021.635886/full"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1209/0295-5075/112/20003"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.11577"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.21217"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.99.043301"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.01659"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.94.031302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5036638"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/20-aos2008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10955-023-03069-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/23-sts893"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.58.86"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.62.361"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.99.043301"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.08023"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.25298273"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "hep-th/0101036"
+      ],
+      "dois": [
+        "10.1016/s0370-1573(01)00013-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "hep-th/9309055"
+      ],
+      "dois": [
+        "10.1016/0370-2693(93)91537-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1912.10004"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1512.08694"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2004.01391"
+      ],
+      "dois": [
+        "10.1007/jhep08(2020)018"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2107.00199"
+      ],
+      "dois": [
+        "10.1007/jhep01(2022)050"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0550-3213(82)90455-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "hep-th/0507174"
+      ],
+      "dois": [
+        "10.1103/physrevd.72.105004"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "hep-th/0005078"
+      ],
+      "dois": [
+        "10.1103/physrevd.65.105002"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "hep-th/9512142"
+      ],
+      "dois": [
+        "10.1016/0370-2693(96)00359-0"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "hep-th/0001171"
+      ],
+      "dois": [
+        "10.1103/physrevd.62.045024"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "hep-ph/0001288"
+      ],
+      "dois": [
+        "10.1016/s0550-3213(00)00423-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s0217732394002021"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1508.05144"
+      ],
+      "dois": [
+        "10.1103/physrevd.93.025035"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.nuclphysb.2017.03.007"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "hep-th/0301022"
+      ],
+      "dois": [
+        "10.1016/s0550-3213(03)00578-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1807.10697"
+      ],
+      "dois": [
+        "10.1016/j.nuclphysb.2018.07.026"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.07047"
+      ],
+      "dois": [
+        "10.1016/j.physletb.2024.138610"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.16474"
+      ],
+      "dois": [
+        "10.1016/j.physletb.2024.139157"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2507.22308"
+      ],
+      "dois": [
+        "10.1103/p2d3-k25t"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.93.085006"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2311.14638"
+      ],
+      "dois": [
+        "10.1103/physrevd.109.065003"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.07385"
+      ],
+      "dois": [
+        "10.1007/jhep09(2024)148"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2112.13944"
+      ],
+      "dois": [
+        "10.1088/1742-6596/2249/1/012019"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "2612.27300",
+  "version": 1,
+  "title": "EquaCert: Verifying Completeness Results for Quantum Circuits in Agda",
+  "authors": [
+    "Xiaoning Bian",
+    "Sarah Meng Li",
+    "John van de Wetering",
+    "Yuan Feng"
+  ],
+  "affiliations": null,
+  "abstract": "A set of circuit equations is complete if every equation between circuits with the same semantics follows from it, and minimal if no equation can be derived from the others. Proofs of these properties involve long case analyses that can span hundreds of pages, making the details hard to check by hand. To address this, we extend an existing Agda library into EquaCert, a framework that divides the work between humans and machines. Humans set up shared definitions of circuits, matrix semantics, and group presentations. LLM coding agents then state each paper's main theorem over these definitions and write the proofs following the papers' arguments, and Agda checks them. A human therefore need only compare each formalization's equations, gate semantics, and theorem statement with those of the paper. Using EquaCert, we check the main results of sixteen papers, fifteen on completeness and one on minimality. These results cover discrete gate sets such as Clifford, Clifford+T, and Toffoli-Hadamard, on qubits or qudits of every odd prime dimension. We verify fourteen of them and fix mathematical errors we find in the remaining two. We demonstrate EquaCert's ability to help prove new results by presenting a new complete equational theory: seven equations that are complete for four-bit reversible circuits over the gate set {X, CX, CCX}. We expect EquaCert to help with other open completeness problems, especially for quantum circuits in higher dimensions. To further promote adoptability, we also provide a Lean version of EquaCert, with its theorems stated over Mathlib's standard definitions.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-16T14:32:21Z",
+  "license": null,
+  "comment": "25 pages, 10 figures, 2 tables. Proofs and code at https://doi.org/10.5281/zenodo.24562505",
+  "journal_ref": null,
+  "doi": null,
+  "source": "abstract",
+  "fulltext_chars": null,
+  "truncated": null,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors present a framework that uses an Agda library to check the completeness and minimality results for quantum circuit equations. Humans fix the definitions and the circuit semantics, while LLM coding agents write the proofs, which Agda then verifies. Of sixteen checked papers, fourteen are verified and two contain mathematical errors that were corrected.",
+    "key_facts": {
+      "main_claim": "A human-and-machine workflow can formally verify the main results of sixteen circuit-equation papers, confirming fourteen and repairing errors in two, and it also yields a new complete equational theory for four-bit reversible circuits.",
+      "method": "Humans set shared Agda definitions for circuits, matrix semantics and group presentations, LLM coding agents state and prove the theorems, and Agda checks the proofs; a Lean version with Mathlib definitions is also provided.",
+      "platform_or_code": "EquaCert, a framework built on an Agda library, with a Lean version",
+      "headline_numbers": [
+        {
+          "quantity": "papers whose main results were checked",
+          "value": "sixteen",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "checked results verified",
+          "value": "fourteen",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "equations in the new complete equational theory",
+          "value": "seven",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "Agda",
+      "formal verification",
+      "circuit equations",
+      "completeness",
+      "Clifford+T",
+      "Toffoli-Hadamard",
+      "LLM coding agents",
+      "Lean"
+    ],
+    "builds_on": "Extends an existing Agda library for quantum circuits; the checked results are the main theorems of sixteen earlier completeness and minimality papers, which the abstract does not name."
+  },
+  "references": []
+}

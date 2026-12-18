@@ -1,0 +1,637 @@
+{
+  "schema_version": 1,
+  "id": "2612.27455",
+  "version": 1,
+  "title": "Graybox-Based Model Identification and Control of a Two-Qubit System",
+  "authors": [
+    "Abhiram Nallamalli",
+    "Shantanu Misra",
+    "Mayra Amezcua",
+    "Gregory Quiroz"
+  ],
+  "affiliations": [
+    {
+      "name": "Abhiram Nallamalli",
+      "affiliations": [
+        "Johns Hopkins Applied Physics Laboratory, Laurel, Maryland 20723, USA",
+        "Whiting School of Engineering, Johns Hopkins University, Baltimore, Maryland 21218, USA"
+      ]
+    },
+    {
+      "name": "Shantanu Misra",
+      "affiliations": [
+        "Whiting School of Engineering, Johns Hopkins University, Baltimore, Maryland 21218, USA"
+      ]
+    },
+    {
+      "name": "Mayra Amezcua",
+      "affiliations": [
+        "Johns Hopkins Applied Physics Laboratory, Laurel, Maryland 20723, USA"
+      ]
+    },
+    {
+      "name": "Gregory Quiroz",
+      "affiliations": [
+        "Johns Hopkins Applied Physics Laboratory, Laurel, Maryland 20723, USA",
+        "William H. Miller III Department of Physics & Astronomy, Johns Hopkins University, Baltimore, Maryland 21218, USA"
+      ]
+    }
+  ],
+  "abstract": "Correlated noise is a significant source of error in contemporary quantum devices and remains a fundamental challenge for both characterization and control. In this work, we develop a graybox machine-learning approach for modeling and suppressing noisy dynamics in a two-qubit system. The method combines a physics-based whitebox description of controlled evolution with a neural-network blackbox that learns control-dependent noise operators directly from measurement data. Using datasets generated from dynamical decoupling sequences, the model is trained to predict expectation values for a tomographically complete set of two-qubit observables and initial states. We demonstrate that it accurately reconstructs key temporal and static noise features, including noise power spectra for spatiotemporally correlated noise, unwanted quantum crosstalk strengths, and coherent over-rotation errors due to gate imperfections. The resulting model is then employed as a surrogate for model-based quantum control, where it is coupled to a genetic algorithm to discover noise-tailored dynamical decoupling sequences. Filter-function analysis confirms that the optimized sequences reduce overlap with both temporal and static noise contributions. Together, these results demonstrate that graybox modeling provides an interpretable framework for two-qubit noise characterization and control, and suggest a path toward larger multi-qubit settings.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-16T19:34:17Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 67403,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "hardware",
+      "nature": "theory",
+      "research_area": [
+        "control-characterisation",
+        "open-systems",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "low",
+      "nature": "high"
+    },
+    "summary": "The authors train a hybrid model that pairs a known physical description of controlled two-qubit evolution with a recurrent neural network that learns the noise operators from simulated expectation values. The trained model reproduces temporally and spatially correlated dephasing spectra, ZZ crosstalk and coherent over-rotation errors. A genetic algorithm then searches over dynamical decoupling sequences using the model as a surrogate and finds sequences that suppress the learned noise better than standard baselines.",
+    "key_facts": {
+      "main_claim": "A graybox model trained on dynamical decoupling data recovers correlated noise spectra, crosstalk and over-rotation errors for a two-qubit system, and can serve as a surrogate for finding noise-suppressing sequences.",
+      "method": "A physics-based whitebox evolution is combined with GRU-based blackbox networks that predict Pauli-basis noise operators, trained on simulated data; spectra are recovered with fixed-total-time pulse sequence spectroscopy and sequences are optimised with a genetic algorithm.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "mean absolute percentage error of the reconstructed qubit 1 self-spectrum, noise scenario A",
+          "value": "10.1%",
+          "section": "IV.1.2 Characterizing Model Outputs via QNS"
+        },
+        {
+          "quantity": "mean absolute percentage error of the reconstructed qubit 2 self-spectrum, noise scenario A",
+          "value": "11.2%",
+          "section": "IV.1.2 Characterizing Model Outputs via QNS"
+        },
+        {
+          "quantity": "error of the estimated ZZ crosstalk strength, scenario A",
+          "value": "1.2%",
+          "section": "IV.2 Static Noise Parameter Characterization"
+        },
+        {
+          "quantity": "error of the estimated over-rotation errors epsilon_1 and epsilon_2",
+          "value": "1.5% and 4.1%",
+          "section": "IV.2 Static Noise Parameter Characterization"
+        }
+      ]
+    },
+    "keywords": [
+      "graybox model",
+      "dynamical decoupling",
+      "quantum noise spectroscopy",
+      "genetic algorithm",
+      "correlated dephasing",
+      "ZZ crosstalk",
+      "filter function"
+    ],
+    "builds_on": "Extends single-qubit graybox noise learning (Refs. [84, 86, 42]) to two-qubit gate-based DD sequences, and replaces the eigen-decomposition parameterisation of earlier graybox work with a Pauli-basis one."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-5468/ab3988"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.107.230501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.19373"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2404.19251"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.13130/benedetti-claudia%5fphd2014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0953-4075/44/15/154002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/1-84628-403-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.88.021002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/acprof%3aoso/9780199213900.001.0001",
+        "10.1093/acprof:oso/9780199213900.001.0001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/1d4l-73x6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.031086"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys1994"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.94.630"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3115/v1/w14-4012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.82.1155"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.89.042123"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.77.174509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/micro50266.2020.00028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/8lxc-lvv1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.20.064027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.022326"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.15402"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040355"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/d9yg-d3qr"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.101.010403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/15/9/095004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.80.580"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.96.042338"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.7551/mitpress/1090.001.0001"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.04524"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.90.012316"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2207.10622"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2009.03902"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ab0ce7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-08-11-774"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2018.07.001"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1902.00967"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.89.022341"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.022425"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.13075"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1716296"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.13.024022"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41524-019-0224-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.7551/mitpress/3927.001.0001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.013081"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.79.032318"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1803.01857"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/lx8x-z29x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-019-2240-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.88.228304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ae6df2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.24232"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.022121"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/18/7/073020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.250501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-024-66625-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.amc.2022.127126"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.121.220502"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1812.07076"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.16.054047"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6633/ad6805"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.88.052306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/b101880"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.96.032116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.052406"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.033229"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/isca59077.2024.00031"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.104.052625"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-019-11699-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-648x/aa7648"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.033178"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/h7pq-s159"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.18.024068"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.14472"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.1.010305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/hjqn-lyh2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.90.115431"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.230201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.19.064066"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab60de"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ab0438"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.17465"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-023-00795-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.210802"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "id": "2612.28325",
+  "version": 1,
+  "title": "On Noise Robustness in Quantum Computational Sensing",
+  "authors": [
+    "Satyam Pandey",
+    "Prabhat Anand",
+    "M. Girish Chandra"
+  ],
+  "affiliations": [],
+  "abstract": "Quantum Computational Sensing (QCS) combines quantum sensing with coherent computation before measurement to achieve a Quantum Computational-Sensing Advantage (QCSA) over conventional sensing. QCS classifiers based on Quantum Signal Processing (QSP) and Quantum Neural Networks (QNNs) have shown advantages under ideal evolution, but their robustness to noise remains unclear. We study single- and two-qubit classifiers under local depolarizing and thermal-relaxation noise, plus register depolarization for the two-qubit task. Frozen noise-free-trained models are also evaluated using backend-derived noise simulation and IBM Quantum hardware. The sensing-resource budget is fixed at $N=LS=64$, where $L$ denotes sensing layers and $S$ measurement shots. We examine noise-aware training using characterized noise models to mitigate degradation. Our results reveal a depth-noise trade-off. On hardware, the lowest-error allocation for the two-qubit classifier shifts from $(L,S)=(64,1)$ under ideal evolution to $(32,2)$, whereas $(64,1)$ remains preferable for the single-qubit classifier. Controlled simulations show a further shift toward $(16,4)$ at higher noise strengths. The lowest classification errors under the investigated noise conditions and on hardware remain below conventional quantum-sensing references at matched sensing resources. Noise-aware training reduces performance loss, with benefits depending on noise model and strength. Hardware sensing operations are classically specified gates, so the experiments validate circuit execution under device noise rather than physical sensing of an external field. These findings provide encouraging evidence that QCSA can persist under noise and motivate tests using physical quantum sensors.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-17T10:13:23Z",
+  "license": null,
+  "comment": "10 pages, 6 figures, 5 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 35661,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "sensing-metrology",
+        "quantum-machine-learning",
+        "open-systems"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors test how noise affects small quantum computational sensing classifiers, where sensing layers and shots share a fixed budget of 64 sensing periods. They simulate depolarizing and thermal-relaxation channels, add noise-aware retraining, and run frozen models on an IBM device. The best depth-to-shots balance moves toward shallower circuits as noise grows, yet the lowest errors stay under conventional sensing references.",
+    "key_facts": {
+      "main_claim": "The advantage of quantum computational sensing over conventional sensing persists under noise, while the optimal split between circuit depth and shots shifts toward shallower circuits as noise increases.",
+      "method": "Noisy simulations with depolarizing and thermal-relaxation channels, frozen noise-free models evaluated under a backend-derived noise model and on the IBM device, compared with models retrained under the same noise.",
+      "platform_or_code": "IBM Quantum backend ibm_aachen, simulated with Qiskit Aer",
+      "headline_numbers": [
+        {
+          "quantity": "two-qubit classifier error on hardware at (L,S)=(32,2)",
+          "value": "0.0957",
+          "section": "3.3.2 Two-qubit results"
+        },
+        {
+          "quantity": "two-qubit conventional-QS reference error at N=64",
+          "value": "approx. 29.8%",
+          "section": "2.4 Tasks and classification metrics"
+        },
+        {
+          "quantity": "single-qubit conventional-QS reference error at N=64",
+          "value": "approx. 41%",
+          "section": "2.4 Tasks and classification metrics"
+        },
+        {
+          "quantity": "single-qubit hardware Bayes error at (L,S)=(64,1)",
+          "value": "0.195703",
+          "section": "3.3.1 Single-qubit results"
+        },
+        {
+          "quantity": "noise-free two-qubit MLP error at (L,S)=(64,1)",
+          "value": "0.0571±0.0150",
+          "section": "3.1 Noise-free performance and resource-allocation dependence"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum computational sensing",
+      "quantum signal processing",
+      "quantum neural network classifier",
+      "depolarizing noise",
+      "thermal relaxation",
+      "noise-aware training",
+      "ibm_aachen"
+    ],
+    "builds_on": "Extends the QSP and QNN computational-sensing classifiers of Ref. [1] by re-evaluating them under noise and on hardware, where that earlier work assumed ideal evolution."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01235-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2507.16918"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2501.07625"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.09189"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1412.6980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

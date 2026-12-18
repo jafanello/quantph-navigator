@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "id": "2612.28728",
+  "version": 1,
+  "title": "Efficient Symbolic Execution of Dynamic and Static Quantum Circuits in the Phase Domain",
+  "authors": [
+    "Karl Aaron Rudkowski",
+    "Abhoy Kole",
+    "Rolf Drechsler"
+  ],
+  "affiliations": [],
+  "abstract": "In recent years, quantum hardware and algorithms are continuously increasing in complexity, possibly involving hundreds of qubits, or even interweaving quantum and classic states in dynamic circuits. For modern quantum systems, relying on an intuitive understanding or exhaustive testing of the complete state space is not sufficient to ensure that the system's observed behavior is as desired. Towards an efficient and complete verification, symbolic methods are a promising approach, but their current application to quantum circuits, and especially dynamic ones, is limited. We propose a framework for the symbolic execution of static and dynamic quantum circuits targeting the phase domain. Our framework is based on symbolic representations of states in computational basis or phase domain, as well as transformations between these states. With this, we can prove desired intermediate and final algorithm states, as well as equivalence between static or dynamic implementations. Our experimental evaluations show that abstracting to the phase domain enables an efficient verification of static Quantum Fourier Transformation (QFT) circuits with up to 80 qubits, and static or dynamic inverse QFT circuits with up to 120 qubits. Additionally, over 2000 mutants across multiple common fault types can be efficiently detected.",
+  "categories": [
+    "quant-ph",
+    "cs.ET"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-17T14:07:22Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 32281,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "other",
+        "quantum-algorithms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors propose a symbolic execution method for static and dynamic quantum circuits that tracks each qubit either as a computational-basis symbol or as a symbolic phase expression, instead of a full state vector. An SMT solver checks assertions on intermediate and final states, which also catches injected faults. On quantum Fourier transform circuits the method scales to 80 qubits for the forward transform and 120 qubits for the inverse, and it is much faster than a general symbolic verifier.",
+    "key_facts": {
+      "main_claim": "Phase-domain symbolic execution verifies static and dynamic inverse quantum Fourier transform circuits efficiently and detects injected faults in them.",
+      "method": "Each qubit is represented in the computational basis or by a symbolic phase expression, with transition rules per gate, and assertions are checked with the Z3 SMT solver.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "qubits in static QFT circuits verified",
+          "value": "up to 80 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "qubits in static or dynamic inverse QFT circuits verified",
+          "value": "up to 120 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mutants detected",
+          "value": "over 2000",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "run time for an 80-qubit static QFT circuit",
+          "value": "over 4.5 h",
+          "section": "IV-A"
+        },
+        {
+          "quantity": "run time for a 120-qubit inverse QFT circuit",
+          "value": "less than 2 min",
+          "section": "IV-A"
+        },
+        {
+          "quantity": "run time of symQV for a 12-qubit QFT circuit",
+          "value": "over 12 h",
+          "section": "IV-C"
+        }
+      ]
+    },
+    "keywords": [
+      "symbolic execution",
+      "phase domain",
+      "quantum circuit verification",
+      "dynamic circuits",
+      "QFT",
+      "SMT assertions",
+      "quantum software verification"
+    ],
+    "builds_on": "Extends symbolic verification of quantum programs such as symQV of Bauer-Marquart et al., replacing the full 2^n symbolic state vector with a restricted phase-domain representation for QFT-type circuits."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3715106"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tc.2025.3643826"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3527330"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2204.11965"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00607-025-01547-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-026-05114-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3307650.3322213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3428218"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qsw72780.2026.00029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3571786.3573018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/360248.360252"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3508352.3549479"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3519939.3523431"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0201067"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

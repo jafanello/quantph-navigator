@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "id": "2612.29412",
+  "version": 1,
+  "title": "Information-Optimal Correlated Decoding of Quantum LDPC Codes",
+  "authors": [
+    "Zac Tobias",
+    "Benedikt Placke"
+  ],
+  "affiliations": [
+    {
+      "name": "Zac Tobias",
+      "affiliations": [
+        "Department of Physics, Stanford University, Stanford, California 94305"
+      ]
+    },
+    {
+      "name": "Benedikt Placke",
+      "affiliations": [
+        "Rudolf Peierls Centre for Theoretical Physics, University of Oxford, Oxford OX1 3PU, United Kingdom"
+      ]
+    }
+  ],
+  "abstract": "We introduce a variational framework for correlated decoding in quantum error correction and derive from it two general and efficient reweighting algorithms. Many practical decoders map the detector error model (DEM) of a noisy circuit onto a simpler DEM that is more efficient to decode, for example by decomposing hyperedges into the edges of a matching graph or by splitting the decoding problem of a CSS code into separate $X$ and $Z$ components. Such mappings discard correlations between error mechanisms, which correlated decoders aim to recover through syndrome-dependent reweighting. We formulate the goal of reweighting as minimising the Kullback--Leibler divergence between the distribution over errors induced by the original DEM and that of the simplified DEM, conditioned on the observed syndrome. For a fixed mapping, we show that the resulting information-optimal weights are those for which the simplified DEM reproduces the marginal probabilities of individual error mechanisms predicted by the original DEM. We derive two algorithms for approximating these optimal weights: one based on belief propagation, and one that uses error configurations returned by the decoder of the simplified DEM, generalising existing multi-pass decoding schemes. We demonstrate our framework across a range of codes and decoders. For the split $X/Z$ decoding problem of the gross code, our BP-based algorithm reduces the logical error rates of Tesseract and Relay-BP by factors of up to 16 and 20, respectively. For the surface code, both algorithms outperform existing correlated matching schemes and BeliefMatching. For the colour code, our approach substantially improves Chromobius.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-17T18:56:37Z",
+  "license": null,
+  "comment": "21 pages, 9",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 101000,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors give a variational framework for correlated decoding of quantum error-correcting codes, in which a simplified detector error model is reweighted to match the marginal error probabilities of the original model. Two algorithms approximate these weights, one based on belief propagation and one that reuses configurations from the target decoder. Simulations on surface, colour and gross codes show lower logical error rates than existing correlated decoders.",
+    "key_facts": {
+      "main_claim": "The information-optimal weights of a simplified decoding model are those that reproduce the marginal probabilities of the original model, and two practical algorithms approximate them.",
+      "method": "Weights minimise the forward KL divergence between the induced and target posteriors; they are approximated by belief propagation on a mapping Tanner graph and by reweighting from decoder-returned error configurations, then benchmarked by numerical simulation.",
+      "platform_or_code": "Gross code, surface code and colour code, decoded with Tesseract, Relay-BP, Chromobius and BeliefMatching",
+      "headline_numbers": [
+        {
+          "quantity": "reduction of the logical error rate of Tesseract on the split X/Z decoding problem of the gross code",
+          "value": "up to a factor of 16",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction of the logical error rate of Relay-BP on the split X/Z decoding problem of the gross code",
+          "value": "up to a factor of 20",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "improvement of Chromobius on the colour code at distance 13",
+          "value": "up to a factor of four",
+          "section": "I Introduction and summary of results"
+        }
+      ]
+    },
+    "keywords": [
+      "correlated decoding",
+      "detector error model",
+      "extrinsic belief propagation",
+      "reweighting",
+      "moment matching",
+      "KL divergence",
+      "gross code"
+    ],
+    "builds_on": "Extends the multi-pass correlated matching schemes [15, 36] and BeliefMatching [19] by choosing weights that match the marginals of the source model and by using the full syndrome, in place of weights built from BP marginals or from matching outputs alone."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.10988"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.240602"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "cs/0609154"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.73.065102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4171/aihpd/105"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1561/0100000004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/isit.2014.6874997"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.89.012317"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4153/cjm-1965-045-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1310.0863"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2312.08813"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.485714"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.031007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2105.13082"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.83.052331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2004.828072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.108.022401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-020-02622-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-70556-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/49.661103"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/sdlx-d3tn"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1301.2294"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.01779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00018732.2017.1341604"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-06-07-1037"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-12-12-1205"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0801.1241"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.817505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.22770"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2401.12434"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.17210"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.05402"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.05428"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1561/2200000001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/2shm-wqmf"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.01694"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09543-5"
+      ]
+    }
+  ]
+}

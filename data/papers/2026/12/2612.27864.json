@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "id": "2612.27864",
+  "version": 1,
+  "title": "Variational error-generator optimization of quantum simulation circuits",
+  "authors": [
+    "Minh C. Tran",
+    "Lukasz Cincio",
+    "Kunal Sharma"
+  ],
+  "affiliations": [
+    {
+      "name": "Minh C. Tran",
+      "affiliations": [
+        "IBM Research"
+      ]
+    },
+    {
+      "name": "Lukasz Cincio",
+      "affiliations": [
+        "Los Alamos National Laboratory, Theoretical Division, Los Alamos, NM"
+      ]
+    },
+    {
+      "name": "Kunal Sharma",
+      "affiliations": [
+        "IBM Research"
+      ]
+    }
+  ],
+  "abstract": "We propose a framework for optimizing quantum circuits using their error generators in approximating time evolution unitaries. The error generator, expressed in the Pauli basis, can be efficiently approximated for each part of the circuit via the Magnus expansion and accumulated for the entire evolution using Pauli propagation. We demonstrate the framework in choosing the optimal Trotterization sequence and, subsequently, variationally minimizing the error in approximating time evolutions. Measuring error in the generator norm also turns each variational update into a quadratic optimization, resulting in faster descent than tensor-network alternatives. We apply this framework to simulate several one- and two-dimensional many-body Hamiltonians with short- and long-range interactions. We consider both unitary and state-dependent settings. In these examples, we observe several times smaller error relative to both second-order product formulas and tensor-network optimizations. This framework offers a promising route to shallower quantum-simulation circuits through classical optimization tailored to the Hamiltonian and the target state.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-17T04:02:47Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 52334,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-simulation",
+        "classical-simulation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors optimise Trotterised quantum simulation circuits by minimising the norm of their accumulated error generator, which is built from a Magnus expansion and propagated with Pauli propagation. The optimisation first selects the ordering of each Trotter step from a pool of candidates, then tunes the rotation angles with a quadratic least-squares update. On several one- and two-dimensional spin models with up to 50 qubits, the resulting circuits have several times lower error than second-order product formulas and tensor-network angle optimisation.",
+    "key_facts": {
+      "main_claim": "Minimising the accumulated error generator gives simulation circuits with several times lower error than fixed-order second-order product formulas and tensor-network angle optimisation.",
+      "method": "The error generator of each Trotter step is obtained from the Magnus expansion, propagated through the rest of the circuit with Pauli propagation, and used to pick step orderings and then angles through a least-squares update.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "qubits in the long-range XYZ chain",
+          "value": "50-qubit",
+          "section": "Numerical demonstrations"
+        },
+        {
+          "quantity": "error reduction of VEGO relative to PF2 after VEGO updates",
+          "value": "82% after just 7 updates",
+          "section": "Numerical demonstrations"
+        },
+        {
+          "quantity": "error of VEGO relative to the DO-enhanced tensor-network alternative",
+          "value": "up to 4 times smaller",
+          "section": "Numerical demonstrations"
+        },
+        {
+          "quantity": "error reduction of VEGO relative to PF2 at k=60",
+          "value": "approximately a factor of 8",
+          "section": "Numerical demonstrations"
+        },
+        {
+          "quantity": "improvement factor of VEGO in the state-dependent case at k=10",
+          "value": "69",
+          "section": "State-dependent VEGO"
+        }
+      ]
+    },
+    "keywords": [
+      "error generator",
+      "Magnus expansion",
+      "Pauli propagation",
+      "Trotterization",
+      "dynamic ordering",
+      "VEGO",
+      "variational angle optimization"
+    ],
+    "builds_on": "Extends the tensor-network angle optimisation of Zhang et al. and the short-time operator expansion of Ref. [16]; the cost is the Pauli-space error generator, so each update is a convex quadratic fit rather than a nonconvex training problem."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/941r-ql3g"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2020.168165"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.020302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2008.11.001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-32550-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-39381-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-09-02-182"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.aed8045"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.14064353"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-07-09-1789"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/ad2d6e"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-08-27-1833"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.03672"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/cpa.3160070404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.043035"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3731251"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/6vd7-l9bn"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.010323"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/e21121218"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/wswv-nq6d"
+      ]
+    }
+  ]
+}

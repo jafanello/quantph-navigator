@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "id": "2612.28337",
+  "version": 1,
+  "title": "MLIRQ: An Extensible Compiler Infrastructure for Quantum Computing",
+  "authors": [
+    "Jiyuan Wang"
+  ],
+  "affiliations": [
+    {
+      "name": "Jiyuan Wang",
+      "affiliations": [
+        "Department of Computer Science , Tulane University , New Orleans , Louisiana , USA"
+      ]
+    }
+  ],
+  "abstract": "A quantum compiler can accept the same physical circuit on two processors yet have a reason to change its instruction order on only one. Where should a developer encode this preference, and which earlier compilation decisions may the extension change? We present MLIRQ, a compiler infrastructure that combines a registry of representations, hardware descriptions and passes with an MLIR-based optimizer for mapped circuits. The planner checks a recipe's representation transitions, device requirements and analysis dependencies. Executable checks then enforce the contracts of individual representations. As a case study, we use device profiles to guide exact commuting reorderings without changing placement or measurement destinations. On 24 small logical programs compiled for two superconducting device snapshots, all 48 decoded outputs passed a layout-aware equivalence check. On five constructed physical programs containing both profiles' patterns, switching the target reversed which occurrences the optimizer removed: all 31 for the selected device and none of the 31 for the other. In a separate two-window experiment on IBM Fez and Marrakesh, eliminating the selected patterns did not consistently reduce output error. This distinction separates what a compiler can enforce about an extension from what must be measured about its hardware objective.",
+  "categories": [
+    "quant-ph",
+    "cs.SE"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-17T10:22:08Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 48319,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The author presents a compiler framework in which developers register representations, device descriptions and passes, and a planner checks each recipe before any pass runs. As a case study, device-specific profiles guide commuting gate reorderings on superconducting processors, and the outputs are checked for equivalence. The reorderings preserve the circuit, but on IBM hardware they did not reliably reduce output error.",
+    "key_facts": {
+      "main_claim": "A compiler can enforce that a device-specific reordering preserves the circuit and targets the chosen device, but it cannot by itself show that the reordering lowers hardware output error.",
+      "method": "A plugin architecture built on MLIR, with an equivalence oracle on decoded outputs, a target-switch experiment on offline Qiskit device targets, and paired hardware runs on two IBM devices.",
+      "platform_or_code": "IBM Fez and Marrakesh superconducting devices via Qiskit; MLIR 18 based compiler",
+      "headline_numbers": [
+        {
+          "quantity": "decoded logical outputs passing the layout-aware equivalence check",
+          "value": "48",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "active occurrences removed for the selected device in the target-switch test",
+          "value": "31",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "hardware execution jobs completed",
+          "value": "160 jobs",
+          "section": "4.4 RQ4: How do the specialized circuits perform on hardware?"
+        },
+        {
+          "quantity": "shots recorded in the hardware campaign",
+          "value": "2,621,440 shots",
+          "section": "4.4 RQ4: How do the specialized circuits perform on hardware?"
+        },
+        {
+          "quantity": "maximum error of the equivalence oracle",
+          "value": "6.27e-16",
+          "section": "4.1 RQ1: What changed when we extended the host?"
+        }
+      ]
+    },
+    "keywords": [
+      "MLIR",
+      "quantum compiler infrastructure",
+      "commuting gate reordering",
+      "device profile",
+      "Qiskit transpiler",
+      "layout-aware equivalence check",
+      "IBM Fez"
+    ],
+    "builds_on": "Uses the QRisk device pattern catalog and its reduction baseline, but adds a checked MLIR-based plugin framework with a commuting-reorder pass instead of a plain Qiskit pass."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3491247"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cgo51591.2021.9370308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3373376.3378477"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.17519"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab8e92"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3519939.3523431"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3519939.3523433"
+      ]
+    }
+  ]
+}

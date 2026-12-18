@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "id": "2612.28715",
+  "version": 1,
+  "title": "ultsim: an ultra-fast simulator of stabilizer circuits with measurement, built on canonical ZX rewriting",
+  "authors": [
+    "Aly Nasrallah",
+    "Yaroslav Kholodov"
+  ],
+  "affiliations": [
+    {
+      "name": "Aly Nasrallah",
+      "affiliations": [
+        "Moscow Independent Research Institute of Artificial Intelligence, Moscow, Russia"
+      ]
+    },
+    {
+      "name": "Yaroslav Kholodov",
+      "affiliations": [
+        "Moscow Independent Research Institute of Artificial Intelligence, Moscow, Russia",
+        "Laboratory of Quantum Computing, Innopolis University, Kazan, Russia"
+      ]
+    }
+  ],
+  "abstract": "ultsim is a simulator of stabilizer circuits. Its algorithm is a set of ZX-calculus rules, implemented as written. Once oriented, the rules for Clifford conjugation of Pauli strings form a canonical rewrite system. We prove this and extend the system to computational-basis measurements and classically controlled Pauli corrections. It stays canonical with the outcomes kept as symbols, so one run of ultsim covers every outcome branch and returns a complete set of independent detectors. Shots are sampled from the record of that run without simulating again. The rules act on one or two wires and change only Pauli boxes and scalars, so ultsim applies them to all rows of a stabilizer configuration at once, in a few word operations on bit-packed columns. The columns of a configuration are the normal forms of the adjoint diagrams $U^\\dagger Z_q U$ and $U^\\dagger X_q U$. Their scalars are the expectation values of the back-propagated observables, so a deterministic measurement is a single read. A random measurement updates every column on its own, so consecutive collapses are applied in one pass. On a 120-thread server ultsim measures every qubit of a $10^5$-qubit state in $21$ seconds against $2.2$ hours for the C++ simulator stim, $386$ times faster, and $150$ times on a fully scrambled state. It measures every qubit of a $10^6$-qubit state in five hours, a run that extrapolates to months for stim. On a laptop ultsim measures every qubit after a $10^4$-qubit random circuit in under a second, $15$ times faster than stim, and it is up to $31$ times faster on stim's own benchmark circuits. One core carries a Pauli string through $2\\times10^{12}$ gates on $10^{11}$ qubits in $33$ hours. ultsim is ahead of stim on every task and at every size tested, even where the margins are small. It is verified against the definitions of the rewrite system, dense state vectors, stim and Qiskit.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-17T13:58:30Z",
+  "license": null,
+  "comment": "41 pages, 11 figures, 14 tables. Code: https://github.com/aly-nasrallah/ultsim",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 121105,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "classical-simulation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors present ultsim, a classical simulator for stabilizer circuits that tracks Pauli strings by applying ZX-calculus rewrite rules to all rows of a stabilizer table at once. Measurements and classically controlled corrections are handled by keeping outcomes as symbols, so one run covers every outcome branch and yields the detectors, and shots are then sampled from that record. The reported timings show ultsim ahead of the stim simulator on every task tested, with the largest gap on measurement-heavy circuits.",
+    "key_facts": {
+      "main_claim": "A canonical ZX rewrite system for Clifford conjugation of Pauli strings, extended to measurement, gives a stabilizer simulator that is faster than stim on every task and size tested.",
+      "method": "Rewrite rules are applied to all rows of a bit-packed, column-stored stabilizer configuration, and results are checked against dense state vectors, stim and Qiskit.",
+      "platform_or_code": "ultsim, a C simulator with a Python interface, for stabilizer circuits",
+      "headline_numbers": [
+        {
+          "quantity": "time to measure every qubit of a 10^5-qubit state on a 120-thread server",
+          "value": "21 seconds",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "speed-up over stim for the 10^5-qubit measurement run",
+          "value": "386 times faster",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "time to measure every qubit of a 10^6-qubit state",
+          "value": "five hours",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "speed-up over stim for a 10^4-qubit random circuit on a laptop",
+          "value": "15 times faster",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "runtime for one Pauli string through 2×10^12 gates on 10^11 qubits, one core",
+          "value": "33 hours",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "stabilizer circuit simulation",
+      "ZX-calculus rewriting",
+      "symbolic measurement outcomes",
+      "detectors",
+      "bit-packed columns",
+      "stim comparison"
+    ],
+    "builds_on": "Extends the Aaronson-Gottesman tableau simulation and the stim implementation of Gidney, which it benchmarks against; here the gate rules are ZX rewrites and the configuration is stored column by column, so measurements never transpose the table."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "quant-ph/9807006"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511976667"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.73.022334"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-540-70583-3_25"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/13/4/043016"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2012.13966"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/16/9/093021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-06-04-279"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2205.02009"
+      ],
+      "dois": [
+        "10.4204/eptcs.394.5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.022432"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/9781316219317"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2301.05717"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac5d20"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.71.022316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9781139172752"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/322217.322230"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0747-7171(87)80022-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/3-540-10009-1_25"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4204/eptcs.195.2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3502719"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/s0960129522000317"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/s0960129522000123"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-11-07-1172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-06-18-1379"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.17181"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-09-03-2202"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.08477"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2304.05943"
+      ],
+      "dois": []
+    }
+  ]
+}

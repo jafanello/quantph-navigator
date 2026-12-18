@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "id": "2612.29365",
+  "version": 1,
+  "title": "Toward scalable quantum-classical auxiliary-field quantum Monte Carlo: The role of trial state quality",
+  "authors": [
+    "Yu-Ping Lin",
+    "Joshua J. Goings",
+    "Evgeny Epifanovsky",
+    "Martin Roetteler",
+    "Luning Zhao",
+    "Arseny Kovyrshin",
+    "Lars Tornberg",
+    "Anders Broo"
+  ],
+  "affiliations": [
+    {
+      "name": "Yu-Ping Lin",
+      "affiliations": [
+        "IonQ, Inc., College Park, Maryland 20740, USA"
+      ]
+    },
+    {
+      "name": "Joshua J. Goings",
+      "affiliations": [
+        "IonQ, Inc., College Park, Maryland 20740, USA"
+      ]
+    },
+    {
+      "name": "Evgeny Epifanovsky",
+      "affiliations": [
+        "IonQ, Inc., College Park, Maryland 20740, USA"
+      ]
+    },
+    {
+      "name": "Martin Roetteler",
+      "affiliations": [
+        "IonQ, Inc., College Park, Maryland 20740, USA"
+      ]
+    },
+    {
+      "name": "Luning Zhao",
+      "affiliations": [
+        "IonQ, Inc., College Park, Maryland 20740, USA"
+      ]
+    },
+    {
+      "name": "Arseny Kovyrshin",
+      "affiliations": [
+        "Predictive Science, Digital and Automation, Pharmaceutical Sciences, R&D, AstraZeneca, Pepparedsleden 1, Mölndal SE-431 83, Sweden"
+      ]
+    },
+    {
+      "name": "Lars Tornberg",
+      "affiliations": [
+        "Predictive Science, Digital and Automation, Pharmaceutical Sciences, R&D, AstraZeneca, Pepparedsleden 1, Mölndal SE-431 83, Sweden"
+      ]
+    },
+    {
+      "name": "Anders Broo",
+      "affiliations": [
+        "Predictive Science, Digital and Automation, Pharmaceutical Sciences, R&D, AstraZeneca, Pepparedsleden 1, Mölndal SE-431 83, Sweden"
+      ]
+    }
+  ],
+  "abstract": "The quantum-classical auxiliary-field quantum Monte Carlo method (QC-AFQMC) combines the advantages of quantum-computer-generated trial states with the capacity of classical phaseless AFQMC for treating strongly correlated electronic problems. With high-quality trial states prepared on a quantum computer within a selected active space, classical postprocessing efficiently approaches the full-space ground state through stochastic imaginary-time evolution. Recent developments have significantly reduced per-step costs in classical postprocessing. However, repeating these evaluations throughout a long imaginary-time propagation can still be expensive. In this work, we investigate how improving the quality of trial states reduces the number of steps in classical propagation in AFQMC. Using hydrogen chains with various sizes and correlation strengths, we find that increasing the trial state quality generally improves the AFQMC energy accuracy and lowers the estimated length of imaginary-time propagation for a target statistical uncertainty. In particular, rapid cost reduction occurs in the high-quality regime, where the trial state has close-to-unity overlap with the ground state within the selected active space. Our benchmark suggests that QC-AFQMC with high-quality trial states, potentially prepared on quantum computers, is a promising approach to scalable, high-accuracy computations of large, strongly correlated systems.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.str-el",
+    "physics.chem-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-17T18:43:04Z",
+  "license": null,
+  "comment": "15 pages, 6 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 55836,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "classical-simulation"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors ask how much the quality of a trial state, which in the proposed hybrid method would be prepared on a quantum computer, reduces the classical cost of auxiliary-field quantum Monte Carlo. They build multi-determinant trial states of graded quality from active-space DMRG wavefunctions and run classical AFQMC on hydrogen chains of 6 to 20 atoms at two spacings, counting the walker-steps needed for 1 mHa statistical error. The cost falls steeply as the trial-state overlap with the active-space ground state approaches one, which suggests that high-quality trial states would cut the classical postprocessing cost.",
+    "key_facts": {
+      "main_claim": "Higher-quality active-space trial states reduce the number of imaginary-time steps that classical AFQMC needs for a target statistical error, with the largest savings in the near-exact trial-state regime.",
+      "method": "Multi-determinant trial states are truncated from active-space DMRG matrix product states at increasing overlap targets, and AFQMC runs in the full orbital space are compared with full-space DMRG references extrapolated to infinite bond dimension.",
+      "platform_or_code": "ipie AFQMC package with block2 DMRG; hydrogen chains H6 to H20 in the cc-pVDZ basis",
+      "headline_numbers": [
+        {
+          "quantity": "energy error reduction for H20 from the Hartree-Fock trial state to the 20,000-determinant trial state",
+          "value": "77%",
+          "section": "IV.1 Accuracy and Cost Benchmark"
+        },
+        {
+          "quantity": "AFQMC CPU-hour advantage over full-space DMRG for large systems",
+          "value": "two to three orders of magnitude",
+          "section": "IV.2 Classical resource comparison"
+        },
+        {
+          "quantity": "determinant cap on the multi-Slater determinant trial states",
+          "value": "20,000 determinants",
+          "section": "III.4 Trial State Construction"
+        },
+        {
+          "quantity": "walkers per AFQMC run",
+          "value": "1280 walkers",
+          "section": "III.5 AFQMC Setup"
+        },
+        {
+          "quantity": "trial-state quality of the Hartree-Fock state for H20 at 2.0 Å",
+          "value": "0.12",
+          "section": "IV.1 Accuracy and Cost Benchmark"
+        },
+        {
+          "quantity": "trial-state quality reached for H20 at 2.0 Å with the 20,000-determinant cap",
+          "value": "0.51",
+          "section": "IV.1 Accuracy and Cost Benchmark"
+        }
+      ]
+    },
+    "keywords": [
+      "auxiliary-field quantum Monte Carlo",
+      "QC-AFQMC",
+      "trial state quality",
+      "multi-Slater determinant",
+      "MPSCI",
+      "hydrogen chains",
+      "walker-step cost"
+    ],
+    "builds_on": "Earlier QC-AFQMC work that used Clifford-shadow and matchgate-shadow data to postprocess quantum trial states; this paper instead varies only the trial-state quality to isolate its effect on classical sampling cost."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.19239"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.03103"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.08129"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.08151"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.02056"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.04621"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

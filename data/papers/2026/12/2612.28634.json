@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "id": "2612.28634",
+  "version": 1,
+  "title": "Shor Cuts: Factoring RSA-2048 with Fewer Logical Qubits and Fewer Shots",
+  "authors": [
+    "André Chailloux",
+    "Dahmun Goudarzi",
+    "Antoine Joux",
+    "Rémi de la Vieuville",
+    "Axel Pappalardo"
+  ],
+  "affiliations": [
+    {
+      "name": "André Chailloux",
+      "affiliations": [
+        "Alice & Bob, France"
+      ]
+    },
+    {
+      "name": "Dahmun Goudarzi",
+      "affiliations": [
+        "Alice & Bob, France"
+      ]
+    },
+    {
+      "name": "Antoine Joux",
+      "affiliations": [
+        "CISPA Helmholtz Center for Information Security, Germany"
+      ]
+    },
+    {
+      "name": "Rémi de La Vieuville",
+      "affiliations": [
+        "Alice & Bob, France"
+      ]
+    },
+    {
+      "name": "Axel Pappalardo",
+      "affiliations": [
+        "Alice & Bob, France",
+        "Université Paris-Saclay, UVSQ, CNRS, France"
+      ]
+    }
+  ],
+  "abstract": "Since its publication in 1994, Shor's algorithm, which factors integers in quantum polynomial time, has been studied extensively. At the logical level, where the quantum machine is assumed to be noise-free, successive works have reduced the number of logical qubits needed to factor RSA-2048. In the last decade, it went from around 6,000 to around 1,400, at the price of an increase in Toffoli count from about three billion to about 6.5 billion (roughly 0.7 billion per shot on average). These improvements target the three main stages of the algorithm. The classical pre-processing sets up a sound basis and precomputed values. The quantum computation evaluates a periodic function and recovers its period. Finally, the classical post-processing recovers the factors from this period through classical computation. In this work, we propose one improvement at each of these stages. The first comes from an analysis of how RSA-2048 moduli are generated in practice. Their structure lets us save a handful of qubits. The second changes encodings in the computation basis to the phase encoding for some arithmetic, saving a couple of dozen qubits. The third recasts the classical post-processing as a multi-logarithm problem with small exponents, which recovers the logarithm from fewer runs on the quantum computer. Together, these three improvements yield significant savings. At the same qubit count as the state-of-the-art, they reduce the Toffoli count by up to 20%. At the same number of Toffoli gates as the state-of-the-art, they reduce the qubit count by about 100 logical qubits. Pushing the space-time trade-off further, the number of logical qubits can be reduced to about 1,200, at the cost of slightly fewer than four times as many Toffoli gates.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-17T13:18:19Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 109590,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "resource-estimation",
+        "cryptography"
+      ],
+      "application_area": [
+        "cryptanalysis"
+      ],
+      "impact_field": [
+        "cybersecurity"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The paper revisits the best known logical-level circuit for factoring RSA-2048 with Shor's algorithm. It combines three changes: classical pre-processing that exploits the structure of deployed RSA moduli, a phase-based replacement for the residue accumulator in the quantum core, and a classical post-processing that solves a small multi-logarithm problem so that fewer quantum runs are needed. The result is a lower logical-qubit count, about 1,200, at the cost of more Toffoli gates, or a lower Toffoli count at the same qubit count as before.",
+    "key_facts": {
+      "main_claim": "Factoring RSA-2048 with Shor-type circuits needs fewer logical qubits, about 1,200 at a higher Toffoli cost, or a smaller Toffoli count at the state-of-the-art qubit count.",
+      "method": "Combines a modulus-structure pre-processing, a phase-accumulation oracle that avoids the accumulator register, and a multi-logarithm post-processing, with cost counts for each part and simulations of the post-processing.",
+      "platform_or_code": "Shor's algorithm in the Ekerå-Håstad form with residue-number-system arithmetic; logical-level estimates, no specific device.",
+      "headline_numbers": [
+        {
+          "quantity": "logical qubits of the state of the art for RSA-2048",
+          "value": "around 1,400",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Toffoli count of the state of the art for RSA-2048",
+          "value": "about 6.5 billion",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction of the Toffoli count at the same qubit count",
+          "value": "up to 20%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction of the qubit count at the same Toffoli count",
+          "value": "about 100 logical qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduced number of logical qubits",
+          "value": "about 1,200",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Toffoli cost of the reduced-qubit variant relative to the state of the art",
+          "value": "slightly fewer than four times as many Toffoli gates",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "Shor's algorithm",
+      "Ekerå-Håstad",
+      "residue number system",
+      "phase accumulation",
+      "multi-logarithm",
+      "RSA-2048",
+      "logical qubit count"
+    ],
+    "builds_on": "Builds on the Ekerå-Håstad reduction to a short discrete logarithm and on the residue-number-system oracle of Chevignard, Fouque and Schrottenloher and of Gidney; it replaces the accumulator by a phase and swaps the lattice enumeration for a multi-logarithm solver."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.042306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-319-59879-6%5f20"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10623-020-00783-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-06-18-74"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.15917"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.25296606"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.76.3228"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2403.18006"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/gsm/047"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-12-18-1208"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.17487/rfc6962"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.31158"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2110.13439"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.46586/tosc.v2022.i1.183-211"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4153/cmb-1983-078-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.37839"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2310.00899"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2308.06572"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.08907"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.1994.365700"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539795293172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

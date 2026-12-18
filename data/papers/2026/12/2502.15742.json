@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "id": "2502.15742",
+  "version": 1,
+  "title": "Currency Arbitrage Optimization using Quantum Annealing, QAOA and Constraint Mapping",
+  "authors": [
+    "Sangram Deshpande",
+    "Elin Ranjan Das",
+    "Frank Mueller"
+  ],
+  "affiliations": [],
+  "abstract": "Currency arbitrage capitalizes on price discrepancies in currency exchange rates between markets to produce profits with minimal risk. By employing a combinatorial optimization problem, one can ascertain optimal paths within directed graphs, thereby facilitating the efficient identification of profitable trading routes. This research investigates the methodologies of quantum annealing and gate-based quantum computing in relation to the currency arbitrage problem. In this study, we implement the Quantum Approximate Optimization Algorithm (QAOA) utilizing Qiskit version 1.2. In order to optimize the parameters of QAOA, we perform simulations utilizing the AerSimulator and carry out experiments in simulation. Furthermore, we present an NchooseK-based methodology utilizing D-Wave's Ocean suite. This methodology enables a comparison of the effectiveness of quantum techniques in identifying optimal arbitrage paths. The results of our study enhance the existing literature on the application of quantum computing in financial optimization challenges, emphasizing both the prospective benefits and the present limitations of these developing technologies in real-world scenarios.",
+  "categories": [
+    "q-fin.CP",
+    "math.OC",
+    "q-fin.TR",
+    "quant-ph"
+  ],
+  "primary_category": "q-fin.CP",
+  "is_cross_list": true,
+  "announced": "2026-12-18",
+  "submitted": "2025-02-08T01:22:31Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 25696,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "optimisation",
+        "finance"
+      ],
+      "impact_field": [
+        "finance"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "low",
+      "nature": "medium"
+    },
+    "summary": "The authors cast currency arbitrage as a search for profitable cycles in a directed graph of exchange rates. They encode the search as a QUBO for a D-Wave annealer, as an NchooseK constraint problem solved on the same annealer, and as a QAOA circuit simulated in Qiskit. The annealing runs return profitable cycles for four-, five- and six-currency tables, while the QAOA runs settle on suboptimal paths.",
+    "key_facts": {
+      "main_claim": "D-Wave annealing formulations converged quickly to good arbitrage cycles, whereas QAOA on a simulator stalled in suboptimal paths.",
+      "method": "The arbitrage problem is written as a QUBO with a cost and a cycle penalty, then run on a D-Wave annealer, through an NchooseK formulation, and through a QAOA circuit optimised with COBYLA on a simulator.",
+      "platform_or_code": "D-Wave Advantage quantum annealer with the Ocean SDK; QAOA in Qiskit 1.2 on the AerSimulator",
+      "headline_numbers": [
+        {
+          "quantity": "shots per annealing run",
+          "value": "1,000 shots",
+          "section": "Experimental Setup"
+        },
+        {
+          "quantity": "annealing time allocated in the NchooseK Ocean solver",
+          "value": "200 microseconds",
+          "section": "Experimental Setup"
+        },
+        {
+          "quantity": "COBYLA iterations to converge",
+          "value": "92 iterations",
+          "section": "Experimental Setup"
+        },
+        {
+          "quantity": "qubits in the QAOA circuit",
+          "value": "30 qubits",
+          "section": "Experimental Setup"
+        },
+        {
+          "quantity": "circuit depth of the QAOA circuit",
+          "value": "44 parallel gates along the critical path",
+          "section": "Experimental Setup"
+        },
+        {
+          "quantity": "total gate count of the QAOA circuit",
+          "value": "234 gates",
+          "section": "Experimental Setup"
+        }
+      ]
+    },
+    "keywords": [
+      "currency arbitrage",
+      "QUBO",
+      "QAOA",
+      "NchooseK",
+      "D-Wave annealing",
+      "Qiskit",
+      "combinatorial optimisation",
+      "finance"
+    ],
+    "builds_on": "Simulated-bifurcation currency arbitrage machine of Tatsumura et al. and the VQE arbitrage study of Carrascal et al.; this paper instead maps the problem to QUBO, NchooseK and QAOA formulations and compares them on the same exchange-rate tables."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.25236/ajets.020014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/iscas45731.2020.9181114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.dsp.2024.104464"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qcs54837.2021.00016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sc41404.2022.00018"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "id": "2612.28246",
+  "version": 1,
+  "title": "Comp-BP: a high-accuracy belief propagation decoder for real-time decoding of quantum stabilizer codes",
+  "authors": [
+    "Zhengzhong Yi",
+    "Shijia Zhang",
+    "Le Niu",
+    "Xinpeng Yang",
+    "Fusheng Chen"
+  ],
+  "affiliations": [
+    {
+      "name": "Zhengzhong Yi",
+      "affiliations": [
+        "Hefei National Research Center for Physical Sciences at the Microscale and School of Physical Sciences, University of Science and Technology of China, Hefei 230026, China",
+        "Shanghai Research Center for Quantum Science and CAS Center for Excellence in Quantum Information and Quantum Physics, University of Science and Technology of China, Shanghai 201315, China",
+        "Hefei National Laboratory, University of Science and Technology of China, Hefei 230088, China"
+      ]
+    },
+    {
+      "name": "Shijia Zhang",
+      "affiliations": [
+        "Hefei National Research Center for Physical Sciences at the Microscale and School of Physical Sciences, University of Science and Technology of China, Hefei 230026, China",
+        "Shanghai Research Center for Quantum Science and CAS Center for Excellence in Quantum Information and Quantum Physics, University of Science and Technology of China, Shanghai 201315, China",
+        "Hefei National Laboratory, University of Science and Technology of China, Hefei 230088, China"
+      ]
+    },
+    {
+      "name": "Le Niu",
+      "affiliations": [
+        "Shanghai Research Center for Quantum Science and CAS Center for Excellence in Quantum Information and Quantum Physics, University of Science and Technology of China, Shanghai 201315, China",
+        "Hefei National Laboratory, University of Science and Technology of China, Hefei 230088, China"
+      ]
+    },
+    {
+      "name": "Xinpeng Yang",
+      "affiliations": [
+        "Hefei National Research Center for Physical Sciences at the Microscale and School of Physical Sciences, University of Science and Technology of China, Hefei 230026, China",
+        "Shanghai Research Center for Quantum Science and CAS Center for Excellence in Quantum Information and Quantum Physics, University of Science and Technology of China, Shanghai 201315, China",
+        "Hefei National Laboratory, University of Science and Technology of China, Hefei 230088, China"
+      ]
+    },
+    {
+      "name": "Fusheng Chen",
+      "affiliations": [
+        "Hefei National Research Center for Physical Sciences at the Microscale and School of Physical Sciences, University of Science and Technology of China, Hefei 230026, China",
+        "Shanghai Research Center for Quantum Science and CAS Center for Excellence in Quantum Information and Quantum Physics, University of Science and Technology of China, Shanghai 201315, China",
+        "Hefei National Laboratory, University of Science and Technology of China, Hefei 230088, China"
+      ]
+    }
+  ],
+  "abstract": "We propose an improved belief propagation decoder named Competitive-BP (Comp-BP). Using an ensemble of independent EWAInit-BP, Comp-BP exhibits high decoding accuracy and strong potential for parallel hardware implementation. With sufficient parallel hardware and a fixed per-instance iteration budget, Comp-BP can substantially improve decoding accuracy by increasing the ensemble size while keeping the iteration-stage latency nearly constant. Compared to IBM's Relay-BP-5, Comp-BP achieves substantially lower logical error rates across the tested surface, color, gross, and two-gross codes. Estimates under a fully parallel timing model also indicate lower decoding latency and substantially smaller shot-to-shot fluctuations. On the Zuchongzhi~3.2 logical-operation dataset, Comp-BP also provides a modest but consistent improvement over Tesseract, supporting its potential for high-accuracy decoding of logical operations. These benchmark results support a shift in the principal design trade-off in real-time quantum decoding: from trading time for accuracy to trading hardware for accuracy.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-17T09:24:09Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 85096,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors propose a belief-propagation decoder for quantum error-correcting codes that runs an ensemble of independent instances in parallel instead of relaying between them in series. Each instance uses sampled memory factors and a monitor that switches factors when it fails to converge, and the final answer is chosen by scoring candidates and summing their probabilities per logical class. Simulations on several code families and on published superconducting-processor datasets report lower logical error rates than Relay-BP and a small gain over Tesseract.",
+    "key_facts": {
+      "main_claim": "Competitive-BP lowers the logical error rate per QEC cycle relative to Relay-BP-5 on the surface, color, gross and two-gross codes, and trades extra parallel hardware for accuracy under a fixed iteration budget.",
+      "method": "An ensemble of independent EWAInit-BP instances with a monitor-switch mechanism runs on the same Tanner graph, and a decision unit selects the logical class using LogSumExp over candidate log-likelihoods computed with the original priors.",
+      "platform_or_code": "Surface, color, gross and two-gross QEC codes; Google Willow and Zuchongzhi 3.2 datasets",
+      "headline_numbers": [
+        {
+          "quantity": "reduction of LER per QEC cycle, DEGEN mode vs Relay-BP-5, surface and color codes",
+          "value": "approximately 29%",
+          "section": "V Conclusion"
+        },
+        {
+          "quantity": "reduction of LER per QEC cycle, DEGEN mode vs Relay-BP-5, gross code",
+          "value": "55%",
+          "section": "V Conclusion"
+        },
+        {
+          "quantity": "reduction of LER per QEC cycle, DEGEN mode vs Relay-BP-5, two-gross code",
+          "value": "46%",
+          "section": "V Conclusion"
+        }
+      ]
+    },
+    "keywords": [
+      "belief propagation",
+      "EWAInit-BP",
+      "ensemble decoding",
+      "memory factors",
+      "monitor-switch",
+      "real-time decoding",
+      "LogSumExp",
+      "gross code"
+    ],
+    "builds_on": "Extends the EWAInit-BP memory-factor decoder of Chen et al. and the serial relay ensemble Relay-BP of Muller et al., replacing the serial relay legs with independent parallel instances that do not share posterior information."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.90.032326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.02985"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.031007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2015.2422294"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.12135"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.01738"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.910572"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jsait.2020.3011758"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-09-10-2207"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.01473"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.21600"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.01779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0801.1241"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.14170"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-42482-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.040344"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.87.307"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/hpca68181.2026.11408621"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.13879"
+      ],
+      "dois": []
+    }
+  ]
+}

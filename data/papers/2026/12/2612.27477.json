@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "id": "2612.27477",
+  "version": 1,
+  "title": "Quantum Finite Element Analysis of Linear Elasticity on Unstructured Meshes: Emulated Accuracy and Fault-Tolerant Resource Estimates",
+  "authors": [
+    "Tillman Philo",
+    "Abhishek Arora",
+    "Caglar Oskay"
+  ],
+  "affiliations": [
+    {
+      "name": "Caglar Oskay",
+      "affiliations": [
+        "† Department of Civil and Environmental Engineering",
+        "‡ Department of Mechanical Engineering",
+        "Vanderbilt University",
+        "Nashville, TN 37212"
+      ]
+    }
+  ],
+  "abstract": "Quantum linear system algorithms prepare a state proportional to the solution at a cost polylogarithmic in the system size, but for finite element problems their benefit depends on access to the stiffness operator and on the growth of its condition number. This work presents RAQC-FEM, a framework that connects a finite element discretization to a randomized adiabatic quantum linear solver (RAQC), and evaluates it for two-dimensional elasticity on unstructured meshes. The PHASE algorithm represents the stiffness matrix as a linear combination of Pauli operators, from which the block encoding of the RAQC Hamiltonian and its gate cost per call are derived. The accuracy of the randomized eigenpath traversal is assessed by classical emulation with exact evaluation of each evolution step, and logical-level resources for fault-tolerant execution are estimated. The traversal reproduces the displacement field to within a few percent, with an error set by the number of interpolation steps, which must grow with mesh refinement. Both factors of the fault-tolerant cost grow with the mesh size: the number of calls with the ratio of the 1-norm of the Pauli coefficients to the smallest eigenvalue, and the cost per call with the number of Pauli terms, which grows approximately quadratically with the number of degrees of freedom. Over the meshes considered, the T-count of one solution state grows approximately as the fourth power of the number of degrees of freedom. These results indicate that the representation of the stiffness operator, rather than the condition number alone, determines the cost, and structured block encodings of finite element operators are critical to reducing the cost.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-16T20:01:40Z",
+  "license": null,
+  "comment": "39 pages, 10 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 80912,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-algorithms",
+        "resource-estimation"
+      ],
+      "application_area": [
+        "differential-equations"
+      ],
+      "impact_field": [
+        "aerospace-engineering"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors connect a finite element discretisation of two-dimensional linear elasticity to a randomized adiabatic quantum linear solver, encoding the stiffness matrix as a sum of Pauli strings. Classical emulation of a bracket problem reproduces the displacement field to within a few percent, while logical resource counts show the fault-tolerant cost growing faster with mesh size than a classical sparse direct solve.",
+    "key_facts": {
+      "main_claim": "The randomized solver reproduces the displacement field of the bracket problem to within a few percent, but the fault-tolerant cost grows faster with mesh size than a classical sparse direct solver.",
+      "method": "Classical emulation of the randomized eigenpath traversal with exact evolution steps, combined with logical-level counts of block-encoding calls, logical qubits and T gates derived from the Pauli representation of the stiffness matrix.",
+      "platform_or_code": "PHASE Pauli representation of the stiffness matrix with the RAQC randomized adiabatic linear solver",
+      "headline_numbers": [
+        {
+          "quantity": "emulated free degrees of freedom",
+          "value": "2^5 to 2^10",
+          "section": "1 Introduction"
+        },
+        {
+          "quantity": "expected number of calls to the block encoding U_K at the largest mesh",
+          "value": "3.45×10^8",
+          "section": "Resource estimates for fault-tolerant execution"
+        },
+        {
+          "quantity": "T-count per call to the block encoding at the largest mesh",
+          "value": "1.66×10^7",
+          "section": "Resource estimates for fault-tolerant execution"
+        },
+        {
+          "quantity": "T-count of one solution state at the largest mesh",
+          "value": "5.7×10^15",
+          "section": "Resource estimates for fault-tolerant execution"
+        }
+      ]
+    },
+    "keywords": [
+      "finite element method",
+      "linear elasticity",
+      "PHASE",
+      "RAQC",
+      "block encoding",
+      "T-count",
+      "randomized adiabatic solver",
+      "stiffness operator"
+    ],
+    "builds_on": "Applies the randomized adiabatic linear solver of Jennings et al. and the PHASE Pauli decomposition of its earlier reference to finite element elasticity, where those works treated generic linear systems."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys3272"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.18150"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.finel.2025.104354"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.114.090502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-017-3002-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0903.1652"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/conm/305/05215"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-11-22-1188"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.070503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.icalp.2019.33"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/16m1087072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-10-574"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic12.11-12"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.040303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/mcom/4137"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.042419"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0710032"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1402-4896/ad6499"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.150502"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2305.11352"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/1xkb-22cc"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cma.2026.119443"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.icalp.2025.113"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0716027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.104.022418"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.273.5278.1073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.118.010501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.93.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0407010"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.032609"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.060504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae9b3c"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/e25040580"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-27045-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cma.2025.118396"
+      ]
+    }
+  ]
+}

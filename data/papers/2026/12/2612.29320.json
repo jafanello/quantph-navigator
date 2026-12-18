@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "id": "2612.29320",
+  "version": 1,
+  "title": "Shift-Invert Matrix-Product-State Branch Analysis for Superconducting Quantum Processors",
+  "authors": [
+    "Baptiste Hoyau",
+    "Alexander McDonald",
+    "Benjamin Levitan",
+    "Alexandre Blais"
+  ],
+  "affiliations": [
+    {
+      "name": "Baptiste Hoyau",
+      "affiliations": [
+        "Institut Quantique and Département de Physique, Université de Sherbrooke, Sherbrooke J1K 2R1 QC, Canada"
+      ]
+    },
+    {
+      "name": "Alexander McDonald",
+      "affiliations": [
+        "Institut Quantique and Département de Physique, Université de Sherbrooke, Sherbrooke J1K 2R1 QC, Canada"
+      ]
+    },
+    {
+      "name": "Benjamin Levitan",
+      "affiliations": [
+        "Institut Quantique and Département de Physique, Université de Sherbrooke, Sherbrooke J1K 2R1 QC, Canada"
+      ]
+    },
+    {
+      "name": "Alexandre Blais",
+      "affiliations": [
+        "Institut Quantique and Département de Physique, Université de Sherbrooke, Sherbrooke J1K 2R1 QC, Canada"
+      ]
+    }
+  ],
+  "abstract": "As superconducting quantum processors grow in size, modelling large (sub)systems becomes essential to device design and calibration, since residual couplings between nearby modes produce effects that models of small subsystems cannot capture. Such modelling is intrinsically challenging. The Hilbert space grows exponentially with the number of modes, which restricts exact diagonalization to small subsystems. Further, the relevant states (such as computational basis states) are excited dressed states that must often be identified with the bare states from which they originate, in a spectrum that becomes denser with system size. Here, we introduce the shift-invert matrix-product-state branch analysis (SIMBA), which tracks the dressed eigenstate from a chosen bare product state as interactions are gradually turned on. At every step, the state and energy obtained at the previous step serve as the initial state and target energy of a shift-invert calculation on matrix product states. Expressing the Floquet problem in Shirley space extends the method to driven systems. We illustrate SIMBA on two-dimensional arrays of transmon qubits connected by tunable transmon couplers. We compute all single-excitation dressed states of an array of 77 qubits and 136 couplers, with a Hilbert space of dimension $\\sim10^{111}$, and identify which of them delocalize. In a $5\\times5$ array, we resolve the shifts of the residual ZZ interaction induced by two excited couplers with an estimated error of at most 10 Hz. In the same array under readout drive, with a Hilbert space of dimension $\\sim10^{36}$, we locate a measurement-induced transition in which the excitation of the measured qubit is transferred to two couplers. These examples illustrate the kind of information that SIMBA gives access to for devices beyond the reach of exact diagonalization.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-17T18:22:33Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 92392,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "hardware",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors present a classical tensor-network method that follows a chosen dressed eigenstate of a large superconducting transmon array as the couplings are switched on, using shift-invert steps on matrix product states. They apply it to arrays of up to 77 qubits and 136 couplers and to a driven readout configuration, resolving residual ZZ shifts and a measurement-induced resonance. The result is a way to examine device-level spectator effects in Hilbert spaces far too large for exact diagonalization.",
+    "key_facts": {
+      "main_claim": "A branch-following shift-invert matrix-product-state method computes dressed states of large transmon arrays and resolves residual ZZ shifts and a readout-induced avoided crossing.",
+      "method": "The dressed state is followed from a bare product state by ramping up the couplings in small steps, with each step solved by a shift-invert MPS iteration seeded by the previous state and energy.",
+      "platform_or_code": "Two-dimensional superconducting transmon qubit arrays with tunable transmon couplers",
+      "headline_numbers": [
+        {
+          "quantity": "qubits and couplers in the largest simulated array",
+          "value": "77 qubits and 136 couplers",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Hilbert space dimension of the largest simulated array",
+          "value": "~10^111",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "estimated error on the residual ZZ shifts in a 5x5 array",
+          "value": "at most 10 Hz",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Hilbert space dimension of the driven 5x5 array",
+          "value": "~10^36",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "gap of the measurement-induced avoided crossing",
+          "value": "about 45 kHz",
+          "section": "IV.2 Results"
+        }
+      ]
+    },
+    "keywords": [
+      "shift-invert MPS",
+      "branch analysis",
+      "dressed states",
+      "transmon couplers",
+      "residual ZZ interaction",
+      "measurement-induced transition",
+      "Shirley space Floquet"
+    ],
+    "builds_on": "Extends DMRG-X and earlier MPS shift-invert and branch-analysis methods, which need a dressed-energy estimate or full-Hilbert-space diagonalization; here the energy estimate is built up along the branch instead."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.93.025005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.76.042319"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature06184"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature08121"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature14270"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.13687"
+      ],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.23165"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/rqkg-dw31"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09476-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-29940-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.033128"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-021-00464-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.14.024042"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.060505"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2108.11221"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/wdfj-4nbt"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.132.100603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-46623-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1008.3477"
+      ],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.116.247204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/qz9v-p4j5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2504.10298"
+      ],
+      "dois": [
+        "10.1088/2058-9565/ae2358"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/rf7g-md41"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-00352-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/tpym-dxkx"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.118.017201"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2211.05140"
+      ],
+      "dois": [
+        "10.1103/physrevlett.131.020402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.18.034031"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.020312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.14.041023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/brdj-ggfj"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/n2qr-9p7z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.05010"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.17866"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2110.00092"
+      ],
+      "dois": [
+        "10.1021/acs.jctc.1c00984"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.138.b979"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.7.2203"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1803.09813"
+      ],
+      "dois": [
+        "10.1103/physrevapplied.10.054062"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.021058"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.91.081103"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1611.02498"
+      ],
+      "dois": [
+        "10.1103/physrevb.95.035129"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1909.06341"
+      ],
+      "dois": [
+        "10.1103/physrevb.102.035147"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1301.6068"
+      ],
+      "dois": [
+        "10.1137/140953289"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1912.10721"
+      ],
+      "dois": [
+        "10.1103/physrevapplied.14.024070"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.080505"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.25053"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.80.1355"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.77.060305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.79.013819"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.11.024003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.11.014030"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.101.134510"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.043228"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.190503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.7.054020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.20.054008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/8tdv-hgmb"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/yljv-b4kj"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.03456"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/zdpg-mhpc"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.05306"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0375-9601(89)90132-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0370-1573(98)00022-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1906.00004"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/090757861"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00365-011-9131-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.27515"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.56.4045"
+      ]
+    }
+  ]
+}

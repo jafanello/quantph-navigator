@@ -1,0 +1,725 @@
+{
+  "schema_version": 1,
+  "id": "2612.28059",
+  "version": 1,
+  "title": "Capibara.jl: A user-friendly Julia package for two-qubit steering and Bell nonlocality",
+  "authors": [
+    "Lucas E. A. Porto",
+    "Sébastien Designolle",
+    "Marco Túlio Quintino"
+  ],
+  "affiliations": [
+    {
+      "name": "Lucas E. A. Porto",
+      "affiliations": [
+        "Sorbonne Université, CNRS, LIP6, F-75005 Paris, France"
+      ]
+    },
+    {
+      "name": "Sébastien Designolle",
+      "affiliations": [
+        "Inria, ENS de Lyon, UCBL, LIP, 69342, Lyon Cedex 07, France"
+      ]
+    },
+    {
+      "name": "Marco Túlio Quintino",
+      "affiliations": [
+        "Sorbonne Université, CNRS, LIP6, F-75005 Paris, France",
+        "JFLI, CNRS, National Institute of Informatics, University of Tokyo, Tokyo, Japan"
+      ]
+    }
+  ],
+  "abstract": "Entanglement, steering, and Bell nonlocality are distinct forms of quantum correlations that underpin our current understanding of quantum theory. A central problem is to characterise and identify the quantum states capable of exhibiting these correlations, which is in general a very difficult task. Even for the simplest case of two qubits, while entanglement is easily characterised by partial transposition, deciding whether a given two-qubit state can manifest Bell nonlocality or steering is considerably more challenging. In this work, we gather, refine, and implement in a user-friendly way computational methods that either certify the existence of local hidden-state (LHS) and local hidden-variable (LHV) models or demonstrate violations of steering and Bell inequalities for two-qubit states under projective measurements. Our code is openly available as a Julia package named this http URL. We apply these methods to estimate, with respect to the Hilbert-Schmidt measure, the relative volumes of two-qubit states that are unsteerable, one-way steerable, and Bell local, values we contrast with the volume of separable qubit pairs. Moreover, we obtain LHV models for partially entangled two-qubit states subjected to different noise models. In particular, we construct an exact LHV model for all projective measurements on the two-qubit Werner state with visibility $\\eta \\approx 0.69106$. This model additionally certifies an analytical upper bound on the Grothendieck constant of order three, $K_G(3) < 1.44705$.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-17T07:07:10Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 94980,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "foundations",
+        "information-theory"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors release an open Julia package that gathers numerical methods for deciding whether a two-qubit state admits a local hidden-state or local hidden-variable model under projective measurements. They use it to estimate the Hilbert-Schmidt volumes of unsteerable and Bell-local states and to build local models for partially entangled noisy states. An exact local hidden-variable model for the Werner state at visibility 0.69106 also gives a certified upper bound on the Grothendieck constant of order three.",
+    "key_facts": {
+      "main_claim": "An exact local hidden-variable model exists for the two-qubit Werner state under all projective measurements at visibility 0.69106, which certifies an upper bound on the Grothendieck constant of order three.",
+      "method": "Existing linear, semidefinite and Frank-Wolfe optimisation methods for local models and violations are implemented and applied to sampled and partially entangled two-qubit states.",
+      "platform_or_code": "Capibara.jl, a Julia package for two-qubit steering and Bell nonlocality",
+      "headline_numbers": [
+        {
+          "quantity": "Werner state visibility with an exact local hidden-variable model for projective measurements",
+          "value": "0.69106",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Certified upper bound on the Grothendieck constant of order three",
+          "value": "K_G(3) < 1.44705",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Fraction of sampled two-qubit states that are separable",
+          "value": "24.77%",
+          "section": "The volume of steerable and nonlocal two-qubit states"
+        },
+        {
+          "quantity": "Relative volume of two-qubit states that are unsteerable from Alice to Bob",
+          "value": "between ~78% and ~80%",
+          "section": "The volume of steerable and nonlocal two-qubit states"
+        },
+        {
+          "quantity": "Number of two-qubit states sampled uniformly with the Hilbert-Schmidt measure",
+          "value": "10^4",
+          "section": "The volume of steerable and nonlocal two-qubit states"
+        }
+      ]
+    },
+    "keywords": [
+      "two-qubit steering",
+      "Bell nonlocality",
+      "local hidden-variable model",
+      "Werner state",
+      "Grothendieck constant",
+      "Julia package",
+      "Hilbert-Schmidt volume"
+    ],
+    "builds_on": "Packages the steering and nonlocality methods of earlier SDP, LP and Frank-Wolfe work into one tool, and improves the Frank-Wolfe Werner-state local model at visibility 0.6875 of the earlier work to 0.69106."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/0-306-47120-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0702225"
+      ],
+      "dois": [
+        "10.1103/revmodphys.81.865"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1903.06663"
+      ],
+      "dois": [
+        "10.1103/revmodphys.92.015001"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1303.2849"
+      ],
+      "dois": [
+        "10.1103/revmodphys.86.419"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0003004"
+      ],
+      "dois": [
+        "10.1103/physrevlett.85.441"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1109.1435"
+      ],
+      "dois": [
+        "10.1103/physreva.85.010301"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1401.4243"
+      ],
+      "dois": [
+        "10.1088/1751-8113/47/42/424028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.67.661"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0702152"
+      ],
+      "dois": [
+        "10.1103/physrevlett.98.230501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1011.4474"
+      ],
+      "dois": [
+        "10.1088/1751-8113/44/9/095305"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0612147"
+      ],
+      "dois": [
+        "10.1103/physrevlett.98.140402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.40.4277"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1405.7321"
+      ],
+      "dois": [
+        "10.1088/1751-8113/47/42/424002"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1501.03332"
+      ],
+      "dois": [
+        "10.1103/physreva.92.032107"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0303055"
+      ],
+      "dois": [
+        "10.1145/780542.780545"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0810.4507"
+      ],
+      "dois": [
+        "10.26421/qic10.3-4-11"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0308032"
+      ],
+      "dois": [
+        "10.1103/physreva.69.022308"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9604005"
+      ],
+      "dois": [
+        "10.1103/physrevlett.77.1413"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9605038"
+      ],
+      "dois": [
+        "10.1016/s0375-9601(96)00706-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1512.00277"
+      ],
+      "dois": [
+        "10.1103/physrevlett.117.190401"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1512.00262"
+      ],
+      "dois": [
+        "10.1103/physrevlett.117.190402"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1609.06114"
+      ],
+      "dois": [
+        "10.22331/q-2017-04-25-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2302.04721"
+      ],
+      "dois": [
+        "10.1103/knpj-2k73",
+        "10.1103/physrevresearch.5.043059"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1808.09349"
+      ],
+      "dois": [
+        "10.1103/physrevlett.122.240401"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2309.06501"
+      ],
+      "dois": [
+        "10.1038/s41467-024-47354-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.03045"
+      ],
+      "dois": [
+        "10.22331/q-2026-06-19-2141"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/978-0-7503-3343-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0210053"
+      ],
+      "dois": [
+        "10.1103/physrevlett.90.157903"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1704.02994"
+      ],
+      "dois": [
+        "10.1103/physreva.96.022110"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/ad8493"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0606138"
+      ],
+      "dois": [
+        "10.1103/physreva.73.062105"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0001-8708(79)90017-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.69.2881"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.70.1895"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511976667"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0604109"
+      ],
+      "dois": [
+        "10.1103/physreva.77.030301"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9801024"
+      ],
+      "dois": [
+        "10.1103/physreva.58.826"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0108021"
+      ],
+      "dois": [
+        "10.1088/0305-4470/34/47/329"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.47.777"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1502.01058"
+      ],
+      "dois": [
+        "10.1073/pnas.1507647113",
+        "10.1073/pnas.1606259113"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0907.3584"
+      ],
+      "dois": [
+        "10.1103/revmodphys.82.665"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.27757"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2309.09960"
+      ],
+      "dois": [
+        "10.1103/physrevlett.132.250201"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2309.12290"
+      ],
+      "dois": [
+        "10.1103/physrevlett.132.250202"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1402.3607"
+      ],
+      "dois": [
+        "10.1103/physrevlett.112.200402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9804024"
+      ],
+      "dois": [
+        "10.1103/physreva.58.883"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0302197"
+      ],
+      "dois": [
+        "10.1088/0305-4470/36/39/310"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0704.3723"
+      ],
+      "dois": [
+        "10.1088/1751-8113/40/47/017"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1109.2560"
+      ],
+      "dois": [
+        "10.1088/1751-8113/45/9/095305"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1301.6617"
+      ],
+      "dois": [
+        "10.1088/1751-8113/46/44/445302"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1610.01410"
+      ],
+      "dois": [
+        "10.1088/1751-8121/aa7176"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.23.880"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0306129"
+      ],
+      "dois": [
+        "10.1088/0305-4470/37/5/021"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2102.00312"
+      ],
+      "dois": [
+        "10.1088/1751-8121/ac3469",
+        "10.1088/1751-8121/ac802e"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0375-9601(95)00214-n"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01663472"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.00009"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2305.03748"
+      ],
+      "dois": [
+        "10.1103/physreva.111.012205"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1311.4590"
+      ],
+      "dois": [
+        "10.1103/physrevlett.112.180404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1510.06721"
+      ],
+      "dois": [
+        "10.1103/physreva.93.022121"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1303.4724"
+      ],
+      "dois": [
+        "10.1103/physrevlett.113.020402"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1406.6976"
+      ],
+      "dois": [
+        "10.1103/physrevlett.113.160402"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0608128"
+      ],
+      "dois": [
+        "10.1103/physreva.75.042103"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1006.3032"
+      ],
+      "dois": [
+        "10.1103/physreva.82.022116"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0107093"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0408115"
+      ],
+      "dois": [
+        "10.1088/0305-4470/38/26/010"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.03739"
+      ],
+      "dois": [
+        "10.1103/m5mn-c5dx"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2104.06675"
+      ],
+      "dois": [
+        "10.1287/ijoc.2022.1191"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2311.05313"
+      ],
+      "dois": [
+        "10.1365/s13291-023-00275-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1804.07576"
+      ],
+      "dois": [
+        "10.1103/physreva.98.022115"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.14674642"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2307.02551"
+      ],
+      "dois": [
+        "10.1103/revmodphys.96.045006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.48.291"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1501.05407"
+      ],
+      "dois": [
+        "10.1111/itor.12194"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1810.05636"
+      ],
+      "dois": [
+        "10.1088/1367-2630/ab4c7c"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1811.11820"
+      ],
+      "dois": [
+        "10.1103/physreva.99.022104"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2310.20677"
+      ],
+      "dois": [
+        "10.1103/physreva.109.022205"
+      ]
+    }
+  ]
+}

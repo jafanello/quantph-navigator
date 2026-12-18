@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "id": "2612.28191",
+  "version": 1,
+  "title": "Diting: Improved Correlated Matching with High Accuracy for Surface Codes",
+  "authors": [
+    "Zhengzhong Yi",
+    "Xinpeng Yang",
+    "Shijia Zhang",
+    "Yuwei Ma",
+    "Fusheng Chen"
+  ],
+  "affiliations": [
+    {
+      "name": "Zhengzhong Yi",
+      "affiliations": [
+        "Hefei National Research Center for Physical Sciences at the Microscale and School of Physical Sciences, University of Science and Technology of China, Hefei 230026, China",
+        "Shanghai Research Center for Quantum Science and CAS Center for Excellence in Quantum Information and Quantum Physics, University of Science and Technology of China, Shanghai 201315, China",
+        "Hefei National Laboratory, University of Science and Technology of China, Hefei 230088, China"
+      ]
+    },
+    {
+      "name": "Xinpeng Yang",
+      "affiliations": [
+        "Hefei National Research Center for Physical Sciences at the Microscale and School of Physical Sciences, University of Science and Technology of China, Hefei 230026, China",
+        "Shanghai Research Center for Quantum Science and CAS Center for Excellence in Quantum Information and Quantum Physics, University of Science and Technology of China, Shanghai 201315, China",
+        "Hefei National Laboratory, University of Science and Technology of China, Hefei 230088, China"
+      ]
+    },
+    {
+      "name": "Shijia Zhang",
+      "affiliations": [
+        "Hefei National Research Center for Physical Sciences at the Microscale and School of Physical Sciences, University of Science and Technology of China, Hefei 230026, China",
+        "Shanghai Research Center for Quantum Science and CAS Center for Excellence in Quantum Information and Quantum Physics, University of Science and Technology of China, Shanghai 201315, China",
+        "Hefei National Laboratory, University of Science and Technology of China, Hefei 230088, China"
+      ]
+    },
+    {
+      "name": "Yuwei Ma",
+      "affiliations": [
+        "Hefei National Research Center for Physical Sciences at the Microscale and School of Physical Sciences, University of Science and Technology of China, Hefei 230026, China",
+        "Shanghai Research Center for Quantum Science and CAS Center for Excellence in Quantum Information and Quantum Physics, University of Science and Technology of China, Shanghai 201315, China",
+        "Hefei National Laboratory, University of Science and Technology of China, Hefei 230088, China"
+      ]
+    },
+    {
+      "name": "Fusheng Chen",
+      "affiliations": [
+        "Hefei National Research Center for Physical Sciences at the Microscale and School of Physical Sciences, University of Science and Technology of China, Hefei 230026, China",
+        "Shanghai Research Center for Quantum Science and CAS Center for Excellence in Quantum Information and Quantum Physics, University of Science and Technology of China, Shanghai 201315, China",
+        "Hefei National Laboratory, University of Science and Technology of China, Hefei 230088, China"
+      ]
+    }
+  ],
+  "abstract": "Correlated matching improves on minimum-weight perfect matching by using a matching in an $X$-graph to reweight the corresponding $Z$ graph, thereby exploiting correlations between $X$- and $Z$-type errors. Its accuracy is limited by two approximations: reweighting is conditioned on a single matching obtained from the source graph, and the decoder compares the probabilities of individual error configurations rather than the probabilities of logical classes. While ensemble-based matching decoders such as Harmony and Libra mitigate these limitations, they rely on stochastically perturbing the original detector error model or the corresponding original matching graph to generate diversity and require empirical tuning of multiple hyperparameters. Here we introduce Diting, a high-accuracy correlated matching decoder for surface codes that generates candidates deterministically without stochastically perturbing the original detector error model or the corresponding original matching graph. Compared with Libra, with the matching synthesis and SPC logical-class aggregation settings held fixed, Diting relies on a single hyperparameter --- the candidate depth --- whose value is straightforward to determine. Benchmarks on Zuchongzhi 3.2 and Willow experimental data show that Diting achieves substantially lower logical error rates than original correlated matching at every tested code distance, including a reduction of approximately $20\\%$ in the mean per-cycle logical error rate at $d=7$. Diting also outperforms Tesseract at all tested distances on both datasets and generally surpasses Libra in its ``degen'' mode on Zuchongzhi 3.2 ($d=5,7$) and Willow (all tested distances), with its relative advantage over both decoders tending to increase with code distance. Diting further achieves a larger noise-suppression factor $\\Lambda$ than all three decoders on both datasets.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-17T08:43:04Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 91760,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors propose Diting, a correlated matching decoder for surface codes that builds its candidate error configurations deterministically from one standard matching, instead of from randomly perturbed graphs as in Harmony and Libra. It adds a backward reweighting pass and aggregates the candidates by logical class. On Zuchongzhi 3.2 and Willow experimental data it gives lower logical error rates than correlated matching at every tested distance, and it outperforms Libra's degenerate mode in most cases.",
+    "key_facts": {
+      "main_claim": "A deterministic candidate-generation correlated matching decoder gives lower logical error rates than original correlated matching at every tested code distance on two superconducting datasets.",
+      "method": "Candidate matchings are generated by masking single matched edges of an initial matching, combined with forward and backward reweighting and complementary matching, then scored and aggregated by logical class using matching synthesis and small-positive-cycle aggregation.",
+      "platform_or_code": "Rotated surface code; Zuchongzhi 3.2 and Willow experimental data",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in mean per-cycle logical error rate relative to original correlated matching at d=7",
+          "value": "approximately 20%",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "correlated matching",
+      "surface code decoder",
+      "single-matched-edge masking",
+      "logical-class aggregation",
+      "matching synthesis",
+      "Zuchongzhi 3.2",
+      "Libra",
+      "Tesseract"
+    ],
+    "builds_on": "Extends standard correlated matching, which reweights the Z graph from one X-graph matching, and the ensemble decoders Harmony and Libra; unlike them it needs no perturbed detector error model and uses a single hyperparameter, the candidate depth."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2503.10988"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1310.0863"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.02985"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/rqkg-dw31"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.031007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2408.12135"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.01473"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.07737"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.06756"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

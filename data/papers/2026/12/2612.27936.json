@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "id": "2612.27936",
+  "version": 1,
+  "title": "Hamiltonian-Native Joint-Embedding Predictive Architectures",
+  "authors": [
+    "Ziqing Guo",
+    "Xiaoyu Huo",
+    "Ziwen Pan"
+  ],
+  "affiliations": [
+    {
+      "name": "Ziqing Guo",
+      "affiliations": [
+        "Lawrence Berkeley National Laboratory, Berkeley, California 94720, USA",
+        "Texas Tech University, Lubbock, Texas 79409, USA"
+      ]
+    },
+    {
+      "name": "Ziwen Pan",
+      "affiliations": [
+        "Texas Tech University, Lubbock, Texas 79409, USA"
+      ]
+    }
+  ],
+  "abstract": "Joint-embedding predictive architectures (JEPAs) are energy-based world models whose latent variables encode what the observed context leaves undetermined. Prior quantum approaches sample these latents from variational circuits trained with parameter-shift gradients, which requires a large shot overhead and is limited by barren plateaus. To remove the trained circuit, we propose a Hamiltonian-native scheme in which a classical encoder programs the fields and couplings of a transverse-field Ising Hamiltonian, combined with fixed-schedule quantum evolution. All learning is classical, so that the quantum device is queried only to sample the energy landscape that the model has defined. We quantify the sampler by its divergence from the learned Gibbs prior and derive its short-time behavior, which shows good agreement with our numerical simulations and experimental results on an IBM quantum processor. For a fixed Trotter depth, increasing the ramp time initially cools the sampled distribution quadratically -- a quench regime in which the ramp time acts as a temperature knob. Past an optimal ramp time the sampler cools below the temperature of the prior toward a deterministic output, and past a critical time proportional to the depth the Trotter threshold is crossed. On synthetic multimodal contexts, a depth-eight sampler matches an ideal classical Gibbs sampler of the same Hamiltonian with classical training alone.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-17T05:17:09Z",
+  "license": null,
+  "comment": "11 pages, 8 figures, 2 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 46022,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-machine-learning",
+        "quantum-algorithms",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors replace the trained variational circuit of a quantum joint-embedding predictive model with a fixed-schedule evolution under an Ising Hamiltonian whose fields and couplings a classical encoder sets. All learning is classical, and the quantum device only draws samples from the energy landscape the model defines. Proof-of-principle runs on an IBM superconducting processor with eight latent bits agree with exact simulation and show that the ramp time works as a temperature control, with a Trotter threshold limiting useful depth.",
+    "key_facts": {
+      "main_claim": "A fixed-schedule Ising evolution whose parameters come from a classical encoder can sample the latent variables of a joint-embedding predictive model with no trained quantum circuit, and a few Trotter layers suffice to reach the temperature of the learned prior.",
+      "method": "Classical pseudolikelihood training of an Ising Hamiltonian, followed by Trotterized linear-ramp sampling; a short-time expansion is compared with exact simulation and with a run on an IBM processor with a calibrated noise model.",
+      "platform_or_code": "IBM Heron superconducting processor ibm_pittsburgh; transverse-field Ising Hamiltonian",
+      "headline_numbers": [
+        {
+          "quantity": "qubits of the processor used",
+          "value": "156",
+          "section": "IX Experimental results"
+        },
+        {
+          "quantity": "latent bits in the experimental contexts",
+          "value": "n=8",
+          "section": "IX Experimental results"
+        },
+        {
+          "quantity": "CZ gates in the depth-8 experimental circuit",
+          "value": "672",
+          "section": "IX Experimental results"
+        },
+        {
+          "quantity": "dimensionless ramp time of the calibrated sampler",
+          "value": "Gamma T = 3",
+          "section": "VII Sampling benchmark"
+        },
+        {
+          "quantity": "measured bitstrings per circuit",
+          "value": "4096",
+          "section": "Appendix E Experiment methods"
+        }
+      ]
+    },
+    "keywords": [
+      "joint-embedding predictive architecture",
+      "Hamiltonian-native sampler",
+      "Trotterized ramp",
+      "Ising evolution",
+      "Gibbs prior",
+      "Trotter threshold",
+      "pseudolikelihood training"
+    ],
+    "builds_on": "Extends the quantum-JEPA approach, which samples latents from a parametrized circuit trained as a Born machine with parameter-shift gradients; here the trained circuit is removed and the sampler is programmed directly by the classical encoder's Hamiltonian."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2404.08471"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.27921"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1308.3432"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.02934"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

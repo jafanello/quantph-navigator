@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "id": "2612.27778",
+  "version": 1,
+  "title": "A Multi-GPU Study of 2D Operator Dynamics: Timing, Autocorrelation, and Pauli Weight",
+  "authors": [
+    "Paolo D'Alberto"
+  ],
+  "affiliations": [
+    {
+      "name": "Paolo D’Alberto",
+      "affiliations": [
+        "Advanced Micro Devices, Inc."
+      ]
+    }
+  ],
+  "abstract": "Simulating the dynamics of an operator on a two-dimensional lattice is a compromise among memory, speed, and the accuracy of the observables we want to compute and, eventually, measure in practice. We use tensor networks and our own GPU-native implementation to investigate three things: the performance available from the several GPUs of a single node, the role of the precision of the linear-algebra routines, and the numerical quirks and pitfalls that appear as the lattice grows toward the scale of today's largest quantum processors, about a thousand qubits. A mixed-precision SVD and QR make a step about 5x faster on one card and closer to double precision; two and three cards add about 1.7x and 2.5x. We follow lattices of up to 21x21 sites for tens of Trotter steps (epsilon=0.1), and 1024 qubits for a short perturbed-coupling scan. Where the estimate of the Pauli weight fails, the simulation shows it from the inside: the weight map jumps in one step while the autocorrelation stays smooth. Exact contractions on strips of two to five rows show that the exact weight of the stored state has no jump, and we trace ours to two causes: a shortcut of the estimate, which keeps only the diagonal terms of the sum and whose exact value goes wrong on a lattice with loops, and our restart of a few messages, which moved the belief propagation onto it. With the messages kept the jump is gone. What remains is a quiet difference between the belief propagation with vector messages and the one with matrix messages, which we measure and leave open.",
+  "categories": [
+    "cs.MS",
+    "cs.DC",
+    "physics.comp-ph",
+    "quant-ph"
+  ],
+  "primary_category": "cs.MS",
+  "is_cross_list": true,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-17T02:30:20Z",
+  "license": null,
+  "comment": "27 pages, 8 Tables, 12 Figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 69943,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "classical-simulation",
+        "many-body-physics"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The author simulates how an operator spreads over a two-dimensional lattice with tensor networks, using a GPU-native code on several cards of one node. Switching the factorizations to a mixed-precision scheme speeds up each time step several-fold, and the paper also traces an abrupt jump in the estimated Pauli weight to a restart of the belief-propagation messages, which disappears when the messages are kept.",
+    "key_facts": {
+      "main_claim": "Mixed-precision linear algebra makes the tensor-network step several times faster, and an apparent jump in the estimated Pauli weight comes from restarting belief-propagation messages.",
+      "method": "Classical GPU tensor-network simulation of a kicked XXZ circuit, timed and checked against exact contractions on narrow strips.",
+      "platform_or_code": "Classical multi-GPU tensor-network simulator (AMD Instinct MI100 cards) for a kicked XXZ circuit",
+      "headline_numbers": [
+        {
+          "quantity": "speed-up of the mixed-precision SVD and QR on one card",
+          "value": "about 5x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "speed-up on two and three cards",
+          "value": "about 1.7x and 2.5x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "largest lattice followed for tens of Trotter steps",
+          "value": "21x21 sites",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "size of the perturbed-coupling scan",
+          "value": "1024 qubits",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "operator dynamics",
+      "tensor networks",
+      "Pauli weight",
+      "belief propagation",
+      "mixed-precision SVD",
+      "GPU",
+      "kicked XXZ circuit"
+    ],
+    "builds_on": "Extends the authors' earlier single-GPU study of the same lattice sizes, here with the kicked XXZ circuit in place of the transverse-field Ising model and with several cards."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.023073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-5468/2006/06/p06009"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.30985"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.17555"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/vqks-cr6x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/scala.2014.11"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abg5029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.040302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.15.6.222"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2005.850085"
+      ]
+    }
+  ]
+}

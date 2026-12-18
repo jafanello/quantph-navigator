@@ -1,0 +1,525 @@
+{
+  "schema_version": 1,
+  "id": "2612.29370",
+  "version": 1,
+  "title": "False vacuum decay near a tricritical point on quantum hardware",
+  "authors": [
+    "Joana Fraxanet",
+    "James Ingoldby",
+    "Michael Spannowsky",
+    "Simon Williams",
+    "Matthew Wingate"
+  ],
+  "affiliations": [
+    {
+      "name": "Joana Fraxanet",
+      "affiliations": [
+        "IBM Research"
+      ]
+    },
+    {
+      "name": "James Ingoldby",
+      "affiliations": [
+        "CERN, Theoretical Physics Department, CH-1211 Geneva, Switzerland"
+      ]
+    },
+    {
+      "name": "Michael Spannowsky",
+      "affiliations": [
+        "Institute for Theoretical Physics, Karlsruhe Institute of Technology, Karlsruhe 76128, Germany",
+        "Institute for Quantum Materials and Technologies, Karlsruhe Institute of Technology, Karlsruhe 76131, Germany"
+      ]
+    },
+    {
+      "name": "Simon Williams",
+      "affiliations": [
+        "Institute for Theoretical Physics, Karlsruhe Institute of Technology, Karlsruhe 76128, Germany",
+        "Institute for Quantum Materials and Technologies, Karlsruhe Institute of Technology, Karlsruhe 76131, Germany"
+      ]
+    },
+    {
+      "name": "Matthew Wingate",
+      "affiliations": [
+        "DAMTP, University of Cambridge, Cambridge CB3 0WA, UK"
+      ]
+    }
+  ],
+  "abstract": "False-vacuum decay is a paradigmatic non-perturbative phenomenon whose real-time dynamics remain challenging to simulate classically. Quantum computers offer a promising alternative, but resolving these dynamics on noisy hardware requires careful validation. The O'Brien-Fendley spin chain provides a controlled setting to test semiclassical predictions and assess the capabilities of present-day quantum processors. The model supports a phase with three coexisting vacua, near to its tricritical point, whose degeneracy is lifted by a longitudinal symmetry-breaking magnetic field to produce metastable states. We show using tensor-network simulations that the decay rates exhibit the expected semiclassical scaling, consistent with predictions based on an independently calculated kink mass. We implement the corresponding Trotterised dynamics on an IBM quantum processor using 80 qubits. Benchmarking the hardware results against TDVP and noiseless Trotterised tensor-network simulations distinguishes Trotterisation errors from hardware noise and identifies the limitations imposed by circuit depth. Among the error-mitigation techniques tested, operator decoherence renormalisation substantially improves agreement with noiseless circuit simulations, enabling the hardware measurements to resolve how false-vacuum dynamics depends on the magnetic field strength.",
+  "categories": [
+    "quant-ph",
+    "hep-lat"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-18",
+  "submitted": "2026-12-17T18:45:24Z",
+  "license": null,
+  "comment": "17 pages, 11 figures, 1 table",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 66883,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-18T06:34:59+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-simulation",
+        "error-mitigation",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors simulate how a metastable state decays in real time in a spin chain close to a tricritical point. They compare tensor-network calculations with Trotterised circuits run on an 80-qubit superconducting IBM processor, and test several error-mitigation schemes against noiseless reference simulations. The measured decay rates follow the semiclassical scaling in the weak-field regime, and one mitigation method brings the hardware results closer to the noiseless reference.",
+    "key_facts": {
+      "main_claim": "Decay rates of the metastable state in the O'Brien-Fendley chain follow the expected semiclassical scaling, and 80-qubit hardware runs resolve how the decay depends on the longitudinal field once operator decoherence renormalisation is applied.",
+      "method": "TDVP and CircuitMPS tensor-network simulations were compared with first-order Trotterised circuits run on an IBM Heron processor, with dynamical decoupling, Pauli twirling, readout mitigation and operator decoherence renormalisation applied to the hardware data.",
+      "platform_or_code": "IBM Boston (Heron r3 superconducting processor); ITensor and Quimb tensor-network codes",
+      "headline_numbers": [
+        {
+          "quantity": "number of qubits in the hardware run",
+          "value": "80 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "two-qubit gate depth per Trotter step",
+          "value": "35",
+          "section": "V"
+        },
+        {
+          "quantity": "two-qubit gate depth of the circuit with 4 Trotter steps",
+          "value": "140",
+          "section": "V"
+        },
+        {
+          "quantity": "fitted gradient of log decay rate against 1/g_z",
+          "value": "-0.139(35)",
+          "section": "IV.1"
+        },
+        {
+          "quantity": "kink mass M at lambda = 1/2",
+          "value": "0.272",
+          "section": "Appendix A"
+        }
+      ]
+    },
+    "keywords": [
+      "false vacuum decay",
+      "O'Brien-Fendley spin chain",
+      "operator decoherence renormalisation",
+      "Trotterisation",
+      "CircuitMPS benchmark",
+      "tensor-network TDVP",
+      "IBM Heron"
+    ],
+    "builds_on": "Generalises the normalised false-vacuum observable of Ref. [35] and studies the O'Brien-Fendley chain of Ref. [44] on an IBM processor, not only with tensor networks."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/q36d-w649"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.010349"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjp/s13360-025-06752-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ppnp.2023.104094"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.109.175302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-023-00599-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.027001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.97.050401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.16.1762"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-5468/2015/11/p11015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/kqzq-fnr4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.15.2929"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2410.13815"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6471/ac7f24"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.037001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.20.064027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.109.114510"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020315"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.03111"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09051-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21105/joss.00819"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.107.070601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.94.165116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/9dxz-k5wb"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1217069"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.104.l201106"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.106.105003"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.05210"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01645779"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.09607"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature18318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02723-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.020316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.206403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.111.014504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-73056-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.01994"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0608197"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22323/1.334.0024"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.16.6.154"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyslectnotes.8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.040310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.526596"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.180509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0002-9939-1959-0108732-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.032620"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.98.070201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.91.147902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.040502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0550-3213%2891%2990422-t"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/qr72-51v1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-023-02345-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2411.12565"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.121.230402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.101.045132"
+      ]
+    }
+  ]
+}

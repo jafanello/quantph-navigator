@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "id": "2612.30114",
+  "version": 1,
+  "title": "Symmetry without inverses: sharing a quantum weight in equivariant quantum neural networks",
+  "authors": [
+    "Quoc Chuong Nguyen"
+  ],
+  "affiliations": [
+    {
+      "name": "Quoc Chuong Nguyen",
+      "affiliations": [
+        "Institute of Fundamental and Applied Sciences, Duy Tan University, Ho Chi Minh City, 700000, Vietnam",
+        "Faculty of Natural Sciences, Duy Tan University, Da Nang, 550000, Vietnam"
+      ]
+    }
+  ],
+  "abstract": "Weight sharing and equivariance organize many neural networks: one set of parameters is reused at many places, and each layer commutes with a symmetry of the task. We study both principles when the shared weight is a quantum state available in a single copy and the symmetry is dephasing, which has no inverse. First, reuse makes a quantum weight classical: for devices with arbitrary quantum memory that receive their inputs one after the other, the best error over many uses converges to the distance from layers that measure the weight once and keep only the outcome. For symmetries given by compact groups, respecting the symmetry adds no cost at any number of uses. Dephasing behaves differently. We construct layers, one for every odd prime $p$, that can be shared without error at every use, whereas every device that respects dephasing covariance at each use, jointly with the rest of the device, has an average error of at least $1-\\beta_p-1/\\sqrt n$ after $n$ uses, where $\\beta_p\\to0$. This bound is positive after a few uses and also holds for the worst-case error. The obstruction is that averaging, which makes group symmetries free, fails for dephasing: the best average that keeps populations and damps all coherences equally retains a fraction $1/(d-1)$ of them. The lost part lies entirely in coherences of the output. The principal quantitative bounds and the main separation statements are formally verified in the proof assistant Lean.",
+  "categories": [
+    "quant-ph",
+    "cs.CC",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-21",
+  "submitted": "2026-12-18T06:08:31Z",
+  "license": null,
+  "comment": "28 pages, 2 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 75309,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-21T06:34:37+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "information-theory"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The paper studies a quantum neural layer programmed by a quantum weight state that can be used only once, and asks how well that weight serves many sequential uses of the layer. It shows that reuse drives the error to the distance from the best classical record of the weight, and that requiring dephasing covariance at every use keeps a positive error after a few uses. Key bounds are checked in the Lean proof assistant.",
+    "key_facts": {
+      "main_claim": "Reusing a single-copy quantum weight converges to the best classical description of it, and enforcing dephasing covariance at every use leaves a positive sharing error.",
+      "method": "The uses are measured one after another and the disturbance of the weight register is controlled by a purity telescoping argument; for dephasing, an entrywise averaging superchannel is analysed and the main bounds are verified in Lean.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "Distance of the smallest separating layer to classical-weight layers with covariant parts",
+          "value": "0.104",
+          "section": "7.1 The smallest example"
+        },
+        {
+          "quantity": "Sharing error with symmetry at every use, for two uses",
+          "value": "0.044",
+          "section": "Sharing with the symmetry"
+        },
+        {
+          "quantity": "Sharing error under symmetry of the whole device, for two uses",
+          "value": "0.017",
+          "section": "Sharing with the symmetry"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum weight sharing",
+      "dephasing-covariant channels",
+      "Choi state",
+      "de Finetti theorem",
+      "coherence resource theory",
+      "Lean formal verification"
+    ],
+    "builds_on": "Extends the parallel de Finetti results of Berta et al. and the measure-and-condition strategy of Brandao and Harrow to sequential uses with quantum memory, and applies them to dephasing covariance, where averages are not perfect as they are for groups."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.150402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.97.030402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.76.2818"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/8/4/058"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2006.14619"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10107-021-01650-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-017-2880-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms8908"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.80.022339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052336"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0326157"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0648-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-02-11-1628"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-79876-5%5f37"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2402.15332"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/aa5f6b"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.532887"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.118.060502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.24410104"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2511.18417"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.010328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ab4d9a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.118.190503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.79.321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3372885.3373824"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0003-4916%2889%2990322-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.40343"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.18323"
+      ],
+      "dois": [
+        "10.1103/2wth-x2m7"
+      ]
+    }
+  ]
+}

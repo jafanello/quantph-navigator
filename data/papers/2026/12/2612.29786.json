@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "id": "2612.29786",
+  "version": 1,
+  "title": "Low-Weight Codewords as a Shared Resource for Decoded Quantum Interferometry and Classical Optimization",
+  "authors": [
+    "Yair Be'ery",
+    "Sergei V. Isakov",
+    "Nir Weinberger",
+    "Ohad Aharon",
+    "Ishay Be'ery",
+    "Tomer Raviv",
+    "Eliran Elisha",
+    "Stephen P. Jordan"
+  ],
+  "affiliations": [
+    {
+      "name": "Yair Be’ery",
+      "affiliations": [
+        "School of Electrical Engineering, Tel Aviv University, Tel Aviv 6997801, Israel"
+      ]
+    },
+    {
+      "name": "Sergei V. Isakov",
+      "affiliations": [
+        "Google Quantum AI, Venice, California 90291, USA"
+      ]
+    },
+    {
+      "name": "Nir Weinberger",
+      "affiliations": [
+        "Technion, Israel Institute of Technology, Haifa 3200004, Israel"
+      ]
+    },
+    {
+      "name": "Ohad Aharon",
+      "affiliations": [
+        "School of Electrical Engineering, Tel Aviv University, Tel Aviv 6997801, Israel"
+      ]
+    },
+    {
+      "name": "Ishay Be’ery",
+      "affiliations": [
+        "School of Electrical Engineering, Tel Aviv University, Tel Aviv 6997801, Israel"
+      ]
+    },
+    {
+      "name": "Tomer Raviv",
+      "affiliations": [
+        "School of Electrical Engineering, Tel Aviv University, Tel Aviv 6997801, Israel"
+      ]
+    },
+    {
+      "name": "Eliran Elisha",
+      "affiliations": [
+        "School of Electrical Engineering, Tel Aviv University, Tel Aviv 6997801, Israel"
+      ]
+    },
+    {
+      "name": "Stephen P. Jordan",
+      "affiliations": [
+        "Google Quantum AI, Venice, California 90291, USA"
+      ]
+    }
+  ],
+  "abstract": "Decoded quantum interferometry (DQI) reduces max-XORSAT optimization to decoding a dual linear code. As the matrix defining the optimization problem and its dual decoding problem becomes denser, both problems typically become harder. However, it was shown by Bossert and Hergert in 1986 that one can decode a code with dense parity check matrices at relatively high error rate given knowledge of low-Hamming weight codewords of its dual. Here, we investigate whether DQI, using BH decoding, can achieve quantum advantage in this scenario. Although we wish to address algebraically unstructured problems, we use BCH codes as our test case, because the algebraic structure of the codes makes it computationally feasible for us to find the necessary low Hamming weight codewords. Subsequently, our DQI algorithm and the classical optimization heuristics that we compete it against make no further use of the algebraic structure of the BCH codes; they only exploit the list of low weight codewords. We find that DQI with Bossert-Hergert decoding is able in some cases to surpass the satisfaction fraction achieved by simulated annealing with standard single bit flip moves. However, it does not surpass Prange's algorithm. Furthermore, we show that the low weight codewords can be used as cluster moves in simulated annealing, and a cluster-move-assisted simulated annealing heuristic outperforms both single bit flip simulated annealing and DQI. To further improve the performance of DQI we develop a variant of BH decoding assisted by beam search, and we introduce a refinement of DQI in which the DQI polynomial is specifically optimized to exploit the observed success rate of a decoder as a function of error Hamming weight. Although neither of these improvements suffice to yield quantum advantage in our test cases, they should be of independent interest.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-21",
+  "submitted": "2026-12-17T23:40:44Z",
+  "license": null,
+  "comment": "28 pages",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 84555,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-21T06:34:37+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "error-correction"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors ask whether decoded quantum interferometry, a quantum method for max-XORSAT, can beat classical optimisation when the problem matrix is dense. They supply a shared list of low-weight codewords of BCH codes to both a classical decoder and to classical local search, and they add a beam-search decoder and a polynomial re-optimised for the decoder. The quantum-inspired route wins against simple bit-flip annealing on some instances but not against information-set search or cluster annealing, so no quantum advantage is found.",
+    "key_facts": {
+      "main_claim": "Decoded quantum interferometry with Bossert-Hergert decoding beats single-bit simulated annealing on some max-XORSAT instances but not Prange's algorithm, and cluster-move annealing gives the lowest residuals.",
+      "method": "Numerical comparison on BCH-code max-XORSAT instances using a rollout-based beam decoder inside DQI and a decoder-adapted DQI polynomial, evaluated against classical baselines with the same codeword pool.",
+      "platform_or_code": "BCH codes [255,91], [255,163] and [511,184] used as max-XORSAT test instances; no hardware",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in unsatisfied constraints on single-weight pools",
+          "value": "7.6–12.0 constraints",
+          "section": "1 Introduction"
+        },
+        {
+          "quantity": "reduction in unsatisfied constraints on the mixed pool",
+          "value": "23.9 constraints",
+          "section": "1 Introduction"
+        },
+        {
+          "quantity": "gap of beam decoder to the perfect-decoder bound",
+          "value": "2.1 constraints",
+          "section": "1 Introduction"
+        },
+        {
+          "quantity": "size of the capped length-511 codeword pool",
+          "value": "124,173 codewords",
+          "section": "5.1 Codes and low-weight-codeword resources"
+        }
+      ]
+    },
+    "keywords": [
+      "decoded quantum interferometry",
+      "max-XORSAT",
+      "Bossert-Hergert decoding",
+      "low-weight codewords",
+      "cluster moves",
+      "beam search",
+      "BCH codes"
+    ],
+    "builds_on": "The decoded quantum interferometry algorithm of reference [5] and the 1986 Bossert-Hergert decoder; here the decoder is extended with beam search and rollouts, and the DQI polynomial is optimised for the observed decoder success rates."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1023/a%3a1009635226865"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1986.1057216"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2022.3184168"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.15025"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09527-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1962.1057777"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bfb0019850"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.07057"
+      ],
+      "dois": []
+    }
+  ]
+}

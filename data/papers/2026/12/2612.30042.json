@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "id": "2612.30042",
+  "version": 1,
+  "title": "A Framework for Compositional Verification of LOCC Quantum Protocols",
+  "authors": [
+    "Le Chang",
+    "Kevin Ye",
+    "Junyi Liu",
+    "Xiaodi Wu",
+    "Mingsheng Ying",
+    "Runzhou Tao"
+  ],
+  "affiliations": [
+    {
+      "name": "Le Chang",
+      "affiliations": [
+        "University of Maryland , College Park , MD , USA"
+      ]
+    },
+    {
+      "name": "Kevin Ye",
+      "affiliations": [
+        "University of Maryland , College Park , MD , USA"
+      ]
+    },
+    {
+      "name": "Junyi Liu",
+      "affiliations": [
+        "University of Maryland , College Park , MD , USA"
+      ]
+    },
+    {
+      "name": "Xiaodi Wu",
+      "affiliations": [
+        "University of Maryland , College Park , MD , USA"
+      ]
+    },
+    {
+      "name": "Mingsheng Ying",
+      "affiliations": [
+        "University of Technology Sydney , Sydney , NSW , Australia"
+      ]
+    },
+    {
+      "name": "Runzhou Tao",
+      "affiliations": [
+        "University of Maryland , College Park , MD , USA"
+      ]
+    }
+  ],
+  "abstract": "Local Operations and Classical Communication (LOCC) protocols are fundamental to distributed quantum computation and quantum networking. In LOCC, parties may share entangled qubits in advance, perform quantum operations on their own qubits, and coordinate only through classical messages. Such protocols enable quantum-state transfer and entanglement-assisted gates between remote quantum processors. Verifying these protocols is essential, and it requires showing that the local actions of all parties, in every order the messages permit, jointly establish the intended global properties. Existing approaches verify communicating processes through behavioral equivalence or compose proofs of input-output properties for computation and communication steps under mutually exclusive Boolean guards. We propose LocQHL, a compositional Hoare logic that combines proofs of computation and communication to establish quantitative input-output guarantees under nondeterministic communication choices. Our distributed operational semantics separates scheduling nondeterminism from quantum measurement branching. On top of this semantics, we develop a proof system using classical-quantum (cq) assertions for local reasoning even when the global state is entangled. We prove soundness for both partial and total correctness. We also establish relative completeness under a compatibility condition that allows overlapping guards. We demonstrate the framework on canonical LOCC benchmarks, including quantum teleportation, entanglement swapping, and BBPSSW entanglement distillation. VeriLocQ, the first automated verifier for a Hoare logic of LOCC protocols, derives the Hoare triples of these protocols from their annotated programs. A Rocq artifact mechanizes the semantics, the proof rules, the soundness and completeness theorems, and the protocol proofs.",
+  "categories": [
+    "quant-ph",
+    "cs.LO",
+    "cs.PL"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-21",
+  "submitted": "2026-12-18T04:56:00Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 33474,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-21T06:34:37+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "communication-networks",
+        "other"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The paper gives a program logic for distributed quantum protocols in which parties hold entangled qubits, act locally and exchange classical messages in any order the scheduler picks. Assertions are classical-quantum, which lets the proofs handle entanglement across parties and measurement branches without enumerating interleavings. The logic is proven sound for partial and total correctness and relatively complete under a compatibility condition, and it is applied to teleportation, entanglement swapping and entanglement distillation.",
+    "key_facts": {
+      "main_claim": "A compositional Hoare logic for LOCC protocols gives sound partial and total correctness guarantees even when the order of classical messages is nondeterministic and guards may overlap.",
+      "method": "A distributed operational semantics that separates scheduling choices from measurement branching, a proof system built on classical-quantum assertions, soundness and relative completeness proofs, and an automated verifier that derives triples from annotated programs.",
+      "platform_or_code": "LocQHL Hoare logic with the VeriLocQ verifier and a Rocq mechanization",
+      "headline_numbers": []
+    },
+    "keywords": [
+      "LOCC",
+      "Hoare logic",
+      "distributed quantum programs",
+      "teleportation",
+      "entanglement distillation",
+      "Rocq",
+      "formal verification"
+    ],
+    "builds_on": "Builds on the distributed quantum Hoare logic of Feng, Li and Ying, which requires mutually exclusive guards and matrix-valued cq-assertions; here overlapping guards are allowed and assertions are symbolic, following the QHL+ logic of Ying et al."
+  },
+  "references": []
+}

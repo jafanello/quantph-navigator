@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "id": "2612.29406",
+  "version": 1,
+  "title": "Bridging classically selected and quantum-sampled configuration interaction through spin projection and orbital optimization",
+  "authors": [
+    "Nikhil Kodali",
+    "Soham Bhandary",
+    "Debasmita Bhoumik",
+    "Dhinakaran Vinayagamurthy",
+    "Phani Motamarri"
+  ],
+  "affiliations": [
+    {
+      "name": "Nikhil Kodali",
+      "affiliations": [
+        "Department of Computational and Data Sciences, Indian Institute of Science, Bengaluru 560012, India"
+      ]
+    },
+    {
+      "name": "Soham Bhandary",
+      "affiliations": [
+        "Department of Computational and Data Sciences, Indian Institute of Science, Bengaluru 560012, India",
+        "TCS Research, Tata Consultancy Services, India"
+      ]
+    },
+    {
+      "name": "Phani Motamarri",
+      "affiliations": [
+        "Department of Computational and Data Sciences, Indian Institute of Science, Bengaluru 560012, India"
+      ]
+    }
+  ],
+  "abstract": "Selected configuration interaction (SCI) approximates molecular electronic wavefunctions in a subset of Slater determinants, chosen classically or drawn from quantum measurements. A central challenge in SCI is achieving high accuracy within computationally tractable determinant spaces. While considerable effort has focused on improving determinant selection, a complementary approach is to improve the accuracy achievable with a given number of determinants. To this end, we introduce PrOSCI, a spin-projected, orbital-optimized SCI method that selects the important determinants from given occupation strings, alternates selection with orbital updates, adds a closed-form second-order correction to the spin-projected energy and extrapolates that energy to zero correction. Across seven representative molecular Hamiltonians, orbital optimization gives up to 4.2$\\times$ lower errors in the variational energy. For iron--sulfur clusters, spin projection with the proposed correction gives up to 19$\\times$ lower errors than those of the Epstein--Nesbet-corrected variational energy. Extrapolations reproduce exact [2Fe-2S] and N$_2$ energies within 0.06 millihartree. Combined with PrOSCI, heat-bath CI and TrimCI reach up to 11$\\times$ and 64$\\times$ lower errors in the second-order-corrected energy than in stand-alone runs. For [4Fe-4S] with $3\\times10^6$ determinants, the extrapolated energy of PrOSCI lies 3.1 millihartree above the near-exact density matrix renormalization group estimate. Its second-order-corrected energy has a 1.4$\\times$ lower error than that of stand-alone TrimCI from localized orbitals with the same number of determinants and 2.8$\\times$ lower than that of stand-alone heat-bath CI with $9.7\\times10^6$ determinants. With strings sampled from local unitary cluster Jastrow circuits on an IBM Nighthawk quantum processor, PrOSCI matches these accuracies within 0.1 millihartree.",
+  "categories": [
+    "cond-mat.mtrl-sci",
+    "quant-ph"
+  ],
+  "primary_category": "cond-mat.mtrl-sci",
+  "is_cross_list": true,
+  "announced": "2026-12-21",
+  "submitted": "2026-12-17T18:54:30Z",
+  "license": null,
+  "comment": "37 pages, 2 Tables, 4 Figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 112643,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-21T06:34:37+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "classical-simulation",
+        "quantum-algorithms",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors present PrOSCI, a selected configuration interaction method that chooses determinants, optimizes orbitals between selection steps, projects the state onto a target total spin, and adds a closed-form second-order correction to the projected energy. It is tested on seven molecular Hamiltonians, mostly iron-sulfur clusters, where it beats classical codes such as Dice and TrimCI at equal determinant counts. It also accepts determinant strings sampled from an IBM quantum processor using LUCJ circuits, and for four systems these reach the full-space accuracy within 0.1 millihartree.",
+    "key_facts": {
+      "main_claim": "Spin projection and orbital optimization of a selected state, together with a new correction to the spin-projected energy, lower the error relative to classical selected CI codes at the same number of determinants.",
+      "method": "Determinants are chosen from given spin-up and spin-down strings by a second-order criterion, orbitals are optimized between selection steps, and the spin-projected energy is corrected and extrapolated to zero correction.",
+      "platform_or_code": "IBM quantum processors (ibm_phoenix in the experiments) for sampled strings; PrOSCI GPU code on one node with eight GPUs",
+      "headline_numbers": [
+        {
+          "quantity": "error reduction in the variational energy from orbital optimization",
+          "value": "up to 4.2×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "error reduction in the spin-projected corrected energy on iron-sulfur clusters",
+          "value": "up to 19×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "determinants in the [4Fe-4S] calculation",
+          "value": "3×10^6",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "extrapolated [4Fe-4S] energy relative to the DMRG estimate",
+          "value": "3.1 millihartree",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "gap between quantum-sampled and full-space results for matched systems",
+          "value": "within 0.1 millihartree",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "selected configuration interaction",
+      "spin projection",
+      "orbital optimization",
+      "second-order correction",
+      "sample-based quantum diagonalization",
+      "iron-sulfur clusters",
+      "LUCJ circuits"
+    ],
+    "builds_on": "Extends Epstein-Nesbet-corrected selected CI (CIPSI, heat-bath CI and TrimCI) to spin-projected states with a new correction, and extends SQD by reselecting determinants among sampled strings instead of diagonalizing the full product space."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.04621"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2501.09702"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.02578"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.14734"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.02525"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.03270"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1909.00644"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1803.07150"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.18071"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.01264"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.00224"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.04496"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.06935"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.11569"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.22977"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1909.12319"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1305.6981"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.01954"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.03802"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.18731"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

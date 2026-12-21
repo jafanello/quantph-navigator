@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "id": "2612.29617",
+  "version": 1,
+  "title": "Jet tagging with a single qubit",
+  "authors": [
+    "Yvonne Peters",
+    "Ethan Simpson",
+    "Zihan Zhang"
+  ],
+  "affiliations": [
+    {
+      "name": "Yvonne Peters",
+      "affiliations": [
+        "Department of Physics and Astronomy, University of Manchester, Manchester M13 9PL, UK"
+      ]
+    },
+    {
+      "name": "Ethan Simpson",
+      "affiliations": [
+        "Department of Physics and Astronomy, University of Manchester, Manchester M13 9PL, UK"
+      ]
+    },
+    {
+      "name": "Zihan Zhang",
+      "affiliations": [
+        "Department of Physics and Astronomy, University of Manchester, Manchester M13 9PL, UK"
+      ]
+    }
+  ],
+  "abstract": "In high-energy collider experiments, jet tagging identifies the type of particle that initiated a jet. Recent advances in quantum hardware have motivated the exploration of quantum machine learning for jet tagging, in which a jet is typically encoded into a register of multiple qubits. We present a quantum circuit that performs jet tagging using a single qubit. The kinematics of each jet constituent are encoded as rotations of the qubit, allowing the circuit to use all constituents without being limited by the register width of present quantum devices. We demonstrate that our approach outperforms existing quantum machine learning jet taggers in both top quark tagging and quark--gluon tagging. In top quark tagging, our approach also exceeds the published performance of two classical deep-learning jet taggers while using $10^4$ times fewer trainable parameters, making it, to our knowledge, the first quantum jet tagger to exceed the published benchmark performance of classical deep-learning taggers.",
+  "categories": [
+    "hep-ph",
+    "cs.LG",
+    "hep-ex",
+    "quant-ph"
+  ],
+  "primary_category": "hep-ph",
+  "is_cross_list": true,
+  "announced": "2026-12-21",
+  "submitted": "2026-12-17T20:15:47Z",
+  "license": null,
+  "comment": "9 pages, 3 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 41488,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-21T06:34:37+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-machine-learning"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors classify collider jets with a circuit that encodes every jet constituent as a rotation of a single qubit, with trainable gates between layers. Trained classically and simulated exactly, it beats earlier multi-qubit quantum taggers on top-quark and quark-gluon benchmarks, and on top tagging it exceeds two published classical taggers while using far fewer parameters. No quantum advantage is claimed.",
+    "key_facts": {
+      "main_claim": "A single-qubit circuit that uses all jet constituents outperforms earlier quantum jet taggers on top-quark and quark-gluon tagging and exceeds two published classical top taggers with far fewer trainable parameters.",
+      "method": "Constituents are boosted into the jet rest frame and expressed in a jet basis from the momentum tensor, then encoded as ordered rotations of one qubit; the circuit is trained with Adam on binary cross-entropy and simulated, with cross-checks in PennyLane and Qiskit.",
+      "platform_or_code": "Single-qubit circuit simulated in JAX, cross-checked in PennyLane and Qiskit; IBM Heron noise model simulated, no device run",
+      "headline_numbers": [
+        {
+          "quantity": "AUC of nominal configuration on ATLAS top quark tagging",
+          "value": "0.914 ± 0.001",
+          "section": "III Results"
+        },
+        {
+          "quantity": "AUC of nominal configuration on quark-gluon tagging",
+          "value": "0.868 ± 0.001",
+          "section": "III Results"
+        },
+        {
+          "quantity": "trainable parameters of nominal configuration",
+          "value": "107",
+          "section": "II.4 Configurations and training"
+        },
+        {
+          "quantity": "reduction in trainable parameters relative to classical top taggers",
+          "value": "10^4 times fewer trainable parameters",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "jet tagging",
+      "single-qubit classifier",
+      "data re-uploading",
+      "IRC safety",
+      "top quark tagging",
+      "quark-gluon tagging",
+      "momentum tensor jet basis"
+    ],
+    "builds_on": "Extends the multi-qubit quantum jet taggers (1P1Q circuit, QGNN and QTTN) by encoding all constituents on one qubit, inspired by single-qubit data re-uploading universal classifiers."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1748-0221/3/08/s08003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1748-0221/19/08/p08018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-65059-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/l8y2-87vq"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1811.04968"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1126-6708/2008/04/063"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.2602515"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.83.074023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0954-3899/30/5/r01"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.20.2759"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep12%282018%29064"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1748-0221/3/08/s08001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep07%282022%29030"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1101.2905"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1512.03385"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.64.052312"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.04367"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1412.6980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep01%282019%29121"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.3164691"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep05%282014%29146"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep06%282013%29108"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1608.03983"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjc/s10052-026-16142-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0370-2693%2878%2990061-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-02-06-226"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.101.056019"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.6619768"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2202.03772"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep03%282011%29015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s0217751x97002899"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "id": "2612.31330",
+  "version": 1,
+  "title": "Computational complexity of sample-based quantum diagonalization",
+  "authors": [
+    "Joel Rajakumar",
+    "Su-un Lee",
+    "Riccardo Molteni",
+    "Leo Zhou",
+    "Javier Robledo-Moreno",
+    "Kunal Sharma",
+    "Will Kirby",
+    "Abhinav Deshpande"
+  ],
+  "affiliations": [
+    {
+      "name": "Joel Rajakumar",
+      "affiliations": [
+        "IBM Research",
+        "Electrical & Computer Engineering Department, University of California, Los Angeles, CA, USA"
+      ]
+    },
+    {
+      "name": "Su-un Lee",
+      "affiliations": [
+        "IBM Research",
+        "Pritzker School of Molecular Engineering, The University of Chicago, Chicago, IL, USA"
+      ]
+    },
+    {
+      "name": "Riccardo Molteni",
+      "affiliations": [
+        "IBM Research",
+        "Applied Quantum Algorithms ⟨ \\langle aQ a L a^{L} ⟩ \\rangle , Leiden University, The Netherlands"
+      ]
+    },
+    {
+      "name": "Leo Zhou",
+      "affiliations": [
+        "Electrical & Computer Engineering Department, University of California, Los Angeles, CA, USA"
+      ]
+    },
+    {
+      "name": "Javier Robledo-Moreno",
+      "affiliations": [
+        "IBM Research"
+      ]
+    },
+    {
+      "name": "Kunal Sharma",
+      "affiliations": [
+        "IBM Research"
+      ]
+    },
+    {
+      "name": "Will Kirby",
+      "affiliations": [
+        "IBM Research"
+      ]
+    },
+    {
+      "name": "Abhinav Deshpande",
+      "affiliations": [
+        "IBM Research"
+      ]
+    }
+  ],
+  "abstract": "Sample-based quantum diagonalization (SQD) methods estimate ground-state energies by classically diagonalizing a Hamiltonian in a subspace spanned by configurations sampled from a quantum computer. One such algorithm, sample-based Krylov quantum diagonalization (SKQD), admits a convergence guarantee under conditions similar to those for quantum phase estimation, with the additional requirement that the ground state be approximately sparse in a known product basis. This sparsity condition raises the question of whether such methods can outperform classical algorithms for approximating ground states. Here we construct a family of local Hamiltonians for which estimating the ground-state energy to a specified inverse-polynomial accuracy is at least as hard as integer factoring, and show that SKQD achieves that accuracy in polynomial time. More generally, we show that finding a polynomially sized set of configurations on which classical diagonalization certifies low energy is solvable by SKQD and complete for $\\mathsf{FNP} \\cap \\mathsf{FBQP}$, the class of search problems solvable on a quantum computer and verifiable on a classical one. Thus SKQD achieves the full computational power of sample-based methods and can realize any instance of classically verifiable quantum advantage. These hard instances illustrate problem features that can lead to SKQD outperforming classical solvers. We characterize corresponding parameter regimes in which our improved convergence bounds guarantee inverse-polynomial accuracy for SKQD but only constant accuracy for a classical analogue of SKQD, the truncated power method.",
+  "categories": [
+    "quant-ph",
+    "cs.CC"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-21",
+  "submitted": "2026-12-18T18:48:15Z",
+  "license": null,
+  "comment": "65 pages, 1 figure. Comments welcome",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 213505,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-21T06:34:37+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "complexity",
+        "quantum-algorithms",
+        "classical-simulation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors analyse how well sample-based Krylov diagonalization, which classically diagonalises a Hamiltonian restricted to a subspace of sampled configurations, can estimate ground-state energies. They construct local Hamiltonians for which this task is at least as hard as integer factoring, and prove that the method solves them in polynomial time under sparsity and gap assumptions. They also show that the associated search problem is complete for FNP intersected with FBQP, and compare the guarantees with a classical truncated power method.",
+    "key_facts": {
+      "main_claim": "Sample-based Krylov diagonalization solves a family of 6-local Hamiltonian problems that are as hard as integer factoring in polynomial time, and its witness-finding version is complete for FNP intersected with FBQP.",
+      "method": "A Feynman-Kitaev style reduction from classically verifiable quantum search problems to local Hamiltonians, combined with sharpened convergence bounds for the Krylov method and for the truncated power method.",
+      "platform_or_code": "Sample-based Krylov quantum diagonalization (SKQD); truncated power method as the classical comparison",
+      "headline_numbers": [
+        {
+          "quantity": "locality of the Hamiltonian family",
+          "value": "6-local",
+          "section": "1 Introduction"
+        },
+        {
+          "quantity": "sparsity of the guiding state",
+          "value": "two",
+          "section": "1.1 Complexity characterization of SKQD"
+        }
+      ]
+    },
+    "keywords": [
+      "sample-based quantum diagonalization",
+      "SKQD",
+      "guided local Hamiltonian",
+      "RBQP",
+      "FNP intersect FBQP",
+      "truncated power method",
+      "Feynman-Kitaev construction"
+    ],
+    "builds_on": "Sharpens the SKQD convergence proof of ref. [7] by dropping its lower bound on individual dominant probabilities, and compares it with the truncated power method analyses of refs. [24, 25]."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "quant-ph/9511026"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.83.5162"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.92.015003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.9b00829"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/dmn4-snfx"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adu9991"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2501.09702"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.15983"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1909.08925"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1911.05163"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.020323"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/21m145954x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-59716-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/gsm/047"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1679199"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6b00407"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4955109"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6b01028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.7b00900"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0018577"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c00375"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.21337"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.03496"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.05627"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/22m1513721"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539705447323"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.icalp.2023.32"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-642-81955-1_28"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-09-19-94"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3658665"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09527-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0304-3975(86)90135-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-03-17-668"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.040327"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539795293172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ccc.2014.12"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9781611975031.105"
+      ]
+    }
+  ]
+}

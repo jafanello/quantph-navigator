@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "id": "2612.29531",
+  "version": 1,
+  "title": "Pushing tensor networks to the limit: 1 million qubits quantum annealing simulation",
+  "authors": [
+    "Ilia A. Luchnikov",
+    "Stefano Carrazza",
+    "Leandro Aolita"
+  ],
+  "affiliations": [
+    {
+      "name": "Ilia A. Luchnikov",
+      "affiliations": [
+        "Quantum Research Center, Technology Innovation Institute, Abu Dhabi, UAE"
+      ]
+    },
+    {
+      "name": "Stefano Carrazza",
+      "affiliations": [
+        "Quantum Research Center, Technology Innovation Institute, Abu Dhabi, UAE",
+        "TIF Lab, Dipartimento di Fisica, Università degli Studi di Milano, Milan, Italy.",
+        "INFN, Sezione di Milano, I-20133 Milan, Italy."
+      ]
+    },
+    {
+      "name": "Leandro Aolita",
+      "affiliations": [
+        "Quantum Research Center, Technology Innovation Institute, Abu Dhabi, UAE"
+      ]
+    }
+  ],
+  "abstract": "Belief propagation (BP) has turned graph tensor networks into a practical tool for simulating the dynamics of large quantum systems with nontrivial geometry. In existing implementations, however, BP and the gauging and truncation routines built on top of it are executed tensor by tensor, which leaves modern accelerators idle and limits practical system sizes to a few thousand qubits. We show that these routines can be compiled into a short, size-independent sequence of batched operations: tensors of equal degree are stacked into one tall tensor, all messages into one tall message, and every BP sweep, gauge transformation, gate layer and truncation becomes a handful of batched contractions and decompositions executed on a GPU in parallel. A layer of commuting diagonal two-qubit gates, such as the ZZ gates of Trotterized annealing, is applied by a new simple update algorithm for messages, which, unlike the conventional sequential simple update algorithm for the Vidal gauge, runs on the GPU in parallel over all bonds. This allows us to approximately simulate Trotterized adiabatic quantum annealing, within the BP approximation at fixed bond dimension, on random 3-regular graphs with up to one million qubits and 1.5*1e10 two-qubit gates on a single GPU, two to four orders of magnitude more qubits than in typical TN simulations of quantum dynamics.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-21",
+  "submitted": "2026-12-17T19:00:16Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 50890,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-21T06:34:37+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "classical-simulation"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors recast the belief-propagation tensor-network simulator for graph-structured quantum systems into a fixed set of batched operations that run in parallel on a GPU. They use it to classically simulate Trotterized quantum annealing on random 3-regular graphs, with a new parallel update for layers of commuting gates. The simulated annealer returns lower energies than the 39 MQLib heuristics from about 10^4 qubits upward, on instances up to one million qubits.",
+    "key_facts": {
+      "main_claim": "Compiling belief-propagation tensor-network operations into batched GPU operations allows classical simulation of annealing dynamics on graphs of up to one million qubits.",
+      "method": "Graph tensors of equal degree are stacked into tall tensors and messages, and a new simple update for messages applies a whole layer of commuting ZZ gates at once; solution quality is then compared with MQLib heuristics.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "number of qubits in the simulated annealing",
+          "value": "up to one million qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "two-qubit gates simulated",
+          "value": "1.5*1e10 two-qubit gates",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "maximal bond dimension in the QUBO runs",
+          "value": "bond dimension 4",
+          "section": "Section 3.3"
+        }
+      ]
+    },
+    "keywords": [
+      "belief propagation",
+      "graph tensor networks",
+      "simple update",
+      "Trotterized quantum annealing",
+      "GPU batching",
+      "MQLib heuristics"
+    ],
+    "builds_on": "The authors' earlier belief-propagation simulator for annealing as an optimisation solver, which processed tensors and messages one at a time on a CPU; this work batches the whole computation on a GPU and updates all bonds of a gate layer at once."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-024-00770-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6633/ac8c54"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10732-024-09530-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.ado6285"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2206.04701"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adx2728"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/vqks-cr6x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2308.03082"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2306.17839"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.12240"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce57702.2023.00119"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/7jzt-xhn6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.25303812"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

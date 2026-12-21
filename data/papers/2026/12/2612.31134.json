@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "id": "2612.31134",
+  "version": 1,
+  "title": "Compression of 2D quantum circuits with belief propagation",
+  "authors": [
+    "Sean Casey",
+    "Niall F. Robertson"
+  ],
+  "affiliations": [
+    {
+      "name": "Sean Casey",
+      "affiliations": [
+        "IBM Research, Trinity Business School, 182 Pearse Street, Dublin 2, D02 F6N2, Ireland",
+        "School of Mathematics, Hamilton Mathematics Institute, Trinity College Dublin, Dublin, Ireland"
+      ]
+    },
+    {
+      "name": "Niall F. Robertson",
+      "affiliations": [
+        "IBM Research, Trinity Business School, 182 Pearse Street, Dublin 2, D02 F6N2, Ireland"
+      ]
+    }
+  ],
+  "abstract": "Variational compression with matrix product operators (MPOs) is an established way to reduce depth in one-dimensional (1D) quantum circuits, but quasi-1D methods do not carry over at scale in two-dimensional (2D) circuits. To allow variational compression to take full advantage of the 2D connectivity in existing quantum hardware, we introduce a method that uses tensor network operators (TNOs) -- higher-dimensional generalisations of MPOs -- to create a general bridge from the existing 1D algorithms to 2D circuit compression. We use belief propagation (BP) to approximate the contractions and introduce a number of techniques to create a scalable algorithm for computing the relevant cost function and its gradient efficiently. These techniques are amalgamated into a single ``BP cost-and-gradient oracle'' that can be applied with a variety of optimisation algorithms developed and analysed in the 1D circuit compression literature. We demonstrate the algorithm by achieving significant compression of the time evolution of the Ising and XXZ models on a $10\\times 10$ square grid.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-21",
+  "submitted": "2026-12-18T16:47:06Z",
+  "license": null,
+  "comment": "29 pages, 13 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 63936,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-21T06:34:37+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "compilation-architecture",
+        "classical-simulation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors compress deep time-evolution circuits of two-dimensional spin models into shallower two-qubit circuits on a square lattice. They do this by optimising the gates against a cost function estimated with belief propagation on a tensor network operator, with a gradient obtained at the fixed point, so that the method works without unrolling the lattice into a one-dimensional chain. For Ising and XXZ models on grids up to 10 by 10, the optimised circuits are substantially shallower in CNOT depth than second-order Trotter circuits with the same error.",
+    "key_facts": {
+      "main_claim": "Belief-propagation cost and gradient estimates let a variational optimiser compress two-dimensional Trotterised circuits, giving CNOT depth reductions relative to second-order Trotter circuits for Ising and XXZ models.",
+      "method": "A belief-propagation oracle returns the approximate cost and its exact gradient on a tensor network operator, and standard manifold optimisers (Riemannian ADAM, trust region, local polar sweep) use it to update the two-qubit gates.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "Lattice size on which the compression is demonstrated",
+          "value": "10×10",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "CNOT depth reduction relative to second-order Trotter circuits, Ising model",
+          "value": "~45%",
+          "section": "4 Results: compressing 2D Hamiltonian simulation"
+        },
+        {
+          "quantity": "CNOT depth reduction relative to second-order Trotter circuits, XXZ model",
+          "value": "~25%",
+          "section": "4 Results: compressing 2D Hamiltonian simulation"
+        },
+        {
+          "quantity": "CNOT depth of the compressed ansatz",
+          "value": "39",
+          "section": "4.1 Scalable compression"
+        },
+        {
+          "quantity": "Qubits in the largest system studied",
+          "value": "100",
+          "section": "4.1 Scalable compression"
+        }
+      ]
+    },
+    "keywords": [
+      "belief propagation",
+      "tensor network operator",
+      "2D circuit compression",
+      "Trotter circuits",
+      "Ising model",
+      "XXZ model",
+      "Riemannian optimisation"
+    ],
+    "builds_on": "Extends the one-dimensional MPO-based circuit compression of earlier work to two-dimensional square lattices by replacing the MPO contraction with belief propagation on a tensor network operator, and is complementary to the Pauli-propagation 2D compression of Ref. 14."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10208-005-0179-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1515/9781400830244"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-642-40020-9%5f39"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/100802529"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.023073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1935.0122"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.66.066110"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/9781009166164"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.033062"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.73.065102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.93.045003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.aed8045"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0895479895290954"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/vqks-cr6x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.79.144108"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-07-09-1789"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/r6mz-6q3g"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.108.125111"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.013010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/03610918908812806"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.101.090603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-05-13-140"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/ad2d6e"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-08-27-1833"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.010342"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.273.5278.1073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ac0b02"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.10.3.079"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.17158"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/acb1d0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.023146"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.03228"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/sdlx-d3tn"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.040302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-0-387-40065-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2014.06.013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/12/2/025012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.032310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ad04e6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01372-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02289451"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.98.140506"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.69.062321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0720042"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.529425"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.21902"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.14.4.073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.15.6.222"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.13693"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.23861351"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/bthw-vhxp"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0002-9939-1959-0108732-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.69.032315"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "cond-mat/0407066"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.207204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.69.010301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.91.147902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2005.850085"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/wswv-nq6d"
+      ]
+    }
+  ]
+}

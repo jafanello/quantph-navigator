@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "id": "2612.30780",
+  "version": 1,
+  "title": "Frame-based simulation of Lindblad dynamics via continuous-time Markov chains",
+  "authors": [
+    "Sam Slezak",
+    "Omar Fawzi",
+    "Tony Jin",
+    "Daniel Stilck França",
+    "Mischa Woods"
+  ],
+  "affiliations": [
+    {
+      "name": "Sam Slezak",
+      "affiliations": [
+        "Inria, ENS Lyon, UCBL, LIP, F-69342 Lyon Cedex 07, France"
+      ]
+    },
+    {
+      "name": "Omar Fawzi",
+      "affiliations": [
+        "Inria, ENS Lyon, UCBL, LIP, F-69342 Lyon Cedex 07, France"
+      ]
+    },
+    {
+      "name": "Tony Jin",
+      "affiliations": [
+        "Université Côte d’Azur, CNRS, Centrale Med, Institut de Physique de Nice, 06200 Nice, France"
+      ]
+    },
+    {
+      "name": "Daniel Stilck França",
+      "affiliations": [
+        "Department of Mathematical Sciences, University of Copenhagen, Denmark"
+      ]
+    },
+    {
+      "name": "Mischa Woods",
+      "affiliations": [
+        "Inria, ENS Lyon, UCBL, LIP, F-69342 Lyon Cedex 07, France"
+      ]
+    }
+  ],
+  "abstract": "Classical Monte Carlo simulation of quantum dynamics is limited by a sign problem whose severity depends on the chosen representation. Frame theory has recently appeared as a promising direction to unify a broad class of classical simulation strategies for noisy quantum circuits into a single quasiprobability Monte Carlo scheme. We extend this formalism to continuous time and show that the relevant quantity for computability is a frame- and gauge-dependent bound on the growth of stochastic trajectory weights. We then introduce a new frame, which we call the Pauli parity frame, and derive within it a necessary and sufficient criterion for this growth rate to vanish. In particular, for unital local noise, this implies that there is a threshold value for the noise above which Pauli sparse observable estimation through classical Monte Carlo sampling is efficient by Gillespie's algorithm, with rigorous polynomial sample-complexity and runtime bounds. We illustrate this with various numerical experiments demonstrating that even when the noise is weak enough that our guarantees do not apply, the algorithm can still track the evolution of local observables through to equilibrium, and with a demonstration that in the certified regime the technique still simulates evolutions with significant entanglement and magic. Finally, we show that, surprisingly, there exists a noisy metrology protocol with noise above the threshold for our method to be efficient at all times where local Heisenberg scaling can still be achieved.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-21",
+  "submitted": "2026-12-18T13:44:39Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 112294,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-21T06:34:37+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "open-systems",
+        "sensing-metrology"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors extend a quasiprobability frame framework for classical simulation of noisy quantum circuits to continuous-time Lindblad dynamics. They introduce a Pauli-parity frame and prove a necessary and sufficient positivity condition, so that above a local noise threshold a Gillespie-type Monte Carlo sampler runs in polynomial cost. Numerical tests go beyond the guaranteed regime and include a noisy metrology example.",
+    "key_facts": {
+      "main_claim": "In the Pauli-parity frame, a necessary and sufficient criterion decides when the transfer matrix of a unital Lindblad generator has no negative off-diagonal entries, which gives polynomial-cost unbiased Monte Carlo estimates above a local depolarizing noise threshold.",
+      "method": "A Feynman-Kac representation of the Heisenberg-picture evolution, sampled with Gillespie's algorithm over signed Pauli labels, with gauge freedom used to remove negative rates.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "system size for tracking a local observable",
+          "value": "10^4 qubits",
+          "section": "Introduction"
+        },
+        {
+          "quantity": "magic-witness violation for n=200",
+          "value": "0.099",
+          "section": "Introduction"
+        },
+        {
+          "quantity": "entanglement density in the mixed state for n=200",
+          "value": "0.43 ebits per qubit",
+          "section": "Introduction"
+        },
+        {
+          "quantity": "squared uncertainty ratio at N=4000 with zero added dephasing",
+          "value": "103.6074",
+          "section": "G.6 Numerical setup and results"
+        }
+      ]
+    },
+    "keywords": [
+      "Pauli parity frame",
+      "signed continuous-time Markov chain",
+      "Feynman-Kac representation",
+      "Gillespie algorithm",
+      "sign problem",
+      "noise threshold",
+      "Heisenberg scaling"
+    ],
+    "builds_on": "Extends the discrete, gate-by-gate frame simulation of Ref. [29] to continuous-time generators; unlike the Pauli-propagation methods of Refs. [36, 37] it needs no Trotterization or truncation."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1699114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/j100540a008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02650179"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1666-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.090502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06096-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adk4321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.ado6285"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.05693"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07998-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.24.2278"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3518900"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1134/1.558661"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.41.9301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.94.170201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-019-09501-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.abb8341"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.100.176403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.115.266802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.68.580"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0305-4470/13/7/018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.02.006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.66.033812"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9781139003667"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8113/41/35/352001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/11/6/063040"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.05131"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2002.01805"
+      ],
+      "dois": [
+        "10.1214/20-ecp349"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.10502"
+      ],
+      "dois": [
+        "10.21468/scipostphys.21.3.059"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.19889"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3564246.3585234"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2407.12768"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.01706"
+      ],
+      "dois": [
+        "10.1103/lh6x-7rc3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.06769"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.40174"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev.physchem.58.032806.104637"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0304-4149(98)00081-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-1-4684-9393-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.69.062311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2004.1372"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1405.4878"
+      ],
+      "dois": [
+        "10.1088/1751-8113/47/42/424006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01625769"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.2799998"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "id": "2612.31036",
+  "version": 1,
+  "title": "Benchmarking and improving decoder confidence for quantum LDPC codes",
+  "authors": [
+    "Takumi Akiyama",
+    "Keisuke Fujii"
+  ],
+  "affiliations": [
+    {
+      "name": "Takumi Akiyama",
+      "affiliations": [
+        "Graduate School of Engineering Science, The University of Osaka, 1-3 Machikaneyama, Toyonaka, Osaka 560-8531, Japan"
+      ]
+    },
+    {
+      "name": "Keisuke Fujii",
+      "affiliations": [
+        "Graduate School of Engineering Science, The University of Osaka, 1-3 Machikaneyama, Toyonaka, Osaka 560-8531, Japan",
+        "Graduate School of Informatics, Kyoto University, Sakyo-ku, Kyoto, 606-8501, Japan",
+        "Center for Quantum Information and Quantum Biology, The University of Osaka, 1-2 Machikaneyama, Toyonaka 560-0043, Japan",
+        "RIKEN Center for Quantum Computing (RQC), Hirosawa 2-1, Wako, Saitama 351-0198, Japan"
+      ]
+    }
+  ],
+  "abstract": "Decoder confidence is useful for reducing logical error rates through post-selection. For quantum low-density parity-check (QLDPC) codes, however, the performance gap between post-selection using heuristic decoders and post-selection based on the logical gap remains unclear due to the high computational cost of obtaining the logical gap. We compute the logical gap exactly using integer linear programming and compare the post-selection performance of existing methods. In circuit-level memory simulations of the [[72, 12, 6]] bivariate bicycle code, conventional forced gap with BP-LSD and Relay-BP yields accepted-shot logical error rates approximately 18 and 11 times those obtained using the logical gap, respectively, at abort rates near 5%. Under the same decoder parameter settings, argument reweighting (AR) outperforms conventional forced gap for both decoders. By examining candidate selection in conventional forced gap, we find that reselecting a lower-weight competing correction discards information about the baseline decoder's failure to find a minimum-weight correction. Motivated by this observation, we introduce the anchored forced gap, which retains the baseline correction and computes the signed weight difference between the lowest-weight competing candidate and the baseline. At similar abort rates, anchoring reduces accepted-shot logical error rates by factors of approximately 4.2 and 5.5 for BP-LSD and Relay-BP, respectively, achieving performance comparable to AR without additional decoding runs relative to conventional forced gap. These results demonstrate that reconsidering how heuristic decoding candidates are used for correction selection and confidence calculation can improve post-selection performance.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-21",
+  "submitted": "2026-12-18T15:59:48Z",
+  "license": null,
+  "comment": "15 pages, 5 figures, 3 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 56220,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-21T06:34:37+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors compute the exact logical gap for a bivariate bicycle QLDPC code using integer linear programming, which gives a reference for decoder confidence used in post-selection. They benchmark existing heuristic confidence methods built on BP-LSD and Relay-BP decoders against it, and find that conventional forced-gap scores discard information when a constrained run returns a lower-weight correction. A variant that keeps the baseline correction as the reference reduces the logical error rate among accepted shots by factors of approximately 4.2 and 5.5, at abort rates near 5%.",
+    "key_facts": {
+      "main_claim": "Anchoring the forced-gap confidence score on the baseline correction improves post-selection with heuristic QLDPC decoders, approaching argument reweighting, without additional decoding runs.",
+      "method": "Exact logical gap from integer linear programming as a common reference, compared with forced-gap, argument-reweighting and cluster-LLR confidence measures in circuit-level memory simulations.",
+      "platform_or_code": "[[72, 12, 6]] bivariate bicycle QLDPC code, decoded with BP-LSD and Relay-BP",
+      "headline_numbers": [
+        {
+          "quantity": "accepted-shot error rate of conventional forced gap relative to logical gap, BP-LSD",
+          "value": "approximately 18 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "accepted-shot error rate of conventional forced gap relative to logical gap, Relay-BP",
+          "value": "approximately 11 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in accepted-shot error rate from anchoring, BP-LSD",
+          "value": "approximately 4.2",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in accepted-shot error rate from anchoring, Relay-BP",
+          "value": "approximately 5.5",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "abort rate of the comparison",
+          "value": "near 5%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "physical error rate of the circuit-level noise model",
+          "value": "p=0.003",
+          "section": "III.1 Setup"
+        }
+      ]
+    },
+    "keywords": [
+      "anchored forced gap",
+      "logical gap",
+      "post-selection",
+      "bivariate bicycle code",
+      "BP-LSD",
+      "Relay-BP",
+      "integer linear programming"
+    ],
+    "builds_on": "The forced-gap construction of Wills et al. [29], with the lowest-weight candidate replaced by the unconstrained baseline correction as reference; compared with argument reweighting of Xie et al. [28] and cluster LLR of Lee et al. [13]."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.28795"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.01779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.10988"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.07433"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.15689"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.09863"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.29018"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.06828"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.08697"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.25222"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.21906"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.20346"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2406.14527"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2403.18901"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2502.16408"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.23759"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.05984"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.08358"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.08758"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.19563"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.26958"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

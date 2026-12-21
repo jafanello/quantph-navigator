@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "id": "2612.30444",
+  "version": 1,
+  "title": "Scaling and Performance Limits of Distributed Surface Codes with Sparse Interconnects and Explicit Leakage",
+  "authors": [
+    "Xianglun Ma",
+    "Junyan Zhu",
+    "Tianhao Ren",
+    "Peihao Huang",
+    "Huixin Zhou",
+    "Qiuhao Chen",
+    "Feng Xiong"
+  ],
+  "affiliations": [
+    {
+      "name": "Xianglun Ma",
+      "affiliations": [
+        "School of Physics, Xidian University, Xi’an, China",
+        "Shenzhen International Quantum Academy, Shenzhen, China"
+      ]
+    },
+    {
+      "name": "Junyan Zhu",
+      "affiliations": [
+        "School of Physics, Xidian University, Xi’an, China"
+      ]
+    },
+    {
+      "name": "Tianhao Ren",
+      "affiliations": [
+        "School of Physics, Xidian University, Xi’an, China"
+      ]
+    },
+    {
+      "name": "Peihao Huang",
+      "affiliations": [
+        "Shenzhen International Quantum Academy, Shenzhen, China"
+      ]
+    },
+    {
+      "name": "Huixin Zhou",
+      "affiliations": [
+        "School of Physics, Xidian University, Xi’an, China",
+        "Interdisciplinary Institute for Quantum Science and Technology, Xidian University, Xi’an, China"
+      ]
+    },
+    {
+      "name": "Qiuhao Chen",
+      "affiliations": [
+        "Yangtze Delta Industrial Innovation Center of Quantum Science and Technology, Suzhou 215000, China"
+      ]
+    },
+    {
+      "name": "Feng Xiong",
+      "affiliations": [
+        "Yangtze Delta Industrial Innovation Center of Quantum Science and Technology, Suzhou 215000, China"
+      ]
+    }
+  ],
+  "abstract": "In a synchronous two-chip memory, even qubits far from the interface accumulate idle errors while remote gates run. In simulations with active leakage removal and 204-ns remote gates, increasing code distance $D$ from 7 to 11 reduces both the remote gate fraction and logical failure probability $P$. Yet for 60 microseconds of storage, the distributed-to-monolithic failure ratio at equal distance rises from 1.66 to 2.94. The lifetime gain $G_\\tau$ over one module falls from 1.18 to 0.67. At fixed timing and decoder priors, the slope of $\\ln[-\\ln(1-2P)]$ versus the remote Pauli noise multiplier scales approximately as $m/(DL)$, where $m$ counts remote gates per round and $L$ scales local noise. One baseline per implementation and basis captures layout and waiting costs. Across eight distance-11 implementations, the mean absolute prediction error is 0.29 percentage points. For a given decoder and link concurrency, we identify when only the merged memory meets the error budget in both bases. To our knowledge, this is the first circuit-level evaluation of sparse interchip links in superconducting surface-code memories to explicitly track leakage and its effects on remote gate partners.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-21",
+  "submitted": "2026-12-18T10:13:47Z",
+  "license": null,
+  "comment": "22 pages, 9 figures, 9 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 84456,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-21T06:34:37+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "compilation-architecture",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors simulate a rotated surface-code memory split across two superconducting chips, where the interface runs slow remote gates and leakage is modelled explicitly. Growing the code distance helps the split memory less than the single-chip reference, so its lifetime advantage over one module shrinks and reverses by distance 11. A simple scaling law relates the extra failure from remote-gate noise to the remote gate count, distance and local noise.",
+    "key_facts": {
+      "main_claim": "For a two-chip superconducting surface-code memory with sparse remote gates, the lifetime gain over a single module falls as distance grows, so the single module wins at distance 11.",
+      "method": "Circuit-level Monte Carlo simulations with leakage removal and fixed decoder priors, followed by lifetime fits and a binomial fit of a scaling law for the response to remote Pauli noise.",
+      "platform_or_code": "Rotated surface code distributed over two superconducting chips",
+      "headline_numbers": [
+        {
+          "quantity": "storage time of the memory",
+          "value": "60 microseconds",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "remote gate duration",
+          "value": "204 ns",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "distributed-to-monolithic failure ratio at equal distance, rising with distance",
+          "value": "1.66 to 2.94",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "lifetime gain over one module, falling with distance",
+          "value": "1.18 to 0.67",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean absolute prediction error across distance-11 implementations",
+          "value": "0.29 percentage points",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "number of distance-11 implementations compared",
+          "value": "eight",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "distributed surface code",
+      "sparse interchip links",
+      "explicit leakage",
+      "remote CNOT",
+      "lifetime gain",
+      "leakage-aware decoding"
+    ],
+    "builds_on": "Extends the shared-entanglement schemes for distributed check measurement cited as refs 8-10 by using direct remote CNOTs between a check on one chip and a data qubit on the other, with explicit leakage tracking."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.88.062308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04566-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.030501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05434-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms2773"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.4.041041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.042303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-021-00484-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41928-023-00925-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.scib.2024.11.047"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/npr7-b7kq"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00855-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1116/5.0200190"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01146-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.23159"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.88.062329"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.88.042308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-21982-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-023-02226-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic15.11-12-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-66773-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0003-4916(02)00018-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3470496.3527381"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3620665.3640362"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/14/12/123011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.90.062320"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.031007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08148-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/v9ln-c4v2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/ds45-fm9n"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/6mqy-sd3d"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.25372507"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.97.032306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.23.054025"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030314"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.250602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/y66v-988s"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-017-0039-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ab3372"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-00330-w"
+      ]
+    }
+  ]
+}

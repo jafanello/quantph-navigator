@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "id": "2612.30517",
+  "version": 1,
+  "title": "Learning an adaptive strategy for stabilizer measurements in quantum error-correcting codes",
+  "authors": [
+    "Xiaotian Nie",
+    "Yuqing Wang",
+    "Tao Zhang",
+    "Linghui Chen"
+  ],
+  "affiliations": [
+    {
+      "name": "Xiaotian Nie",
+      "affiliations": [
+        "Intelligent Quantum Inception Co., Ltd., Haidian, Beijing 100085, China",
+        "Beijing Key Laboratory of Cold Atom Quantum Computation, Tsinghua University, Beijing 100084, China"
+      ]
+    },
+    {
+      "name": "Yuqing Wang",
+      "affiliations": [
+        "Department of Physics and State Key Laboratory of Low Dimensional Quantum Physics, Tsinghua University, Beijing 100084, China",
+        "Beijing Key Laboratory of Cold Atom Quantum Computation, Tsinghua University, Beijing 100084, China"
+      ]
+    },
+    {
+      "name": "Tao Zhang",
+      "affiliations": [
+        "Intelligent Quantum Inception Co., Ltd., Haidian, Beijing 100085, China",
+        "Chen-Ning Yang Institute for Advanced Study, Tsinghua University, Beijing 100084, China",
+        "Beijing Key Laboratory of Cold Atom Quantum Computation, Tsinghua University, Beijing 100084, China"
+      ]
+    },
+    {
+      "name": "Linghui Chen",
+      "affiliations": [
+        "iFLYTEK Research, Hefei 230088, China",
+        "Intelligent Quantum Inception Co., Ltd., Haidian, Beijing 100085, China",
+        "Beijing Key Laboratory of Cold Atom Quantum Computation, Tsinghua University, Beijing 100084, China"
+      ]
+    }
+  ],
+  "abstract": "Quantum error correction relies on repeated stabilizer measurements to detect errors, yet those measurement circuits are themselves noisy. Measuring too frequently adds gate and readout errors, while waiting too long allows idle errors to accumulate unobserved and leaves too little syndrome information for reliable decoding. Here we train a reinforcement-learning policy that adaptively chooses when and where to measure stabilizers based on the observed measurement history. Since adaptive schedules produce sparse, irregular records, we design STGNN-D, a spatiotemporal graph neural network with dual temporal attention that separates the background timeline from actual measurements, jointly serving both the policy and the decoder. In circuit-level simulations of rotated surface-code memories, the learned policy measures only 17% of stabilizers while reducing the storage-averaged logical error probability by about 30% relative to optimized periodic extraction and the best heuristic baseline. Two distinct measurement patterns emerge from reinforcement learning: sparse inspection of quiet stabilizers and dense follow-up after recent local events. These results establish adaptive measurement selection as a trainable component of quantum error correction that improves logical protection at low measurement overhead.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.quant-gas"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-21",
+  "submitted": "2026-12-18T11:06:14Z",
+  "license": null,
+  "comment": "13 pages, 8 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 45347,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-21T06:34:37+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "A reinforcement-learning policy decides, round by round, which surface-code stabilizers to measure, using the history of earlier outcomes. A graph neural network with a second attention branch over actual measurements only serves as both the policy backbone and the decoder. In circuit-level simulations of a distance-5 memory, the learned schedule measures about a sixth of the stabilizers and lowers the logical error probability by roughly 30 percent compared with the best periodic and heuristic baselines.",
+    "key_facts": {
+      "main_claim": "A learned, adaptive choice of which stabilizers to measure and when gives higher logical accuracy than periodic and heuristic schedules while measuring far fewer stabilizers.",
+      "method": "The measurement policy is trained jointly with a spatiotemporal graph neural network decoder by policy gradient, using virtual readouts for dense rewards, and evaluated in Stim circuit-level simulations.",
+      "platform_or_code": "Rotated surface-code memory, distance 5, simulated with Stim",
+      "headline_numbers": [
+        {
+          "quantity": "fraction of stabilizers measured by the learned policy",
+          "value": "17%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in storage-averaged logical error probability relative to optimized periodic extraction and the best heuristic",
+          "value": "about 30%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean logical accuracy of the learned policy",
+          "value": "98.56%",
+          "section": "IV Performance and patterns"
+        }
+      ]
+    },
+    "keywords": [
+      "reinforcement learning",
+      "adaptive stabilizer measurement",
+      "STGNN-D",
+      "dual temporal attention",
+      "surface code memory",
+      "syndrome extraction scheduling"
+    ],
+    "builds_on": "The STGNN decoder of the authors' prior work [18], extended with a sparse temporal attention branch so that it handles irregular, adaptive measurement records and can also serve as the policy backbone."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.r2493"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.793"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9705052"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-06-12-1767"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.06242"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2008.05051"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1607.00627"
+      ],
+      "dois": [
+        "10.1088/1367-2630/aa5918"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.10871"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2208.05601"
+      ],
+      "dois": [
+        "10.22331/q-2023-08-08-1075"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.14835"
+      ],
+      "dois": [
+        "10.1103/ps3r-wf84"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.24469"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.031084"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0256-307x/43/11/110602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-12-16-215"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1810.07207"
+      ],
+      "dois": [
+        "10.1088/2632-2153/abc609"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.14269"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.12509"
+      ],
+      "dois": [
+        "10.1145/3779212.3790123"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.12020"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.030501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1705.00857"
+      ],
+      "dois": [
+        "10.1088/2058-9565/aa955a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-01-29-48"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08148-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2103.02202"
+      ],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.07737"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1904.02703"
+      ],
+      "dois": [
+        "10.22331/q-2021-11-22-585"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.15933"
+      ],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10759-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.05686"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.09491"
+      ],
+      "dois": [
+        "10.1103/z1hc-nqw5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neucom.2023.127063"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf00992696"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/iccv.2017.324"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1711.05101"
+      ],
+      "dois": []
+    }
+  ]
+}

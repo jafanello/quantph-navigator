@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "id": "2612.30188",
+  "version": 1,
+  "title": "FockQKAN: Quantum Photonic Kolmogorov-Arnold Networks",
+  "authors": [
+    "Yu-Chao Hsu",
+    "Kai-Ming Wu",
+    "Jiun-Cheng Jiang",
+    "Chun-Hua Lin",
+    "Yun-Yuan Wang",
+    "Tzung-Chi Huang",
+    "Tai-Yue Li",
+    "Simon See",
+    "Kuan-Cheng Chen",
+    "Samuel Yen-Chi Chen",
+    "En-Jui Kuo",
+    "Hsi-Sheng Goan"
+  ],
+  "affiliations": [
+    {
+      "name": "Yu-Chao Hsu , Kai-Ming Wu , Jiun-Cheng Jiang , Chun-Hua Lin , Yun-Yuan Wang , Tzung-Chi Huang",
+      "affiliations": [
+        "1 School of Electrical Engineering, Korea Advanced Institute of Science and Technology, Daejeon, Korea",
+        "2 National Center for High-Performance Computing, National Institutes of Applied Research, Hsinchu, Taiwan",
+        "3 Graduate Institute of Applied Physics, National Taiwan University, Taipei, Taiwan",
+        "4 Department of Physics and Center for Theoretical Physics, National Taiwan University, Taipei, Taiwan",
+        "5 Center for Quantum Science and Engineering, National Taiwan University, Taipei, Taiwan",
+        "6 NVIDIA AI Technology Center, NVIDIA Corp., Taipei, Taiwan",
+        "7 NVIDIA AI Technology Center, NVIDIA Corp., Singapore, Singapore",
+        "8 JIJ Inc., Rutherford Appleton Laboratory, Harwell Campus, OX11 0QX, UK",
+        "9 Wells Fargo, New York, NY, USA",
+        "10 Department of Electrophysics, National Yang Ming Chiao Tung University, Hsinchu, Taiwan",
+        "11 Physics Division, National Center for Theoretical Sciences, Taipei, Taiwan"
+      ]
+    }
+  ],
+  "abstract": "Quantum-inspired Kolmogorov-Arnold networks (QKANs) use efficiently simulable single-qubit data re-uploading circuits to construct learnable edge functions. Building on this approach, we introduce FockQKAN, a photonic extension that implements these functions through data re-uploading in fixed-photon-number Fock space. The architecture alternates trainable linear-optical interferometers with mode-dependent phase encoding while preserving the edge-based structure of QKAN. In the single-photon regime, a photon distributed across $M$ optical modes encodes a $d=M$ qudit, providing a setting for investigating how Hilbert-space dimension shapes the spectral inductive bias of the activation functions. For the fixed phase-encoding scheme considered here, Fourier analysis gives a maximum candidate frequency of $rN(M-1)$ for $N$ photons, $M$ modes, and $r$ encoding stages. Photon number and mode count therefore provide complementary resources for broadening the candidate spectrum at fixed encoding depth, while attainable Fourier coefficients remain constrained by the input state, optical transformations, and observable. Exact classical simulations on three Feynman regression benchmarks and experimental datasets for quantum key distribution and quantum sensing show task-dependent predictive improvements for selected configurations. On the sensing benchmark, single-photon FockQKAN achieves 7.82% and 6.34% lower mean interpolation RMSE than approximately parameter-matched qubit QKAN and B-spline KAN baselines, respectively. These results extend the QKAN approach to higher-dimensional photonic activation models, providing a numerical foundation for future experimental investigations on optical quantum hardware.",
+  "categories": [
+    "quant-ph",
+    "cs.AI",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-21",
+  "submitted": "2026-12-18T07:11:44Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 41426,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-21T06:34:37+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "hardware-photonics"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "low",
+      "nature": "medium"
+    },
+    "summary": "The authors build a network whose learnable edge functions are computed by data re-uploading in a fixed-photon-number Fock space, using trainable linear-optical interferometers and phase encoding. They compare it against a single-qubit quantum-inspired network and a B-spline network by exact classical simulation on regression benchmarks and two experimental datasets. The gains are task-dependent, and the sensing result is a single-photon interpolation improvement that the authors say does not establish general advantage.",
+    "key_facts": {
+      "main_claim": "A photonic Fock-space version of quantum-inspired Kolmogorov-Arnold networks gives lower test error than the qubit version on selected configurations, with the advantage depending on the task.",
+      "method": "Edge functions are built from photon-number-dependent phase encoding and trainable interferometers, then trained and evaluated by exact classical simulation against qubit QKAN and B-spline KAN baselines.",
+      "platform_or_code": "Photonic linear-optical circuits in Fock space, simulated with MerLin and PyTorch",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in mean interpolation RMSE versus qubit QKAN on the quantum sensing benchmark",
+          "value": "7.82%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in mean interpolation RMSE versus B-spline KAN on the quantum sensing benchmark",
+          "value": "6.34%",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "FockQKAN",
+      "Kolmogorov-Arnold networks",
+      "Fock space",
+      "data re-uploading",
+      "photonic quantum machine learning",
+      "qudit activation"
+    ],
+    "builds_on": "Extends QKAN [10], whose edge functions are single-qubit DARUAN re-uploading circuits; here each edge is a photon-number-fixed Fock-space circuit with dimension M in the single-photon case."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qcnc64685.2025.00072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qcnc69040.2026.00127"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.16030"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.04588"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab4eb5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-02-06-226"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.032430"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.14026"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.27945"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qcnc69040.2026.00107"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.06734"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.27821"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.13914"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.04604"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-022-01658-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-023-00125-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjqt/s40507-022-00135-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/optica.3.001460"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aab3642"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.013601"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.14898"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.25839"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.73.58"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.11092"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.17437425"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce57702.2023.00119"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.aay2631"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/optica.419230"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adj8146"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.21792844"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.17465"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

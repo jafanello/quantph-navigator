@@ -1,0 +1,651 @@
+{
+  "schema_version": 1,
+  "id": "2612.29543",
+  "version": 1,
+  "title": "Efficient Codesigned Bravyi--Kitaev Superfast Circuits for Fermionic Simulation on Heavy-Hex Hardware",
+  "authors": [
+    "Francesco Paganelli",
+    "Michele Grossi",
+    "Joana Fraxanet",
+    "Pedro Rivero",
+    "Vedran Dunjko",
+    "Jordi Tura",
+    "Enrique Rico"
+  ],
+  "affiliations": [
+    {
+      "name": "Francesco Paganelli",
+      "affiliations": [
+        "European Organization for Nuclear Research (CERN), Geneva 1211, Switzerland",
+        "Instituut-Lorentz, Universiteit Leiden, P.O. Box 9506, 2300 RA Leiden, The Netherlands",
+        "⟨ a ​ Q ​ a L ⟩ \\langle aQa^{L}\\rangle Applied Quantum Algorithms Leiden, The Netherlands"
+      ]
+    },
+    {
+      "name": "Michele Grossi",
+      "affiliations": [
+        "European Organization for Nuclear Research (CERN), Geneva 1211, Switzerland"
+      ]
+    },
+    {
+      "name": "Joana Fraxanet",
+      "affiliations": [
+        "IBM Research"
+      ]
+    },
+    {
+      "name": "Pedro Rivero",
+      "affiliations": [
+        "IBM Research"
+      ]
+    },
+    {
+      "name": "Vedran Dunjko",
+      "affiliations": [
+        "Instituut-Lorentz, Universiteit Leiden, P.O. Box 9506, 2300 RA Leiden, The Netherlands",
+        "⟨ a ​ Q ​ a L ⟩ \\langle aQa^{L}\\rangle Applied Quantum Algorithms Leiden, The Netherlands"
+      ]
+    },
+    {
+      "name": "Jordi Tura",
+      "affiliations": [
+        "Instituut-Lorentz, Universiteit Leiden, P.O. Box 9506, 2300 RA Leiden, The Netherlands",
+        "⟨ a ​ Q ​ a L ⟩ \\langle aQa^{L}\\rangle Applied Quantum Algorithms Leiden, The Netherlands"
+      ]
+    },
+    {
+      "name": "Enrique Rico",
+      "affiliations": [
+        "European Organization for Nuclear Research (CERN), Geneva 1211, Switzerland",
+        "EHU Quantum Center and Department of Physical Chemistry, University of the Basque Country UPV/EHU, P.O. Box 644, 48080 Bilbao, Spain",
+        "DIPC - Donostia International Physics Center, Paseo Manuel de Lardizabal 4, 20018 San Sebastián, Spain",
+        "IKERBASQUE, Basque Foundation for Science, Plaza Euskadi 5, 48009 Bilbao, Spain"
+      ]
+    }
+  ],
+  "abstract": "Simulating the real-time evolution of two-dimensional fermionic systems on qubits requires a fermion-to-qubit mapping compatible with the hardware connectivity. The Jordan-Wigner transformation produces Pauli strings, or fermionic SWAP overheads, that grow with system size, while local fermionic encodings bound the Pauli weight at the cost of additional qubits, a benefit that is lost when the encoded terms do not match the coupling graph and must be routed. Here we show that codesigning the encoding with the device can restore this benefit. We map the Bravyi-Kitaev superfast encoding of the honeycomb lattice onto the heavy-hex connectivity of IBM processors, placing data qubits on the edge sites and using the vertex sites as parity ancillas. We prove that ordering the edges by a proper edge coloring minimizes the maximum Pauli weight of the hopping terms, and construct circuits that implement a second-order Trotter step without SWAP gates, with a two-qubit depth of 36 independent of system size and a gate count linear in the number of modes. At 62 modes, this uses 3.6 times fewer gates and a depth 37 times smaller than generic routing, and the depth falls below that of Jordan-Wigner fermionic-SWAP networks beyond about 100 modes. We demonstrate the approach on ibm\\_boston, simulating the dynamics of the spinless t-V model on 62 modes with 144 qubits, in circuits of up to 6,479 CZ gates at depth 189. Because the codesigned circuits are shallow, they retain enough signal for error mitigation, combining dynamical decoupling, Pauli twirling, readout mitigation, and training with fermionic linear optics, to reduce the deviation from tensor-network references by a factor of 6 to 12 and recover the dynamics of the sublattice imbalance, the interaction energy, and the particle current. These results show that codesign makes local fermionic encodings practical on current quantum hardware.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.str-el"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-21",
+  "submitted": "2026-12-17T19:01:13Z",
+  "license": null,
+  "comment": "20 pages, 10 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 78150,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-21T06:34:37+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-simulation",
+        "compilation-architecture",
+        "error-mitigation"
+      ],
+      "application_area": [
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors encode a honeycomb lattice of interacting spinless fermions with the Bravyi-Kitaev superfast mapping and lay the qubits out directly on the heavy-hex connectivity of an IBM processor, so no swap gates are needed. They run the quench dynamics of 62 modes on hardware and reduce the error against tensor-network references with a set of mitigation techniques, including a training-based correction. The resulting circuits have a two-qubit depth that does not grow with system size, and they become shallower than fermionic-swap circuits beyond about 100 modes.",
+    "key_facts": {
+      "main_claim": "Codesigning the fermion-to-qubit encoding with the heavy-hex device removes routing and gives a two-qubit depth per Trotter step that is independent of system size, demonstrated for 62 modes on hardware.",
+      "method": "The encoding's edge-coloured gadgets are placed on the heavy-hex graph, and the hardware results are mitigated with dynamical decoupling, Pauli twirling, readout mitigation and training with fermionic linear optics, then checked against tensor-network calculations.",
+      "platform_or_code": "IBM Heron r3 processor ibm_boston; Bravyi-Kitaev superfast encoding",
+      "headline_numbers": [
+        {
+          "quantity": "number of fermionic modes simulated",
+          "value": "62 modes",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "qubits used on the device",
+          "value": "144 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "CZ gates in the deepest circuit",
+          "value": "6,479 CZ gates",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "two-qubit depth of the deepest circuit",
+          "value": "depth 189",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction of deviation from tensor-network references",
+          "value": "a factor of 6 to 12",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "two-qubit depth per Trotter step",
+          "value": "two-qubit depth of 36",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "Bravyi-Kitaev superfast",
+      "local fermionic encoding",
+      "heavy-hex",
+      "codesign",
+      "TFLO",
+      "t-V model",
+      "fermionic SWAP"
+    ],
+    "builds_on": "Jordan-Wigner fermionic-SWAP networks and routed Bravyi-Kitaev superfast circuits, which the authors use as the baselines on the same resources; here the encoding is placed directly on the device graph, with no routing."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2510.26300"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.26845"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-04-30-1327"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s0217979298000570"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2003.07125"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/aphy.2002.6254"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.81.109"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.011022"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2210.05652"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.56.76"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-26-592"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-5468/2004/04/p04005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.104.035118"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/dg5d-m728"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.25024"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02099178"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02650179"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.24947"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.11418"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.10.3235"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2309.11673"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/aphy.1993.1039"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.82.3045"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyslectnotes.5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.79.085116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.97.146401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.66.205111"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.89.111101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-06-04-276"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.12.064041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01331938"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/cswp-xy7k"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.110501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0108033"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.101.094512"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1809.02573"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/17/8/085003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.91.241117"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-conmatphys-033117-054307"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2201.08309"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.273.5278.1073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02961314"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.96.022330"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.030314"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2102.02120"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-025-02931-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature04233"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2019.167998"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.22.054074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.86.958"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0370-1573%2891%2990129-a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abi8378"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.100.030504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4768229"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.1.033033"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5019371"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-33335-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.022308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/12/5/055026"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyslectnotes.54"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.529425"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.65.032325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/mm.2021.3094461"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qua.24969"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0002-9939-1959-0108732-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-conmatphys-031113-133841"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.032620"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-5468/2005/09/p09012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/14789940801912366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.040502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.58.2733"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.85.4940"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052325"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.03656"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/16/10/103008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae9b40"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.91.165112"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.08368"
+      ],
+      "dois": []
+    }
+  ]
+}

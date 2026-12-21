@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "id": "2612.30233",
+  "version": 1,
+  "title": "Towards evaluation-ready QKD key rates: Lessons and open questions from an AI-developed QKD security proof and numerical key rate engine",
+  "authors": [
+    "Elias X. Huber",
+    "Becca Verghese",
+    "Matthieu Croci",
+    "Michael Kasper",
+    "Marco Tomamichel",
+    "Ernest Y. -Z. Tan",
+    "Ian George"
+  ],
+  "affiliations": [],
+  "abstract": "Certifying a quantum key distribution (QKD) system requires a key rate backed by a complete security proof accounting for device imperfections and finite-size effects, with assumptions mapped to and tested on the real implementation. European cybersecurity agencies have judged that these requirements are not yet met. This whitepaper explores ideas towards such key rates, and the lessons and open questions from one attempt to realise these ideas with AI agents. We propose and implement three main design choices. First, the security proof and the code implementing its key rate are closely linked. Second, we track and then report all assumptions in a key rate report. Third, protocol and device models are treated as user inputs to, but separated from, the key rate calculation itself. CERTIQS-KEY, an open-source key rate engine prototype drafted by AI agents, demonstrates these proposals. It computes fixed-length, finite-size key rates for discrete-variable protocols, with implemented examples for BB84, decoy-state BB84 and BBM92. Its modular architecture uses the methods and formalism of the OpenQKDSecurity framework and supports various device imperfections. The input format to the software aims to be accessible to QKD engineers with no background in security proofs. For the current prototype presented in this whitepaper, human review has been limited and no formal verification has (yet) been implemented. We discuss what trusting AI-developed security proofs would require, the role that remains for human expertise, and implications for certification and protocol standards. We thereby hope to stimulate discussion between QKD vendors and engineers, security evaluators and certification bodies, and security proof experts.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-21",
+  "submitted": "2026-12-18T07:41:56Z",
+  "license": null,
+  "comment": "33 pages, 12 figures. Code and math claims: https://github.com/fraunhofersg/certiqs-key (v0.2.0)",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 55569,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-21T06:34:37+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "review",
+      "research_area": [
+        "cryptography",
+        "information-theory"
+      ],
+      "application_area": [],
+      "impact_field": [
+        "cybersecurity"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The authors discuss what a certifiable quantum key distribution key rate requires and present CERTIQS-KEY, an open-source engine that computes finite-size key rates for discrete-variable protocols such as BB84, decoy-state BB84 and BBM92. The engine keeps the security proof next to its code, records the assumptions behind each result in a report, and recomputes key lengths with rigorous interval arithmetic. The proof and code were drafted by AI agents with partial human review, and the authors discuss what that would take to trust for certification.",
+    "key_facts": {
+      "main_claim": "A key rate engine can keep the security proof linked to its code and report every assumption, with the proof-critical backend separated from user inputs, but the AI-written proofs and code are not yet fully reviewed.",
+      "method": "The engine is built from modular claim files and code, with a numerical optimiser whose outputs are recomputed in interval arithmetic, and the work was developed through an agent-driven draft-and-verify workflow.",
+      "platform_or_code": "CERTIQS-KEY, built on the OpenQKDSecurity framework and the MEAT theorem for decoy-state BB84 and BBM92",
+      "headline_numbers": [
+        {
+          "quantity": "number of automated tests at the time of writing",
+          "value": "over 8,900",
+          "section": "3.2 Workflow and agentic harness"
+        },
+        {
+          "quantity": "number of modules in the engine",
+          "value": "seven",
+          "section": "3.1 Architecture and software features"
+        }
+      ]
+    },
+    "keywords": [
+      "CERTIQS-KEY",
+      "finite-size key rate",
+      "decoy-state BB84",
+      "BBM92",
+      "interval arithmetic",
+      "AI-assisted security proof"
+    ],
+    "builds_on": "The numerical key rate framework of OpenQKDSecurity and the MEAT-based decoy-state BB84 proof of Ref. [26]; this work packages these as an input-driven engine with declared assumptions and reliable-bound recomputation."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-07-26-77"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2504.12248"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.14262569"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-03-10-1657"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/bf9s-m4jb"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-09-08-792"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2410.17803"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2502.10340"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-10-28-2254"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms11712"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-319-21891-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.9.041064"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.013076"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.94.025008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.040315"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.043223"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.02563"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-03-24-2044"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.18035"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2504.20417"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.15790"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-12-11-1937"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.013274"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.20346"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.16105"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/nav.3800030109"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.23285"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/s096249291000005x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/050622870"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tc.2017.2690633"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.28433"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1818752116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-33919-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.aba0959"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.15648"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.13938"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.17286"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.30645"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/f42p-524t"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2023.3301812"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41592-019-0686-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-020-2649-2"
+      ]
+    }
+  ]
+}

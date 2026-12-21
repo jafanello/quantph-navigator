@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "id": "2612.29474",
+  "version": 1,
+  "title": "The Predicate-Based Formulation for Large-Scale Discrete Quadratic Optimization",
+  "authors": [
+    "Hirotaka Irie",
+    "Satoshi Suzuki",
+    "Tetsuro Sakamoto",
+    "Yasutaka Kuriya",
+    "Takuma Usui",
+    "Takeshi Shimada",
+    "Takuto Kawai",
+    "Ananthajit Ajaya Kumar",
+    "Ryunosuke Hamada",
+    "Akira Miki",
+    "Daisuke Hatano",
+    "Kosuke Suzuki"
+  ],
+  "affiliations": [
+    {
+      "name": "Hirotaka Irie",
+      "affiliations": [
+        "DENSO CORPORATION, 1-1, Showa-cho, Kariya, Aichi 448-8661, Japan"
+      ]
+    },
+    {
+      "name": "Satoshi Suzuki",
+      "affiliations": [
+        "DENSO CORPORATION, 1-1, Showa-cho, Kariya, Aichi 448-8661, Japan"
+      ]
+    },
+    {
+      "name": "Tetsuro Sakamoto",
+      "affiliations": [
+        "Fixstars Corporation, 31F BLUE FRONT SHIBAURA TOWER S 1-1-1 Shibaura, Minato-ku. Tokyo 105-0023, Japan"
+      ]
+    },
+    {
+      "name": "Yasutaka Kuriya",
+      "affiliations": [
+        "DENSO CORPORATION, 1-1, Showa-cho, Kariya, Aichi 448-8661, Japan"
+      ]
+    },
+    {
+      "name": "Takuma Usui",
+      "affiliations": [
+        "Fixstars Corporation, 31F BLUE FRONT SHIBAURA TOWER S 1-1-1 Shibaura, Minato-ku. Tokyo 105-0023, Japan"
+      ]
+    },
+    {
+      "name": "Takeshi Shimada",
+      "affiliations": [
+        "Fixstars Corporation, 31F BLUE FRONT SHIBAURA TOWER S 1-1-1 Shibaura, Minato-ku. Tokyo 105-0023, Japan"
+      ]
+    },
+    {
+      "name": "Takuto Kawai",
+      "affiliations": [
+        "DENSO CORPORATION, 1-1, Showa-cho, Kariya, Aichi 448-8661, Japan"
+      ]
+    },
+    {
+      "name": "Ananthajit Ajaya Kumar",
+      "affiliations": [
+        "DENSO CORPORATION, 1-1, Showa-cho, Kariya, Aichi 448-8661, Japan"
+      ]
+    },
+    {
+      "name": "Ryunosuke Hamada",
+      "affiliations": [
+        "DENSO CORPORATION, 1-1, Showa-cho, Kariya, Aichi 448-8661, Japan"
+      ]
+    },
+    {
+      "name": "Akira Miki",
+      "affiliations": [
+        "DENSO CORPORATION, 1-1, Showa-cho, Kariya, Aichi 448-8661, Japan"
+      ]
+    },
+    {
+      "name": "Daisuke Hatano",
+      "affiliations": [
+        "DENSO CORPORATION, 1-1, Showa-cho, Kariya, Aichi 448-8661, Japan"
+      ]
+    },
+    {
+      "name": "Kosuke Suzuki",
+      "affiliations": [
+        "Fixstars Corporation, 31F BLUE FRONT SHIBAURA TOWER S 1-1-1 Shibaura, Minato-ku. Tokyo 105-0023, Japan"
+      ]
+    }
+  ],
+  "abstract": "Scaling quantum-inspired and classical quadratic optimization to large problems is severely hindered by memory constraints. Explicitly storing interaction tables for Quadratic Unconstrained Binary Optimization (QUBO) or Discrete Quadratic Models (DQM) requires $O(N^2)$ storage. We propose the Predicate-Based Formulation, which represents structured pairwise interactions exactly through rule-based predicates and associated coefficients. By evaluating these predicates on the fly, the formulation computes exact local objective differences without materializing expanded interaction tables. For sequencing and assignment problems common in logistics and manufacturing, this reduces the model footprint from $O(N^2)$ to $O(N)$, where $N$ is the total number of variable states. Although the framework applies broadly to classes such as scheduling and vehicle routing, we evaluate its scaling limits on the Traveling Salesperson Problem (TSP) as a stringent benchmark of state-space growth. For the TSP, a model with $N \\approx 3.22 \\times 10^9$ states fits entirely within the 80 GB memory of a single NVIDIA H100 GPU. By eliminating dense matrix-vector operations, this predicate-gated evaluation achieves highly favorable runtime scaling compared to general-purpose MIP and CP solvers. Furthermore, because each GPU retains a fully replicated compact model, distributed execution across up to 1,024 GPUs on the ABCI-Q supercomputer efficiently coordinates solution exchanges, significantly enhancing solution quality under fixed iteration budgets.",
+  "categories": [
+    "cs.DC",
+    "cond-mat.dis-nn",
+    "quant-ph"
+  ],
+  "primary_category": "cs.DC",
+  "is_cross_list": true,
+  "announced": "2026-12-21",
+  "submitted": "2026-11-02T09:43:15Z",
+  "license": null,
+  "comment": "36 pages, 9 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 139414,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-21T06:34:37+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "other"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": [
+        "logistics"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The authors introduce a predicate-based formulation for discrete quadratic optimization, which keeps the rules of a problem and its distance data instead of expanding every pairwise coefficient into a table. On the travelling salesperson problem, a GPU parallel-tempering solver evaluates moves from these predicates, so a 56,769-city instance fits on a single GPU. Runs on up to 1,024 GPUs improve the solution quality within a fixed iteration budget, and the solver compares favourably in runtime with Gurobi and OR-Tools CP-SAT.",
+    "key_facts": {
+      "main_claim": "Structured pairwise interactions can be evaluated exactly from rule-based predicates, which reduces the memory needed for the model from quadratic to linear in the number of variable states.",
+      "method": "Predicates and their coefficients are evaluated on the fly inside a parallel-tempering search, and only the terms touched by a candidate move are recomputed to get the exact objective difference.",
+      "platform_or_code": "Classical GPU solver running on NVIDIA H100 GPUs of the ABCI-Q supercomputer; no quantum hardware",
+      "headline_numbers": [
+        {
+          "quantity": "number of model states for the largest TSP instance",
+          "value": "N ≈ 3.22 × 10^9",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "memory of the predicate-based model for the 56,769-city instance",
+          "value": "12.9 GB",
+          "section": "2.1 Memory scaling of the TSP representation"
+        },
+        {
+          "quantity": "GPU memory of a single H100",
+          "value": "80 GB",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "GPUs used in distributed execution",
+          "value": "up to 1,024",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "predicate-based formulation",
+      "discrete quadratic model",
+      "QUBO memory scaling",
+      "parallel tempering",
+      "GPU local search",
+      "travelling salesperson problem",
+      "quantum-inspired optimization"
+    ],
+    "builds_on": "Keeps the QUBO and DQM models that Simulated Bifurcation and Momentum Annealing solve, but stores structural predicates instead of a dense pairwise coefficient table; the search dynamics are standard parallel tempering."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10479-007-0178-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1023/b%3amach.0000033116.57574.95"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02023073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/872726.806984"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/mnsc.6.1.80"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/b509983h"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4153/cjm-1965-045-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02523688"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00029890.1962.11989827"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10479-021-04414-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.abe7953"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.aav2372"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0202019"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1143/jpsj.65.1604"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-642-28789-3%5f7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1609/aaai.v31i1.10648"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.58.5355"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.220.4598.671"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/585265.585268"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s12532-009-0002-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.910572"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/nav.3800020109"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/opre.21.2.498"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2014.00005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.100.012111"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.cp.2023.3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2404.03610"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/ijoc.3.4.376"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.parco.2012.04.002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.57.2607"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.11499/sicejl.64.474"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41928-021-00546-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ejor.2016.08.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/321921.321925"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2305.00568"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-024-01705-7"
+      ]
+    }
+  ]
+}

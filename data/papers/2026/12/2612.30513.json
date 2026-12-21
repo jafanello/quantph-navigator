@@ -1,0 +1,441 @@
+{
+  "schema_version": 1,
+  "id": "2612.30513",
+  "version": 1,
+  "title": "Learning Quantum Boltzmann Machines from Certified Phase-Estimation Gibbs Samplers",
+  "authors": [
+    "Kourosh Mirsohi"
+  ],
+  "affiliations": [
+    {
+      "name": "Kourosh Mirsohi",
+      "affiliations": [
+        "Department of Computer Science",
+        "University of California, Irvine"
+      ]
+    }
+  ],
+  "abstract": "Training a fully visible quantum Boltzmann machine (QBM) whose Hamiltonian is linear in its parameters requires Gibbs-state expectation values at each gradient step. Finite-resolution quantum phase estimation (QPE) can bias these values, so sampler design affects both learning accuracy and resource cost. We express the accepted state of a windowed QPE sampler as a Gibbs state reweighted by an energy-dependent distortion. Its logarithmic spread controls trace distance and gradient bias, yielding projected-gradient guarantees with separate optimisation, sampler-bias and shot-noise terms. An autocorrelation formulation enables convex window design under throughput and far-leakage constraints. Dual bounds and interval arithmetic verify $18$ windows over a continuous spectral interval and certify $14$ within $25\\%$ of the constrained minimum log spread. Under explicit kernel conditions, standard decoding has a boundary-induced distortion floor; extended decoding reduces this obstruction. In small Ising and transverse-field Ising simulations, the tested smooth windows with extended decoding match exact-Gibbs training loss to the reported precision. In a four-qubit example, the expected ideal evolution-cost bound is within $5\\%$ of the trajectory-evaluated cost for the prescribed training budget, although the corresponding loss guarantee remains conservative.",
+  "categories": [
+    "quant-ph",
+    "cs.LG",
+    "stat.ML"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-21",
+  "submitted": "2026-12-18T11:03:17Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 315919,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-21T06:34:37+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "quantum-algorithms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The author models the output of a phase-estimation rejection sampler as a Gibbs state multiplied by an energy-dependent distortion. The size of that distortion, measured as a log spread, bounds the trace-distance and gradient errors when training a fully visible quantum Boltzmann machine. Sampler windows are chosen by a convex program and certified with interval arithmetic, and small Ising simulations show training that matches exact Gibbs-state training.",
+    "key_facts": {
+      "main_claim": "A certified log-spread bound on a windowed phase-estimation Gibbs sampler yields a provable learning-accuracy and evolution-cost guarantee for a fully visible quantum Boltzmann machine.",
+      "method": "The accepted sampler state is written as a reweighted Gibbs state, window design is posed as a convex linear programme, and the resulting bounds are verified with interval arithmetic and simulated on small Ising and transverse-field Ising models.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "verified windows over the continuous spectral interval",
+          "value": "18 windows",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "windows certified within the constrained minimum log spread",
+          "value": "14 within 25%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "gap between expected ideal evolution-cost bound and trajectory-evaluated cost",
+          "value": "within 5%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in expected ideal evolution cost relative to a fixed provable interval",
+          "value": "149×",
+          "section": "1 Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum Boltzmann machine",
+      "windowed QPE sampler",
+      "Gibbs state",
+      "log spread",
+      "spectral window design",
+      "extended decoding",
+      "interval arithmetic"
+    ],
+    "builds_on": "The Poulin–Wocjan phase-estimation sampler, which earlier work analysed with uniform-window phase estimation; this paper uses tapered windows and a distortion-based error bound instead."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1207/s15516709cog0901_7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2008.00051"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021050"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01232-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0246-0203(97)80110-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3618260.3649619"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/acprof:oso/9780199535255.001.0001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2303.18224"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1001.1130"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic17.1-2-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1998.0164"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2309.02413"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-024-01763-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10107-013-0677-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jrproc.1946.225956"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-1-4020-5125-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.23232"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2404.01396"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs54457.2022.00020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/proc.1978.10837"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9780898718027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1162/089976602760128018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10107-020-01486-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s12532-017-0130-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/11/4/043034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tc.2017.2690633"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tassp.1980.1163349"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-016-2641-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.96.062327"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9511026"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-08-19-2193"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10107-010-0434-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/aos/1015957395"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/k2hw-r25g"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.28914"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.24314"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.25593"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9780898717716"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/070704277"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/l5y6-6zxv"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.220502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-10-19-566"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3615729"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.106.034503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/s096249291000005x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/m85k-7q32"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/j.1538-7305.1978.tb02104.x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature09770"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1390156.1390290"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1412.3489"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-1-4612-0571-5_5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-020-00033-7"
+      ]
+    }
+  ]
+}

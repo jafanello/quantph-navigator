@@ -1,0 +1,912 @@
+{
+  "schema_version": 1,
+  "id": "2612.33840",
+  "version": 1,
+  "title": "A TWA solver of open quantum many-body dynamics beyond Lindblad paradigm",
+  "authors": [
+    "Juan E. Ardila-García",
+    "Hossein Hosseinabadi",
+    "Michael F. O'Keeffe",
+    "Herbert Vinck-Posada",
+    "Martino Stefanini",
+    "Jamir Marino"
+  ],
+  "affiliations": [
+    {
+      "name": "Juan E. Ardila-García",
+      "affiliations": [
+        "Departamento de Física, Universidad Nacional de Colombia, Bogotá, 111321, Colombia"
+      ]
+    },
+    {
+      "name": "Hossein Hosseinabadi",
+      "affiliations": [
+        "Max Planck Institute for the Physics of Complex Systems, 01187 Dresden, Germany"
+      ]
+    },
+    {
+      "name": "Michael F. O’Keeffe",
+      "affiliations": [
+        "NVIDIA Corporation, 2788 San Tomas Expressway, Santa Clara, 95051, CA, USA"
+      ]
+    },
+    {
+      "name": "Herbert Vinck-Posada",
+      "affiliations": [
+        "Departamento de Física, Universidad Nacional de Colombia, Bogotá, 111321, Colombia"
+      ]
+    },
+    {
+      "name": "Martino Stefanini",
+      "affiliations": [
+        "ICTP South American Institute for Fundamental Research, Instituto de Física Teórica, UNESP - Universidade Estadual Paulista, Rua Dr. Bento Teobaldo Ferraz 271, 01140-070 São Paulo, SP, Brazil"
+      ]
+    },
+    {
+      "name": "Jamir Marino",
+      "affiliations": [
+        "Department of Physics, The State University of New York at Buffalo, NY 14260, USA"
+      ]
+    }
+  ],
+  "abstract": "The Lindblad master equation has been a cornerstone of open quantum dynamics for decades. Yet, recent advances have revealed a growing number of platforms where its underlying assumptions break down. In this work, we extend the truncated Wigner approximation to systems coupled to non-Markovian environments, based on a generalized Langevin equation with memory integrals and correlated noise. The computational cost grows only polynomially with the number of system degrees of freedom, while the independent evolution of trajectories enables efficient parallelization on GPUs, providing a scalable approach to non-Markovian open quantum many-body dynamics. We apply the method to a number of case studies, ranging from open systems close to criticality and/or driven by time-dependent fields, to the combined effect of Markovian and non-Markovian dissipation in strongly coupled light-matter systems. We benchmark its predictions against exact solutions when available, finding agreement over a wide range of parameters where the conventional Lindblad description breaks down. Our method thus offers a versatile, scalable route to open quantum many-body dynamics beyond the Lindblad framework, with potential applications to trapped ions, multimode cavity QED, waveguide QED, and reservoir engineering beyond the Markovian limit.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.quant-gas",
+    "cond-mat.stat-mech"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-21T02:01:16Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 99286,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "open-systems"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors extend the truncated Wigner approximation to open quantum many-body systems whose baths have memory, replacing the Lindblad description. The bath is integrated out, the resulting generalised Langevin equations are solved by sampling trajectories that run in parallel on GPUs. Benchmarks against exact solutions for the Dicke and Lipkin-Meshkov-Glick models show agreement where Lindblad dynamics fails.",
+    "key_facts": {
+      "main_claim": "A non-Markovian truncated Wigner method captures open many-body dynamics beyond the Lindblad framework, with cost that grows only polynomially with the number of degrees of freedom.",
+      "method": "The bath is integrated out exactly to give a generalised Langevin equation with a memory kernel and correlated noise, which is then treated semiclassically and averaged over sampled initial conditions and noise realisations.",
+      "platform_or_code": "twax library written in JAX, run on GPUs",
+      "headline_numbers": [
+        {
+          "quantity": "atom number of the Dicke model benchmark",
+          "value": "N = 30",
+          "section": "III.1 Dicke model with Markovian cavity loss"
+        },
+        {
+          "quantity": "trajectories computed in a fraction of a second",
+          "value": "10^5",
+          "section": "D.2 Performance"
+        },
+        {
+          "quantity": "saturated rate of time steps computed per second on a GPU",
+          "value": "about 10^9",
+          "section": "D.2 Performance"
+        }
+      ]
+    },
+    "keywords": [
+      "truncated Wigner approximation",
+      "non-Markovian dynamics",
+      "generalized Langevin equation",
+      "Dicke model",
+      "Lipkin-Meshkov-Glick model",
+      "sub-Ohmic bath",
+      "GPU parallelisation"
+    ],
+    "builds_on": "Extends the Lindblad truncated Wigner approximation of earlier work, which assumes a flat bath spectrum and white noise, to baths with memory and correlated noise, and avoids the explicit bath-mode and hierarchical-equation approaches."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/14/12/123016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.79.022107"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ac4ef2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-018-0269-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.033369"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.17.054033"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature09801"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.80.033624"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00018730802564254"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.44.4521"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/acprof%3aoso/9780199213900.001.0001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6b00684"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature10981"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.76.1800"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0378-4371%2883%2990013-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-026-02722-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.85.299"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.14.011010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.033845"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.190601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.74.144423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.89.015001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys1073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.237204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.71.224420"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.93.013415"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.89.011004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.67.066203"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyslectnotes.99"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.128.063601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.043826"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-018-22763-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.55.2290"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0370-1573%2898%2900022-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.193601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3276109"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.012103"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.79.051129"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.043314"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.043313"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/1wwv-k7hg"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/lxnv-d7ky"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.10.2.045"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.013716"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.108.013110"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.063601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2012.11.019"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.50.1764"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.240602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.15.021073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9781139003667"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/1ncg-11hz"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.043602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-022-01741-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.201800043"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-662-12616-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/09500349414550381"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.55.300"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abo3382"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.107.080503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adu7710"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-019-11656-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.59.1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aac87d"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.032218"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.469508"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.469509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.14.011026"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0953-8984/22/17/176001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adh9932"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.48.7183"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.15.6.233"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.043136"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.93.025001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-conmatphys-040721-015537"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-02-06-227"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.063310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.115.043601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.063862"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.l032016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.86.361"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.98.134303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.116.093601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.96.033607"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.68.053604"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.02.006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.97.012127"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.92.207901"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.78.010101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.4728"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys3050"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.99.050402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1209/0295-5075/110/37005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.121.040503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.5.011022"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/dlf7-9yl4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.101.100301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.015002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1115/1.3119501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0034-4885/79/9/096001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0953-4075/35/17/301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.128.200602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.043603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aae79c"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.58.4824"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyslectnotes.129"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-05617-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-59296-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.030402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1143/jpsj.58.101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0011599"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.011002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys1342"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.97.013853"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.82.2417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.111.240405"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.92.062119"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/8334"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/w3nw-hbjc"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.95.012136"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2025.170072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/97jv-13r6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ab354d"
+      ]
+    }
+  ]
+}

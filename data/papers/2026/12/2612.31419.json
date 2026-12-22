@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "id": "2612.31419",
+  "version": 1,
+  "title": "Amortized Quantum Layer Training for Language Models",
+  "authors": [
+    "Keun Jun Park",
+    "Hangyeol Park"
+  ],
+  "affiliations": [],
+  "abstract": "The integration of quantum computing with large language models has been gaining significant research interest. Recent studies have shown that replacing linear projection layers in LLM components with parameterized quantum circuits results in similar accuracy to classical LLMs while reducing the number of parameters. Yet existing work focuses on accuracy, and there is insufficient work on training cost, such as running circuits per token, which limits scaling as models and token counts grow. This work introduces a method that builds each quantum layer's matrix once per training step and reuses it for every token. Against TorchQuantum running the circuit once per token, our method speeds up the forward pass of a quantum layer by 25x at 4,096 tokens per step and 77x at 65,536 tokens. Building the matrix once contributes 1.2x and 13.3x of these speedups, and our engine the rest. With the baselines building the matrix once as well, our method still makes the training step 6.2x faster than TorchQuantum and 12.9x faster than PennyLane, and each added layer 38.9x and 84.7x cheaper, while maintaining output within a 1.5x10^-7 difference from baseline methods. At twelve qubits, our method also needs over 4x less GPU memory than both baselines.",
+  "categories": [
+    "quant-ph",
+    "cs.CL"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-11-02T03:29:14Z",
+  "license": null,
+  "comment": "13 pages, 9 figures, 4 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 47453,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-machine-learning",
+        "classical-simulation"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "computing-ai"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors speed up the classical simulation of quantum layers that replace projections inside a GPT-style language model during training. Each layer's full matrix is built once per optimizer step from its parameters and then reused for every token, and the simulation engine adds batched gate construction, gate fusion and compilation. Training steps, per-layer cost, memory and loss curves are compared against two existing quantum machine learning simulators, with outputs agreeing to a small numerical tolerance.",
+    "key_facts": {
+      "main_claim": "Building each quantum layer's matrix once per training step and reusing it for all tokens makes simulated training of amplitude-encoded quantum LLM layers much faster and lighter in memory than per-token simulation.",
+      "method": "The layer matrix is obtained from one batched simulation over the basis vectors and applied to all tokens, combined with a simulator that batches gate construction, fuses gates and uses torch.compile.",
+      "platform_or_code": "PyTorch-based simulation engine compared with TorchQuantum and PennyLane",
+      "headline_numbers": [
+        {
+          "quantity": "forward-pass speedup of a quantum layer against per-token TorchQuantum at 4,096 tokens per step",
+          "value": "25x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "forward-pass speedup of a quantum layer against per-token TorchQuantum at 65,536 tokens",
+          "value": "77x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "training-step speedup against TorchQuantum with both baselines building the matrix once",
+          "value": "6.2x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "training-step speedup against PennyLane with both baselines building the matrix once",
+          "value": "12.9x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "output difference from baseline methods",
+          "value": "1.5x10^-7",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "GPU memory reduction against both baselines at twelve qubits",
+          "value": "over 4x",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum LLM layers",
+      "amplitude encoding",
+      "build once reuse",
+      "simulation engine",
+      "GPU training",
+      "nanoGPT"
+    ],
+    "builds_on": "Extends the quantum LLM layer designs of Aizpurua et al. and of Kong et al. by changing how TorchQuantum and PennyLane simulate them: the circuit is run on basis vectors once per step instead of once per token."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2410.17397"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3620665.3640366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1811.04968"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae8b21"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.23931"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neunet.2025.107123"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-02-22-1265"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.11985"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0980-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2001.08361"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2106.07198"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2406.04305"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06096-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.ado6285"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2511.10653"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.03816"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.04891"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11432-023-3879-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.14778/3415478.3415530"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-08737-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1613/jair.1.14329"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2203.00601"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.041052"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511976667"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.13131"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3821430"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-02-06-226"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adu9991"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06924-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.032308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5220/0013343500003890"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2302.13971"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/hpca53966.2022.00057"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2504.03192"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tpami.2024.3434974"
+      ]
+    }
+  ]
+}

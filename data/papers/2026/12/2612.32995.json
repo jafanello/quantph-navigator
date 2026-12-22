@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "id": "2612.32995",
+  "version": 1,
+  "title": "The One and the Many: Polynomial-Time Shadow Tomography",
+  "authors": [
+    "Dantong Li"
+  ],
+  "affiliations": [
+    {
+      "name": "Dantong Li",
+      "affiliations": [
+        "Department of Computer Science, Yale University"
+      ]
+    }
+  ],
+  "abstract": "Shadow tomography asks us to estimate the means of $M$ given observables on an unknown $n$-qubit state. Our polynomial-time algorithms estimate all $M$ observable means to additive error $\\varepsilon$ with probability at least $2/3$. For arbitrary Pauli lists we use $O(\\varepsilon^{-4}\\log^2 M)$ samples, at most two copies at a time, and $2n$ qubits including workspace. For general observables given by circuits we improve the polynomial-time sample bound from $O(\\varepsilon^{-2}\\sqrt M)$ to $O(\\varepsilon^{-2}\\log^5 M)$ in batches of $O(\\varepsilon^{-2}\\log^4 M)$. At fixed accuracy and polylogarithmic sample complexity, our worst-case batch sizes are optimal for Paulis and optimal up to logarithmic factors in general. Both algorithms exploit the uncertainty principle. The incompatibility that obstructs simultaneous measurement also constrains how the observable means can move. Our measurement is gentle in one direction. As we weakly measure the list, we protect the expectation of a single squared loss chosen by online learning from earlier readings. This limits the average squared drift across the list. To catch individual errors the average can still hide, we use Bell comparisons for Paulis and threshold tests for general observables. We apply both algorithms to gradient estimation in ADAPT-VQE.",
+  "categories": [
+    "quant-ph",
+    "cs.IT",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-20T08:05:49Z",
+  "license": null,
+  "comment": "73 pages, 13 figures, 4 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 267831,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "information-theory",
+        "quantum-algorithms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The author gives polynomial-time algorithms for shadow tomography, which estimates the means of a long list of observables on an unknown quantum state. For Pauli lists the measurement uses at most two copies at a time, and it steers a weak measurement of the whole list with an online-learning feedback rule whose drift is limited by an uncertainty-principle argument. Individual errors that the average can hide are caught by Bell comparisons or by threshold tests, and the sample bounds are polylogarithmic in the list length.",
+    "key_facts": {
+      "main_claim": "Shadow tomography for arbitrary Pauli lists is achieved in polynomial time with O(ε^-4 log^2 M) samples, and for general circuit-specified observables the polynomial-time sample bound drops to O(ε^-2 log^5 M).",
+      "method": "Weak measurement of the whole observable list steered by online-learning feedback, with the resulting drift controlled through an uncertainty-principle bound and per-observable errors caught by Bell comparisons or threshold tests.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "sample complexity for arbitrary Pauli lists",
+          "value": "O(\\varepsilon^{-4}\\log^{2}M)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "sample complexity for general observables given by circuits, polynomial-time",
+          "value": "O(\\varepsilon^{-2}\\log^{5}M)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "batch size for general observables given by circuits",
+          "value": "O(\\varepsilon^{-2}\\log^{4}M)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "prior polynomial-time sample bound for general observables",
+          "value": "O(\\varepsilon^{-2}\\sqrt{M})",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "shadow tomography",
+      "uncertainty principle",
+      "online learning",
+      "Bell comparisons",
+      "block encoding",
+      "ADAPT-VQE gradients",
+      "Pauli observables"
+    ],
+    "builds_on": "Improves on the weak-rotation method of Sinha and the noisy-averages method of Chen et al., which scale as O(ε^-2 √M), and on the two-copy pair measurements of King et al. for Pauli lists."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "quant-ph/0608142"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1908.06942"
+      ],
+      "dois": [
+        "10.22331/q-2021-01-20-385"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1711.01053"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2002.08953"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2111.05881"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2404.19105"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2404.19211"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1904.08747"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2411.01420"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0710.1185"
+      ],
+      "dois": [
+        "10.1063/1.2943685"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2101.02464"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.20113"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.08070"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.06345"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.06781"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.29686"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1806.01838"
+      ],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1804.05058"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2305.13362"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2408.05406"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1812.11173"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2012.07047"
+      ],
+      "dois": [
+        "10.1063/5.0054822"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1311.5948"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2212.09719"
+      ],
+      "dois": [
+        "10.1103/t1hr-y7c8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.17615"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2306.03227"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2504.15264"
+      ],
+      "dois": [
+        "10.1007/s00493-026-00222-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.07788"
+      ],
+      "dois": [
+        "10.1145/3798129.3800837"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2407.13874"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1701.02691"
+      ],
+      "dois": [
+        "10.1088/2058-9565/aad3e4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2005.10299"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1705.10679"
+      ],
+      "dois": [
+        "10.1103/physrevlett.119.170404"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1810.09775"
+      ],
+      "dois": [
+        "10.1103/physreva.99.052121"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.02590"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0511237"
+      ],
+      "dois": [
+        "10.1364/josab.24.000275"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.2664"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1511.02513"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1705.07809"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.01685"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2212.13162"
+      ],
+      "dois": [
+        "10.22331/q-2023-11-03-1162"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "cs/0412108"
+      ],
+      "dois": [
+        "10.1109/tit.2005.844072"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1707.04012"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.04952"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/3-540-45465-9%5f59",
+        "10.1007/3-540-45465-9_59"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4086/toc.2012.v008a001"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2011.10908"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1412.4687"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.07332"
+      ],
+      "dois": [
+        "10.22331/q-2025-07-03-1786"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.21355"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.13652"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2412.19022"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1906.10611"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1561/0400000010"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1004.4389"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.01141"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2010.16094"
+      ],
+      "dois": [
+        "10.1103/physrevlett.127.110504"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2207.13723"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2004.11416"
+      ],
+      "dois": [
+        "10.1103/physrevlett.126.070504"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.11026"
+      ],
+      "dois": [
+        "10.1103/1nml-xjqw"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2508.03192"
+      ],
+      "dois": [
+        "10.1038/s41534-026-01386-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.25004"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2402.05818"
+      ],
+      "dois": [
+        "10.1007/s00493-025-00136-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2402.14752"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.14917"
+      ],
+      "dois": [
+        "10.1021/acs.jctc.6c00568"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.30601"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2111.09283"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0005055"
+      ],
+      "dois": []
+    }
+  ]
+}

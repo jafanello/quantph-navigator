@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "id": "2612.31398",
+  "version": 1,
+  "title": "Multiplexed State Preparation by CORDIC Arithmetic for the Periodic Poisson Isometry",
+  "authors": [
+    "Krishnan Suresh"
+  ],
+  "affiliations": [],
+  "abstract": "In a quantum linear solver for a two-dimensional periodic Poisson problem on an $N \\times N$ mesh of bilinear elements, preconditioned by the Laplacian, the preconditioned operator is block-encoded through a matrix $\\mat V$. Under the Fourier transform, $\\mat V$ is block diagonal, with one unit vector of length $8$ per wavenumber, given in closed form by trigonometric functions of the wavenumber. To block-encode $\\mat V$, we therefore need a multiplexed state preparation: a circuit that prepares this vector for all $N^2$ wavenumbers at once. In the two standard constructions of such a circuit, a multiplexor with $3N^2$ rotations and a lookup in a quantum read-only memory (QROM) with $O(N\\sqrt b)$ Toffoli gates for $b$-bit angles, the angles are tabulated classically, and the cost grows with $N$. In this paper, we give a circuit that computes the vector from the bits of the wavenumber instead of from a table. The circuit works in fixed-point arithmetic, in which each real number is represented by an integer $Z$ in a register and read as $Z/2^F$, so that the gate count depends only on the number $F$ of fractional bits, which is chosen for the required accuracy. In Part 1, the entries of the vector are computed as such integers with CORDIC rotation mode, which needs only shifts and additions. In Part 2, these integers are converted into amplitudes with two CORDIC vectorings, whose decision bits control the rotations directly, so that no division, square root, or angle register is needed. At $N = 32$ and $F = 32$, the circuit uses $23{,}089$ Toffoli gates and $65$ controlled rotations, with a measured error of $9.0 \\times 10^{-9}$. In every case we simulate, the error is at most $6N\\,2^{-F}$, and we prove that it is at most a constant times $F N\\,2^{-F}$.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-11-02T12:16:16Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 55301,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "resource-estimation"
+      ],
+      "application_area": [
+        "differential-equations"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The author designs a quantum circuit that prepares, for every nonzero wavenumber of a two-dimensional periodic Poisson problem, the normalized vector needed to block-encode the preconditioned operator. Instead of loading tabulated angles, the amplitudes are computed from the bits of the wavenumber using fixed-point CORDIC arithmetic with only shifts and additions. The error is bounded analytically up to a constant and checked by exhaustive bit-level simulation, and the gate count depends on the number of fractional bits rather than on the mesh size.",
+    "key_facts": {
+      "main_claim": "A circuit that computes the multiplexed state for the periodic Poisson isometry from wavenumber bits has a gate count that depends only on the fractional-bit count, with a measured error well below its bound.",
+      "method": "Fixed-point CORDIC rotation and vectoring modes compute the vector coherently for all wavenumbers, and the error and gate costs are obtained from a proof, bit-by-bit simulation and gate counting.",
+      "platform_or_code": "Qiskit-based open-source package QuantumPoissonHomogenization",
+      "headline_numbers": [
+        {
+          "quantity": "Toffoli gates at N = 32 and F = 32",
+          "value": "23,089",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "controlled rotations at N = 32 and F = 32",
+          "value": "65",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "measured error at N = 32 and F = 32",
+          "value": "9.0 × 10^-9",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "periodic Poisson isometry",
+      "CORDIC arithmetic",
+      "multiplexed state preparation",
+      "fixed-point arithmetic",
+      "block encoding",
+      "quantum linear solver",
+      "Toffoli count"
+    ],
+    "builds_on": "Extends the companion paper's quantum linear solver for the periodic Poisson problem; it replaces the classically tabulated angles of the multiplexor and QROM table-lookup state preparations with arithmetic evaluated from the wavenumber bits."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2610.41690"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2005.855930"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1805.12445"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tec.1959.5222693"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2411.14434"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0208112"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-06-18-74"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,492 @@
+{
+  "schema_version": 1,
+  "id": "2612.35472",
+  "version": 1,
+  "title": "Real-time scheduling of probabilistic syndrome extraction in maximally-modular quantum networks",
+  "authors": [
+    "Surabhi Luthra",
+    "Tenzan Araki",
+    "Armands Strikis",
+    "Dan E. Browne",
+    "Joseph F. Goodwin"
+  ],
+  "affiliations": [
+    {
+      "name": "Surabhi Luthra",
+      "affiliations": [
+        "Department of Physics and Astronomy, University College London, London, WC1E 6BT, United Kingdom"
+      ]
+    },
+    {
+      "name": "Tenzan Araki",
+      "affiliations": [
+        "Department of Physics, Clarendon Laboratory, University of Oxford, Parks Road, Oxford OX1 3PU, United Kingdom",
+        "Mathematical Institute, University of Oxford, Woodstock Road, Oxford OX2 6GG, United Kingdom"
+      ]
+    },
+    {
+      "name": "Armands Strikis",
+      "affiliations": [
+        "Mathematical Institute, University of Oxford, Woodstock Road, Oxford OX2 6GG, United Kingdom"
+      ]
+    },
+    {
+      "name": "Dan E. Browne",
+      "affiliations": [
+        "Department of Physics and Astronomy, University College London, London, WC1E 6BT, United Kingdom"
+      ]
+    },
+    {
+      "name": "Joseph F. Goodwin",
+      "affiliations": [
+        "Department of Physics, Clarendon Laboratory, University of Oxford, Parks Road, Oxford OX1 3PU, United Kingdom"
+      ]
+    }
+  ],
+  "abstract": "Maximally-modular quantum architectures, in which each module hosts a minimal number of physical qubits, are a promising route towards scalable fault-tolerant quantum computation, and naturally provide the non-local connectivity required by high-rate quantum low-density parity-check (qLDPC) codes. However, inter-module stabiliser measurements mediated by photons rely on probabilistic heralded entanglement generation, complicating the synchronisation of quantum error-correction (QEC) cycles. To address this, we introduce a multi-level framework for scheduling the syndrome extraction of qLDPC codes in such architectures. At the circuit level, we formulate the partitioning of stabiliser measurements into parallel executable subsets as a strong hypergraph-colouring problem. Within each subset, heralded entanglement-generation trials are parallelised subject to hardware constraints, and successfully generated Bell pairs are fused to perform Shor-style syndrome extraction. We then compare four heuristic strategies for deciding when to switch between subsets, ranging from fixed cut-off times to adaptive rules that use real-time information about previous yields and unsuccessful checks. We evaluate the framework for rotated surface, hyperbolic surface, and bivariate bicycle codes using a circuit-level noise model motivated by trapped-ion architectures based upon cavity-enhanced heralded entanglement generation. We find that the best strategy depends on how long the local operations used to measure each check take. When these operations are fast, measuring the same check several times within a subset is most strongly associated with higher logical error rates, whereas when they are slow, longer rounds are. These results inform the co-design of hardware, codes, and schedulers for distributed QEC.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-21T18:48:48Z",
+  "license": null,
+  "comment": "29 pages, 12 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 122979,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "compilation-architecture",
+        "hardware-trapped-ions"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors schedule the syndrome extraction of quantum LDPC codes in a network of small modules, where remote checks are built from probabilistic photonic entanglement. They compare four rules for when to end each parallel group of checks and simulate rotated surface, hyperbolic surface and bivariate bicycle codes under a trapped-ion noise model. The preferred rule shifts with the duration of the local gates used to measure each check.",
+    "key_facts": {
+      "main_claim": "For modular networks with probabilistic remote checks, the best time-allocation rule depends on how fast the local check operations are, with repeated checks hurting when they are fast and long rounds hurting when they are slow.",
+      "method": "Circuit-level Pauli noise simulations of stochastic schedules, with logical error rates obtained by minimum-weight perfect matching or belief propagation with ordered-statistics decoding.",
+      "platform_or_code": "Modular trapped-ion network with cavity-enhanced heralded entanglement; rotated surface, hyperbolic surface and bivariate bicycle qLDPC codes",
+      "headline_numbers": [
+        {
+          "quantity": "heralded Bell-pair generation probability per trial",
+          "value": "0.1",
+          "section": "IV.1 Setup and noise model"
+        },
+        {
+          "quantity": "stochastic schedules generated per parameter choice",
+          "value": "1000",
+          "section": "IV.2 Schedule metrics"
+        },
+        {
+          "quantity": "bivariate bicycle code simulated",
+          "value": "[[144,12,12]]",
+          "section": "IV Numerical simulations"
+        }
+      ]
+    },
+    "keywords": [
+      "qLDPC codes",
+      "distributed quantum error correction",
+      "heralded entanglement generation",
+      "Shor-style syndrome extraction",
+      "hypergraph colouring",
+      "trapped-ion network"
+    ],
+    "builds_on": "Extends the fixed cut-off times for probabilistic remote stabiliser measurements of Refs. [12, 13] with real-time adaptive switching rules and a hypergraph-colouring partition of the checks."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08404-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/46503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.89.022317"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.020321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce65121.2025.00076"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.17969"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.10693"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1116/5.0200190"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01146-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/6mqy-sd3d"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.76.062323"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1202.6588"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/14/9/093008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms2773"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.4.041041"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.22471"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.25026"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.04663"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.24907"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.13065"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0401020"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-05-14-1345"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/ps3r-wf84"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2508.01879"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.110501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.19.014033"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3458817.3476172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.3260"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.00149"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.76.012305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2016.2555700"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.050504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aa7d3b"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.020331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1209/0295-5075/81/48002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.25471023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/acfc5f"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1809.03842"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.22558"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.95.060502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.110503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature00784"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.060504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature25737"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.050803"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/t828-wvgl"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2020.3044179"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.220501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.050505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-22274-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-05-15-1005"
+      ]
+    }
+  ]
+}

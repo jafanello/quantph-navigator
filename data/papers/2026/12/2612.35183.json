@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "id": "2612.35183",
+  "version": 1,
+  "title": "Envelope-BP for delayed erasure decoding in high-rate quantum LDPC codes",
+  "authors": [
+    "Yuchen Guo",
+    "Weicheng Ye",
+    "Mu Qiao",
+    "Shuo Yang",
+    "Chen Zhao"
+  ],
+  "affiliations": [
+    {
+      "name": "Yuchen Guo",
+      "affiliations": [
+        "State Key Laboratory of Low Dimensional Quantum Physics and Department of Physics, Tsinghua University, Beijing 100084, China"
+      ]
+    },
+    {
+      "name": "Weicheng Ye",
+      "affiliations": [
+        "Department of Physics, The Chinese University of Hong Kong, Sha Tin, New Territories, Hong Kong, China",
+        "FlipFlop Computing, Beijing 100085, China"
+      ]
+    },
+    {
+      "name": "Mu Qiao",
+      "affiliations": [
+        "FlipFlop Computing, Beijing 100085, China"
+      ]
+    },
+    {
+      "name": "Shuo Yang",
+      "affiliations": [
+        "State Key Laboratory of Low Dimensional Quantum Physics and Department of Physics, Tsinghua University, Beijing 100084, China",
+        "Frontier Science Center for Quantum Information, Beijing 100084, China",
+        "Hefei National Laboratory, Hefei 230088, China"
+      ]
+    },
+    {
+      "name": "Chen Zhao",
+      "affiliations": [
+        "School of Mathematical Sciences, Eastern Institute of Technology, Ningbo, Zhejiang 315200, China"
+      ]
+    }
+  ],
+  "abstract": "In neutral-atom quantum processors, the loss of an atom may be detected only at readout, after which the vacant site can be replenished with a fresh atom initialized in the zero state. This delayed erasure reveals which atom was lost while leaving uncertain which gates it missed. For each possible loss location, the recently proposed Pauli-envelope framework describes the effect of the missed gates through a set of joint detector and logical responses. For rotated surface codes, this framework has yielded decoders that outperform earlier methods when atom loss dominates, but its extension to efficient decoding of general quantum low-density parity-check (qLDPC) codes has remained open. Here we introduce Envelope-BP, a variant of belief propagation (BP) for jointly decoding delayed erasures and ordinary Pauli errors in high-rate qLDPC codes. We augment the factor graph with nodes that encode mutually exclusive responses within a loss window or with constraints that enforce exactly one active candidate per window. In circuit-level simulations of bivariate-bicycle codes using SWAP and Mid-SWAP schedules, retaining the full response distribution within each loss window reduces logical failure relative to independent reweighting across various loss rates. In the pure-loss limit, Mid-SWAP circuits recover the full code distance. In mixed noise, our envelope decoder reduces the effective weight of atom loss by roughly $8.3\\times$ relative to Pauli errors. We further show that the same framework can use joint loss records to improve recovery under correlated two-atom loss. These results make Envelope-BP a promising decoder for delayed erasures in high-rate qLDPC architectures based on neutral atoms.",
+  "categories": [
+    "quant-ph",
+    "physics.atom-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-21T16:45:10Z",
+  "license": null,
+  "comment": "16 pages, 10 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 69919,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "hardware-neutral-atoms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors develop a belief-propagation decoder for delayed atom-loss erasures together with ordinary Pauli errors in bivariate-bicycle qLDPC codes run on neutral-atom arrays. The decoder keeps the set of possible loss responses inside the factor graph, so that competing loss locations exclude each other, rather than reweighting independent error mechanisms. Circuit-level simulations show lower logical failure than reweighting baselines, and in mixed noise an atom loss counts for much less than a Pauli error.",
+    "key_facts": {
+      "main_claim": "Envelope-BP decodes delayed atom-loss erasures jointly with Pauli errors in high-rate qLDPC codes and reduces logical failure relative to independent-reweighting decoders.",
+      "method": "Belief propagation on a factor graph whose variables encode the union of Pauli-envelope responses for each loss window, evaluated in circuit-level simulations of SWAP and Mid-SWAP schedules.",
+      "platform_or_code": "Neutral-atom arrays; bivariate-bicycle qLDPC codes, the [[72,12,6]] half-gross and [[144,12,12]] gross codes.",
+      "headline_numbers": [
+        {
+          "quantity": "Reduction of atom-loss weight relative to Pauli errors in mixed noise",
+          "value": "roughly 8.3x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Contribution of atom loss to logical error rate relative to an equal Pauli rate",
+          "value": "0.121",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "Effective loss distance of the half-gross code in the pure-loss limit",
+          "value": "6.86",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "Effective loss distance of the gross code in the pure-loss limit",
+          "value": "13.82",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "Envelope-BP",
+      "delayed erasure",
+      "atom loss",
+      "bivariate-bicycle codes",
+      "belief propagation",
+      "Relay-BP"
+    ],
+    "builds_on": "Extends the Pauli-envelope framework of reference 23, which handles rotated surface codes with matching and exact maximum-likelihood decoders, to general qLDPC codes using a factor graph that keeps mutual exclusion among loss locations instead of independent reweighting."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/ycwc-3myc"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08148-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04592-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06927-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09848-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.240602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.040343"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.033042"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06481-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/allerton63246.2024.10735275"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05434-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.013249"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/985g-58gd"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.910572"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01212-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs54457.2022.00117"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06438-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09641-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-22-585"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3519935.3520017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/mgkt-ctv8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic8.10-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.82.2313"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06516-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-026-03258-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-42482-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.102.200501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic15.11-12-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.040344"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2013.2292061"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-32094-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02479-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/zchg-x177"
+      ]
+    }
+  ]
+}

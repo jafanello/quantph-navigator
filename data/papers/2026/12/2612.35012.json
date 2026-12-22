@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "id": "2612.35012",
+  "version": 1,
+  "title": "FEED: free energy estimator for decoding qLDPC codes under circuit-level noise",
+  "authors": [
+    "Mingxin He",
+    "Yingfei Gu",
+    "Chao Xu"
+  ],
+  "affiliations": [
+    {
+      "name": "Mingxin He",
+      "affiliations": [
+        "Chen-Ning Yang Institute for Advanced Study, Tsinghua University, Beijing 100084, China",
+        "Beijing Key Laboratory of Cold Atom Quantum Computation, Tsinghua University, Beijing 100084, China",
+        "Qosmos Technology (Beijing) Co., Ltd, Beijing 100176, China"
+      ]
+    },
+    {
+      "name": "Yingfei Gu",
+      "affiliations": [
+        "Chen-Ning Yang Institute for Advanced Study, Tsinghua University, Beijing 100084, China",
+        "Beijing Key Laboratory of Cold Atom Quantum Computation, Tsinghua University, Beijing 100084, China"
+      ]
+    },
+    {
+      "name": "Chao Xu",
+      "affiliations": [
+        "Chen-Ning Yang Institute for Advanced Study, Tsinghua University, Beijing 100084, China",
+        "Beijing Key Laboratory of Cold Atom Quantum Computation, Tsinghua University, Beijing 100084, China"
+      ]
+    }
+  ],
+  "abstract": "Practical quantum error correction relies on efficient decoding, which infers the logical class of the faults from the observed syndrome. An optimal decoder sums the probabilities of exponentially many fault configurations in each class, which is prohibitively expensive. In the language of statistical mechanics, these configurations form an energy landscape for each class, and optimal decoding picks the class of lowest free energy. In this work, we introduce the free energy estimator for decoding (FEED), which extends existing decoders with an efficient estimate of these free energies. At practical physical error rates $p$ of a few tenths of a percent, the statistical-mechanics model is at low temperature, since its effective temperature $T_{\\mathrm{eff}} = 1/\\ln[(1-p)/p]$ is small compared with the energy of one fault. FEED exploits this to approximate the free energy of a class by the energy of its dominant saddle point, the lowest configuration, together with the entropy of its low-lying fluctuations. To reach the saddle point, we develop a greedy descent that lowers fault configurations to the bottoms of their energy valleys by local moves within the logical class. We then explore the low-lying configurations around the saddle point and sum over them to obtain the entropy. As a concrete application, we run FEED on the fault configurations proposed by belief propagation with ordered-statistics decoding (BP-OSD), restarted with perturbed priors, and obtain a practical decoder that we call perturbed BP-FEED. On the $[[144,12,12]]$ and $[[288,12,18]]$ bivariate bicycle codes under circuit-level noise, its logical error rate is lower than the best of BP-OSD, Relay-BP and Tesseract by a factor of 1.4 to more than ten, and it decodes faster than all three. On the $[[144,12,12]]$ code, it also reaches a logical error rate 4.3 to 9.2 times lower than the neural decoder Cascade.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-21T15:26:05Z",
+  "license": null,
+  "comment": "10 pages, 8 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 39433,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors give a decoder post-processor that ranks candidate fault configurations by an estimated free energy of each logical class instead of by the energy of a single configuration. The free energy is approximated by a saddle-point energy found through greedy local moves plus a local entropy from low-lying fluctuations. Simulations of bivariate bicycle codes under circuit-level noise show a lower logical error rate and faster decoding than several existing decoders.",
+    "key_facts": {
+      "main_claim": "Estimating the free energy of each logical class improves decoding of qLDPC codes under circuit-level noise, giving lower logical error rates than the compared decoders.",
+      "method": "Greedy descent over minimal detector-error-model stabilizers finds each class's saddle point, and a best-first search over low-lying configurations gives a local entropy used to pick the class.",
+      "platform_or_code": "Bivariate bicycle qLDPC codes [[144,12,12]] and [[288,12,18]] under circuit-level noise",
+      "headline_numbers": [
+        {
+          "quantity": "logical error rate reduction relative to the best of BP-OSD, Relay-BP and Tesseract",
+          "value": "factor of 1.4 to more than ten",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "logical error rate relative to the neural decoder Cascade on the [[144,12,12]] code",
+          "value": "4.3 to 9.2 times lower",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "physical error rate of the circuit-level noise example",
+          "value": "0.3%",
+          "section": "II"
+        }
+      ]
+    },
+    "keywords": [
+      "free energy estimator",
+      "saddle point",
+      "local entropy",
+      "perturbed BP-FEED",
+      "bivariate bicycle codes",
+      "detector error model",
+      "circuit-level noise"
+    ],
+    "builds_on": "Extends BP-OSD and Relay-BP candidate generators, and the Monte Carlo free-energy estimates of earlier decoding work; unlike those, it lowers each candidate to its valley bottom by local moves and sums only low-lying fluctuations rather than sampling a Markov chain."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.1996.548464"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.87.307"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0003-4916(02)00018-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2015.2422294"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4171/aihpd/105"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2017.2663199"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-08-06-304"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.05901"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.20513"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.21991"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.25545"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.042616"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2004.834737"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.412683"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-22-585"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.01779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.10988"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.08358"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.705584"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1979.1056120"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.54.1098"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.793"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.12135"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic8.10-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/77j6-32xx"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.28795"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2310.05900"
+      ],
+      "dois": [
+        "10.1038/s41586-024-08148-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.40490"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.06400"
+      ],
+      "dois": []
+    }
+  ]
+}

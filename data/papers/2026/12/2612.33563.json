@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "id": "2612.33563",
+  "version": 1,
+  "title": "Hardware Rescaling Sets the Gap Cost of One-Hot Penalties in Quantum Annealing",
+  "authors": [
+    "Zeyu Yang"
+  ],
+  "affiliations": [
+    {
+      "name": "Zeyu Yang",
+      "affiliations": [
+        "Aalto University, Espoo, Finland"
+      ]
+    }
+  ],
+  "abstract": "Constrained problems are usually sent to quantum annealers as quadratic unconstrained binary optimization (QUBO) problems, with the constraints added as a penalty. A driver that commutes with the constraint, such as an XY driver for one-hot groups, removes the penalty and has often been found to give a larger minimum gap. We ask where this difference comes from. For transverse-field annealing with a one-hot penalty of weight $A$, we prove that after rescaling to a fixed hardware range the minimum gap is at most $4\\delta_C/(2A-w)$, where $\\delta_C$ is the cost gap between the two best feasible solutions and $w$ the largest within-group cost coupling. Without rescaling the bound does not depend on $A$. Exact diagonalization of random one-hot assignment problems, with the penalty weight tuned per instance, agrees. Under D-Wave-style rescaling the XY gap is a median 2.28 times larger, against 1.25 without rescaling, and the XY driver reaches 90% success 2.9 times sooner, against 1.3. Most of the gap lost to the penalty is thus lost to the dynamic range it occupies.",
+  "categories": [
+    "quant-ph",
+    "cs.ET"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-20T18:49:35Z",
+  "license": null,
+  "comment": "15 pages, 3 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 33634,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "compilation-architecture"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "low",
+      "nature": "high"
+    },
+    "summary": "The study compares two ways of enforcing a one-hot constraint in transverse-field quantum annealing: a penalty term added to the cost, and a constraint-preserving XY driver. The author proves that once the problem coefficients are rescaled to fit a fixed hardware range, a large penalty weight caps the minimum gap, so most of the penalty's cost is a loss of dynamic range. Exact diagonalization on random assignment instances supports this, with the XY driver giving a median gap about 2.3 times larger and reaching high success about 2.9 times sooner.",
+    "key_facts": {
+      "main_claim": "After rescaling to a fixed hardware coefficient range, the minimum gap of a penalty-based one-hot annealer is bounded by a quantity that falls as the inverse of the penalty weight, while the XY driver's gap does not depend on the weight.",
+      "method": "Analytical bound from the end-of-anneal gap and the rescaling factor, checked by exact diagonalization on random quadratic semi-assignment instances and by closed-system anneals.",
+      "platform_or_code": "D-Wave-style transverse-field annealing with rescaled coefficient ranges; no specific device is modelled",
+      "headline_numbers": [
+        {
+          "quantity": "median gap ratio of XY driver to best-tuned penalty, with hardware rescaling",
+          "value": "2.28",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "median gap ratio of XY driver to best-tuned penalty, without rescaling",
+          "value": "1.25",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "median speed-up to 90% success, with hardware rescaling",
+          "value": "2.9",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum annealing",
+      "one-hot penalty",
+      "XY driver",
+      "minimum spectral gap",
+      "hardware rescaling",
+      "random quadratic semi-assignment"
+    ],
+    "builds_on": "Builds on the constraint-preserving XY driver of Hen and Spedalieri (2016) and the rescaling analyses of Ohno and Togawa (2026) and Doucet et al. (2026); it isolates the effect of rescaling on the penalty gap, which the unscaled comparison of Igata et al. (2024) did not separate."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.58.5355"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.90.015002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2014.00005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature10012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3577202"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.11449"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.26687"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.5.034007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.93.062312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac16b8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/a12020034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.012320"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.2798382"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.11262"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.17528"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ae6e98"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.03546"
+      ],
+      "dois": [
+        "10.1109/tqe.2026.3678999"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.13.034037"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.76.042319"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5089550"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.10.054062"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.62.062314"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.07835"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41592-019-0686-2"
+      ]
+    }
+  ]
+}

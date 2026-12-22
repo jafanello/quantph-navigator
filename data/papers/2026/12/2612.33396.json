@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "id": "2612.33396",
+  "version": 1,
+  "title": "Measurement Limits and a Segal-Bargmann Framework for Bosonic State Tomography",
+  "authors": [
+    "Jie Xu"
+  ],
+  "affiliations": [],
+  "abstract": "A bosonic quantum memory can preserve the populations of a logical qubit while losing the relative phase of a superposition. We determine how many copies of a dephased state are needed to estimate its fidelity to the initial state and when parity measurements determine this fidelity. For the initial state $(|0\\rangle+|n\\rangle)/\\sqrt{2}$ with known $n$ and real coherence after dephasing, displaced parity requires $\\Theta(n^{1/2})$ copies at fixed worst-case root mean square error (RMSE) $0<\\delta<1/4$. A detector that resolves photon numbers through $\\lfloor n/4\\rfloor$ requires $\\Theta(n^{1/4})$ copies with a suitable one-bit readout and $\\Theta((n/\\log n)^{1/4})$ with the full count record. For two modes, we show that a parity scan can uniquely identify a number state without determining the fidelity of other states to it. We derive a sharp stability bound for general observables. To reconstruct bosonic states and their Wigner functions from sparse, noisy parity scans, we develop a tiered Segal-Bargmann framework. A regressor learns a penalty for each Fock amplitude from angular moments of an estimated wave function and its first covariant derivative. At cutoff $d\\geq 3$, $2d-3$ real moments are necessary and sufficient for local recovery of almost every pure state up to global phase and rotation. With the learned parameters fixed after training on shallow circuits, fidelity exceeds $0.98$ in 895 of 900 simulations of deeper circuits, cat states and Haar-random states. On ten digitized experimental grid-state scans, the Wigner estimator uses 729 of 6,561 sites per scan and reduces mean RMSE at the remaining sites by 44 percent relative to published neural network predictions.",
+  "categories": [
+    "quant-ph",
+    "math.ST"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-20T15:40:08Z",
+  "license": null,
+  "comment": "42 pages, 12 figures, 15 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 152848,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "control-characterisation",
+        "quantum-machine-learning",
+        "sensing-metrology"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The paper studies how many measurement copies are needed to estimate how well a dephased bosonic superposition state is preserved, comparing parity readouts with photon-number-resolved readouts. It also introduces a machine-learning state and Wigner-function estimator built on Bargmann-space features computed from sparse parity scans. The estimator is tested on simulated states and on digitised published experimental scans.",
+    "key_facts": {
+      "main_claim": "Displaced parity needs a number of copies that grows with the square root of the photon number to reach fixed fidelity error, while a photon-number-resolved detector with one-bit readout reduces this to a fourth-root scaling.",
+      "method": "Analytic copy-complexity bounds for fidelity estimation, combined with a learned regularised estimator in a Segal-Bargmann representation trained on shallow simulated circuits.",
+      "platform_or_code": "Bosonic oscillator modes, including trapped-ion and resonator grid-state data",
+      "headline_numbers": [
+        {
+          "quantity": "Fidelity above 0.98 in simulations",
+          "value": "895 of 900 simulated states",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Sites used per scan by the Wigner estimator",
+          "value": "729 of 6,561 sites",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Reduction in mean RMSE at remaining sites versus published neural network",
+          "value": "44 percent",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "bosonic state tomography",
+      "parity measurement",
+      "photon-number resolution",
+      "Segal-Bargmann",
+      "Wigner function",
+      "fidelity estimation",
+      "grid states",
+      "cat states"
+    ],
+    "builds_on": "Extends the neural and generative-model reconstructions of resonator grid states of Tang et al. and Dugan et al. by using learned Fock-space penalties from Bargmann-space moments rather than a deep network."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1998.0167"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.64.012310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature18949"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-05782-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-08899-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1243289"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.40.2847"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.70.1244"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.81.299"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.40.749"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.15.449"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.76.4344"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.78.2547"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.60.674"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.89.200402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/wsqr-j9f4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-78317-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0910.3571"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052327"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.010303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.042002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.023705"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.105.150401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-025-03086-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.18136"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2024.3357972"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010346"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.033280"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.230501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms9498"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.020333",
+        "10.1103/prxquantum.6.010902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/qd1c-1fk9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1421-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.88.012109"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.93.052105"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.062104"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.17626177"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.06232"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.140502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.21584"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.55.r1561"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1464-4266/6/6/014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/55gp-mfg6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-022-00552-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-018-0048-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/optica.389482"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.033278"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.053705"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.18801"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/xdcg-6df5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/axioms15110815"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.11429/ppmsj1919.22.4_264"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.02049"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.24497"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22630/mgv.2023.32.3.8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1215/ijm/1255632508"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/cpa.3160140303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.063605"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-10-06-831"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00036811.2011.584186"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms1147"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.05508"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.65.036205"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4153/s0008439524000304"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1403.4769"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.115.137002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-981-15-5191-8_9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.104.022408"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10444-018-9589-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/3318681"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/01621459.1963.10500830"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-662-03718-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-017-0043-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/aos/1176344552"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "id": "2612.34612",
+  "version": 1,
+  "title": "Quantum Epistasis Model: Learning Higher-Order Protein Fitness Dependencies from Pairwise Quantum Interactions",
+  "authors": [
+    "Muhammad Daud",
+    "Cedric Damour",
+    "Du Huynh",
+    "Jingbo Wang",
+    "Frederic Cadet"
+  ],
+  "affiliations": [
+    {
+      "name": "Muhammad Daud",
+      "affiliations": [
+        "QUISA, University of Western Australia, Crawley, 6009 WA, Australia",
+        "DSIMB, BIGR, Inserm, University Paris City & University of Reunion, UMR S1134, Paris, France"
+      ]
+    },
+    {
+      "name": "Cedric Damour",
+      "affiliations": [
+        "ENERGYLab, University of Reunion, Saint-Denis, EA 4079, France"
+      ]
+    },
+    {
+      "name": "Du Huynh",
+      "affiliations": [
+        "Department of Computing, University of Western Australia, Crawley, 6009 WA, Australia"
+      ]
+    },
+    {
+      "name": "Jingbo Wang",
+      "affiliations": [
+        "QUISA, University of Western Australia, Crawley, 6009 WA, Australia"
+      ]
+    },
+    {
+      "name": "Frederic Cadet",
+      "affiliations": [
+        "DSIMB, BIGR, Inserm, University Paris City & University of Reunion, UMR S1134, Paris, France",
+        "Quantum for Biologics, PEACCEL, Paris, France"
+      ]
+    }
+  ],
+  "abstract": "Reconstructing protein fitness landscapes from limited experimental measurements is challenging due to the combinatorial growth of genotype space and higher-order epistatic interactions. Walsh expansions provide an established framework for modeling these dependencies, but explicitly incorporating higher-order interactions increases the number of candidate features. We introduce the Quantum Epistasis Model (QEM), a supervised variational quantum framework that represents genotype-to-fitness relationships through computational-basis probabilities. QEM combines a parameterized epistatic phase Hamiltonian with continuous-time quantum-walk evolution on the genotype hypercube, allowing nonlinear fitness dependencies to emerge from pairwise phase interactions. Using progressive layerwise optimization, we evaluate QEM on the experimentally characterized mTagBFP2-mKate2 landscape of $2^{13}=8192$ genotypes. QEM achieves a test $R^2$ of 0.9384 using 106 variational parameters, outperforming pairwise Walsh regression and achieving accuracy comparable to third-order Walsh models. The nonlinear MoCHI benchmark achieves higher predictive accuracy with more parameters in the investigated pairwise configuration. Progressive layerwise optimization achieves approximately 26-fold lower training mean squared error than direct full-circuit optimization at depth $L=15$ in the investigated comparison. Walsh spectral analysis reveals higher-order components in the learned fitness representation despite the pairwise phase Hamiltonian. Removing these components increases test RMSE by 43.7\\%, demonstrating their contribution to predictive accuracy. These findings establish QEM as a structured quantum approach to epistatic fitness prediction, capable of generating useful higher-order dependencies without explicitly parameterizing higher-order phase interactions.",
+  "categories": [
+    "quant-ph",
+    "q-bio.QM"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-21T11:59:46Z",
+  "license": null,
+  "comment": "26 pages, 6 figures, poster presented at QIP 2027",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 65257,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-machine-learning",
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "machine-learning",
+        "other"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors encode protein genotypes as computational-basis states of a qubit register and train a variational circuit that alternates pairwise phase interactions with quantum-walk evolution on the genotype hypercube. Trained by layerwise optimisation in exact statevector simulation on a 13-mutation fluorescent-protein dataset, the model reaches a test R^2 above that of pairwise Walsh regression and close to third-order Walsh models. The authors state that hardware execution is not yet tested.",
+    "key_facts": {
+      "main_claim": "The Quantum Epistasis Model reaches a test R^2 of 0.9384 on the mTagBFP2-mKate2 landscape with 106 variational parameters, outperforming pairwise Walsh regression and comparable to third-order Walsh models.",
+      "method": "A supervised variational circuit with a pairwise epistatic phase Hamiltonian and continuous-time quantum-walk layers is trained with progressive layerwise optimisation, using exact state vector probabilities.",
+      "platform_or_code": "Exact statevector simulation of a 13-qubit hypercube circuit; no hardware run",
+      "headline_numbers": [
+        {
+          "quantity": "Test R^2 of the QEM model",
+          "value": "0.9384",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Number of variational parameters",
+          "value": "106",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Training MSE reduction of layerwise versus direct optimisation at depth L=15",
+          "value": "approximately 26-fold",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Test RMSE increase when higher-order Walsh components are removed",
+          "value": "43.7%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "CNOT gates in the elementary decomposition for L=15",
+          "value": "approximately 2,340",
+          "section": "4.3 Quantum Hardware Considerations and Future Directions"
+        },
+        {
+          "quantity": "Genotypes in the landscape",
+          "value": "2^13=8192",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "protein fitness landscape",
+      "quantum walk",
+      "epistatic phase Hamiltonian",
+      "Walsh expansion",
+      "layerwise optimization",
+      "mTagBFP2-mKate2"
+    ],
+    "builds_on": "Builds on the Walsh-Hadamard epistasis regression of Poelwijk et al. and the layerwise training of Skolik et al.; here higher-order dependencies come from quantum-walk interference over pairwise phases rather than from an explicit higher-order expansion."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nrm2805"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-020-15512-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nmeth.3027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1371/journal.pcbi.1004771"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-019-12130-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1371/journal.pcbi.1012132"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cels.2023.07.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41592-021-01100-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.062324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-022-00063-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-00288-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-020-00036-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.16921"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/a12020034"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.023302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0980-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1534/genetics.116.195214"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.032309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-21728-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-12-09-214"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-023-00132-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1186/s13059-024-03444-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-025-00239-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-026-00370-z"
+      ]
+    }
+  ]
+}

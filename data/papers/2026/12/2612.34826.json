@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "id": "2612.34826",
+  "version": 1,
+  "title": "Robustness Level Sets for Parametric Quantum Gate Synthesis",
+  "authors": [
+    "Huiqi Xue",
+    "Xiu-Hao Deng"
+  ],
+  "affiliations": [
+    {
+      "name": "Huiqi Xue",
+      "affiliations": [
+        "International Quantum Academy, Shenzhen 518048, China"
+      ]
+    },
+    {
+      "name": "Xiu-Hao Deng",
+      "affiliations": [
+        "International Quantum Academy, Shenzhen 518048, China",
+        "Shenzhen Branch, Hefei National Laboratory, Shenzhen, 518048, China."
+      ]
+    }
+  ],
+  "abstract": "A robust pulse is traditionally obtained by optimizing the fidelity of one target gate at a time, each gate on its own landscape. The pulses of a gate family are then unrelated to one another, and the continuity between neighbouring gates is under-exploited. To capture this intrinsic continuity, we propose the target-independent quantum control robustness landscape (QCRL), which is defined from the lowest-order terms of the Magnus expansion of the error propagator in the toggling frame. Robust controls of every parametric gate lie on the same level set of this landscape, which is locally a smooth submanifold of dimension $p-r$ for $p$ control parameters and $r$ independent constraints. Traversing the level set produces the family, which is the essence of the proposed algorithm, robustness-invariant pulse variation (RIPV). It is a predictor-corrector continuation that varies one optimized seed pulse along the submanifold while holding the $r$ constraints, the dimensionless components of these lowest-order Magnus terms, at zero to within $10^{-10}$. For $R_x(\\theta)$ under quasistatic detuning noise, a single sweep along the level set spans the full family at first order and at first-plus-second order in the noise strength. Every pulse keeps an average gate fidelity above 0.999, computed by exact propagation, up to detunings of 4.7% and 10.5% of the peak control amplitude. The same construction yields a dual-control family robust to three-axis noise. By shifting from optimizing target-dependent fidelity to maintaining target-independent robustness, we unify the synthesis of robust gate families into a single geometric traversal.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-21T13:58:48Z",
+  "license": null,
+  "comment": "8 pages main text (4 figures) + 15 pages supplemental material (2 figures). Accepted manuscript published in Quantum Science and Technology 11, 04LT01 (2026). Code and data available at https://github.com/QDynamics/RIPV",
+  "journal_ref": "Quantum Sci. Technol. 11, 04LT01 (2026)",
+  "doi": "10.1088/2058-9565/aec190",
+  "source": "fulltext",
+  "fulltext_chars": 99936,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "hardware",
+      "nature": "theory",
+      "research_area": [
+        "control-characterisation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors define a robustness function, built from the lowest-order Magnus terms of the noise error propagator, that does not depend on which target gate is wanted. Robust pulses for every gate in a parametric family then sit on one common level set of this function. A predictor-corrector continuation walks a single robust seed pulse along that set to generate the full R_x(theta) family, without optimizing each gate separately. Under quasistatic detuning noise the generated pulses keep average gate fidelity above 0.999 over a few percent of detuning.",
+    "key_facts": {
+      "main_claim": "One robust seed pulse can be continued along a level set of a target-independent robustness function to obtain a whole parametric gate family that stays robust to quasistatic detuning noise.",
+      "method": "Predictor-corrector continuation on the level set where selected Magnus-term components vanish, with the fidelity checked by exact numerical propagation of the full Hamiltonian.",
+      "platform_or_code": "Generic single-qubit control model with no specific device; a two-qubit tunable-coupler XY model is used as a portability check; the paper states code is archived.",
+      "headline_numbers": [
+        {
+          "quantity": "pulses accepted in the first-order robust R_x(theta) family",
+          "value": "629 pulses",
+          "section": "Single-Qubit Control"
+        },
+        {
+          "quantity": "detuning limit of the first-order family with infidelity below 1e-3",
+          "value": "4.7% of peak control amplitude",
+          "section": "Single-Qubit Control"
+        },
+        {
+          "quantity": "pulses accepted in the first- plus second-order R_x(theta) family",
+          "value": "2566 pulses",
+          "section": "Single-Qubit Control"
+        },
+        {
+          "quantity": "detuning limit of the second-order family with infidelity below 1e-3",
+          "value": "10.5% of peak control amplitude",
+          "section": "Single-Qubit Control"
+        },
+        {
+          "quantity": "pulses accepted in the dual-control three-axis noise family",
+          "value": "266 pulses",
+          "section": "Multi-Axis Noise"
+        },
+        {
+          "quantity": "average gate fidelity kept by every pulse of the families",
+          "value": "above 0.999",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum control robustness landscape",
+      "robustness-invariant pulse variation",
+      "Magnus expansion",
+      "level-set continuation",
+      "quasistatic detuning noise",
+      "robust gate family"
+    ],
+    "builds_on": "Extends per-gate robust pulse optimization, using the second-order robust R_x(2pi) seed of Ref. [1]; unlike the per-gate fidelity-plus-penalty approach, robustness is an equality constraint and the family is generated by one continuation with no per-gate optimization."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23460"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1093649"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.79.013422"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/12/7/075008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8113/41/20/205305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/ac5189"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s0219025713500215"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/aa6b77"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.120402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0907.2354"
+      ],
+      "dois": [
+        "10.1103/physreva.86.013405"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.120504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2208.14193"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.73.053401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9780898719154"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "math/0603716"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2210.14521"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.23.054002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aaafe9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac4421"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2210.14521"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.73.053401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8113/41/20/205305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9780898719154"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "math/0603716"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1208.0928"
+      ],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1604.00032"
+      ],
+      "dois": [
+        "10.1103/physrevlett.117.060505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

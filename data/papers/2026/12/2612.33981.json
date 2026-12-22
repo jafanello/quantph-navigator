@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "id": "2612.33981",
+  "version": 1,
+  "title": "A code-agnostic streaming AI decoder for real-time quantum error correction",
+  "authors": [
+    "Samira Sayedsalehi",
+    "Fabian Finger",
+    "Krysta Svore",
+    "Nader Bagherzadeh",
+    "Taylor L. Patti"
+  ],
+  "affiliations": [
+    {
+      "name": "Samira Sayedsalehi",
+      "affiliations": [
+        "Department of Electrical Engineering and Computer Science, University of California, Irvine, CA, USA"
+      ]
+    },
+    {
+      "name": "Fabian Finger",
+      "affiliations": [
+        "NVIDIA Corporation, Santa Clara, CA, USA"
+      ]
+    },
+    {
+      "name": "Krysta Svore",
+      "affiliations": [
+        "NVIDIA Corporation, Santa Clara, CA, USA"
+      ]
+    },
+    {
+      "name": "Nader Bagherzadeh",
+      "affiliations": [
+        "Department of Electrical Engineering and Computer Science, University of California, Irvine, CA, USA"
+      ]
+    },
+    {
+      "name": "Taylor L. Patti",
+      "affiliations": [
+        "NVIDIA Corporation, Santa Clara, CA, USA"
+      ]
+    }
+  ],
+  "abstract": "Realizing fault-tolerant quantum computation will require accurate real-time decoders and ongoing code innovation. However, many decoders target just one code family, operate offline, or process every detector even when few events occur. To address these limitations, we introduce the Generalized Sparse Mamba Decoder (GSMD), a neural decoder for real-time streaming across diverse codes. It processes sparse sequences of detection events in linear time, avoiding the quadratic cost of full self-attention. We train its selective state-space models using the circuit's detector error model to capture memory-experiment event correlations. In simulations of 120 syndrome extraction rounds under SI1000 circuit-level noise, the same architecture decodes surface, color, and bivariate bicycle codes at $3.9$ to $18.3~\\mu\\mathrm{s}$ per round on one NVIDIA GB200 GPU, faster than all matched GPU baselines. GSMD is less accurate than offline TCBP-JOBS, but decodes 2.8x to 90.2x faster. On the surface code, GSMD lowers the logical error rate by up to 68\\% relative to uncorrelated minimum-weight perfect matching and outperforms correlated matching through~$d=7$. On the superdense color code, its mean logical error rate is 67\\% to 85\\% lower than that of Chromobius at~$d=5$ to~$11$. On the~$[[72,12,6]]$ bivariate bicycle code, it achieves 83 times the throughput of sliding-window Relay-BP at a 37\\% higher logical error rate, and with 64 parallel blocks the compute cost falls to $0.24~\\mu\\mathrm{s}$ per logical qubit per round. On experimental data from Google's Sycamore and Willow processors, three-model ensembles match or outperform tensor-network decoding at~$d=3$ and~$5$ and come within 1\\% of the Libra decoder at~$d=7$ in the~$X$-basis. These results demonstrate that a single sparse architecture with linear attention can decode fundamentally distinct quantum codes with competitive accuracy in real-time.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-21T04:17:44Z",
+  "license": null,
+  "comment": "13 pages, 3 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 161047,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "error-correction",
+        "quantum-machine-learning",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The paper introduces GSMD, a neural decoder for quantum error correction that needs only the detector error model and detector coordinates, so one architecture serves surface, colour and bivariate bicycle codes. It works on sparse detection-event tokens with causal, chunked streaming through state-space layers. Simulations give per-round decoding times in the microsecond range on one GPU, faster than matched GPU baselines at some cost in accuracy, and fine-tuned ensembles come close to the best decoders on Google experimental data.",
+    "key_facts": {
+      "main_claim": "A single sparse, code-agnostic neural decoder with linear-time state-space layers decodes surface, colour and bivariate bicycle codes faster than matched GPU baselines, with competitive accuracy, and streams in real time.",
+      "method": "Sparse detection-event tokens built from the detector error model are processed by selective state-space (Mamba-style) layers in a causal streaming decoder; models are trained on simulated circuits and then fine-tuned on Sycamore and Willow experimental data.",
+      "platform_or_code": "Surface, colour and bivariate bicycle QEC codes; Google Sycamore and Willow processors; one NVIDIA GB200 GPU",
+      "headline_numbers": [
+        {
+          "quantity": "decoding time per round across surface, colour and bivariate bicycle codes",
+          "value": "3.9 to 18.3 μs",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "decoding speed-up relative to offline TCBP-JOBS",
+          "value": "2.8x to 90.2x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "logical error rate reduction on the surface code relative to uncorrelated minimum-weight perfect matching",
+          "value": "up to 68%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "logical error rate reduction on the superdense colour code relative to Chromobius",
+          "value": "67% to 85%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "throughput relative to sliding-window Relay-BP on the [[72,12,6]] bivariate bicycle code",
+          "value": "83 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "gap to the Libra decoder at distance 7 in the X basis on experimental data",
+          "value": "within 1%",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "neural decoder",
+      "Mamba state-space model",
+      "detector error model",
+      "streaming decoding",
+      "bivariate bicycle code",
+      "colour code",
+      "surface code"
+    ],
+    "builds_on": "The Sparse Mamba Decoder for the surface code, generalised here to several code families with a code-agnostic input built from the detector error model and sparse tokens for each detection event."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2399-1984/aceba6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-10-10-1498"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.15933"
+      ],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1310.0863"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.031007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05434-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.10988"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.03128"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.04969"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-22-585"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.08813"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.01779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.21321"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-63214-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08148-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.07737"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.023181"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01403-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.17156"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01033-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-06-30-2149"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.22347"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.16311"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.17014"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.27119"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.41398"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2502.19971"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.08358"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.01683"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2312.00752"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2408.12135"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.21906"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.41413"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2003.00982"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2103.02202"
+      ],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2402.08678"
+      ],
+      "dois": [
+        "10.1145/3637528.3672044"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.15569"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-12-20-605"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.03869"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.97.180501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02295996"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.13879"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.28867"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2401.12434"
+      ],
+      "dois": [
+        "10.1103/77j6-32xx"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-42482-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.040344"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.34481"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.08467"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.23923"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.17631"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.26447"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.04892"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2302.06675"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3505637"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce57702.2023.00107"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/01621459.1927.10502953"
+      ]
+    }
+  ]
+}

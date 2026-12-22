@@ -1,0 +1,546 @@
+{
+  "schema_version": 1,
+  "id": "2612.35166",
+  "version": 1,
+  "title": "Low-latency surface-code decoding on an FPGA with local sparse matching and neural network fallback",
+  "authors": [
+    "Ziqi Li",
+    "Yuqing Wang",
+    "Angrui Du",
+    "Yujia Wu",
+    "Wenjun Zhang",
+    "Wenlan Chen"
+  ],
+  "affiliations": [],
+  "abstract": "Quantum error correction with mid-circuit feedback requires decoders that are both fast and accurate. We present a hybrid surface-code decoder in which a simple local sparse matcher resolves most syndromes and a compact neural network decodes the rest. The network receives the matcher's intermediate state, which allows much smaller networks to approach the accuracy of minimum-weight perfect matching (MWPM) on the hardest records: at code distance d=7, a network with 0.8 million parameters is more accurate than detector-only networks with up to 251 million. On a field-programmable gate array (FPGA) at physical noise strength p=0.001, the decoder reaches mean latencies of 9-59ns for d=3,5,7. This is 1.7-4.5$\\times$ lower than SpinalHelios on the same device and an estimated 4.7-18$\\times$ lower than Micro Blossom, with a logical error probability close to that of MWPM.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-21T16:38:13Z",
+  "license": null,
+  "comment": "15 pages, 6 figures, 1 table, plus 15 pages of Supplementary Information with 2 figures and 9 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 87867,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "A hybrid surface-code decoder is described in which a restricted local matcher resolves most syndromes and a compact neural network handles the remainder, using the matcher's partial state as input. Implemented on an FPGA, the decoder resolves most low-noise blocks within tens of nanoseconds. Its logical error probability stays close to minimum-weight perfect matching, and its mean latency is lower than that of a Union-Find FPGA decoder on the same board.",
+    "key_facts": {
+      "main_claim": "A hybrid FPGA decoder reaches mean latencies of 9 to 59 ns at distances 3, 5 and 7 at physical noise p=0.001, with logical error probability close to minimum-weight perfect matching.",
+      "method": "A local sparse matcher with a fixed cycle budget resolves most blocks, and a quantized neural network that receives the matcher's frozen partial state decodes the blocks the matcher rejects; both stages were timed on the FPGA.",
+      "platform_or_code": "rotated surface code; Xilinx Virtex UltraScale+ VU13P FPGA",
+      "headline_numbers": [
+        {
+          "quantity": "mean decoding latency at p=0.001",
+          "value": "9-59 ns for d=3,5,7",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "latency reduction relative to SpinalHelios on the same FPGA",
+          "value": "1.7-4.5 times lower",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "estimated latency reduction relative to Micro Blossom",
+          "value": "4.7-18 times lower",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "parameters of the deployed network at d=7",
+          "value": "0.8 million",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "local sparse matching",
+      "neural network fallback",
+      "fpga decoder",
+      "surface code",
+      "mid-circuit feedback",
+      "minimum-weight perfect matching"
+    ],
+    "builds_on": "Builds on hierarchical and predecoder schemes and on FPGA matching decoders such as Micro Blossom and SpinalHelios (Helios Union-Find); unlike them, the rejected blocks are passed to the network together with the matcher's partial matching state rather than discarded."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.r2493"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.1996.548464"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-42482-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06927-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09848-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-73331-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.041058"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.24077"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-12-02-595"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2024.3467271"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.16203"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-66773-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41928-024-01319-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3676641.3716005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce57702.2023.00107"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-01-29-48"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aa955a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08148-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2022.3174017"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2305.15767"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.04892"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2001.11427"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.19.034050"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3575693.3575733"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3620666.3651339"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2306.17142"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ace64d"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.25222"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tc.2019.2948612"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3505637"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.14773458"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/01621459.1927.10502953"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.r2493"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.1996.548464"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-42482-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06927-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09848-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-73331-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.041058"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.24077"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-12-02-595"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2024.3467271"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.16203"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-66773-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41928-024-01319-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3676641.3716005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce57702.2023.00107"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-01-29-48"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aa955a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08148-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2022.3174017"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2305.15767"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.04892"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2001.11427"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.19.034050"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3575693.3575733"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3620666.3651339"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2306.17142"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ace64d"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.25222"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tc.2019.2948612"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3505637"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.14773458"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/01621459.1927.10502953"
+      ]
+    }
+  ]
+}

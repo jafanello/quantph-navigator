@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "id": "2612.31758",
+  "version": 1,
+  "title": "EMS: an entropy microservice management system for attested multi-source randomness",
+  "authors": [
+    "Ziqing Guo",
+    "Anthony Lawrence"
+  ],
+  "affiliations": [
+    {
+      "name": "Ziqing Guo",
+      "affiliations": [
+        "Light Rider Inc."
+      ]
+    },
+    {
+      "name": "Anthony Lawrence",
+      "affiliations": [
+        "Light Rider Inc."
+      ]
+    }
+  ],
+  "abstract": "It is well known that random bits close to uniform can be extracted from an imperfect source, provided that the source contains somewhat more unpredictability, measured by its min-entropy, than the number of bits taken out. In this paper we describe the Entropy Microservice Management System (EMS), a service that applies this principle to several quantum and classical sources of randomness at once. EMS collects samples from the sources, checks them with continuous health tests, and releases m random bits once the min-entropy credited to the collected samples reaches m + 160 bits. Each response comes with a digitally signed receipt that names the sources used and the credited min-entropy, so that the origin of the bits can be checked later. We show that, when the samples of several sources are combined in a way that keeps each of them recoverable, the combined input is at least as unpredictable as the best single source. As an application, we obtain a simple rule for how many bytes to take from each source so that one uncompromised source is sufficient. We also report measurements of the running service: the time spent on each step of a 32-byte request (about 10 {\\mu}s to produce the bits and 28 {\\mu}s to sign the receipt with a conventional signature scheme, or 0.82 ms with a post-quantum scheme), the min-entropy credited for seven combinations of sources, a check of 1000 consecutive outputs of the public randomness beacon of the service, and samples taken with error-detecting codes on a 54-qubit superconducting quantum processor.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-18T23:44:16Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 49753,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "cryptography",
+        "information-theory",
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "low",
+      "nature": "medium"
+    },
+    "summary": "A randomness service draws bits from several quantum and classical sources and releases output only when the credited min-entropy covers the requested length plus a fixed margin. Each response carries a signed receipt that names the sources and the credit. Timing measurements of the running service and a small encoded-sampling test on a 54-qubit superconducting processor are reported.",
+    "key_facts": {
+      "main_claim": "Combining several randomness sources gives at least the unpredictability of the best single source, so one trusted source is enough when the draw is sized accordingly.",
+      "method": "An information-theoretic argument based on an injective encoding of the contributions, together with timing and credit measurements on a deployed service and a syndrome test on an IQM processor.",
+      "platform_or_code": "IQM Emerald 54-qubit superconducting processor; SHAKE-256 extractor",
+      "headline_numbers": [
+        {
+          "quantity": "Time to produce the bits for a 32-byte request",
+          "value": "about 10 μs",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Time to sign the receipt with Ed25519",
+          "value": "28 μs",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Time to sign the receipt with a post-quantum scheme",
+          "value": "0.82 ms",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Number of qubits of the quantum processor sampled",
+          "value": "54-qubit",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "randomness service",
+      "min-entropy accounting",
+      "leftover hash lemma",
+      "signed receipt",
+      "SHAKE-256 extractor",
+      "ML-DSA-65",
+      "error-detecting code sampling"
+    ],
+    "builds_on": "Extends randomness beacons (NIST, Bell-test beacon) and leftover-hash-lemma extraction from one source to several mixed quantum and classical sources, with a signed per-response credit record."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.89.015004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature09008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-018-0019-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1102120.1102148"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.6028/nist.ir.8213-draft"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539795293172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23461"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s13389-012-0027-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.6028/nist.fips.204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/73007.73009"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539793244708"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0217015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539705447141"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09054-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys2300"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10521-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-022-01643-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.6028/nist.sp.800-90b"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00039-004-0451-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.6028/nist.fips.202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0022-0000(79)90044-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2011.2158473"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/3-540-48658-5_15"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-540-78967-3_11"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-540-28628-8_30"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2508859.2516653"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3597793"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.3.054004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-981-15-5191-8_6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.6028/nist.sp.800-90ar1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tse.1977.229904"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.6028/nist.fips.203"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.6028/nist.sp.800-22r1a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.793"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.198"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    }
+  ]
+}

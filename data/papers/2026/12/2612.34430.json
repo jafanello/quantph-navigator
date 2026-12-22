@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "id": "2612.34430",
+  "version": 1,
+  "title": "Syndrome-Verified Neural Pre-Decoding for Quantum Error Correction",
+  "authors": [
+    "Tianyi Bao",
+    "Mabiao Long",
+    "Zichao He",
+    "Yehui Tang",
+    "Junchi Yan"
+  ],
+  "affiliations": [
+    {
+      "name": "Tianyi Bao",
+      "affiliations": [
+        "Shanghai Jiao Tong University"
+      ]
+    },
+    {
+      "name": "Mabiao Long",
+      "affiliations": [
+        "Shanghai Jiao Tong University",
+        "Shanghai Innovation Institute"
+      ]
+    },
+    {
+      "name": "Zichao He",
+      "affiliations": [
+        "Shanghai Jiao Tong University"
+      ]
+    },
+    {
+      "name": "Yehui Tang",
+      "affiliations": [
+        "Renmin University of China"
+      ]
+    },
+    {
+      "name": "Junchi Yan",
+      "affiliations": [
+        "Shanghai Jiao Tong University",
+        "Shanghai Innovation Institute"
+      ]
+    }
+  ],
+  "abstract": "Practical fault-tolerant quantum computing requires decoders that combine high logical accuracy with low per-shot overhead under realistic circuit-level noise. However, classical algorithmic decoders repeatedly run costly iterative inference or algebraic search even on recurring local fault patterns, whereas standalone neural decoders rely on large models and massive training budgets while producing logical predictions that cannot be verified against the observed syndrome. Here we present a syndrome-verified, backend-agnostic neural pre-decoding framework operating directly on the circuit-level detector error model (DEM). Using a compact message-passing network ($\\sim 1.7\\times10^5$ parameters) restricted to $K$-hop active subgraphs around fired detectors, the pre-decoder estimates mechanism-level fault posteriors at a computational cost that scales with active syndrome volume rather than full decoding-graph size. Through a commit-or-defer routing rule (CoD), thresholded candidates are committed without invoking the backend (either directly or after lightweight posterior-guided local repair) only when they yield zero syndrome residual on the full DEM, while unresolved rare shots are deferred to a classical decoder guided by the same soft posteriors. Across 20 circuit-level benchmark configurations spanning bivariate bicycle (BB), random quantum Tanner, rotated surface, and triangular colour codes paired with BP-OSD, Relay-BP, and MWPM, CoD lowers the mean logical error rate (LER) in all 20 settings at $p=0.002$ (by up to 48.5%) while removing 90.4%-99.8% of backend calls. In our circuit-level comparisons with transformer decoders, CoD achieves lower observed LER with substantially fewer training samples. Trained on roughly $3\\times10^6$ shots per model, it outperforms full-graph neural message passing on BB72 and BB144 under code-capacity noise with 42-56x fewer neural inference FLOPs.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-21T09:58:36Z",
+  "license": null,
+  "comment": "24 pages, 11 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 81242,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors propose a neural pre-decoder for qLDPC and surface codes under circuit-level noise. A small message-passing network estimates fault probabilities only on a local neighbourhood of the fired detectors, and a candidate is committed when it reproduces the full syndrome, otherwise it is repaired locally or handed to a classical decoder with the learned posteriors as guidance. Simulations show lower logical error rates than the classical backends on the tested code instances while most backend calls are avoided.",
+    "key_facts": {
+      "main_claim": "A syndrome-verified neural pre-decoder lowers the mean logical error rate in all 20 tested code and backend configurations at p=0.002 while removing most backend calls.",
+      "method": "A compact GRU message-passing network on K-hop active subgraphs of the detector error model predicts fault posteriors, followed by a commit-or-defer rule with local repair and posterior-guided backend decoding, trained on simulated shots.",
+      "platform_or_code": "Bivariate bicycle, random quantum Tanner, rotated surface and triangular colour codes under SI1000 circuit-level noise, with BP-OSD, Relay-BP and MWPM backends",
+      "headline_numbers": [
+        {
+          "quantity": "Maximum relative reduction in mean logical error rate",
+          "value": "up to 48.5%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Fraction of backend calls removed",
+          "value": "90.4%-99.8%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Neural network size",
+          "value": "~1.7×10^5 parameters",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Training shots per model",
+          "value": "roughly 3×10^6 shots",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Neural inference FLOP reduction versus full-graph message passing",
+          "value": "42-56x fewer",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "neural pre-decoder",
+      "detector error model",
+      "qLDPC codes",
+      "bivariate bicycle codes",
+      "commit-or-defer",
+      "BP-OSD",
+      "Relay-BP",
+      "MWPM"
+    ],
+    "builds_on": "Extends the learned message-passing decoder of Astra (Ref. [32]) and the BP-OSD and Relay-BP classical decoders by placing a compact learned pre-decoder with a syndrome-checked commit rule in front of them, instead of replacing them."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2312.08813"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2502.19971"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.01779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.07737"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2406.14527"
+      ],
+      "dois": []
+    }
+  ]
+}

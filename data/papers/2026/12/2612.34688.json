@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "id": "2612.34688",
+  "version": 1,
+  "title": "Quantum Machine-Learning Heads on DeepVariant Representations: Accuracy, Attribution and the Path to Quantum Hardware",
+  "authors": [
+    "Javier Lazaro",
+    "Nicolás Fernández-Otero",
+    "Jorge Vázquez-Pérez",
+    "José Daniel Viqueira"
+  ],
+  "affiliations": [
+    {
+      "name": "Javier Lazaro",
+      "affiliations": [
+        "FSAS International Quantum Center, Fujitsu, Spain"
+      ]
+    },
+    {
+      "name": "Nicolás Fernández-Otero",
+      "affiliations": [
+        "Universidade de Santiago de Compostela, Spain"
+      ]
+    },
+    {
+      "name": "Jorge Vázquez-Pérez",
+      "affiliations": [
+        "Galicia Supercomputing Center (CESGA), Santiago de Compostela, Spain"
+      ]
+    },
+    {
+      "name": "José Daniel Viqueira",
+      "affiliations": [
+        "Galicia Supercomputing Center (CESGA), Santiago de Compostela, Spain"
+      ]
+    }
+  ],
+  "abstract": "Before quantum machine learning (QML) can be useful in genomics, it has to work inside the pipelines that produce genomic results. Yet it is often evaluated on isolated benchmarks. We measure what a quantum component adds when it is attached to DeepVariant, a mature deep-learning variant caller, and what changes when it is moved from simulation to a quantum computer. Internal DeepVariant representations from Illumina and Oxford Nanopore Technologies (ONT) data are classified by hybrid variational quantum classifiers (VQCs) and by quantum-kernel models, and compared with classical heads trained on the same inputs. On a held-out individual, a 5-qubit VQC falls within the range of a classical head across five training seeds, whereas a 3-qubit VQC makes clearly more errors. Multimodal quantum kernels reduce errors relative to DeepVariant by a similar amount as a classical kernel and a classical fusion head trained on the same data; the gain therefore arises from the representation and from multimodal fusion, not from the quantum component. Finally, we follow the VQC heads through finite-shot training, a calibrated noise model and execution on the QMIO quantum computer. In emulation, finite shots cause no appreciable loss, and neither does simulated noise when the model is trained with it. On the quantum computer the outcome differs. Under three increasingly strict versions of the protocol, the same 3-qubit model misclassifies between 518 and 868 of 999 candidates, whereas with the noise model built from the calibration in force it misclassifies 2 or 3, and a model trained without noise makes fewer errors on the device than the model trained with the noise model. These results provide a realistic assessment of where QML currently stands in a genomic workflow. They do not show a quantum advantage, but they provide a reusable protocol for evaluating future quantum models in genomic pipelines.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-21T12:47:06Z",
+  "license": null,
+  "comment": "33 pages, 7 figures, 12 tables. Code: https://gitlab.com/fsas-fujitsu-iqc/public/papers/quantum-heads-variant-calling. Data: https://doi.org/10.5281/zenodo.25242465",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 89156,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-machine-learning",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "other"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors attach small hybrid quantum classifiers, and quantum kernel models, to the frozen internal features of the DeepVariant genotype caller, using Illumina and Nanopore reads, and compare them with classical heads on the same inputs. In simulation a 5-qubit circuit stays within the classical range, while a 3-qubit model run on the QMIO superconducting processor makes far more errors than its calibrated emulation. The work reports no quantum advantage but offers a protocol for testing quantum models inside a genomic pipeline.",
+    "key_facts": {
+      "main_claim": "Quantum heads on DeepVariant features match classical heads in simulation, but a 3-qubit model degrades strongly on the QMIO device, so no quantum advantage is shown.",
+      "method": "Hybrid variational classifiers and fidelity quantum kernels were trained on autoencoder-reduced DeepVariant embeddings in exact simulation, with shot noise and a calibrated noise model, and then executed on QMIO.",
+      "platform_or_code": "QMIO 32-qubit superconducting processor, with CUNQA emulation and the FakeQMIO noise model; DeepVariant variant caller",
+      "headline_numbers": [
+        {
+          "quantity": "misclassified candidates of the 3-qubit model on QMIO under three protocol versions",
+          "value": "between 518 and 868 of 999",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "misclassified candidates of the 3-qubit model with the calibrated noise model",
+          "value": "2 or 3",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "candidates in the stratified evaluation subset",
+          "value": "999",
+          "section": "3.3 From simulation to hardware"
+        },
+        {
+          "quantity": "shots per circuit in the QMIO runs",
+          "value": "1,000",
+          "section": "3.3 From simulation to hardware"
+        }
+      ]
+    },
+    "keywords": [
+      "DeepVariant",
+      "variant calling",
+      "variational quantum classifier",
+      "quantum kernel",
+      "amplitude encoding",
+      "FakeQMIO noise model",
+      "genomics",
+      "healthcare"
+    ],
+    "builds_on": "Extends the classical hybrid heads of the companion study of Lazaro et al. (2026) and applies the frozen-network hybrid design of Mari et al. to the DeepVariant caller of Poplin and others (2018), moving the model to a real device, which earlier genomic QML studies did not do."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-021-85474-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-022-00062-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.10052"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1811.04968"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23474"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2403.07059"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3773656.3773669"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.19267"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-63099-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-21728-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-022-00311-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf00994018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/jimaging9070128"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.04732"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.crmeth.2025.101107"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2305.17707"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/ijms27010513"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0980-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.052421"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-22539-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2009.02823"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-020-00017-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5220/0012381600003636"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-025-00813-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.032420"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.64898/2026.12.13.772561"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.16484"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-018-0060-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/bib/bbac437"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-10-09-340"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/h49j-bsc6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.032309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41525-025-00537-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/bib/bbae391"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/wcms.1481"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1912.01703"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-02-06-226"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-021-00498-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.83.032302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nbt.4235"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-020-19074-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ad0389"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-025-00273-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.032331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.032308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.040504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.032430"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.042407"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.20912"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-49287-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2511.05209"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3489517.3530400"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-025-00287-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-27045-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-08-30-531"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6633/ad7f69"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

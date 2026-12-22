@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "id": "2612.35464",
+  "version": 1,
+  "title": "Statistical and numerical precision for scaling classical IQP training on GPUs",
+  "authors": [
+    "Oriol Balló-Gimbernat",
+    "Marcelo Sánchez",
+    "Fernando Vilariño"
+  ],
+  "affiliations": [
+    {
+      "name": "Oriol Balló-Gimbernat",
+      "affiliations": [
+        "Eurecat, Centre Tecnològic de Catalunya, Barcelona, Spain",
+        "Centre de Visió per Computador (CVC), Barcelona, Spain",
+        "Universitat Autònoma de Barcelona (UAB), Barcelona, Spain"
+      ]
+    },
+    {
+      "name": "Marcelo Sánchez",
+      "affiliations": [
+        "NVIDIA, Barcelona, Spain"
+      ]
+    },
+    {
+      "name": "Fernando Vilariño",
+      "affiliations": [
+        "Centre de Visió per Computador (CVC), Barcelona, Spain",
+        "Universitat Autònoma de Barcelona (UAB), Barcelona, Spain"
+      ]
+    }
+  ],
+  "abstract": "Instantaneous quantum polynomial-time (IQP) circuits can be trained classically with the maximum mean discrepancy (MMD), even when sampling from them is conjectured to be hard. Each training step estimates the loss from two Monte Carlo averages, drawing reference samples for circuit expectations and observables for the kernel, while floating-point precision governs rounding error. In practice, however, counts are chosen heuristically and arithmetic is kept at full precision. Here we derive data-driven sampling counts and relate the required numerical precision to the loss attainable with finite data. Drawing as many reference samples as training points matches the worst-case standard error of the targets, while the effective dimensionality of the data under the kernel sets how many observables are needed. Most published IQP models we study use fewer reference samples and more observables than these scales prescribe. For the arithmetic, we show that training can use the low-precision tensor cores of modern graphics processing units (GPUs). Combining 16-bit (fp16) forward and 4-bit (NVFP4) backward inputs raises final $\\mathrm{MMD}^2$ by a median of at most 2.6% relative to fp32 across our benchmarks, while accelerating 1024-qubit training steps by $3.3\\times$ to $4.5\\times$ on NVIDIA Blackwell GPUs. Because the observable count applies to any sampled-observable MMD objective and mixed precision transfers to other classically trainable models, such as spectral Born machines, these results make large-scale classical training of quantum generative models practical on existing GPUs.",
+  "categories": [
+    "quant-ph",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-21T18:47:43Z",
+  "license": null,
+  "comment": "15 pages, 9 figures, 2 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 60414,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "classical-simulation"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "computing-ai"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors train instantaneous quantum polynomial-time circuits classically, using a maximum mean discrepancy loss estimated from Monte Carlo averages. They derive data-driven numbers of reference samples and observables per training step, and they show that low-precision arithmetic on GPU tensor cores preserves the final loss. Mixed 16-bit forward and 4-bit backward arithmetic gives a small loss increase while speeding up 1024-qubit training steps by 3.3 to 4.5 times.",
+    "key_facts": {
+      "main_claim": "Sample counts set by the training set size and the kernel sampling rank, combined with mixed-precision GPU arithmetic, allow classical IQP training to scale with only a small change in final MMD squared.",
+      "method": "Derivation of sampling and rounding error scales, checked by training runs on Ising, teacher, MNIST and released IQP benchmarks on NVIDIA GPUs.",
+      "platform_or_code": "NVIDIA GPUs (H100 and Blackwell) running classical training of IQP circuits, implemented with the iqp-cond library",
+      "headline_numbers": [
+        {
+          "quantity": "median increase in final MMD2 with fp16 forward and NVFP4 backward inputs, relative to fp32",
+          "value": "at most 2.6%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "speed-up of 1024-qubit training steps on NVIDIA Blackwell GPUs",
+          "value": "3.3x to 4.5x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "largest published IQP models studied",
+          "value": "up to 2048 qubits",
+          "section": "V.1 Setup"
+        }
+      ]
+    },
+    "keywords": [
+      "IQP circuits",
+      "maximum mean discrepancy",
+      "sampling rank",
+      "mixed precision",
+      "NVFP4",
+      "generative models"
+    ],
+    "builds_on": "Extends the classical MMD training of IQP circuits and the published models of Ref. [1] by replacing heuristic sample counts with data-driven ones and adding a number-format analysis."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/jcdk-q3xc"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/17m1154679"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2010.0301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.080501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2017-04-25-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10107-012-0572-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rsos.211631"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9780898718027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-05-11-263"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.062324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fnsys.2016.00011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/9781118165621"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00902-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2008.0443"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-032-29915-4%5f50"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-08-31-314"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.17060"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

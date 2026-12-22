@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "id": "2612.35013",
+  "version": 1,
+  "title": "Full-colour parton showers on a quantum computer",
+  "authors": [
+    "Jack Y. Araz",
+    "Richard D. P. East",
+    "Jeffrey R. Forshaw",
+    "Maxence Grandadam",
+    "Ross Jenkinson",
+    "Maciej Koch-Janusz"
+  ],
+  "affiliations": [
+    {
+      "name": "Jack Y. Araz",
+      "affiliations": [
+        "Department of Physics and Astronomy, University College London, London, WC1E 6BT, UK",
+        "Department of Engineering, City St. George’s, University of London, London, EC1V 0HB, UK"
+      ]
+    },
+    {
+      "name": "Richard D. P. East",
+      "affiliations": [
+        "Haiqu, Inc., Newlab, 19 Morris Avenue, Brooklyn, NY 11205, USA"
+      ]
+    },
+    {
+      "name": "Jeffrey R. Forshaw",
+      "affiliations": [
+        "Department of Physics and Astronomy, University of Manchester, Manchester, UK"
+      ]
+    },
+    {
+      "name": "Maxence Grandadam",
+      "affiliations": [
+        "Haiqu, Inc., Newlab, 19 Morris Avenue, Brooklyn, NY 11205, USA"
+      ]
+    },
+    {
+      "name": "Ross Jenkinson",
+      "affiliations": [
+        "Department of Physics and Astronomy, University of Manchester, Manchester, UK"
+      ]
+    },
+    {
+      "name": "Maciej Koch-Janusz",
+      "affiliations": [
+        "Haiqu, Inc., Newlab, 19 Morris Avenue, Brooklyn, NY 11205, USA"
+      ]
+    }
+  ],
+  "abstract": "In high-energy particle collisions, quarks and gluons (partons) radiate soft gluons coherently, with quantum interference governed by their joint colour state. The colour space grows exponentially with the number of gluons, and standard parton showers cannot fully capture the interference beyond the leading-colour approximation. Here we present a hybrid parton shower in which a classical processor samples momenta and a quantum processor evolves the full colour state. A single unitary interaction generates both gluon emission and the evolution of the colour state in the absence of emission. Measuring one qubit after each emission attempt yields a shower history of unit weight. The colour symmetry of the strong interaction reduces each attempt to one rotation per radiating colour line. Both the number of qubits and the gate count per attempt grow linearly with the number of partons. On the IBM Phoenix quantum computer, we reproduce the string effect and observe colour correlations developing between initially uncorrelated partons when no gluon is emitted, an effect that vanishes at leading colour. These are the first full-colour parton shower simulations on quantum hardware.",
+  "categories": [
+    "hep-ph",
+    "quant-ph"
+  ],
+  "primary_category": "hep-ph",
+  "is_cross_list": true,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-21T15:26:13Z",
+  "license": null,
+  "comment": "14 pages, 5 figures, 3 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 69797,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-simulation",
+        "error-mitigation"
+      ],
+      "application_area": [
+        "high-energy-nuclear"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors build a hybrid parton shower in which a classical processor draws gluon momenta while a quantum register carries the full colour state. Each emission attempt is one unitary acting on the colour register and an ancilla flag, which is measured mid-circuit to decide whether a gluon was emitted. Run on the IBM Phoenix device and corrected with reference-circuit error mitigation, the data reproduce the noiseless full-colour predictions for the string effect, emission rates and colour correlations.",
+    "key_facts": {
+      "main_claim": "A full-colour parton shower run on IBM hardware reproduces the string effect and colour correlations that build up between uncorrelated partons when no gluon is emitted.",
+      "method": "Each emission attempt is a unitary on the colour register and a flag qubit, with the colour symmetry reducing each colour line to one rotation; the device data are mitigated with a linear response fitted to reference circuits.",
+      "platform_or_code": "IBM Phoenix quantum processor; Haiqu SDK used for execution and mitigation",
+      "headline_numbers": [
+        {
+          "quantity": "two-qubit gate count of the circuits run on the processor",
+          "value": "434 to 1,032",
+          "section": "III Experiments on a quantum processor"
+        },
+        {
+          "quantity": "probability of two gluons after five steps, measured",
+          "value": "0.568 ± 0.012",
+          "section": "III.1 Angular distribution of the second gluon"
+        },
+        {
+          "quantity": "fraction of second gluons in the region opposite the first gluon, measured",
+          "value": "0.275 ± 0.008",
+          "section": "III.1 Angular distribution of the second gluon"
+        },
+        {
+          "quantity": "error-mitigated third-emission probability at the first attempt, singlet-pair state",
+          "value": "0.573 ± 0.008",
+          "section": "III.2 Colour-state dependence of the emission rate"
+        },
+        {
+          "quantity": "error-mitigated third-emission probability at the first attempt, shower state",
+          "value": "0.200 ± 0.008",
+          "section": "III.2 Colour-state dependence of the emission rate"
+        },
+        {
+          "quantity": "qubits needed for a shower of 20 gluons",
+          "value": "85 qubits",
+          "section": "IV Outlook"
+        }
+      ]
+    },
+    "keywords": [
+      "parton shower",
+      "full colour",
+      "unitary dilation",
+      "qutrit encoding",
+      "colour correlators",
+      "string effect",
+      "Clifford data regression"
+    ],
+    "builds_on": "The amplitude-level soft-gluon evolution of the classical CVolver code, now evolved on a quantum register instead of by classical sampling of colour states; the Sudakov evolution without emission is realised through a unitary with a measured flag qubit."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep05%282018%29044"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0370-2693%2885%2990709-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.108.056023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0370-2693%2881%2990505-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0370-1573%2883%2990083-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.109.032432"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.126.062001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.212002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.103.076020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.106.056002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjc/s10052-024-13211-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.062339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep12%282024%29156"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2011.03.005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.045005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjc/s10052-025-15024-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep07%282012%29026"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.126.130403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjc/s10052-026-16121-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.15.5.205"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-26-592"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.68.580"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0370-2693%2801%2900725-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.126.112001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.106.036007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020332"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae4cff"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020315"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1126-6708/2006/08/059"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep11%282012%29066"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.522979"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0550-3213%2888%2990441-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep11%282022%29035"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyslectnotes.21"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-09-08-798"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2399-6528/ae8fb6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01608499"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.033098"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0550-3213%2884%2990463-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.180501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.010328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.99.054009"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep07%282023%29126"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/adebc4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.111.096001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.270502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.31"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.82.2417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052325"
+      ]
+    }
+  ]
+}

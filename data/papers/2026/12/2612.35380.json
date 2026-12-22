@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "id": "2612.35380",
+  "version": 1,
+  "title": "The Cost of Local Readout in Amplitude-Encoded Quantum Simulations",
+  "authors": [
+    "Tomáš Bezděk",
+    "Tobias Köppl",
+    "Barbara Wohlmuth"
+  ],
+  "affiliations": [
+    {
+      "name": "Tomáš Bezděk",
+      "affiliations": [
+        "TU Munich, School of Computation, Information and Technology, Department of Mathematics, Chair for Numerical Mathematics, Boltzmannstr. 3, 85748, Garching, Germany"
+      ]
+    },
+    {
+      "name": "Tobias Köppl",
+      "affiliations": [
+        "Fraunhofer Institute for Open Communication Systems (FOKUS), Kaiserin-Augusta-Allee 31, 10589 Berlin, Germany"
+      ]
+    },
+    {
+      "name": "Barbara Wohlmuth",
+      "affiliations": [
+        "TU Munich, School of Computation, Information and Technology, Department of Mathematics, Chair for Numerical Mathematics, Boltzmannstr. 3, 85748, Garching, Germany"
+      ]
+    }
+  ],
+  "abstract": "Amplitude encoding enables compact representations of high-dimensional discrete solutions and is therefore widely used in quantum algorithms for partial differential equations (PDEs). However, extracting quantities of interest without reconstructing the complete solution remains a central challenge, as readout costs may diminish the potential quantum advantage. In this work, we formulate the local readout problem as the estimation of aggregated probability mass over a prescribed region of an amplitude-encoded quantum solution. We provide a theoretical and quantitative cost comparison of classical sampling, oracle-based probability aggregation, quantum amplitude estimation, and iterative quantum amplitude estimation with respect to prescribed accuracy $\\varepsilon$ and confidence $1-\\delta$. The theoretical analysis establishes an improvement in the accuracy dependence from $\\mathcal{O}(\\varepsilon^{-2}\\ln(2/\\delta))$ for sampling-based methods to $\\mathcal{O}(\\varepsilon^{-1}\\ln(2/\\delta))$ for amplitude-estimation methods. To further investigate these costs, we implement a quantum transport solver in Qrisp and verify its behavior through state-vector simulations. Numerical experiments confirm the predicted scaling of the readout costs, while circuit-resource estimates account for the complete solver--readout workflow. The resulting execution-time estimates are compared with representative coherence times of superconducting quantum hardware. Our results highlight that improved asymptotic query complexity comes at the cost of increasingly deep coherent circuits and therefore does not necessarily imply a practical execution advantage.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-21T18:10:49Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 81138,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "resource-estimation"
+      ],
+      "application_area": [
+        "differential-equations"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors compare classical sampling, oracle-based aggregation and amplitude estimation for extracting the probability mass in a region of an amplitude-encoded PDE solution. Their analysis gives an improved accuracy dependence for amplitude estimation, which they check with a Qrisp lattice Boltzmann advection solver in state-vector simulations. Circuit-depth estimates show that the deeper amplified circuits eventually approach superconducting coherence times, so the asymptotic gain does not automatically become a practical one.",
+    "key_facts": {
+      "main_claim": "Amplitude-estimation readout improves the accuracy dependence from inverse-square to inverse-linear in epsilon, but its circuits grow deeper with accuracy, so the asymptotic query advantage does not necessarily give a practical execution advantage.",
+      "method": "Analytic query-complexity comparison, numerical state-vector experiments on a Qrisp advection solver for a 4x4 D2Q9 lattice, and circuit-depth and gate-duration estimates compared with coherence-time ranges.",
+      "platform_or_code": "Qrisp framework; comparison with superconducting-qubit coherence times",
+      "headline_numbers": [
+        {
+          "quantity": "Circuit depth of the classical-sampling circuit",
+          "value": "2216",
+          "section": "3.3 Circuit Resources and Execution-Time Estimates"
+        },
+        {
+          "quantity": "Circuit depth of the OBPA circuit for the Interval region",
+          "value": "2632",
+          "section": "3.3 Circuit Resources and Execution-Time Estimates"
+        },
+        {
+          "quantity": "Superconducting-qubit coherence-time range used for comparison",
+          "value": "872 μs to 967 μs",
+          "section": "3.3 Circuit Resources and Execution-Time Estimates"
+        }
+      ]
+    },
+    "keywords": [
+      "amplitude encoding",
+      "readout problem",
+      "iterative quantum amplitude estimation",
+      "lattice Boltzmann",
+      "Qrisp",
+      "regional probability mass"
+    ],
+    "builds_on": "Builds on the quantum lattice Boltzmann advection formulation of Ref. [39] and the iterative amplitude estimation of Ref. [37]; it reimplements the solver at the high level in Qrisp and gives a corrected proof of the IQAE convergence result from [37]."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-25027-0%5f9",
+        "10.1007/978-3-030-25027-0_9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/conm/305/05215"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.79.046701"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/16m1087072"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2406.12086"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.20513"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0008033"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.34734/fzj-2025-02446"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-021-00379-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/237814.237866"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040348"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2507.20599"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1116/5.0245082"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/nme.70286"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.09639"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.01270"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/access.2025.3576216"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10470-025-02522-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.18276"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-032-03325-3%5f24",
+        "10.1007/978-3-032-03325-3_24"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2407.16795"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0254588"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jcp.2024.112816"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-023-04216-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2406.14792"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539795293172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01142-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2411.14259"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.01990"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10409-025-25741-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

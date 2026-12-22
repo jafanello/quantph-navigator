@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "id": "2612.31901",
+  "version": 1,
+  "title": "QTSS: A Preemptive Quantum Time-Sharing System",
+  "authors": [
+    "Hongzheng Zhu",
+    "Zitai Xu",
+    "Junyi Liu",
+    "Ji Liu",
+    "Jason Nieh",
+    "Xiaodi Wu",
+    "Runzhou Tao"
+  ],
+  "affiliations": [
+    {
+      "name": "Hongzheng Zhu, Zitai Xu, Junyi Liu, Ji Liu, Jason Nieh, Xiaodi Wu, Runzhou Tao",
+      "affiliations": [
+        "University of Maryland",
+        "Argonne National Laboratory",
+        "Columbia University"
+      ]
+    }
+  ],
+  "abstract": "Quantum processors (QPUs) are shared as a cloud service because of their scarcity. Today's quantum cloud services let users share QPUs at a coarse-grained job level. Once a job starts, it holds the processor until all of its shots finish, causing low utilization and high waiting time. Existing multiprogramming compiler and system works aim to improve device utilization, but they still work at job level: a job still runs to completion and is not preemptible. We present the Quantum Time-Sharing System (QTSS), a preemptive multitasking operating system for quantum computers that is co-designed with the QPU's control system. QTSS compiles each program once into a relocatable executable without gate timing and binds a schedule when the process is placed, so one executable runs at every position of its shape that admits a valid schedule, even when gate durations differ between positions. The controller reloads only the regions whose programs change and context switches all regions at a common timeslice boundary. FIFO, round-robin, weighted fair queueing, and priority scheduling are interchangeable policies on this mechanism. On a 16-qubit control system, a context switch costs 0.7 ms on average. Under saturated load, round-robin with 100-shot timeslices cuts mean response time from run-to-completion's 14.6 s to 0.63 s, and FIFO cuts mean completion time from 15.6 s to 6.88 s. On a 156-qubit IBM Heron processor, we use a closed-loop simulation driven by real hardware measurements to extend these results to a full-size device, and measurements on that processor quantify the fidelity cost of sharing it in space.",
+  "categories": [
+    "quant-ph",
+    "cs.OS"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-19T03:36:35Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 59183,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The paper presents an operating system that lets several user programs share one quantum processor by switching between them at shot boundaries, instead of running each job to completion. Each program is compiled once into an executable whose gate timing is bound at placement, and the controller reloads only the regions that change. On a 16-qubit FPGA controller the round-robin policy cuts response times sharply under saturated load, and closed-loop simulations driven by hardware timings extend the results to a 156-qubit IBM processor.",
+    "key_facts": {
+      "main_claim": "Shot-boundary preemption on a shared quantum processor, with per-position schedules and incremental reloading, reduces mean response time under round-robin scheduling far below run-to-completion.",
+      "method": "Co-designed compiler, runtime and FPGA controller implementation, measured on a 16-qubit controller and extended to a 156-qubit IBM Heron processor by closed-loop simulation driven by hardware timing.",
+      "platform_or_code": "RISC-Q FPGA control system on a 16-qubit RFSoC board; IBM Heron r2 (ibm_fez), a 156-qubit superconducting processor",
+      "headline_numbers": [
+        {
+          "quantity": "context switch cost on the 16-qubit controller, average",
+          "value": "0.7 ms",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean response time under saturated load, run-to-completion",
+          "value": "14.6 s",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean response time under saturated load, round-robin with 100-shot timeslices",
+          "value": "0.63 s",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean completion time under saturated load, run-to-completion",
+          "value": "15.6 s",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean completion time under saturated load, FIFO",
+          "value": "6.88 s",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "size of the IBM Heron processor used for the closed-loop simulation",
+          "value": "156-qubit",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "preemptive scheduling",
+      "shot-boundary preemption",
+      "relocatable executables",
+      "round-robin scheduling",
+      "spatial sharing",
+      "closed-loop simulation"
+    ],
+    "builds_on": "Extends the spatial sharing of HyperQ and the batched shots of HALO from job-level to shot-level scheduling, by compiling each program once per shape and loading schedules on the device's own controller."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2504.07048"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.14902"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2309.10333"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.07191"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "schema_version": 1,
+  "id": "2612.34989",
+  "version": 1,
+  "title": "On the complexity of random circuit sampling under general single-qubit noise",
+  "authors": [
+    "Byeongseon Go",
+    "Hyunseok Jeong",
+    "Changhun Oh",
+    "Youngrong Lim"
+  ],
+  "affiliations": [
+    {
+      "name": "Byeongseon Go",
+      "affiliations": [
+        "NextQuantum Innovation Research Center, Department of Physics and Astronomy, Seoul National University, Seoul 08826, Republic of Korea"
+      ]
+    },
+    {
+      "name": "Hyunseok Jeong",
+      "affiliations": [
+        "NextQuantum Innovation Research Center, Department of Physics and Astronomy, Seoul National University, Seoul 08826, Republic of Korea"
+      ]
+    },
+    {
+      "name": "Changhun Oh",
+      "affiliations": [
+        "Department of Physics, Korea Advanced Institute of Science and Technology, Daejeon 34141, Republic of Korea"
+      ]
+    },
+    {
+      "name": "Youngrong Lim",
+      "affiliations": [
+        "Department of Physics, Chungbuk National University, Cheongju 28644, Republic of Korea"
+      ]
+    }
+  ],
+  "abstract": "How much noise is sufficient to make random circuit sampling classically tractable? It has long been known that under depolarizing noise, the output of a sufficiently deep circuit approaches the maximally mixed state, making classical sampling trivial. This intuition breaks down for nonunital noise, which can decrease entropy and drive the output distribution far from uniform. We study circuits of $n$ qubits and polynomial depth $d$ with Haar-random gates and general single-qubit noise characterized by its dissipation $\\nu$ and bias $b$. We identify two complementary regimes for efficient classical sampling. For $nb^2=O(\\log n)$ and $nd\\nu\\ge C\\log[1/(\\epsilon\\delta)]$, our samplers achieve total variation error at most $\\epsilon$ with probability at least $1-\\delta$ over the circuit. They run in polynomial time at every depth on a 1D chain and at depth $d\\ge c\\log[n/(\\epsilon\\delta)]$ on a 2D grid and on independent uniform random perfect matchings. For fixed or inverse-polynomial $\\epsilon$ and $\\delta$, once the depth reaches this threshold, the last $O(\\log n)$ layers alone suffice for this accuracy on all three architectures, even when the output distribution's distance from uniform approaches one. Under complexity-theoretic assumptions, we establish a complexity transition at $\\nu=\\Theta(1/(nd))$ when the error and failure probability are fixed and $\\nu=\\Theta(\\log n/(nd))$ when both are inverse polynomial, matching the corresponding scales for depolarizing noise. At fixed noise strength, we obtain efficient sampling at every depth on a 1D chain for any nonunitary single-qubit channel. On a 2D grid and on arbitrary sequences of matchings, we give sufficient conditions for general single-qubit noise in terms of dissipation and the dependence of the final measurement on its input. For pure amplitude damping, decay probabilities of at least $0.929$ and $0.969$, respectively, suffice.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-21T15:14:10Z",
+  "license": null,
+  "comment": "14+27 pages, 6 figures, 1 table",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 214506,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "complexity",
+        "classical-simulation",
+        "open-systems"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors ask how much noise is needed before random circuit sampling becomes classically simulable, focusing on nonunital single-qubit noise such as amplitude damping, which can reduce entropy. They construct classical samplers for chain, grid and random-matching layouts, and show that once the accumulated dissipation is large enough, only the last few layers of the circuit matter. Under complexity assumptions they also identify a hardness transition at a noise scale of order 1/(nd).",
+    "key_facts": {
+      "main_claim": "Under general single-qubit noise, random circuit sampling admits efficient classical samplers once accumulated dissipation is large enough, with a hardness transition at noise of order 1/(nd) under complexity assumptions.",
+      "method": "A forgetting bound shows the noisy circuit loses dependence on its input after logarithmic depth, and a truncated Pauli-path sampler with bounded-degree marginals produces the samples.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "amplitude-damping decay probability sufficient for efficient sampling at every depth on a 2D grid",
+          "value": "0.929",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "amplitude-damping decay probability sufficient for efficient sampling at every depth on arbitrary matchings",
+          "value": "0.969",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "random circuit sampling",
+      "amplitude damping",
+      "nonunital noise",
+      "classical sampling",
+      "dissipation and bias",
+      "matrix product states",
+      "Pauli path truncation"
+    ],
+    "builds_on": "Extends the depolarizing-noise hardness and sampling results of Go et al. to general single-qubit channels, including nonunital noise, for which convergence to uniformity fails."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-018-0124-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.ccc.2017.22"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-018-0318-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs52979.2021.00127"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-023-02131-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs52979.2021.00126"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.035001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1666-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07998-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.180501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.090601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.15.021052"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9611028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-024-04958-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.040329"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1810.03176"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2211.03999"
+      ],
+      "dois": [
+        "10.1137/23m1596557"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01136-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.06346"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.00548"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.06324"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.20804"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.030317"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1301.1995"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/xwz2-wfr4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-026-03245-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/fb28-wlv2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/j1gg-s6zb"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/xct1-7kf2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.06328"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.01582"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.05036"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.68.012308"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1110.3757"
+      ],
+      "dois": [
+        "10.1103/physreva.85.012303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.97.012322"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.05131"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.80.012304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/17/11/113020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.91.147902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00018732.2014.933502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.010333"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/16m1101003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2017-04-25-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/050644756"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.01736"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-006-1554-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0802.1919"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.99.174205"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1905.12053"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.12.021021"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0101003"
+      ],
+      "dois": [
+        "10.1016/s0024-3795(01)00547-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0375-9601(96)00706-2"
+      ]
+    }
+  ]
+}

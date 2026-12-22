@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "id": "2612.32750",
+  "version": 1,
+  "title": "Learning to Prepare Many-Body States from Randomized Measurements",
+  "authors": [
+    "Tailong Xiao",
+    "Hang Xu",
+    "Ya-Dong Wu",
+    "Qi Zhao",
+    "Jianping Fan",
+    "Guihua Zeng"
+  ],
+  "affiliations": [
+    {
+      "name": "Tailong Xiao",
+      "affiliations": [
+        "State Key Laboratory of Photonics and Communications, Institute for Quantum Sensing and Information Processing, Shanghai Jiao Tong University, Shanghai 200240, P.R. China",
+        "Hefei National Laboratory, Hefei, 230088, P.R. China",
+        "Shanghai Research Center for Quantum Sciences, Shanghai, 201315, P.R. China"
+      ]
+    },
+    {
+      "name": "Hang Xu",
+      "affiliations": [
+        "State Key Laboratory of Photonics and Communications, Institute for Quantum Sensing and Information Processing, Shanghai Jiao Tong University, Shanghai 200240, P.R. China"
+      ]
+    },
+    {
+      "name": "Ya-Dong Wu",
+      "affiliations": [
+        "John Hopcroft Center for Computer Science, Shanghai Jiao Tong University, Shanghai 200240, P.R. China"
+      ]
+    },
+    {
+      "name": "Qi Zhao",
+      "affiliations": [
+        "QICI Quantum Information and Computation Initiative, School of Computing and Data Science, The University of Hong Kong, Pokfulam Road, Hong Kong"
+      ]
+    },
+    {
+      "name": "Jianping Fan",
+      "affiliations": [
+        "Institute of Trustworthy Embodied Artificial Intelligence, Fudan University, Shanghai 200433, P.R. China"
+      ]
+    },
+    {
+      "name": "Guihua Zeng",
+      "affiliations": [
+        "State Key Laboratory of Photonics and Communications, Institute for Quantum Sensing and Information Processing, Shanghai Jiao Tong University, Shanghai 200240, P.R. China",
+        "Hefei National Laboratory, Hefei, 230088, P.R. China",
+        "Shanghai Research Center for Quantum Sciences, Shanghai, 201315, P.R. China"
+      ]
+    }
+  ],
+  "abstract": "We show how a single equilibrium measurement record can supply the initial state for a family of quantum quenches. Our hybrid quantum--classical learning algorithm maps randomized measurements to reusable preparation circuits. Once trained on related ground states, it sets all gate angles from a new record in one pass without knowing the source couplings. We derive sharp bounds on the optimal mean infidelity in terms of which states the encoder distinguishes and which the circuit can prepare. With 8192 simulated shots per state, models selected by validation loss reach mean test fidelities of 0.963 and 0.992 on 16-spin cluster-Ising and XXZ chains, respectively. The encoders group cluster-Ising states by phase and XXZ states by half-chain entanglement without labels for either property. After a quench, local measurements on the evolved state probe many-spin correlations in the initial state. In both ten-spin chains, this reduces the root-mean-square error in the response by over 70\\% relative to classical shadows for the same number of copies per time point. Circuits inferred from three spatial averages per run of a 16-qubit Fermi-Hubbard experiment predict the pattern of antiferromagnetic correlations in held-out data. We reuse each circuit to simulate spin and charge transport at different interaction strengths. These results open the way to exploring nonequilibrium dynamics on one quantum platform using equilibrium data from another.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-20T02:24:08Z",
+  "license": null,
+  "comment": "8 pages, 3 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 194740,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-simulation",
+        "quantum-machine-learning",
+        "many-body-physics"
+      ],
+      "application_area": [
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors train a hybrid quantum-classical encoder that reads one set of randomized measurements from an equilibrium state and outputs the gate angles of a shallow preparation circuit. The circuit is then used as the starting state for quenches, and it outperforms classical shadows for local quench responses in simulated ten-spin chains. The learned circuits reach high fidelity on unseen ground states of spin chains and a Hubbard ladder.",
+    "key_facts": {
+      "main_claim": "A circuit learned from one equilibrium measurement record can prepare a reusable initial state for quenches chosen after the data were taken, and it gives lower error than classical shadows for the same copy count.",
+      "method": "A classical encoder with a shared readout is trained by differentiating through the simulated preparation circuit, using a moment loss plus a likelihood term on the measured shots.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "mean test fidelity, 16-spin cluster-Ising chain",
+          "value": "0.963",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean test fidelity, 16-spin XXZ chain",
+          "value": "0.992",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "simulated shots per state",
+          "value": "8192",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in root-mean-square error in the quench response relative to classical shadows",
+          "value": "over 70%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in rms fidelity error of circuit inversion relative to a classical shadow estimate",
+          "value": "factor of 7.8",
+          "section": "Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "randomized measurements",
+      "state-preparation circuit",
+      "quench dynamics",
+      "classical shadows",
+      "cluster-Ising chain",
+      "XXZ chain",
+      "Fermi-Hubbard ladder",
+      "cross-certification"
+    ],
+    "builds_on": "Classical shadow tomography, which estimates quench responses from the same kind of randomized measurement record; here the record instead trains a preparation circuit that is evolved on the simulator, so readout stays local as the operator spreads."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02650179"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.273.5278.1073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04940-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature10748"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-020-3033-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3188745.3188802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-022-00535-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.052323"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aau4963"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.010504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-34279-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09848-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.040339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-12-14-372"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.010318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.020331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23879"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-03-09-2014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0217-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.13.024013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-026-00345-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/24m1689946"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-018-0048-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42256-019-0028-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.230504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.023250"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-33928-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.020346"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abk3333"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.06634"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-33335-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.7060071"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.109.235143"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.110504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-023-04844-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.060802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.042303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1970.1054469"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic3.5-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/17/12/123013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.260501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/2/1/015004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic3.5-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/17/12/123013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1970.1054469"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.260501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/2/1/015004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/01621459.1963.10500830"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-33335-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.7060071"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-022-00535-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.010504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-11-10-2270"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-21728-w"
+      ]
+    }
+  ]
+}

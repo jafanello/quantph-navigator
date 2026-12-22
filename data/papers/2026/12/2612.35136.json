@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "id": "2612.35136",
+  "version": 1,
+  "title": "GPU-Based Sieving-GRAND for qLDPC Codes",
+  "authors": [
+    "Carolina Boavida",
+    "Oscar Ferraz",
+    "Francisco A. Monteiro",
+    "Francisco Lázaro",
+    "Marco Gomes",
+    "Vitor Silva",
+    "Jorge Lobo",
+    "Gabriel Falcao",
+    "Bruno Coutinho"
+  ],
+  "affiliations": [
+    {
+      "name": "Carolina Boavida",
+      "affiliations": [
+        "Instituto de Telecomunicações, Portugal.",
+        "Department of Electrical and Computer Engineering, University of Coimbra, 3030-290 Coimbra, Portugal.",
+        "Institute of Communications and Navigation, German Aerospace Center, 82234 Weßling, Germany."
+      ]
+    },
+    {
+      "name": "Oscar Ferraz",
+      "affiliations": [
+        "Instituto de Telecomunicações, Portugal."
+      ]
+    },
+    {
+      "name": "Francisco A. Monteiro",
+      "affiliations": [
+        "Instituto de Telecomunicações, Portugal.",
+        "ISCTE – Instituto Universitário de Lisboa, 1649-026 Lisbon, Portugal."
+      ]
+    },
+    {
+      "name": "Francisco Lázaro",
+      "affiliations": [
+        "Institute of Communications and Navigation, German Aerospace Center, 82234 Weßling, Germany."
+      ]
+    },
+    {
+      "name": "Marco Gomes",
+      "affiliations": [
+        "Instituto de Telecomunicações, Portugal.",
+        "Department of Electrical and Computer Engineering, University of Coimbra, 3030-290 Coimbra, Portugal."
+      ]
+    },
+    {
+      "name": "Vitor Silva",
+      "affiliations": [
+        "Instituto de Telecomunicações, Portugal.",
+        "Department of Electrical and Computer Engineering, University of Coimbra, 3030-290 Coimbra, Portugal."
+      ]
+    },
+    {
+      "name": "Jorge Lobo",
+      "affiliations": [
+        "Department of Electrical and Computer Engineering, University of Coimbra, 3030-290 Coimbra, Portugal.",
+        "Institute of Systems and Robotics (ISR-UC), University of Coimbra, 3030-290 Coimbra, Portugal."
+      ]
+    },
+    {
+      "name": "Gabriel Falcao",
+      "affiliations": [
+        "Instituto de Telecomunicações, Portugal.",
+        "Department of Electrical and Computer Engineering, University of Coimbra, 3030-290 Coimbra, Portugal.",
+        "New York University Abu Dhabi, UAE."
+      ]
+    },
+    {
+      "name": "and Bruno Coutinho",
+      "affiliations": [
+        "Instituto de Telecomunicações, Portugal.",
+        "Institute of Communications and Navigation, German Aerospace Center, 82234 Weßling, Germany.",
+        "Computer Science Department, University of Minho, 4710-057 Braga, Portugal."
+      ]
+    }
+  ],
+  "abstract": "Quantum low-density parity-check (qLDPC) codes promise lower physical-qubit overhead than surface codes, but their decoding remains a central bottleneck for fault-tolerant quantum computation. Iterative decoders, such as belief propagation (BP), are limited by short cycles and irregular structure, which motivates interest in search-based alternatives. This work presents a low-latency GPU-accelerated implementation of Sieving Guessing Random Additive Noise Decoding (Sieving-GRAND), a search-based method originally proposed for classical low-density parity-check codes, which is here adapted to decode IBM's bivariate bicycle quantum codes under code-capacity and circuit-level noise models. The decoder exploits the sparse structure of the parity-check matrix through a column scoring rule that incrementally admits candidate error positions into the search set. Adapting Sieving-GRAND to circuit-level noise amounts to extending it to irregular LDPC codes. This is done via an offset correction and a likelihood ratio criterion applied to the columns. The proposed decoder is compared with standard decoders, including a search-based decoder and BP and its variants, across five qLDPC matrices ranging from 72 to 784 physical qubits. Under code-capacity noise, the proposed decoders achieve a logical error rate (LER) that is competitive with that of the BP-based decoders and, in some cases, lower. Decoding times are consistently up to two orders of magnitude lower. Under circuit-level noise, our approach maintains a similar speed advantage at the cost of a higher LER. The likelihood ratio criterion reduces this gap at a decoding time below that of the reference decoders.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-21T16:27:22Z",
+  "license": null,
+  "comment": "19 pages, 11 figures, 13 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 94821,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "A GPU implementation of a search-based decoder for IBM's bivariate bicycle codes is presented. The decoder ranks candidate error positions by a column-scoring rule and tests only a bounded set of error patterns. Under code-capacity noise it reaches logical error rates close to belief-propagation decoders while running much faster; under circuit-level noise it accepts a higher logical error rate in exchange for speed, and a likelihood-ratio selection rule narrows that gap.",
+    "key_facts": {
+      "main_claim": "A GPU-accelerated Sieving-GRAND decoder for IBM bivariate bicycle codes runs up to two orders of magnitude faster than BP-family decoders, with logical error rates competitive under code-capacity noise.",
+      "method": "Column-scoring search over candidate error positions implemented with CUDA kernels, with CPU/GPU dispatch by search size and an offset or likelihood-ratio criterion for irregular circuit-level detector error models, benchmarked against BP, BP+OSD, Relay-BP and Tesseract.",
+      "platform_or_code": "IBM bivariate bicycle qLDPC codes (72 to 784 physical qubits)",
+      "headline_numbers": [
+        {
+          "quantity": "physical qubits of the qLDPC matrices decoded",
+          "value": "72 to 784 physical qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "decoding time relative to BP-based decoders",
+          "value": "up to two orders of magnitude lower",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "sieving-grand",
+      "gpu decoding",
+      "bivariate bicycle codes",
+      "column ghosting",
+      "detector error model",
+      "qldpc decoder"
+    ],
+    "builds_on": "Extends the Sieving-GRAND decoder for regular LDPC codes of the earlier work [25] to irregular circuit-level detector error models, using a likelihood-ratio column criterion and running it on a GPU."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.12108"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

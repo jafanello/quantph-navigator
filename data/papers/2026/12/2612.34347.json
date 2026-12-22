@@ -1,0 +1,554 @@
+{
+  "schema_version": 1,
+  "id": "2612.34347",
+  "version": 1,
+  "title": "Toward quantum simulation of holographic ground states: costs and limits of sample-based Krylov quantum diagonalization for the Maldacena-Qi model",
+  "authors": [
+    "Ashutosh Tripathi",
+    "Martí Berenguer",
+    "Hyun-Sik Jeong"
+  ],
+  "affiliations": [
+    {
+      "name": "Ashutosh Tripathi",
+      "affiliations": [
+        "Asia Pacific Center for Theoretical Physics, Pohang 37673, Republic of Korea"
+      ]
+    },
+    {
+      "name": "Martí Berenguer",
+      "affiliations": [
+        "Asia Pacific Center for Theoretical Physics, Pohang 37673, Republic of Korea"
+      ]
+    },
+    {
+      "name": "Hyun-Sik Jeong",
+      "affiliations": [
+        "Asia Pacific Center for Theoretical Physics, Pohang 37673, Republic of Korea",
+        "Department of Physics, Pohang University of Science and Technology, Pohang 37673, Korea"
+      ]
+    }
+  ],
+  "abstract": "Sample-based Krylov quantum diagonalization (SKQD) is a hybrid method: a quantum computer samples bitstrings from time-evolved copies of a simple state, and a classical computer diagonalizes the Hamiltonian exactly in their span. It is efficient only if the ground state is concentrated on few bitstrings. We ask how many bitstrings are needed for the Maldacena-Qi model, two coupled Sachdev-Ye-Kitaev clusters of $N$ Majorana fermions with random all-to-all interactions, whose ground state at large $N$ and weak coupling is dual to an eternal traversable wormhole. Encoding each left-right pair of fermions in one qubit makes every bitstring a product of Majorana operators on one cluster, whose size is its number of ones. We prove that the minimal number of bitstrings capturing the ground state to fixed accuracy, a lower bound for SKQD, grows as $e^{Nh(f)}$ to leading exponential order, where $f$ is the mean size divided by $N$ and $h$ the binary entropy. The mean size is fixed by the correlation between partner fermions of the two clusters, which in the semiclassical regime measures the renormalized length of the wormhole. Thus, $\\textit{the wormhole geometry directly controls the exponential sampling cost}$. The regime where the gravitational description is cleanest is the hardest for SKQD, and the couplings where it is most practical lie outside it. Up to $N=20$, classical selected configuration interaction comes closer to the oracle subspace than emulated SKQD, so we claim no quantum advantage; nevertheless, the question remains open at $N\\gtrsim 40$, beyond exact calculations. On the IBM superconducting processor (ibm$\\_$marrakesh), Krylov circuits barely beat random selection at $N=8$, while shallow, classically trained state-preparation circuits recover the dominant bitstrings at $N=8$ and 12.",
+  "categories": [
+    "hep-th",
+    "quant-ph"
+  ],
+  "primary_category": "hep-th",
+  "is_cross_list": true,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-21T09:08:11Z",
+  "license": null,
+  "comment": "23 pages, 9 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 107776,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "both",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-simulation",
+        "quantum-algorithms",
+        "field-theory-gravity"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors ask how many sampled computational-basis configurations a Krylov-based sampling method needs to capture the ground state of the Maldacena-Qi model, a pair of coupled SYK clusters dual to a traversable wormhole. Encoding the fermions so that each bitstring is an operator string of definite size, they derive an exponential sampling cost whose rate is set by the wormhole length. Classical selected configuration interaction does better than the emulated method up to 20 fermion pairs, and the IBM hardware runs only test shallow state preparation.",
+    "key_facts": {
+      "main_claim": "The minimal number of sampled bitstrings for the Maldacena-Qi ground state grows exponentially, with a rate fixed by the renormalized length of the dual wormhole, and no quantum advantage is claimed up to N=20.",
+      "method": "Counting arguments on operator size give analytic bounds on the participation entropy and the oracle subspace, checked by exact diagonalization and noiseless emulation of sample-based Krylov diagonalization.",
+      "platform_or_code": "Maldacena-Qi SYK model; calibration runs on the IBM superconducting processor ibm_marrakesh",
+      "headline_numbers": [
+        {
+          "quantity": "Qubits (system size) at which the classical selected CI comparison and emulations are reported",
+          "value": "N=20",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Sizes on the IBM superconducting processor",
+          "value": "N=8 and 12",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Exact diagonalization size reached",
+          "value": "N=24",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "Shots needed per retained configuration",
+          "value": "five to ten shots",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "Size of the frontier where gate counts place calculations",
+          "value": "N≃40",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "sample-based Krylov quantum diagonalization",
+      "Maldacena-Qi model",
+      "SYK clusters",
+      "operator size",
+      "participation entropy",
+      "traversable wormhole",
+      "selected configuration interaction"
+    ],
+    "builds_on": "Extends the sample-based Krylov quantum diagonalization of Yu et al. by using the size basis of Maldacena-Qi fermions to turn the sampling cost into a holographic quantity, and tests it against classical selected configuration interaction."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep02%282021%29034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.109.105002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.110.084101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.040301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.106.046007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep06%282024%29106"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep03%282025%29110"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/aphy.2002.6254"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.010320"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep11%282021%29015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep07%282019%29033"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.022417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep05%282017%29118"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep12%282017%29151"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep07%282021%29097"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.040501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.103.106002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.100.026002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep02%282020%29177"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6b00407"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.100.041901"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1679199"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05424-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.35955"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep05%282018%29183"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep08%282019%29049"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.97.245126"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.112.057203"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep04%282021%29258"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/ptep/ptw124"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/prop.201700034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.94.106002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0704-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2025.05.001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.010321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep02%282021%29150"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.75.155111"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.9.041017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/nwjw-vkty"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.221601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.104.483"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01409-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep08%282019%29012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep05%282020%29129"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c00375"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep06%282018%29122"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adu9991"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.70.3339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.12.031013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.80.184421"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.104.012427"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.107.l081103"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.82.2417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.98.033309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-59716-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.95.115150"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep03%282021%29087"
+      ]
+    }
+  ]
+}

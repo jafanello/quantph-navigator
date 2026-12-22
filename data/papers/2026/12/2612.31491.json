@@ -1,0 +1,915 @@
+{
+  "schema_version": 1,
+  "id": "2612.31491",
+  "version": 1,
+  "title": "Quantum algorithm for computing radiative opacities of hot dense plasmas",
+  "authors": [
+    "Mason L. Rhodes",
+    "Torin F. Stetina"
+  ],
+  "affiliations": [
+    {
+      "name": "Mason L. Rhodes",
+      "affiliations": [
+        "Xanadu, Toronto, ON, M5G2C8, Canada"
+      ]
+    },
+    {
+      "name": "Torin F. Stetina",
+      "affiliations": [
+        "Xanadu, Toronto, ON, M5G2C8, Canada"
+      ]
+    }
+  ],
+  "abstract": "Radiative opacity characterizes energy transport in high-energy-density matter, from the radiation drive of inertial confinement fusion and X-ray free-electron laser experiments to the solar interior near the base of the convection zone. However, discrepancies between measurements and models persist, most prominently for the iron and oxygen opacities measured at the Z facility of Sandia National Laboratories. Classical first-principles methods must average over the large number of contributing electronic configurations, which introduces errors that are difficult to control. We present an end-to-end fault-tolerant quantum algorithm to compute the frequency-resolved dipole strength, and subsequently the opacity, of hot dense plasmas in the linear-response limit. The quantum algorithm relies on the following innovations introduced in this work: a hybrid state-preparation algorithm efficiently loading a thermal reference configuration and a stencil block encoding of the dipole perturbation. Moreover, the dipole spectrum is estimated from the transition-frequency histogram rather than a time-series measurement of the Green's function, improving shot counts at finite temperature. Combining these innovations, we use PennyLane to estimate Toffoli and logical-qubit counts for calculating the opacity of iron and oxygen at the Z facility conditions.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-18T19:00:04Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 135351,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-algorithms",
+        "resource-estimation",
+        "quantum-simulation"
+      ],
+      "application_area": [
+        "other"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors design a fault-tolerant quantum algorithm for the frequency-resolved opacity of hot dense plasmas, working in linear response. Thermal reference states built from average-atom orbitals are loaded with matrix-product-state and orthogonalised plane-wave methods, projected onto energy eigenstates by windowed phase estimation, and perturbed by a dipole operator, with transition energies collected into a histogram. Resource estimates in PennyLane count Toffoli gates and logical qubits for the iron and oxygen cases.",
+    "key_facts": {
+      "main_claim": "An end-to-end fault-tolerant quantum algorithm computes the frequency-resolved dipole strength and the opacity of hot dense plasmas in the linear-response limit.",
+      "method": "Thermal reference configurations are prepared with a hybrid state-preparation scheme, projected onto eigenstates by windowed quantum phase estimation, perturbed by a stencil block-encoded dipole operator, and their transition frequencies are histogrammed.",
+      "platform_or_code": "PennyLane for resource estimation; average-atom model with a classical Mermin-Kohn-Sham solver",
+      "headline_numbers": [
+        {
+          "quantity": "measured iron opacity excess over state-of-the-art model predictions",
+          "value": "30–400%",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "resolved linewidth",
+          "value": "0.1 Å",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "radiative opacity",
+      "windowed quantum phase estimation",
+      "stencil block encoding",
+      "matrix product state loading",
+      "average-atom model",
+      "dipole strength",
+      "Toffoli count"
+    ],
+    "builds_on": "Pathak et al. simulate opacity by scattering a photon wavepacket off an average atom in a fully quantized Pauli-Fierz framework; this work uses the linear-response dipole formulation with windowed phase estimation, which drops the photon register and reduces the state-preparation cost."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.79.2586"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1051/0004-6361/202140445"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev.astro.46.060407.145222"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00268976.2012.658876"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-39024-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1111/j.1365-2966.2005.08991.x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1086/428929"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/n2k6-358d"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature14048"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.40.3183"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043206"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2007.12.002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1468075.1468121"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1811.04968"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-018-0071-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00896-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys3736"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.acha.2005.01.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.249501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0004-637x/745/1/10"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5143225"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1051/0004-6361/201833971"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1051/0004-6361/202348312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-54793-y",
+        "10.1038/s41467-025-65520-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.023055"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.25080/majora-212e5952-006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6455/ae8c98"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.109.065002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0092-640x%2874%2980016-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3847/0004-637x/817/2/116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.97.115207"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/mnras/stab2016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.040305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2018.04.001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1724509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.108.1384"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/hpl.2018.53"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.75.1561"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.112.145004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-11-10-2265"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.11015"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0025-5718-1988-0935077-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0024-3795%2883%2980020-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-06-18-74"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0953-4075/29/20/029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6455/acacd9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.103.043206"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.hedp.2024.101078"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0710036"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-15-577"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.57.1169"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.110.265003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5017970"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.96.144203"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.90.033111"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.020319"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.025005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.54.1017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0022-4073%2803%2900075-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3847/1538-4357/835/2/284"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.28.1667"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1086/177381"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c00551"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-06-04-1764"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.48.1425"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-12-18-1208"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.140.a1133"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.94.011202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3847/0004-637x/824/2/98"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3847/0004-637x/821/1/45"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3847/1538-4357/aab353"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-08-19-2193"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.hedp.2019.02.004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.hedp.2022.100976"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0300557"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.20.4981"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-11-11-361"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1578638"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.095101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/ct3005613"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1805.00675"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1051/0004-6361/202142971"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.hedp.2025.101177"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.137.a1441"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.hedp.2017.07.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010345"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.235001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.93.023202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.116.235003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.249502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0099764"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0349364"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/090752286"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/plasma4010002"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.02811"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.45.13244"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5555/2011832.2011833"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.hedp.2019.100728"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.hedp.2017.05.006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/atoms12040026"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.34.109"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-642-61905-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6455/ad421c"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6455/ad421d"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.80.1800"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2317772121"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.108.045204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/m85k-7q32"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.1.020312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.95.110503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/mnras/266.4.805"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0004-637x/705/2/l123"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-07-10-1049"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ab5c60"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.110.045208"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.hedp.2016.04.001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1086/148714"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040332"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.110.015207"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/130932132"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3847/0004-637x/823/2/78"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0004-637x/724/1/98"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0004-637x/787/1/13"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature10746"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3847/1538-4357/835/2/202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6587/ae672c"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.52.191"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.055002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.54.4484"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1107/s1600577521007335"
+      ]
+    }
+  ]
+}

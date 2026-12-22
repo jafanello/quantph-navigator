@@ -1,0 +1,593 @@
+{
+  "schema_version": 1,
+  "id": "2612.32961",
+  "version": 1,
+  "title": "Generalized Bicycle Codes and Logical Gates on Spin-Qubit Railways",
+  "authors": [
+    "Arun John Moncy",
+    "Reza Dastbasteh",
+    "Josu Etxezarreta Martinez",
+    "Ruben M. Otxoa"
+  ],
+  "affiliations": [
+    {
+      "name": "Arun John Moncy",
+      "affiliations": [
+        "Donostia International Physics Center, 20018 San Sebastian, Spain.",
+        "Department of Basic Sciences, Tecnun - University of Navarra, 20018 San Sebastian, Spain."
+      ]
+    },
+    {
+      "name": "Reza Dastbasteh",
+      "affiliations": [
+        "Department of Basic Sciences, Tecnun - University of Navarra, 20018 San Sebastian, Spain."
+      ]
+    },
+    {
+      "name": "Josu Etxezarreta Martinez",
+      "affiliations": [
+        "Department of Basic Sciences, Tecnun - University of Navarra, 20018 San Sebastian, Spain."
+      ]
+    },
+    {
+      "name": "Ruben M. Otxoa",
+      "affiliations": [
+        "Hitachi Cambridge Laboratory, J. J. Thomson Avenue, Cambridge, CB3 0HE, United Kingdom."
+      ]
+    }
+  ],
+  "abstract": "Generalized Bicycle (GB) codes yield sparse quantum low-density parity-check (QLDPC) codes when defined by low-weight circulant polynomials. Their connectivity-4 instances encode two logical qubits per $[[2n,2,d]]$ block with weight-four stabilizers---a structure especially attractive for CMOS-compatible semiconductor quantum dot architectures. Simultaneously, however, their practical implementation on hardware-constrained platforms such as the bilinear $2\\times N$ spin-qubit railway---where connectivity is limited to short-range nearest-neighbor exchange and coherent electron shuttling---has not been fully characterized. Here, we present a systematic mapping of connectivity-4 GB codes to bilinear ($2\\times N$) and trilinear ($3\\times N$) spin-qubit railways. We obtain cyclic shuttling schedules for syndrome extraction and show how hook errors can be suppressed by enforcing a left-to-right entanglement order, halving the $\\mathcal{O}(d^2)$ transport trajectory on the parallel $3\\times N$ array. We then extend the mapping to the Clifford-deformed non-CSS XXZZ variant, which exploits the dominant phase-flip bias to achieve higher thresholds and halves the Megaquop physical-qubit footprint per logical qubit relative to rotated surface codes. Finally, we embed the logical Pauli operators and derive architectural protocols for fault-tolerant logical CNOT and global Hadamard gates via transversal single-qubit operations and data-qubit permutations, analytically quantifying their exchange-SWAP overhead on the architecture.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.mes-hall"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-20T07:22:37Z",
+  "license": null,
+  "comment": "15 pages, 6 figures, 3 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 53635,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "hardware-spins",
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors map a family of generalized bicycle codes, which encode two logical qubits per block, onto linear arrays of semiconductor spin qubits in which electrons are shuttled between sites. They give syndrome-extraction shuttling schedules, a three-row layout that roughly halves the transport, and logical CNOT and Hadamard protocols built from permutations, then evaluate the design with circuit-level noise simulations. At a physical error rate of 10^-3 the non-CSS variant reaches the Megaquop regime with a footprint close to that of one rotated surface-code block.",
+    "key_facts": {
+      "main_claim": "Connectivity-4 generalized bicycle codes can be mapped onto 2xN and 3xN spin-qubit railways, and their XXZZ variant matches the Megaquop footprint of a rotated surface code while encoding two logical qubits.",
+      "method": "Analytical construction of cyclic shuttling schedules and permutation-based logical gates, followed by circuit-level Monte Carlo simulation with a biased noise model, minimum-weight perfect matching decoding and Stim.",
+      "platform_or_code": "Bilinear 2xN and trilinear 3xN semiconductor spin-qubit railways; generalized bicycle codes in CSS and XXZZ variants",
+      "headline_numbers": [
+        {
+          "quantity": "pseudo-threshold of the XXZZ GB code on the 3xN railway at eta = eta_s = 100",
+          "value": "2.85\\times 10^{-3}",
+          "section": "V.1 Error Thresholds"
+        },
+        {
+          "quantity": "physical qubit footprint of the XXZZ GB code at the Megaquop target (d = 9)",
+          "value": "Q=162",
+          "section": "V.2 Footprints"
+        },
+        {
+          "quantity": "physical qubit footprint of a single XZZX rotated surface-code block at the Megaquop target",
+          "value": "Q=161",
+          "section": "V.2 Footprints"
+        },
+        {
+          "quantity": "shuttling steps per syndrome round on the 2xN railway at d=3",
+          "value": "17",
+          "section": "II.2 Syndrome-extraction shuttling schedule"
+        },
+        {
+          "quantity": "shuttling steps per syndrome round on the 3xN railway at d=3",
+          "value": "8",
+          "section": "II.2 Syndrome-extraction shuttling schedule"
+        }
+      ]
+    },
+    "keywords": [
+      "generalized bicycle codes",
+      "spin-qubit railway",
+      "electron shuttling",
+      "hook errors",
+      "logical CNOT by qubit permutation",
+      "XXZZ variant",
+      "Megaquop footprint"
+    ],
+    "builds_on": "Extends the shuttling framework of Siegel et al. and the connectivity-4 GB codes of Dastbasteh et al. to a circulant-tailored schedule, a trilinear railway and logical gates implemented by data-qubit permutation."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.025003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-04182-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-017-0038-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-017-01905-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.aar3960"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01016-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.micpro.2019.02.006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/iedm19574.2021.9720606"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41928-021-00681-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.18.024053"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00823-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-46519-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.040328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-49182-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.020307"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.05881"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-019-08970-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-24371-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41565-025-01920-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-49358-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-33453-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-026-42575-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-22274-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/4p4q-fm3y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-09-30-2219"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.22594"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.22429"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2004.834737"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-22-585"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/sym14071348"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2508.09082"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.14173"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.050505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.9.041031"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.013035"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.030338"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010347"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-05-15-1005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.109.032433"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020353"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41565-026-02319-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/q7w6-nljp"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.8.043100"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.17296"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.07131"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.24739"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.02972"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.19917"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature10416"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature10444"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.25.034016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-022-00615-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00852-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.020305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/ng22-2cgg"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.01541"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-45583-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.030303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.110.075302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.111.115305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/vf7v-cpq9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07160-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/snw63608.2024.10639218"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05117-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.ado5915"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-025-03106-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02614-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-04273-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02481-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.011023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00813-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-03332-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41928-022-00722-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-10-10-1498"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    }
+  ]
+}

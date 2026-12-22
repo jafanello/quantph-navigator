@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "id": "2612.32103",
+  "version": 1,
+  "title": "Control Confounding and Accuracy-Cost Trade-offs in Matrix Product State Simulation of Classically Trained IQP Generative Models",
+  "authors": [
+    "Gerhard Hellstern",
+    "Danyal Maheshwari",
+    "Martin Zaefferer"
+  ],
+  "affiliations": [
+    {
+      "name": "Gerhard Hellstern",
+      "affiliations": [
+        "Baden-Württemberg Cooperative State University (DHBW) Stuttgart, Germany"
+      ]
+    },
+    {
+      "name": "Danyal Maheshwari",
+      "affiliations": [
+        "Baden-Württemberg Cooperative State University (DHBW) Stuttgart, Germany"
+      ]
+    },
+    {
+      "name": "Martin Zaefferer",
+      "affiliations": [
+        "Baden-Württemberg Cooperative State University (DHBW) Ravensburg, Germany"
+      ]
+    }
+  ],
+  "abstract": "Instantaneous Quantum Polynomial-time (IQP) Born machines can be trained classically via correlation losses before quantum-hardware sampling. Assessing whether trained states admit compact classical approximations is often obscured because tensor-network benchmarks conflate final-state entanglement, sequential gate contraction, and control design. We evaluate IQP circuits with up to four-body couplings trained on two-dimensional ferromagnetic Ising distributions using gate-by-gate Matrix Product State contraction, direct Tensor-Train Singular Value Decomposition (TT-SVD) on finer bond grids, all-cut Schmidt spectra, and causal ablations. On coarse bond grids, sequential contraction pushes trained and shuffled circuits to the full-rank cap, producing indistinguishable runtimes. Direct TT-SVD of the exact final statevector resolves this artifact: trained states saturate numerical Schmidt rank yet exhibit faster singular-value decay and lower, though still exponentially growing, approximate ranks than weight-stratified controls, though higher ranks than the phase-free target state $|\\sqrt{P_{\\mathrm{Ising}}}\\rangle$. The gap to the controls is consistent with global shuffling moving initialization angles near $\\pi/4$ onto multi-qubit gates and with higher-order angles co-adapting to pairwise couplings; the gap to the target is consistent with residual fit error and IQP phases. CNOT ladders compound gate-by-gate truncation errors. Exact fast Walsh-Hadamard evaluation remains feasible for $n \\le 20$, and exact pairwise Boltzmann fits beat every trained IQP model.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-19T12:53:17Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 66450,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "classical-simulation",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors train IQP circuits classically to reproduce two-dimensional Ising distributions, then ask how compressible the resulting states are for classical tensor-network simulation. They find that gate-by-gate MPS contraction makes trained and shuffled circuits look equally hard, while direct tensor-train compression of the exact statevector shows trained states to be somewhat more compressible than controls. The method comparison and control design are the focus.",
+    "key_facts": {
+      "main_claim": "Gate-by-gate MPS contraction hides the compressibility of trained IQP Born machines, and direct tensor-train compression of the exact statevector reveals that trained states need smaller bond dimensions than shuffled controls.",
+      "method": "Exact statevectors from a fast Walsh-Hadamard transform are compressed with direct TT-SVD and compared with sequential MPS contraction across trained and shuffled circuits, with causal ablations of higher-order couplings.",
+      "platform_or_code": "IQP circuit Born machines, simulated with Quimb CircuitMPS and the Q-Alchemy SDK",
+      "headline_numbers": [
+        {
+          "quantity": "qubit width up to which exact fast Walsh-Hadamard evaluation remains feasible",
+          "value": "n <= 20",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean direct TT-SVD bond cap for trained IQP at 8 qubits (TV <= 0.05)",
+          "value": "9.8 ± 1.1",
+          "section": "4.2 Direct TT-SVD Compression and Sequential Contraction Mechanisms"
+        },
+        {
+          "quantity": "mean direct TT-SVD bond cap for trained IQP at 16 qubits (TV <= 0.05)",
+          "value": "105.6 ± 21.6",
+          "section": "4.2 Direct TT-SVD Compression and Sequential Contraction Mechanisms"
+        }
+      ]
+    },
+    "keywords": [
+      "IQP circuits",
+      "Born machine",
+      "matrix product states",
+      "TT-SVD",
+      "Ising distribution",
+      "gate-by-gate contraction",
+      "Q-Tucker compilation"
+    ],
+    "builds_on": "Extends the classical-training workflow of Recio-Armengol et al. (IQPopt) by measuring state compressibility with direct TT-SVD instead of sequential MPS contraction, and by adding weight-stratified shuffled controls."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.062324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0157-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-00288-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2008.0443"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2010.0301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.080501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00902-0"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.09121"
+      ],
+      "dois": [
+        "10.1038/s41467-025-63099-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.02934"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2501.04776"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2017-04-25-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.035001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-03-23-417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.240602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.022612"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1310.6749"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.14576"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.11042"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.24801"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.08476"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.01845"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.00529"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.31117"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.26711"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.05267"
+      ],
+      "dois": [
+        "10.1103/jcdk-q3xc"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.27735"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.35163"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.05483"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.23407"
+      ],
+      "dois": [
+        "10.1088/2058-9565/aeaf7e"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-22539-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.030101"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2403.07059"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.91.147902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/14789940801912366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/090752286"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21105/joss.00819"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-032-13855-2_25"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-03-15-410"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/lh6x-7rc3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.96.220601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.041038"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.020304"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.24137"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3564246.3585234"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01068419"
+      ]
+    }
+  ]
+}

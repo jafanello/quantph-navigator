@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "id": "2612.32130",
+  "version": 1,
+  "title": "Shared Spin-String Factors for Matrix-Free Hamiltonian-Vector Products in Configuration Interaction",
+  "authors": [
+    "Xiaopeng Li",
+    "Yi Fan",
+    "Jie Liu",
+    "Zhenyu Li",
+    "Jinlong Yang"
+  ],
+  "affiliations": [],
+  "abstract": "We develop a two-layer singular value decomposition of the electronic Hamiltonian to identify spin-string factors shared by different excitations in matrix-free full configuration interaction. For real spatial orbitals, we show that all mixed-spin double excitations involving the same $\\alpha$ orbital pair share a single $\\alpha$ factor, regardless of the accompanying $\\beta$ transition. Across six molecules, BinSim achieved single-thread speedups of $4.54$--$11.17\\times$ over the standard symmetry-adapted PySCF contraction for Hamiltonian--vector products. In a parallel complete active space self-consistent field calculation on the chromium dimer, replacing the PySCF contraction with BinSim reduced the overall optimization time by a factor of 128.",
+  "categories": [
+    "physics.chem-ph",
+    "quant-ph"
+  ],
+  "primary_category": "physics.chem-ph",
+  "is_cross_list": true,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-19T13:17:06Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 34292,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "classical-simulation"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors use a two-layer singular value decomposition of the Jordan-Wigner electronic Hamiltonian to find spin-string factors shared across excitations in full configuration interaction. They implement this in a matrix-free classical code that gives faster Hamiltonian-vector products than PySCF on several molecules and speeds up a chromium dimer CASSCF optimization.",
+    "key_facts": {
+      "main_claim": "For real spatial orbitals, all mixed-spin double excitations that share an alpha orbital pair use one common alpha factor, which yields much faster matrix-free products than the PySCF contraction.",
+      "method": "A second singular value decomposition is applied on top of the groupwise factorisation of the Pauli-coefficient groups, and the resulting products are checked against PySCF determinant contractions and timed on multicore CPUs.",
+      "platform_or_code": "BinSim, benchmarked against PySCF 2.8.0",
+      "headline_numbers": [
+        {
+          "quantity": "Single-thread speedup of Hamiltonian-vector products over PySCF across six molecules",
+          "value": "4.54-11.17x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Reduction in overall CASSCF optimization time for the chromium dimer",
+          "value": "factor of 128",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "full configuration interaction",
+      "matrix-free sigma vector",
+      "two-layer SVD",
+      "spin-string factors",
+      "Jordan-Wigner mapping",
+      "CASSCF",
+      "BinSim",
+      "PySCF"
+    ],
+    "builds_on": "Extends the authors' earlier groupwise SVD of Pauli-group amplitudes (Li et al., 2026) by sharing single-spin factors across groups with a second SVD layer."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1998907"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.2335444"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.013281"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.36.1121"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0021-9991%2875%2990065-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0895479896305696"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.68.042318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.456153"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.3c01190"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1677527"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1672392"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01331938"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0009-2614%2884%2985513-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0010-4655%2889%2990033-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/07070111x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.28952"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.92.015003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.455063"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0301-0104%2880%2980045-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0009-2614%2872%2980140-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4768229"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-65967-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.441359"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.34.1293"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/wcms.1340"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cplett.2017.03.004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0006074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4989858"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.448627"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00268976.2011.552441"
+      ]
+    }
+  ]
+}

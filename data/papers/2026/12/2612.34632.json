@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "id": "2612.34632",
+  "version": 1,
+  "title": "Two-Stage Quantum-Walk Algorithm for Constrained Combinatorial Optimization: Protein Folding on a Tetrahedral Lattice",
+  "authors": [
+    "Kang Xu",
+    "Mathieu Roget",
+    "Kaushika De Silva",
+    "Cedric Damour",
+    "Yusen Wu",
+    "Frederic Cadet",
+    "Jingbo B. Wang"
+  ],
+  "affiliations": [
+    {
+      "name": "Kang Xu",
+      "affiliations": [
+        "Centre for Quantum Information, Simulation and Algorithms, The University of Western Australia, Perth, Australia",
+        "University Paris City & University of Reunion, France"
+      ]
+    },
+    {
+      "name": "Mathieu Roget",
+      "affiliations": [
+        "Centre for Quantum Information, Simulation and Algorithms, The University of Western Australia, Perth, Australia",
+        "University Paris City & University of Reunion, France"
+      ]
+    },
+    {
+      "name": "Kaushika De Silva",
+      "affiliations": [
+        "Centre for Quantum Information, Simulation and Algorithms, The University of Western Australia, Perth, Australia",
+        "University Paris City & University of Reunion, France"
+      ]
+    },
+    {
+      "name": "Cédric Damour",
+      "affiliations": [
+        "ENERGYLab, University of Reunion, Saint Denis, France"
+      ]
+    },
+    {
+      "name": "Yusen Wu",
+      "affiliations": [
+        "Centre for Quantum Information, Simulation and Algorithms, The University of Western Australia, Perth, Australia"
+      ]
+    },
+    {
+      "name": "Frederic Cadet",
+      "affiliations": [
+        "University Paris City & University of Reunion, France",
+        "PEACCEL, Quantum for Biologics, Paris, France"
+      ]
+    },
+    {
+      "name": "Jingbo B. Wang",
+      "affiliations": [
+        "Centre for Quantum Information, Simulation and Algorithms, The University of Western Australia, Perth, Australia",
+        "Quantum Computing Solutions, QTensor Pty Ltd, Perth, WA, Australia"
+      ]
+    }
+  ],
+  "abstract": "The exponential growth of the conformational search space makes protein structure prediction a promising candidate for quantum advantage. However, quantum optimisation of lattice protein models faces two challenges: (1) the fraction of self-avoiding conformations shrinks rapidly with chain length, falling below 5\\% at 13 residues on the tetrahedral lattice, and (2) standard mixing operators ignore the self-avoidance constraint, therefore spreading probability across infeasible conformations. We propose a novel anchored quantum walk optimisation algorithm (AQWOA), a two-stage framework that separates feasible-state preparation from energy optimisation. In the first stage, the original quantum walk optimisation algorithm (QWOA) prepares a sequence-independent anchor state concentrated on self-avoiding conformations, reaching total feasible probabilities of at least 98.8\\% for chains of 5-13 residues. In the second stage, this anchor state serves both as a warm start and as the basis of a novel anchor mixer that keeps the search largely within the feasible subspace. Across 300 sequences of 6-11 residues, AQWOA keeps the mean feasible probability above 91\\% and, at 11 residues, raises the mean ground-state probability from 0.02\\% to 17.5\\% relative to standard QWOA, a gain that neither component achieves alone. AQWOA provides a general framework for quantum optimisation of constrained combinatorial problems.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-21T12:15:12Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 54391,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors present a two-stage variational quantum walk algorithm for finding folded conformations of short peptides on a simplified tetrahedral lattice. In the first stage a state concentrated on self-avoiding conformations is prepared, which is then used both as a starting state and as the basis of a mixer that keeps the search in the feasible subspace. Exact statevector simulations over 300 sequences show higher feasibility and ground-state probability than the standard walk-based method.",
+    "key_facts": {
+      "main_claim": "The two-stage anchored quantum walk keeps the mean feasible probability above 91 percent for 6 to 11 residues and raises the mean ground-state probability at 11 residues from 0.02 percent to 17.5 percent relative to standard QWOA.",
+      "method": "A non-variational QWOA with a heuristic start prepares an anchor state for the self-avoiding walk problem; this state initialises Stage II and defines an anchor mixer, and the protein-folding cost is minimised with a CVaR objective using exact statevector simulation.",
+      "platform_or_code": "QWOA and NVQWOA quantum walk optimisation on a tetrahedral lattice protein model, simulated in exact statevector",
+      "headline_numbers": [
+        {
+          "quantity": "mean feasible probability for 6 to 11 residues",
+          "value": "above 91%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "feasible probability of the anchor state for 5 to 13 residues",
+          "value": "at least 98.8%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean ground-state probability at 11 residues, AQWOA versus standard QWOA",
+          "value": "17.5% versus 0.02%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "number of sequences in the benchmark",
+          "value": "300",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "fraction of self-avoiding walks at 13 residues",
+          "value": "4.75%",
+          "section": "III.1 Motivation"
+        }
+      ]
+    },
+    "keywords": [
+      "anchored quantum walk",
+      "protein folding",
+      "tetrahedral lattice",
+      "self-avoiding walk",
+      "anchor mixer",
+      "CVaR objective"
+    ],
+    "builds_on": "Extends the QWOA and its non-variational variant NVQWOA of the paper's references [18, 19] and [3] with an anchor state and anchor mixer, applied to the tetrahedral-lattice turn encoding of Robert et al. without the interaction register."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.26861"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1810.13411"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.02104"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1805.12445"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.18263"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-019-2171-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.21241"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.07866"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ymeth.2026.04.006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "schema_version": 1,
+  "id": "2612.35351",
+  "version": 1,
+  "title": "Fault-Tolerant Quantum Chemistry in Contextual Subspaces",
+  "authors": [
+    "Tim Weaving",
+    "Alexis Ralli",
+    "Peter J. Love",
+    "Peter V. Coveney",
+    "Gian-Luca R. Anselmetti",
+    "Matthias Degroote",
+    "Nikolaj Moll",
+    "Raffaele Santagati",
+    "Michael Streif"
+  ],
+  "affiliations": [
+    {
+      "name": "Tim Weaving",
+      "affiliations": [
+        "QMatter, Delaware, USA and London, UK",
+        "Department of Chemistry, University College London, WC1H 0AJ, United Kingdom"
+      ]
+    },
+    {
+      "name": "Alexis Ralli",
+      "affiliations": [
+        "QMatter, Delaware, USA and London, UK",
+        "Department of Chemistry, University College London, WC1H 0AJ, United Kingdom"
+      ]
+    },
+    {
+      "name": "Peter J. Love",
+      "affiliations": [
+        "QMatter, Delaware, USA and London, UK",
+        "Department of Physics, University of Toronto, Ontario, M5S 1A7, Canada"
+      ]
+    },
+    {
+      "name": "Peter V. Coveney",
+      "affiliations": [
+        "QMatter, Delaware, USA and London, UK",
+        "Department of Chemistry, University College London, WC1H 0AJ, United Kingdom"
+      ]
+    },
+    {
+      "name": "Gian-Luca R. Anselmetti",
+      "affiliations": [
+        "Quantum Lab, Boehringer Ingelheim, 55218 Ingelheim am Rhein, Germany"
+      ]
+    },
+    {
+      "name": "Matthias Degroote",
+      "affiliations": [
+        "Quantum Lab, Boehringer Ingelheim, 55218 Ingelheim am Rhein, Germany"
+      ]
+    },
+    {
+      "name": "Nikolaj Moll",
+      "affiliations": [
+        "Quantum Lab, Boehringer Ingelheim, 55218 Ingelheim am Rhein, Germany"
+      ]
+    },
+    {
+      "name": "Raffaele Santagati",
+      "affiliations": [
+        "Quantum Lab, Boehringer Ingelheim, 55218 Ingelheim am Rhein, Germany"
+      ]
+    },
+    {
+      "name": "Michael Streif",
+      "affiliations": [
+        "Quantum Lab, Boehringer Ingelheim, 55218 Ingelheim am Rhein, Germany"
+      ]
+    }
+  ],
+  "abstract": "Accurate ground-state energies of strongly correlated molecules are often out of reach for classical methods and remain costly for fault-tolerant quantum algorithms. Reducing these costs is therefore essential for practical applications. The contextual subspace (CS) method projects a Hamiltonian onto a smaller subspace, lowering the resources needed to solve it on both classical and quantum hardware. The method has so far been developed for near-term quantum hardware. Here we extend it to the fault-tolerant setting, where it reduces the cost of block encodings and complements existing resource-reduction techniques. Cytochrome P450 is a natural application testbed, having been broadly adopted for assessing the circuit costs of quantum algorithms on future fault-tolerant hardware, with a sequence of works optimizing its resource estimates through low-rank Hamiltonian factorization and symmetry shifting that provide published figures against which to compare. We show that the CS method is compatible with heatbath CI and CCSD, and use these solvers to benchmark the quality of CS energies for active spaces of up to 101 spatial orbitals; we find the energy within a target active space can be matched by compressing a larger parent space below the size of the target, reducing the number of qubits needed. We apply block-invariant symmetry shifting to the CS Hamiltonians to further reduce the l1-norm, with an analysis of CS spectral ranges. Finally, we introduce contextual subspace double factorization (CS-DF), which exploits the block structure that stabilizers impose on the electron repulsion integrals. We estimate the resources required for qubitized phase estimation and show that, at matched energy, CS-DF requires fewer Toffoli gates and logical qubits than comparable double factorizations of the 58 spatial orbital model.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-21T17:57:44Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 235680,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "resource-estimation",
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The authors adapt the contextual subspace method, which removes qubits by projecting a molecular Hamiltonian onto a smaller subspace fixed by stabilizer constraints, to fault-tolerant qubitized phase estimation. They combine it with classical solvers and symmetry shifts, then estimate costs for cytochrome P450 active spaces. A new double-factorization variant needs fewer Toffoli gates and logical qubits than comparable approaches at matched energy.",
+    "key_facts": {
+      "main_claim": "Contextual subspace double factorization needs fewer Toffoli gates and logical qubits than comparable double factorizations at matched energy for the 58-orbital P450 model.",
+      "method": "Contextual subspace projection is combined with heatbath CI, CCSD, block-invariant symmetry shifting and double factorization, and the qubitized phase estimation cost is estimated from the resulting block encodings.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "largest active space studied",
+          "value": "101 spatial orbitals",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reference model size for the comparison",
+          "value": "58 spatial orbital model",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "total Toffoli count with routing, Y72 circuit",
+          "value": "3.630e9",
+          "section": "S.VI Contextual Subspace circuit breakdown"
+        },
+        {
+          "quantity": "Toffoli count of the XDF reference",
+          "value": "1.728e10",
+          "section": "S.VI Contextual Subspace circuit breakdown"
+        }
+      ]
+    },
+    "keywords": [
+      "contextual subspace",
+      "heatbath CI",
+      "CCSD",
+      "block-invariant symmetry shift",
+      "double factorization",
+      "qubitized phase estimation",
+      "cytochrome P450"
+    ],
+    "builds_on": "Extends the contextual subspace method, so far developed for near-term hardware, to block encodings for qubitized phase estimation, and benchmarks against the cytochrome P450 Compound I active spaces and resource estimates of Goings et al."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1113479"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.65.3373"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0375-9601(90)90172-k"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.101.020401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.012350"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.200501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.032418"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/adf677"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-05-14-456"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.2c00910"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.013095"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.043054"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00952-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.12391"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/d5dd00225g"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-12-02-208"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.033055"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-06-13-1371"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.033127"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/acd577"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.3c00912"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.4c00352"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.4c01390"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/pb2g-j9cw"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.022420"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2203533119"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.4c01722"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/yngp-5fpm"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6b00407"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6b01028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0301-0104(83)85011-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5055390"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.34.1293"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.36.1121"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.28.695"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1955.0134"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.5941129"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic12.11-12"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.69.2863"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qua.560120408"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0006074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab8ebc"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-020-2649-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.04643"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41592-019-0686-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21105/joss.00819"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.7b00900"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.09822"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.25289102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.7b00128"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.3c00912"
+      ]
+    }
+  ]
+}

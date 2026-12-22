@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "id": "2612.32089",
+  "version": 1,
+  "title": "Gradient-free sequential optimization in a variational quantum algorithm for solving the Poisson equation",
+  "authors": [
+    "Pei Luo",
+    "Haifeng Lang",
+    "Kenji Hirohata",
+    "Takeshi Sato"
+  ],
+  "affiliations": [
+    {
+      "name": "Pei Luo",
+      "affiliations": [
+        "Department of Nuclear Engineering and Management, Graduate School of Engineering, The University of Tokyo"
+      ]
+    },
+    {
+      "name": "Haifeng Lang",
+      "affiliations": [
+        "Department of Nuclear Engineering and Management, Graduate School of Engineering, The University of Tokyo"
+      ]
+    },
+    {
+      "name": "Kenji Hirohata",
+      "affiliations": [
+        "Corporate Research and Development Center, Toshiba Corporation"
+      ]
+    },
+    {
+      "name": "Takeshi Sato",
+      "affiliations": [
+        "Department of Nuclear Engineering and Management, Graduate School of Engineering, The University of Tokyo",
+        "Photon Science Center, School of Engineering, The University of Tokyo",
+        "Research Institute for Photon Science and Laser Technology, The University of Tokyo"
+      ]
+    }
+  ],
+  "abstract": "Variational quantum algorithms (VQAs) have been proposed as a promising approach for solving partial differential equations on quantum computers, including the Poisson equation based on a variational energy formulation. In practice, however, their performance depends strongly on the classical optimization procedure, especially under finite-shot sampling. In this work, we study gradient-free optimization for a VQA solving the Poisson equation, focusing on a sequential optimization method that takes advantage of the trigonometric structure of the cost function with respect to individual circuit parameters. For the Poisson cost considered here, the one-parameter cost profile is a ratio of sinusoidal linear forms and can therefore be reconstructed from five cost-function evaluations. We compare this optimizer with BFGS, supplied with analytic gradients, and COBYLA in simulations of a hardware-efficient ansatz (HEA) under ideal and finite-shot sampling conditions. With only 1000 shots per measurement, all runs of the sequential optimizer reach a fidelity above 0.99, whereas none of the BFGS or COBYLA runs do, and the sequential optimizer requires fewer cost-function evaluations than BFGS. It also scales better than BFGS: with 1000 shots, it maintains median fidelities of at least 0.98 for up to 6 qubits with 2-8 layers, whereas BFGS fails in all runs for the 4-6-qubit circuits tested, even with a rescaled cost. We show that BFGS fails under sampling because the decrease of the cost in its line search is smaller than the shot noise, even though the gradient itself is estimated accurately.",
+  "categories": [
+    "quant-ph",
+    "physics.comp-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-19T11:46:32Z",
+  "license": null,
+  "comment": "10 pages, 6 figures, 2 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 37629,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "differential-equations"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors solve a one-dimensional Poisson equation with a variational quantum algorithm built on a hardware-efficient ansatz, and compare three classical optimizers. A parameter-by-parameter gradient-free sweep, which fits the sinusoidal cost profile from five evaluations, keeps high fidelity when each measurement uses only 1000 shots, while BFGS and COBYLA do not. The shot-noise failure of BFGS is traced to its line search being smaller than the sampling noise.",
+    "key_facts": {
+      "main_claim": "A sequential gradient-free optimizer keeps the variational Poisson solver accurate under finite-shot sampling, where BFGS fails and COBYLA degrades.",
+      "method": "Statevector and shot-sampling simulations of a hardware-efficient ansatz, comparing sequential optimization with BFGS (analytic gradients) and COBYLA.",
+      "platform_or_code": "Hardware-efficient ansatz simulated with the Qulacs framework",
+      "headline_numbers": [
+        {
+          "quantity": "shots per measurement in the sampling tests",
+          "value": "1000 shots",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "median fidelity of the sequential optimizer with 1000 shots, up to 6 qubits and 2-8 layers",
+          "value": "at least 0.98",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "cost evaluations needed to reconstruct the one-parameter cost profile",
+          "value": "five cost-function evaluations",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "variational quantum algorithm",
+      "Poisson equation",
+      "sequential optimization",
+      "finite-shot sampling",
+      "hardware-efficient ansatz",
+      "BFGS line search"
+    ],
+    "builds_on": "Extends the energy-based variational Poisson formulation of Ref. [26] and applies the sequential optimizer of Ref. [29] to it, benchmarking both against BFGS and COBYLA under shot noise."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2004.06252"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.111.062404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/add8b4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2026.110099"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.043136"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

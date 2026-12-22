@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "id": "2612.34074",
+  "version": 1,
+  "title": "Quantum linear solvers for the Poisson equation: from query counts to Toffoli costs of a physical observable",
+  "authors": [
+    "Pedro C. S. Costa"
+  ],
+  "affiliations": [
+    {
+      "name": "Pedro C. S. Costa",
+      "affiliations": [
+        "Centre for Quantum Software and Information, University of Technology Sydney, Sydney, NSW 2007, AU"
+      ]
+    }
+  ],
+  "abstract": "Quantum linear-system algorithms are usually compared by the queries needed to prepare a solution state, which says little about the cost of computing a physical quantity. We benchmark three solvers with optimal query scaling (the discrete adiabatic quantum walk of Costa et al., Dalzell's kernel-reflection shortcut, and the Low--Su block-preconditioned QSVT solver) on finite-difference Poisson problems, and cost them end to end in logical Toffoli gates. At matched solution-state accuracy, the walk uses the fewest matrix queries on the one- and two-dimensional grids where all three were benchmarked. For $m$ points per axis, our Laplacian block encoding costs $O(\\log m)$ Toffolis per call. We bound the query cost of estimating a signed spatial average, including amplitude estimation and recovery of the solution norm. We also introduce a local box preconditioner and prove $\\kappa_2(P_R)\\leq C[(m+1)/(R+1)]^2$ for radius $R$. At $R=3$ it reduces the queries per signed whole-cube average by a factor of $17.8$ on the $8^3$ grid. The more expensive matrix oracle cancels this saving for left preconditioning; only a symmetry-compressed right-preconditioned form lowers the Toffoli count, by about a factor of two on the $16^2$ grid. When both quantum and classical costs are projected under grid refinement, the crossovers with conjugate-gradient methods occur only at runtimes of days or longer per average, even under optimistic hardware assumptions.",
+  "categories": [
+    "quant-ph",
+    "physics.comp-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-22",
+  "submitted": "2026-12-21T05:41:16Z",
+  "license": null,
+  "comment": "40 pages, 19 figures, 12 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 307993,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-22T14:38:50+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-algorithms",
+        "resource-estimation"
+      ],
+      "application_area": [
+        "differential-equations",
+        "linear-algebra"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors compare three quantum linear-system solvers, each with optimal query scaling, on discretised Poisson grids. Each solver is priced in logical Toffoli gates instead of only oracle calls. They also introduce a local box preconditioner, prove a condition-number bound for it, and project run times against conjugate-gradient solvers. The walk needs the fewest queries on the grids tested, and the preconditioner lowers the cost of a whole-domain average, although the projected crossovers only appear at multi-day runtimes.",
+    "key_facts": {
+      "main_claim": "On the tested Poisson grids the discrete adiabatic walk needs the fewest matrix queries, and a local box preconditioner cuts the query cost of a whole-cube average, though the matrix oracle cancels the saving for left preconditioning.",
+      "method": "Three solvers are compared at matched solution-state accuracy by counting oracle calls, then costed in logical Toffolis, and a projection against classical conjugate-gradient timings is built on measured calibrations.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "reduction in queries per signed whole-cube average with radius-three preconditioning on the 8^3 grid",
+          "value": "17.8 (factor)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in Toffoli count of the right-preconditioned form on the 16^2 grid",
+          "value": "about a factor of two",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "expected Laplacian block-encoding queries per accepted state for the walk, 1D, m=32",
+          "value": "6536",
+          "section": "IV.4 Solution-state preparation under grid refinement"
+        },
+        {
+          "quantity": "projected crossover grid size against CGLS for the radius-three walk in 2D",
+          "value": "m ≃ 47,137",
+          "section": "Projected crossover with classical solvers"
+        }
+      ]
+    },
+    "keywords": [
+      "adiabatic quantum walk",
+      "Poisson equation",
+      "box preconditioner",
+      "Toffoli cost",
+      "amplitude estimation",
+      "crossover with conjugate gradient"
+    ],
+    "builds_on": "The discrete adiabatic quantum walk of Costa et al. and Dalzell's kernel-reflection shortcut, which are benchmarked here on Poisson problems and extended by a local box preconditioner and an observable-level cost analysis."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2305.11352"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2406.12086"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.22185"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.35660"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.22445"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.02939"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

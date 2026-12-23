@@ -1,0 +1,698 @@
+{
+  "schema_version": 1,
+  "id": "2612.37575",
+  "version": 1,
+  "title": "Single-shot universal computation with high-rate codes in the gigaquop regime",
+  "authors": [
+    "Ian Gill",
+    "Muzhou Ma",
+    "Hsin-Yuan Huang",
+    "John Preskill",
+    "Madelyn Cain"
+  ],
+  "affiliations": [
+    {
+      "name": "Ian Gill",
+      "affiliations": [
+        "1 Yale University, New Haven, Connecticut 06501, USA 2 California Institute of Technology, Pasadena, California 91125, USA 3 Oratomic, Pasadena, California 91105, USA"
+      ]
+    },
+    {
+      "name": "Muzhou Ma",
+      "affiliations": [
+        "1 Yale University, New Haven, Connecticut 06501, USA 2 California Institute of Technology, Pasadena, California 91125, USA 3 Oratomic, Pasadena, California 91105, USA"
+      ]
+    },
+    {
+      "name": "Hsin-Yuan Huang",
+      "affiliations": [
+        "1 Yale University, New Haven, Connecticut 06501, USA 2 California Institute of Technology, Pasadena, California 91125, USA 3 Oratomic, Pasadena, California 91105, USA"
+      ]
+    },
+    {
+      "name": "John Preskill",
+      "affiliations": [
+        "1 Yale University, New Haven, Connecticut 06501, USA 2 California Institute of Technology, Pasadena, California 91125, USA 3 Oratomic, Pasadena, California 91105, USA"
+      ]
+    },
+    {
+      "name": "Madelyn Cain",
+      "affiliations": [
+        "1 Yale University, New Haven, Connecticut 06501, USA 2 California Institute of Technology, Pasadena, California 91125, USA 3 Oratomic, Pasadena, California 91105, USA"
+      ]
+    }
+  ],
+  "abstract": "Quantum error correction is required for large-scale computation but comes with substantial overheads in both space and time. High-rate quantum low-density parity-check (qLDPC) codes reduce space overhead, but practical constructions for universal logic typically require O($d$) syndrome extraction rounds per gate, where $d$ is the code distance. Here, we use new finite instances of univariate quadracycle (UQ) codes to develop a high-rate fault-tolerant architecture supporting universal single-shot logic in which each required surgery and magic state injection may be performed in at most two syndrome extraction rounds. These new instances include codes with weight-$12$ checks and parameters $[[210,24,15]]$, $[[306,54,18]]$, and $[[510,54,24]]$, with the $[[306,54,18]]$ code obtaining a per-round memory error rate below $10^{-10}$ under circuit-level noise at a physical error rate of $p=0.1\\%$. For universal Clifford operations, we present path-graph surgery, a novel fast surgery technique well suited to single-shot codes, with which weight-one and weight-two logical Pauli measurements for the $[[306,54,18]]$ code achieve error rates of $\\lesssim 10^{-9}$ at $p=0.1\\%$. For non-Clifford gates, we construct single-shot magic state factories by concatenating the $[[8,3,2]]$ color code with novel tricycle codes supporting intra- or inter-code logical CCZ circuits. Under exact simulation, these factories prepare logical CCZ states of infidelity $\\sim 10^{-10}$ using physical $T$ gates. These states are transferred to high-distance UQ codes via a dimension-jump CNOT and can then be directly injected into target high-rate UQ codes via three $ZZ$ measurements implemented by path-graph surgery. We observe no failures in $10^9$ simulation shots of one such $ZZ$ measurement. Together, these results establish a practical route to fast universal quantum computation with high-rate codes.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-22T17:46:56Z",
+  "license": null,
+  "comment": "74 pages, 5 figures, 15 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 383581,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors construct new finite high-rate quantum LDPC codes from the univariate quadracycle family, with weight-12 checks, and design a fault-tolerant architecture in which logical measurements and magic-state injection each need at most two rounds of syndrome extraction. They support this with a path-graph surgery technique, CCZ factories built from tricycle codes, and circuit-level noise simulations. The simulated logical error rates are very low, pointing to a practical route to universal fault-tolerant logic on these codes.",
+    "key_facts": {
+      "main_claim": "New high-rate univariate quadracycle codes support universal fault-tolerant computation in which each surgery and state injection needs at most two syndrome extraction rounds.",
+      "method": "A code search over Frobenius-type lifted product codes, soundness and confinement checks, path-graph surgery for logical Pauli measurements, and CCZ factories from tricycle codes, all validated by circuit-level simulation under depolarizing noise with hierarchical belief-propagation decoding.",
+      "platform_or_code": "univariate quadracycle (UQ) high-rate qLDPC codes, e.g. the [[306,54,18]] code",
+      "headline_numbers": [
+        {
+          "quantity": "per-round memory error rate of the [[306,54,18]] code",
+          "value": "below 10^-10",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "error rate of weight-one and weight-two logical Pauli measurements for the [[306,54,18]] code",
+          "value": "≲10^-9",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "infidelity of logical CCZ states from the single-shot factories",
+          "value": "~10^-10",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "simulation shots with no failures for one ZZ measurement",
+          "value": "10^9 shots",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "check weight of the new UQ codes",
+          "value": "weight-12",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "physical error rate of the simulations",
+          "value": "p=0.1%",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "qLDPC codes",
+      "univariate quadracycle codes",
+      "single-shot logic",
+      "path-graph surgery",
+      "magic state factory",
+      "tricycle codes",
+      "hierarchical belief propagation"
+    ],
+    "builds_on": "Extends the fast-surgery fault-tolerance theorem of Ref. [28] by assuming the base code is single-shot rather than perfect in native rounds, and compares with the constant-depth single-shot scheme of Ref. [40] and the tricycle CCZ circuits of Refs. [34, 36]."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.273.5278.1073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539795293172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/n86s-2b88"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.25987"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.17286"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0003-4916%2802%2900018-0",
+        "10.1016/s0003-4916(02)00018-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-03-05-128"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.15917"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.abn1717"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.15.021065"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.28627"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.28605"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.27644"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.28795"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.19073"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.97.180501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.91.032330"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.93.022323"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.13395"
+      ],
+      "dois": [
+        "10.1103/y14y-7kp3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.3457"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sffcs.1999.814621"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.71.022316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.6.021043"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1808.06709"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9807006"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.04521"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.14895"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.02157"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.11079"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.11723"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.06749"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.07269"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/ghhp-cytl"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.10731"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.20591"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.16929"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.5.031043"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.08552"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2021.3119384"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2021.3097347"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2013.2292061"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.16910"
+      ],
+      "dois": [
+        "10.1103/mj28-925w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.18879"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.08191"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aafc8f"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.020340"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.022316"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.10403"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.14091"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.20981"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.05402"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.22770"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.15.021088"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.39874"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06481-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/j8fm-24cf"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.100.012312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/acfc5f"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.26477"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.05214"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539799355053"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.109.062438"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.ado9024"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.21867"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/gpvl-lg4c"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.06828"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.05984"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.17257"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.17243"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.10390"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/mfmt-fwkg"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.11457"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.03094"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2211.07629"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-06-13-1372"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9781139644136"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-026-05570-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.23307"
+      ],
+      "dois": [
+        "10.1103/lf7t-81xq"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2017.2690381"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.09115"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.19917"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.23919/date69613.2026.11539585"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0960-0779%2898%2900218-5",
+        "10.1016/s0960-0779(98)00218-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.111.090505"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.07734"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic22.11-12-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-22-585"
+      ]
+    }
+  ]
+}

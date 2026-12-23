@@ -1,0 +1,613 @@
+{
+  "schema_version": 1,
+  "id": "2612.36677",
+  "version": 1,
+  "title": "GPU Infrastructure for Variational Monte Carlo of Tensor Network States",
+  "authors": [
+    "Jia-Lin Chen",
+    "Jiahang Hu",
+    "Jiajun Yu",
+    "Tao Xiang",
+    "Yantao Wu"
+  ],
+  "affiliations": [
+    {
+      "name": "Jia-Lin Chen",
+      "affiliations": [
+        "Institute of Physics, Chinese Academy of Sciences, Beijing 100190, China",
+        "School of Physical Sciences, University of Chinese Academy of Sciences, Beijing 100049, China."
+      ]
+    },
+    {
+      "name": "Jiahang Hu",
+      "affiliations": [
+        "Institute of Physics, Chinese Academy of Sciences, Beijing 100190, China",
+        "School of Physical Sciences, University of Chinese Academy of Sciences, Beijing 100049, China."
+      ]
+    },
+    {
+      "name": "Jiajun Yu",
+      "affiliations": [
+        "Institute of Physics, Chinese Academy of Sciences, Beijing 100190, China",
+        "School of Physical Sciences, University of Chinese Academy of Sciences, Beijing 100049, China."
+      ]
+    },
+    {
+      "name": "Tao Xiang",
+      "affiliations": [
+        "Institute of Physics, Chinese Academy of Sciences, Beijing 100190, China",
+        "School of Physical Sciences, University of Chinese Academy of Sciences, Beijing 100049, China."
+      ]
+    },
+    {
+      "name": "Yantao Wu",
+      "affiliations": [
+        "Institute of Physics, Chinese Academy of Sciences, Beijing 100190, China"
+      ]
+    }
+  ],
+  "abstract": "We develop a set of Python-level programming practices that substantially improve the GPU efficiency of variational Monte Carlo (VMC) calculations for tensor network states (TNS). We further show how AI agents can assist in translating and optimizing these implementations in CUDA C++. Compared with previously reported calculations, the resulting implementations reduce the wall time per update by factors of 8.8 and 8.1 for the ground-state optimization of an $8\\times8$ Hofstadter Hubbard model and the real-time dynamics of a $12\\times12$ bosonic fractional Chern insulator, respectively. As a further benchmark, we apply the workflow to the spin-$\\frac{1}{2}$ $J_1$-$J_2$ Heisenberg model with $J_2/J_1=0.5$ and open boundaries on $8\\times8$ and $16\\times16$ lattices. Our work extends the practical applicability of tensor-network VMC to strongly correlated lattice systems.",
+  "categories": [
+    "cond-mat.str-el",
+    "cond-mat.stat-mech",
+    "quant-ph"
+  ],
+  "primary_category": "cond-mat.str-el",
+  "is_cross_list": true,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-22T09:55:09Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 81901,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "classical-simulation",
+        "many-body-physics"
+      ],
+      "application_area": [
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors recast variational Monte Carlo for tensor network states into GPU-friendly form, combining Python-level changes such as Cholesky-based QR, mixed precision and emulated double precision with hand-written CUDA kernels that AI agents helped produce. The optimized code reduces wall time per update by factors of 8.8 and 8.1 on two benchmark lattice models. A Heisenberg model on 8 by 8 and 16 by 16 lattices is also simulated.",
+    "key_facts": {
+      "main_claim": "Python-level practices plus CUDA kernels written with AI assistance make tensor-network variational Monte Carlo on GPUs substantially faster than earlier implementations.",
+      "method": "Algorithmic and precision changes were introduced in stages in JAX and then hand-written CUDA C++, and per-update wall times were measured against earlier published calculations.",
+      "platform_or_code": "NVIDIA GPUs (A100, H200, H800, RTX PRO 6000) with JAX and CUDA C++",
+      "headline_numbers": [
+        {
+          "quantity": "reduction factor in wall time per update, 8x8 Hofstadter Hubbard model",
+          "value": "8.8",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction factor in wall time per update, 12x12 bosonic fractional Chern insulator",
+          "value": "8.1",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "lattice size, J1-J2 Heisenberg model with open boundaries",
+          "value": "16x16",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "wall time of one VMC step, 8x8 J1-J2 model on one GPU",
+          "value": "0.98 s",
+          "section": "Conclusion and outlook"
+        }
+      ]
+    },
+    "keywords": [
+      "variational Monte Carlo",
+      "tensor network states",
+      "PEPS",
+      "CUDA kernels",
+      "minSR",
+      "GPU optimization",
+      "Ozaki scheme",
+      "AI-assisted coding"
+    ],
+    "builds_on": "The earlier PEPS-VMC calculations of the Hofstadter fermion Hubbard model (Ref. [51]) and of fractional Chern insulator dynamics (Ref. [42]), whose code is reimplemented here with GPU-specific optimizations and no change to the variational algorithm."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/14789940801912366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2014.06.013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.93.045003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02099178"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.69.2863"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.48.10345"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.91.147902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.040502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.107.070601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.94.165116"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "cond-mat/0407066"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.96.220601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.101.090603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.101.250602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.94.155123"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.9.031041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.111.195120"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2205.11067"
+      ],
+      "dois": [
+        "10.1103/physrevb.106.014304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.99.120601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.160601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.023073"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2301.05844"
+      ],
+      "dois": [
+        "10.1103/physrevb.108.125111"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.112.147203"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-30036-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2201.12121"
+      ],
+      "dois": [
+        "10.1103/physrevlett.129.227201"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.13888"
+      ],
+      "dois": [
+        "10.1103/pywx-vxfh"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.18831"
+      ],
+      "dois": [
+        "10.1103/fjjf-xspp"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.02473"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.090502"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.05693"
+      ],
+      "dois": [
+        "10.1126/science.adx2728"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.05178"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.80.4558"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.99.220602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.100.040501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.83.134421"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1908.09359"
+      ],
+      "dois": [
+        "10.1103/physrevb.103.235155"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.20106"
+      ],
+      "dois": [
+        "10.1088/1674-1056/ae2673"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2302.01941"
+      ],
+      "dois": [
+        "10.1038/s41567-024-02566-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.20608"
+      ],
+      "dois": [
+        "10.1103/9z82-vlky"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.06768"
+      ],
+      "dois": [
+        "10.1103/tggc-8fjx"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.20566"
+      ],
+      "dois": [
+        "10.1103/3m3j-ds18"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aag2302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ad7168"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.100503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-01-20-627"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.040302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-53672-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-74028-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.02727"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.25775"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1806.07031"
+      ],
+      "dois": [
+        "10.1103/physrevb.98.241109"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02193559"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1805.00055"
+      ],
+      "dois": [
+        "10.21468/scipostphyslectnotes.5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.05598"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1162/neco.1991.3.1.79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1162/neco.1994.6.2.181"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1701.06538"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2101.03961"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/9789812567253_0011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1177/10943420241239588"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1177/10943420241313064"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.81.052338"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.81.165104"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.41"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3200920"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2205.14135"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.22758"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2010.05.002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.08627"
+      ],
+      "dois": []
+    }
+  ]
+}

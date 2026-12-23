@@ -1,0 +1,1085 @@
+{
+  "schema_version": 1,
+  "id": "2612.35649",
+  "version": 1,
+  "title": "Green's function quantum impurity solvers for dynamical mean-field theory on neutral-atom arrays with realistic noise",
+  "authors": [
+    "Janik Kramer",
+    "Rene Böttcher",
+    "Nele Burchartz",
+    "Loïc Dumortier",
+    "Suzana G. Fries",
+    "Leon F. Granz",
+    "Daniel Herr",
+    "Ria Jobanputra",
+    "Martin Kiffner",
+    "Ayse Kotil",
+    "Andreas Kruckenhauser",
+    "Marc Landmann",
+    "Sabine Matysik",
+    "Lara C. Pereira dos Santos",
+    "Herzain I. Rivera-Arrieta",
+    "Simona Scheit",
+    "Matthias Sperl",
+    "Silvana Tumminello",
+    "Anne-Maria Visuri",
+    "Piero Naldesi"
+  ],
+  "affiliations": [
+    {
+      "name": "Janik Kramer",
+      "affiliations": [
+        "Technical University of Munich, School of CIT, Boltzmannstraße 3, 85748 Garching, Germany",
+        "d-fine GmbH, An der Hauptwache 7, 60313 Frankfurt am Main, Germany"
+      ]
+    },
+    {
+      "name": "Rene Böttcher",
+      "affiliations": [
+        "Airbus Central Research and Technology, Willy-Messerschmitt-Straße 1, 82024 Taufkirchen, Germany"
+      ]
+    },
+    {
+      "name": "Nele Burchartz",
+      "affiliations": [
+        "Institute for Frontier Materials on Earth and in Space, German Aerospace Center (DLR), 51170 Cologne, Germany"
+      ]
+    },
+    {
+      "name": "Loïc Dumortier",
+      "affiliations": [
+        "Institute for Frontier Materials on Earth and in Space, German Aerospace Center (DLR), 51170 Cologne, Germany"
+      ]
+    },
+    {
+      "name": "Suzana G. Fries",
+      "affiliations": [
+        "Institute for Frontier Materials on Earth and in Space, German Aerospace Center (DLR), 51170 Cologne, Germany"
+      ]
+    },
+    {
+      "name": "Leon F. Granz",
+      "affiliations": [
+        "Institute for Frontier Materials on Earth and in Space, German Aerospace Center (DLR), 51170 Cologne, Germany"
+      ]
+    },
+    {
+      "name": "Daniel Herr",
+      "affiliations": [
+        "d-fine AG, Brandschenkestrasse 150, 8002 Zürich, Switzerland"
+      ]
+    },
+    {
+      "name": "Ria Jobanputra",
+      "affiliations": [
+        "PlanQC GmbH, Münchener Str. 34, 85748 Garching, Germany"
+      ]
+    },
+    {
+      "name": "Martin Kiffner",
+      "affiliations": [
+        "PlanQC GmbH, Münchener Str. 34, 85748 Garching, Germany"
+      ]
+    },
+    {
+      "name": "Ayse Kotil",
+      "affiliations": [
+        "PlanQC GmbH, Münchener Str. 34, 85748 Garching, Germany"
+      ]
+    },
+    {
+      "name": "Andreas Kruckenhauser",
+      "affiliations": [
+        "PlanQC Austria GmbH, Pembaurstraße 14, 6020 Innsbruck, Austria"
+      ]
+    },
+    {
+      "name": "Marc Landmann",
+      "affiliations": [
+        "Institute for Frontier Materials on Earth and in Space, German Aerospace Center (DLR), 51170 Cologne, Germany"
+      ]
+    },
+    {
+      "name": "Sabine Matysik",
+      "affiliations": [
+        "d-fine GmbH, An der Hauptwache 7, 60313 Frankfurt am Main, Germany"
+      ]
+    },
+    {
+      "name": "Lara C. Pereira dos Santos",
+      "affiliations": [
+        "Institute for Frontier Materials on Earth and in Space, German Aerospace Center (DLR), 51170 Cologne, Germany"
+      ]
+    },
+    {
+      "name": "Herzain I. Rivera-Arrieta",
+      "affiliations": [
+        "Exomatter GmbH, Agnes-Pockels-Bogen 1, 80992 München, Germany"
+      ]
+    },
+    {
+      "name": "Simona Scheit",
+      "affiliations": [
+        "d-fine GmbH, An der Hauptwache 7, 60313 Frankfurt am Main, Germany"
+      ]
+    },
+    {
+      "name": "Matthias Sperl",
+      "affiliations": [
+        "Institute for Frontier Materials on Earth and in Space, German Aerospace Center (DLR), 51170 Cologne, Germany"
+      ]
+    },
+    {
+      "name": "Silvana Tumminello",
+      "affiliations": [
+        "Institute for Frontier Materials on Earth and in Space, German Aerospace Center (DLR), 51170 Cologne, Germany"
+      ]
+    },
+    {
+      "name": "Anne-Maria Visuri",
+      "affiliations": [
+        "PlanQC GmbH, Münchener Str. 34, 85748 Garching, Germany"
+      ]
+    },
+    {
+      "name": "Piero Naldesi",
+      "affiliations": [
+        "PlanQC Austria GmbH, Pembaurstraße 14, 6020 Innsbruck, Austria"
+      ]
+    }
+  ],
+  "abstract": "Quantum computers provide direct access to the real-time evolution of strongly correlated impurity models, allowing extraction of the Green's functions required by dynamical mean-field theory. On current quantum platforms, gate errors and finite sampling limit accuracy, raising the question of which Green's function solver is most robust. We compare two quantum impurity solvers: (i) Fourier transformation of the real-time Green's function and (ii) a subspace expansion using only overlaps between time-evolved states. We benchmark both with circuits compiled for a neutral-atom processor under realistic gate-level noise including atom loss and with finite shot statistics. As a material-specific test case, we consider the strongly correlated transition-metal oxide La${_2}$CuO${_4}$, whose nontrivial correlations are captured by a physically motivated single-orbital impurity model with few bath sites allowing exact reference solutions. After particle-number post-selection, sum-rule normalization and correction for noise-induced damping, both protocols reconstruct the insulating model's spectral function with errors below half the bath-discretization error, even above baseline gate-error levels. For the bath sizes and noise levels studied, accuracy is limited mainly by the Trotter step and finite time window rather than gate noise. The self-energy is harder to reconstruct. On the Matsubara axis, its error exceeds the bath-discretization error, and in a metallic test case, damping correction degrades the reconstruction. On the real-frequency axis, its error falls below half the discretization error only when applying the matrix pencil method to the real-time Green's function measured with protocol (i) over a sufficiently long time window. Accuracy is thus governed primarily by the time window and reconstruction method rather than the measurement circuit, calling for their joint optimization.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.str-el"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-21T19:00:17Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 180547,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-simulation",
+        "many-body-physics",
+        "hardware-neutral-atoms"
+      ],
+      "application_area": [
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The authors compare two ways of extracting a Green's function for a dynamical mean-field impurity model on a quantum processor, using real-time correlators with a Fourier transform and a time-evolution subspace method. Circuits are compiled for a neutral-atom device with a gate-level noise model that includes atom loss and finite shot counts, and the test system is a single-orbital model of La2CuO4. Both solvers recover the spectral function well under these conditions, while the self-energy is harder and is most accurate with the matrix pencil method applied to the longer real-time window.",
+    "key_facts": {
+      "main_claim": "Both solvers reconstruct the spectral function of the insulating La2CuO4 impurity model within half the bath-discretization error under neutral-atom noise, whereas the self-energy is only reconstructed that well with the matrix pencil method on the real-time data over a long window.",
+      "method": "Ground state prepared and evolved by second-order Trotter steps, correlators measured with Hadamard tests, post-selection on particle number and atom loss, then Fourier or matrix-pencil reconstruction compared with exact diagonalization.",
+      "platform_or_code": "Neutral-atom processor with a gate-level noise model built on experimental data; single-orbital impurity model of La2CuO4 solved with solid_dmft and TRIQS.",
+      "headline_numbers": [
+        {
+          "quantity": "Largest number of bath sites studied",
+          "value": "five bath sites",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "Qubits including the ancilla for the largest impurity model",
+          "value": "13 qubits",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "dynamical mean-field theory",
+      "impurity solver",
+      "neutral-atom processor",
+      "matrix pencil",
+      "time-evolution subspace expansion",
+      "La2CuO4",
+      "post-selection"
+    ],
+    "builds_on": "Extends the real-time Green's function measurement of Refs. on Trotterized impurity solvers and the real-time subspace expansion of Refs. on quantum Krylov-type methods by comparing both families under the same platform noise, shot budget and CZ-gate budget."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.124.41"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0953-8984/9/35/010"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.02130"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.107.165155"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.6.031045"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.031013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature24622"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys2252"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.80.885"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06927-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.062339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/aphy.2002.6254"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-017-2976-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.042605"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0733-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0953-8984/10/37/021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.80.395"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.72.1545"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys2275"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/9780470022184.hmm105"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.022417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.49.14211"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.92.155126"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.104.035118"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.80.054501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-648x/add4db"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-022-00535-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.58.2794"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/21m145954x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06481-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02650179"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/s0370164600026262"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08005-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0368-2048%2801%2900253-5",
+        "10.1016/s0368-2048(01)00253-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.92.155132"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.68.13"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.45.6479"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2304294120"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-06-20-1383"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.83.349"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.85.205106"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00018730701619647"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511470752"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41524-026-02289-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.136.b864"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.60.1888"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/29.56027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.70.1039"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab972b"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/m5kb-4f43"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.85.2208"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2205.00094"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0245488"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0370-1573%2895%2900074-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.02167"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-06-04-276"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.023186"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01331938"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/7ys3-tl4l"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.elspec.2010.05.021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab7d4c"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-08-29-1457"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.020323"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.78.115102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.140.a1133"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.78.865"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.87.186401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.87.045122"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.74.125120"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-09-19-1477"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02783624"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5139948"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01128-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.170503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.57.6884"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1747632"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.87.037901"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.77.1027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.475324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09641-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/7x2g-twkl"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.56.12847"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.84.1419"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ab214e"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.042308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.101.035143"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21105/joss.04623"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.62.324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2746539.2746561"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.060601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1111/j.2397-2335.1934.tb04184.x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0375-9601%2802%2901272-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aafb8e"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2015.04.023"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.09147"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.68.052316"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.36816"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01409-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.106.074502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aab919"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-43908-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1910.04735"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9781611970739"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.023110"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.94.173002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4768229"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41524-025-01772-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.1.033033"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-08-27-1836"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.03843"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.65.042323"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.65.035109"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.9b01125"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.023198"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0705041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01609348"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae6bb2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/gj3b-5ngl"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/h8g7-bmng"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.010331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.43.7942"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.270502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.032620"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-5468/2005/09/p09012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.109.205126"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.042303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.47.773"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.90.115124"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.28231"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.013184"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-59716-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.55.418"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.37.3759"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.110504"
+      ]
+    }
+  ]
+}

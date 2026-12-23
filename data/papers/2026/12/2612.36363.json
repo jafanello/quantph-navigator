@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "2612.36363",
+  "version": 1,
+  "title": "Quantum Addition with a Late-Arriving Carry: Trading Ancilla Width for Online T-Depth",
+  "authors": [
+    "Khadijeh Ghaderi",
+    "Monireh Houshmand",
+    "Somayyeh Jafarali Jassbi"
+  ],
+  "affiliations": null,
+  "abstract": "The depth of a quantum addition circuit describes the work from input to output, but it does not distinguish gates that must wait for a carry from those that can run while the carry is being produced. We study this distinction for a full adder that preserves both operands. Our first result is an exact five-wire circuit: one clean work qubit allows all four T/T† gates to run before the carry arrives. A parity measurement and conditional Clifford correction then complete the addition without revealing the carry. Our second result is a matching width distinction. For the same binary input and output interface, no four-wire circuit can finish with Clifford gates and Pauli measurements alone; we give a four-wire circuit that needs just one online T layer. The five wire design does not reduce the total T count: compared with a serial direct schedule, it increases the mean CNOT count from 8 to 11 and the total depth from 14 to 15 or 16 layers. We derive the readout and feedback threshold below which it finishes sooner, and prove that cascading the cells yields coherent ripple addition with one feedback stage per bit.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-22T06:16:35Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "abstract",
+  "fulltext_chars": null,
+  "truncated": null,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors study a quantum full adder that keeps both operands and ask how many of its T gates must wait for the carry bit. They give a five-qubit circuit in which all four T gates run before the carry arrives, using one clean ancilla, and a four-qubit circuit that needs only one online T layer. The five-qubit design trades extra CNOTs and a small depth increase for an earlier finish when readout and feedback are fast enough.",
+    "key_facts": {
+      "main_claim": "A five-wire full adder can run all four T/T† gates before the carry is known, and no four-wire circuit can do so with Clifford gates and Pauli measurements alone.",
+      "method": "Explicit circuit construction with a parity measurement and conditional Clifford correction, plus a proof that four-wire circuits without online T gates are impossible.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "mean CNOT count per addition",
+          "value": "8 to 11",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "total depth",
+          "value": "14 to 15 or 16 layers",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum adder",
+      "online T-depth",
+      "late-arriving carry",
+      "ancilla width",
+      "T gate",
+      "ripple addition"
+    ],
+    "builds_on": "Prior serial direct adder schedules, which the paper uses as its baseline; the five-wire design differs by keeping all T gates ahead of the carry at the cost of extra CNOTs."
+  },
+  "references": []
+}

@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "id": "2612.37092",
+  "version": 1,
+  "title": "Hamiltonian-blind forecasting of quantum many-body observables with an in-context transformer propagator",
+  "authors": [
+    "Alessio Pecilli",
+    "Matteo Rosati"
+  ],
+  "affiliations": [
+    {
+      "name": "Alessio Pecilli",
+      "affiliations": [
+        "Dipartimento di Ingegneria Civile, Informatica e delle Tecnologie Aeronautiche, Università degli Studi Roma Tre, Via della Vasca Navale 79, 00146 Rome, Italy"
+      ]
+    },
+    {
+      "name": "Matteo Rosati",
+      "affiliations": [
+        "Dipartimento di Ingegneria Civile, Informatica e delle Tecnologie Aeronautiche, Università degli Studi Roma Tre, Via della Vasca Navale 79, 00146 Rome, Italy"
+      ]
+    }
+  ],
+  "abstract": "Machine-learning forecasters of quantum many-body dynamics are usually trained and tested on a single Hamiltonian, and in that setting it was found that a linear map from past to future observables is as accurate as a transformer. We study a setting in which this simplicity is lost: the Hamiltonian, its couplings and its interaction graph are unknown and change from one input to the next, while the forecaster sees only a short window, the context, of one- and two-qubit expectation values of the system it must predict. We introduce the Hamiltonian-blind in-context propagator (HaBICoP), a hybrid model in which a permutation-equivariant space-time transformer reads the context and builds a norm-preserving linear generator that propagates a learned latent state. On ten-qubit transverse-field Ising models on random graphs with unseen couplings, HaBICoP keeps the relative error of single-qubit expectations below 50% for 12-42 time steps, against 4-5 steps for dynamic mode decomposition (DMD), a linear predictor identified from the same context. Furthermore, a single HaBICoP model trained on six Hamiltonian families outperforms DMD on all of them without being told the family, and the same architecture forecasts open systems with unknown dissipation rates. Finally, we observe that in closed systems no forecaster, linear or learned, predicts two-qubit correlators point by point for more than a few steps; we argue that the obstacle is the reconstruction of the hidden quantum state rather than the identification of the Hamiltonian, and that models learning the state from the context are the way forward.",
+  "categories": [
+    "quant-ph",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-22T13:56:28Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 66040,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "many-body-physics",
+        "classical-simulation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "low",
+      "nature": "high"
+    },
+    "summary": "The authors train a transformer that forecasts one- and two-qubit expectation values of a many-body quantum system from a short window of past data, without being told the Hamiltonian. The model builds a norm-preserving linear generator that propagates a learned latent state. Single-qubit predictions stay accurate for much longer than an in-context linear fit, while two-qubit correlators in closed systems are not predicted beyond a few steps.",
+    "key_facts": {
+      "main_claim": "A single transformer forecaster that infers the dynamics from its context keeps single-qubit predictions within 50% relative error for 12-42 time steps, against 4-5 steps for in-context dynamic mode decomposition, but does not predict two-qubit correlators beyond a few steps.",
+      "method": "Hamiltonian-blind transformer with alternating spatial and temporal attention layers and a structured skew-symmetric latent generator, trained on exactly simulated trajectories from several Hamiltonian families.",
+      "platform_or_code": "Simulated spin models (transverse-field Ising and related families); no hardware platform.",
+      "headline_numbers": [
+        {
+          "quantity": "valid prediction time of single-qubit expectations, HaBICoP",
+          "value": "12-42 time steps",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "valid prediction time of single-qubit expectations, in-context DMD",
+          "value": "4-5 steps",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "system size of the test models",
+          "value": "ten qubits",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "in-context learning",
+      "transformer forecaster",
+      "dynamic mode decomposition",
+      "many-body dynamics",
+      "Hamiltonian-blind forecasting",
+      "latent generator",
+      "transverse-field Ising model"
+    ],
+    "builds_on": "Extends the dynamic mode decomposition of Refs. [19, 20] and the DLinear forecaster of Ref. [12, 8], which are fitted for a fixed Hamiltonian; here the Hamiltonian changes from one input to the next and is inferred from the context."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2019.167998"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aag2302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.100503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.023084"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.013085"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.13103"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.10697"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature24622"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06096-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-018-0137-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1609/aaai.v37i9.26317"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.52202/068431-2217"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-07-18-1417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.120202"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.05299"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/s0022112010001217"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9781611974508"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.17.5.315"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/s0022112009992059"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jcp.2023.111909"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.19080"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.020504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-08-159"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.160502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01232-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.200403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-52629-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-44012-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.9.041017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021014"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2211.15661"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/lcsys.2023.3335036"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.18679"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2310142120"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.52202/075280-0861"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5486/pmd.1959.6.3-4.12"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/aoms/1177706098"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00018732.2016.1198134"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neunet.2020.02.016"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1607.06450"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1606.08415"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neucom.2023.127063"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1711.05101"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-018-0048-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cvpr52729.2023.01499"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.27871"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/adbd6d"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2209.03075"
+      ],
+      "dois": [
+        "10.22331/q-2024-08-08-1433"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.13693"
+      ],
+      "dois": [
+        "10.1364/opticaq.521637"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/itw48936.2021.9611396"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2105.04274"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/isit45174.2021.9517959"
+      ]
+    }
+  ]
+}

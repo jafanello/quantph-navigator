@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "id": "2612.36780",
+  "version": 1,
+  "title": "MCNN-QMTE: Multi-Scale Convolutional Neural Network via Quantum Multi-Depth",
+  "authors": [
+    "Dongmei Wei",
+    "Hanxiu Xu",
+    "Xuezheng Xu",
+    "Junxiang Wang",
+    "Cancan Chen",
+    "Jia Luo",
+    "Jiaying Wu"
+  ],
+  "affiliations": [
+    {
+      "name": "Dongmei Wei",
+      "affiliations": [
+        "School of Computer Engineering, Jiangsu Ocean University, Lianyungang 222005, China"
+      ]
+    },
+    {
+      "name": "Hanxiu Xu",
+      "affiliations": [
+        "School of Computer Engineering, Jiangsu Ocean University, Lianyungang 222005, China"
+      ]
+    },
+    {
+      "name": "Xuezheng Xu",
+      "affiliations": [
+        "School of Computer Engineering, Jiangsu Ocean University, Lianyungang 222005, China"
+      ]
+    },
+    {
+      "name": "Junxiang Wang",
+      "affiliations": [
+        "School of Computer Engineering, Jiangsu Ocean University, Lianyungang 222005, China"
+      ]
+    },
+    {
+      "name": "Cancan Chen",
+      "affiliations": [
+        "School of Computer Engineering, Jiangsu Ocean University, Lianyungang 222005, China"
+      ]
+    },
+    {
+      "name": "Jia Luo",
+      "affiliations": [
+        "Interdisciplinary Faculty of Science and Engineering, Shimane University, Shimane 690-8504, Japan",
+        "College of Economics and Management, Beijing University of Technology, Beijing 100124, China",
+        "Chongqing Research Institute, Beijing University of Technology, Chongqing 401121, China"
+      ]
+    },
+    {
+      "name": "Jiaying Wu",
+      "affiliations": [
+        "School of Computer Engineering, Jiangsu Ocean University, Lianyungang 222005, China"
+      ]
+    }
+  ],
+  "abstract": "With the rapid development of deep learning in computer vision, image classification puts forward higher demands on feature extraction from models. Convolutional Neural Networks (CNNs) struggle to effectively capture the hierarchical structural information in image data due to their fixed kernel sizes and limited receptive fields. Moreover, existing quantum CNNs still face challenges with noise accumulation and training difficulties when deployed on Noisy Intermediate-Scale Quantum (NISQ) devices. Therefore, we propose a Multi-Scale Convolutional Neural Network via Quantum Multi-Depth Tree-Structured Encoding (MCNN-QMTE). The QMTE is designed by constructing binary trees of various depths in parallel, which significantly improves the ability for this model to capture nonlinear features and cross-scale relational information in images. Meanwhile, the MCNN is introduced to remarkably develop the ability of this model to represent spatial features in images. Furthermore, the quantum circuit requires only four qubits, making it highly suitable for NISQ devices. Experimental results show that MCNN-QMTE achieves the validation accuracies of 99.51%, 94.36%, and 87.73%, significantly outperforming prevalent models. This paper presents a practical framework for implementing a hybrid quantum-classical model in NISQ environment for visual tasks.",
+  "categories": [
+    "cs.CV",
+    "quant-ph"
+  ],
+  "primary_category": "cs.CV",
+  "is_cross_list": true,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-22T11:01:15Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 48604,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors pair a classical multi-scale convolution block with a quantum encoder built from binary trees of three different depths, all run through one shared four-qubit circuit. Features from both branches are concatenated and classified, and the model is reported to beat several quantum and classical baselines on three image benchmarks. The design is presented as suited to near-term noisy hardware because of its small qubit count, shallow circuit and reduced number of circuit calls.",
+    "key_facts": {
+      "main_claim": "A hybrid model that combines multi-scale convolution with multi-depth quantum tree encoding classifies MNIST, Fashion-MNIST and CIFAR-10 more accurately than the compared models while using four qubits.",
+      "method": "Supervised training of the hybrid network on the three benchmarks, with ablations that switch each of the two new modules off and counts of the quantum circuit resources.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "validation accuracy on MNIST",
+          "value": "99.51%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "validation accuracy on Fashion-MNIST",
+          "value": "94.36%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "validation accuracy on CIFAR-10",
+          "value": "87.73%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "qubits in the quantum circuit",
+          "value": "4",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "total circuit depth",
+          "value": "11",
+          "section": "III.6 NISQ Adaptability Analysis"
+        },
+        {
+          "quantity": "reduction in circuit invocations",
+          "value": "at least a factor of 28",
+          "section": "III.6 NISQ Adaptability Analysis"
+        }
+      ]
+    },
+    "keywords": [
+      "multi-depth tree-structured quantum encoding",
+      "multi-scale convolution",
+      "hybrid quantum-classical network",
+      "NISQ image classification",
+      "shared quantum encoding circuit"
+    ],
+    "builds_on": "Extends the hierarchical quantum classifier of Grant et al., which uses fixed-depth tree tensor networks, by building several trees of different depths in parallel, and adds Inception-style multi-scale convolution in front of the quantum part."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tii.2021.3138752"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/ac2800"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab4eb5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23474"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cvpr.2012.6248110"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0648-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf00994018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cvpr.2009.5206848"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/msp.2012.2211477"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-018-0116-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0980-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/app12188972"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-020-00012-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1812.03584"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3065386"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature14539"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/rp2m-n8xd"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab9f93"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.202400703"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys3029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.121.040502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.013117"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/18/2/023023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.032309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.52202/085713-1560"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.041011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tits.2022.3203791"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.130503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2023.0218"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.52202/079017-1004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.032308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.013082"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/ad2aef"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.107.012422"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2024.1362690"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1810.12369"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/mdfc-pgsl"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cvpr.2015.7298594"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.104.042408"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jstars.2026.3677227"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tfuzz.2024.3435792"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1609/aaai.v34i07.6947"
+      ]
+    }
+  ]
+}

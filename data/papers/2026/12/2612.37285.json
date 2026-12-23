@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "2612.37285",
+  "version": 1,
+  "title": "Sample-Based Quantum Diagonalization of Similarity-Transformed Hamiltonians for Strongly Correlated Systems",
+  "authors": [
+    "Emanuele Ricci",
+    "Werner Dobrautz"
+  ],
+  "affiliations": null,
+  "abstract": "Sample-based quantum diagonalization (SQD) uses a quantum processor to sample determinants from a correlated circuit and diagonalizes the Hamiltonian classically in the subspace they span. However, for strongly correlated systems both steps are limited. The circuits commonly used in SQD, unitary cluster Jastrow circuits with parameters taken from coupled-cluster amplitudes, return mostly the Hartree-Fock determinant, and the subspace needed for a given accuracy grows rapidly with the system size. We address both limitations with the transcorrelated (TC) similarity transformation of the Hubbard Hamiltonian, which leaves the spectrum unchanged and which we use at two values of its Jastrow parameter. A positive value spreads the state from which the circuit parameters are taken over more determinants, which enlarges the sampled space in a controlled way, while a negative value gives a compact Hamiltonian for the diagonalization. Since this Hamiltonian is not Hermitian, we extend SQD to non-Hermitian Hamiltonians, with a non-Hermitian solver in the sampled subspace and a configuration recovery based on the right eigenvector, so that SQD can also be applied to other non-Hermitian problems. On the same sampled determinants, the compact Hamiltonian gives a lower error in all our simulations and hardware runs, typically by an order of magnitude. The spread state needs about an order of magnitude fewer shots when sampled exactly and lowers the error by a similar factor with noiseless circuits at $U/t=1$. On IBM quantum processors with up to 44 qubits, TC-SQD lowers the error of standard SQD by one to three orders of magnitude for Hubbard rings with up to 22 sites and two-dimensional clusters with up to 18 sites. Both gains come without additional quantum resources, since the transformation changes only the parameters of the circuit and the Hamiltonian that is diagonalized classically.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.str-el"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-22T15:26:03Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "abstract",
+  "fulltext_chars": null,
+  "truncated": null,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-algorithms",
+        "quantum-simulation"
+      ],
+      "application_area": [
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "low",
+      "nature": "medium"
+    },
+    "summary": "The authors modify sample-based quantum diagonalization by applying a transcorrelated similarity transform to the Hubbard Hamiltonian at two values of its Jastrow parameter. One value spreads the sampled determinants and the other gives a compact matrix to diagonalize classically, and the solver is extended to non-Hermitian matrices. On IBM processors with up to 44 qubits the transformed method lowers the error of standard sample-based diagonalization on Hubbard rings and two-dimensional clusters.",
+    "key_facts": {
+      "main_claim": "Using a transcorrelated similarity transform of the Hubbard Hamiltonian lowers the error of sample-based quantum diagonalization on the same sampled determinants, without extra quantum resources.",
+      "method": "Circuit parameters and the diagonalized Hamiltonian are both changed through the transcorrelated transform, the non-Hermitian Hamiltonian is solved in the sampled subspace, and configurations are recovered from the right eigenvector.",
+      "platform_or_code": "IBM quantum processors; sample-based quantum diagonalization for Hubbard models",
+      "headline_numbers": [
+        {
+          "quantity": "qubits used on IBM quantum processors",
+          "value": "up to 44 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Hubbard ring size",
+          "value": "up to 22 sites",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction of error of standard SQD by TC-SQD",
+          "value": "one to three orders of magnitude",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "sample-based quantum diagonalization",
+      "transcorrelated Hamiltonian",
+      "Hubbard model",
+      "non-Hermitian eigensolver",
+      "configuration recovery",
+      "IBM quantum processors"
+    ],
+    "builds_on": "Extends sample-based quantum diagonalization with unitary cluster Jastrow circuits taken from coupled-cluster amplitudes, by changing the circuit parameters and the diagonalized Hamiltonian through a transcorrelated similarity transform."
+  },
+  "references": []
+}

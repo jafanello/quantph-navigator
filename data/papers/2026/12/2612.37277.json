@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "id": "2612.37277",
+  "version": 1,
+  "title": "Newton standing on the shoulders of DMRG: quadratically convergent tensor network algorithms",
+  "authors": [
+    "Lander Burgelman",
+    "Luke Hodgkiss",
+    "Michael P. Zaletel",
+    "Jutho Haegeman",
+    "Frank Verstraete"
+  ],
+  "affiliations": [
+    {
+      "name": "Lander Burgelman",
+      "affiliations": [
+        "Department of Physics and Astronomy, Ghent University, Krijgslaan 299, 9000 Gent, Belgium"
+      ]
+    },
+    {
+      "name": "Luke Hodgkiss",
+      "affiliations": [
+        "Department of Applied Mathematics and Theoretical Physics, University of Cambridge, Wilberforce Road, Cambridge, CB3 0WA, United Kingdom"
+      ]
+    },
+    {
+      "name": "Michael P. Zaletel",
+      "affiliations": [
+        "Department of Physics, University of California, Berkeley, CA 94720, USA",
+        "Material Science Division, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, USA"
+      ]
+    },
+    {
+      "name": "Jutho Haegeman",
+      "affiliations": [
+        "Department of Physics and Astronomy, Ghent University, Krijgslaan 299, 9000 Gent, Belgium"
+      ]
+    },
+    {
+      "name": "Frank Verstraete",
+      "affiliations": [
+        "Department of Physics and Astronomy, Ghent University, Krijgslaan 299, 9000 Gent, Belgium",
+        "Department of Applied Mathematics and Theoretical Physics, University of Cambridge, Wilberforce Road, Cambridge, CB3 0WA, United Kingdom"
+      ]
+    }
+  ],
+  "abstract": "We construct a quadratically convergent algorithm for contracting two-dimensional tensor networks. At the heart of our method lies a natural fixed-point condition that characterizes the optimal boundary MPS approximation to the leading eigenvector of the transfer matrix, which we solve directly with Newton's method rather than a variational optimization. Its quadratic convergence leads to a fundamental speed-up when starting from a partially converged starting point compared to other algorithms such as iDMRG, VUMPS, CTMRG and Riemannian optimization. Our variant converges the full variational wavefunction to machine precision, yielding the same precision for energies as for all other observables. The main technical tool is the construction of a preconditioner that resolves two natural scales which set the convergence of the optimization problem: the inverse correlation length, and the gap between the smallest kept Schmidt coefficient and the largest discarded one.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.str-el",
+    "physics.comp-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-22T15:21:58Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 56840,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "many-body-physics"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors develop a classical algorithm for contracting two-dimensional tensor networks, the boundary-MPS problem that underlies many-body ground states and PEPS optimization. Instead of iterating an update map, they solve the fixed-point equation directly with Newton's method, using a preconditioner that handles the two small scales of the problem. The method converges quadratically and is benchmarked against CTMRG and VUMPS on a critical six-vertex model and a PEPS for the Heisenberg antiferromagnet.",
+    "key_facts": {
+      "main_claim": "The boundary-MPS fixed point of a two-dimensional tensor network can be found with a quadratically convergent Newton method, rather than the linearly convergent fixed-point iterations used so far.",
+      "method": "The fixed-point equations are solved with a Newton step computed by a Krylov solver, with a preconditioner built from the truncation gap and the corner block, and a symmetric retraction keeps the boundary consistent.",
+      "platform_or_code": "PEPS and boundary MPS contraction; comparisons use the PEPSKit.jl and MPSKit.jl implementations of CTMRG and VUMPS",
+      "headline_numbers": [
+        {
+          "quantity": "wall-time speed-up of Newton over CTMRG",
+          "value": "3 to 46 times",
+          "section": "Results"
+        },
+        {
+          "quantity": "Newton steps to a residual of 1e-12 at each bond dimension, six-vertex model",
+          "value": "three to six steps",
+          "section": "Results"
+        },
+        {
+          "quantity": "Newton steps to a residual of 1e-12, PEPS double layer",
+          "value": "five steps",
+          "section": "Results"
+        },
+        {
+          "quantity": "bond dimension of the Heisenberg PEPS energy calculation",
+          "value": "chi = 1028",
+          "section": "Results"
+        },
+        {
+          "quantity": "relative distance of the PEPS energy from quantum Monte Carlo",
+          "value": "6.3e-6 (relative)",
+          "section": "Results"
+        }
+      ]
+    },
+    "keywords": [
+      "boundary MPS",
+      "Newton's method",
+      "pulling-through equations",
+      "preconditioner",
+      "CTMRG",
+      "six-vertex model",
+      "PEPS"
+    ],
+    "builds_on": "Builds on the pulling-through fixed-point equations of Ref. 9 and on the Newton attempts of Ref. 21, which often failed to converge from the start; here Newton is started only after a more robust method, with a new preconditioner."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.94.035133"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.10654900"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.98.235148"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-conmatphys-031016-025507"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.10.2.040"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.9.031041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.18.692"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1143/jpsj.65.891"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.80.094403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-5468/ae4f80"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/080725532"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.94.155123"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.69.2863"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.97.045145"
+      ]
+    }
+  ]
+}

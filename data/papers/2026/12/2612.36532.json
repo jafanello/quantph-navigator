@@ -1,0 +1,423 @@
+{
+  "schema_version": 1,
+  "id": "2612.36532",
+  "version": 1,
+  "title": "Reducing Measurement Overhead for Near-Term Quantum Error Correction Demonstrations",
+  "authors": [
+    "Pei-Hao Liou",
+    "Hsin-Yu Yao",
+    "Ching-Yi Lai"
+  ],
+  "affiliations": [],
+  "abstract": "Repeated syndrome measurements are essential to fault-tolerant quantum error correction (QEC). However, the relatively long measurement durations on superconducting processors can lead to additional error accumulation on data qubits. This motivates the investigation of simplified QEC circuits that retain repeated parity-check interactions while omitting intermediate measurements and resets. Under matched local Pauli noise, we show that this circuit reduction preserves the terminal data-error distribution and spatial fault-correction radius. For repetition codes, we derive exact logical error probabilities and demonstrate that terminal decoding can outperform optimal decoding with intermediate syndrome records when measurement-induced idle errors are sufficiently large. The circuit reduction also extends to individual Pauli sectors of CSS codes. To facilitate QEC experiments on cloud quantum processors, we develop a QPU--HPC hybrid execution framework and a layout optimization algorithm that combines device calibration data with a geometric penalty to avoid densely folded qubit chains. Experiments on the Rigetti Cepheus-1-108Q processor with a distance-nine repetition code achieve a terminal logical bit-flip error rate of approximately $10^{-5}$ after executing 144 controlled-Z gates on 17 physical qubits. Our results provide a methodology for near-term QEC demonstrations with reduced measurement overhead while preserving selected error-correction properties.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-22T08:23:19Z",
+  "license": null,
+  "comment": "16 pages, 8 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 58543,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "error-correction",
+        "hardware-superconducting",
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors remove the mid-circuit measurements and resets from repetition-code syndrome extraction and show that decoding only the final data readout keeps the logical error behaviour under matched noise. It can beat full-record decoding when measurement idle errors are large. They ran distance 3 to 9 repetition codes on a Rigetti superconducting chip through a cloud service, with qubit layouts chosen by a calibration-aware beam search, and reached a logical bit-flip rate near 10^-5 at distance nine.",
+    "key_facts": {
+      "main_claim": "Omitting intermediate ancilla measurements and resets from a repetition-code circuit preserves the terminal data-error distribution, and terminal-only decoding can beat full-record decoding when measurement-induced idle errors are large.",
+      "method": "Analytic error-propagation and logical error calculations for repetition codes, compared with MAP decoding of the full record, plus repeated-syndrome experiments on the Rigetti Cepheus-1-108Q processor using a calibration-guided layout search.",
+      "platform_or_code": "Rigetti Cepheus-1-108Q superconducting processor; bit-flip repetition code",
+      "headline_numbers": [
+        {
+          "quantity": "Terminal logical bit-flip error rate for distance-nine repetition code",
+          "value": "approximately 10^-5",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Controlled-Z gates executed",
+          "value": "144",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Physical qubits used by the distance-nine code",
+          "value": "17",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Aggregate logical error rate over the five distance-nine experimental groups",
+          "value": "1.714×10^-5",
+          "section": "VI-B"
+        }
+      ]
+    },
+    "keywords": [
+      "repetition code",
+      "terminal decoding",
+      "measurement-induced idle errors",
+      "beam search qubit layout",
+      "QPU-HPC hybrid workflow",
+      "Rigetti Cepheus-1-108Q"
+    ],
+    "builds_on": "Builds on the measurement-latency and reset-free syndrome extraction studies of Refs. [16, 17]; here all intermediate measurements are dropped and only the terminal data outcomes are decoded."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.r2493"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.1996.548464"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.87.307"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature14270"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-03588-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05434-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-08642-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/electronics14234707"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/cj89-4h5t"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-73331-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11227-025-07047-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-00998-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-71773-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01409-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-024-00796-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.030202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.77.012307"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.180504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.85.042311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.030334"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-018-0124-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1666-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.100.032328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-05-09-707"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aba038"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce60285.2024.00050"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3805635"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3297858.3304075"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3297858.3304007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2020.3026544"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.010327"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/1hwv-bmqs"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3373376.3378477"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/micro50266.2020.00028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/dac18074.2021.9586145"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2022.3164716"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/isca59077.2024.00031"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/2575-8411.2026.00043"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.96.042316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.19.064081"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3620665.3640362"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01023-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/815q-xjrb"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-12-11-1936"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.107.022614"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2025.3572764"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01401-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.22.044031"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2105.13082"
+      ],
+      "dois": []
+    }
+  ]
+}

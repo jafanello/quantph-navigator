@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "id": "2612.37364",
+  "version": 1,
+  "title": "Quantum circuit compilation as learned control of atom world lines",
+  "authors": [
+    "Hyejin Kim",
+    "Yichen Xu",
+    "Eun-Ah Kim"
+  ],
+  "affiliations": [
+    {
+      "name": "Hyejin Kim",
+      "affiliations": [
+        "Department of Physics, Cornell University, Ithaca, NY, USA"
+      ]
+    },
+    {
+      "name": "Yichen Xu",
+      "affiliations": [
+        "Department of Physics, Cornell University, Ithaca, NY, USA"
+      ]
+    },
+    {
+      "name": "Eun-Ah Kim",
+      "affiliations": [
+        "Department of Physics, Cornell University, Ithaca, NY, USA"
+      ]
+    }
+  ],
+  "abstract": "On a reconfigurable neutral-atom array, compiling a quantum circuit amounts to weaving atom world lines to optimally realize prescribed entangling gates. The physical costs of transport errors and decoherence associated with a given weave are a functional of the full world-line schedule. Here we introduce the Neutral Atom Compiler Agent (NACA), a reinforcement-learning compiler that constructs complete, physically admissible atom-transport schedules. NACA plans out each physical transport stroke as a series of admissible moves on a fictitious clock, jointly choosing destinations and concurrent movements. Warm-started from heuristic demonstrations, it learns to improve schedules using a fidelity model parameterized from hardware demonstrations. We show that NACA achieves higher modeled fidelity than a routing-aware heuristic compiler on Shor-code state preparation, with a 23% gain at 81 qubits. We also highlight native three-qubit gate compilation, which yields a four-order-of-magnitude advantage over heuristics for ripple-carry adder circuits on 118 qubits. Beyond head-to-head advantages on specific circuits, NACA shows versatility through transfer. Specifically, frozen checkpoints from Shor-code training transfer to larger registers, other circuit families, and native three-qubit gates without further training. Beyond prefixed circuits, this transferability lets us apply NACA to different circuits preparing the 64-qubit GHZ state to reveal when the benefit of reducing circuit depth runs out. Together, these results establish learned transport scheduling as a tool for circuit-compiler co-design and as a setting for physical artificial intelligence (AI) in weaving atom world-line bundles based on physical reality determining admissible actions and their costs.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-22T16:03:11Z",
+  "license": null,
+  "comment": "9 pages, 4 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 37041,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "compilation-architecture",
+        "hardware-neutral-atoms",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors build a learned compiler for neutral-atom arrays that plans the transport of every atom over a whole circuit, rather than fixing atom placements one stage at a time as heuristics do. A reinforcement-learning policy, warm-started from heuristic schedules and scored by a fidelity model, produces schedules with higher modeled fidelity than a routing-aware heuristic on Shor-code state preparation and ripple-carry adders. A frozen policy also transfers to larger registers and other circuit families without retraining.",
+    "key_facts": {
+      "main_claim": "A reinforcement-learning compiler that constructs complete atom-transport schedules reaches higher modeled fidelity than a routing-aware heuristic on the same circuits.",
+      "method": "Reinforcement learning with an action mask that enforces device constraints, warm-started from heuristic demonstrations and trained against a modeled fidelity that counts trap transfers and dephasing.",
+      "platform_or_code": "Zoned reconfigurable neutral-atom array with acousto-optic-deflector transport; Shor code and ripple-carry adder circuits",
+      "headline_numbers": [
+        {
+          "quantity": "modeled fidelity gain over heuristic, Shor-code state preparation",
+          "value": "23% at 81 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "modeled fidelity advantage, ripple-carry adder over CZ-only heuristic",
+          "value": "four-order-of-magnitude advantage at 118 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "modeled fidelity gain, Shor-code preparation at the smallest code",
+          "value": "1.4% on nine atoms",
+          "section": "III Compilation quality and its physical sources"
+        },
+        {
+          "quantity": "gate count, 64-qubit ripple-carry adder with CZ decomposition",
+          "value": "455 CZ gates across 181 entangling stages",
+          "section": "III Compilation quality and its physical sources"
+        },
+        {
+          "quantity": "gate count, 64-qubit adder with native CCZ gates",
+          "value": "119 CZ and 56 CCZ gates across 106 stages",
+          "section": "III Compilation quality and its physical sources"
+        },
+        {
+          "quantity": "size of the GHZ state prepared with a frozen policy",
+          "value": "64-qubit GHZ state with 63 two-qubit gates",
+          "section": "IV Transferable compilation and circuit design"
+        }
+      ]
+    },
+    "keywords": [
+      "reinforcement learning compiler",
+      "neutral-atom transport",
+      "world-line scheduling",
+      "Shor code",
+      "ripple-carry adder",
+      "native CCZ gates",
+      "frozen policy transfer",
+      "GHZ state"
+    ],
+    "builds_on": "The routing-aware stage-by-stage heuristic compilers of Refs. [10, 11, 12], which fix atom destinations before routing; this work instead chooses destinations and concurrent moves together with a learned policy."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.95.200201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.0710743106"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04592-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06927-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06481-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2411.11784"
+      ],
+      "dois": [
+        "10.1109/hpca61900.2025.00021"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.22715"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.13790"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.05536"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.031086"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3520434"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qsw62656.2024.00030"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2306.03487"
+      ],
+      "dois": [
+        "10.22331/q-2024-03-14-1281"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.23919/date64628.2025.10993241"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3658617.3697778"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1706.03762"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2304.01373"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1707.06347"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0410184"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3550488"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3569052.3578928"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-025-00895-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02479-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.20164"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.15297"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/hpca53966.2022.00057"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.13322"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42256-026-01239-3"
+      ]
+    }
+  ]
+}

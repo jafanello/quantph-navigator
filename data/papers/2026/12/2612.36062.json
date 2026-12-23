@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "id": "2612.36062",
+  "version": 1,
+  "title": "QCeNN-Laya: Routing, Sampling, and Noise in Fixed Householder Circuits for Typed Decisions",
+  "authors": [
+    "Vahid Tavakkoli",
+    "Kabeh Mohsenzadegan",
+    "Kyandoghere Kyamakya"
+  ],
+  "affiliations": [],
+  "abstract": "A small quantum register can encode many labels, but register width alone reveals little about predictive accuracy or implementation cost. This study evaluates fixed Householder circuits for categorical, ordinal, and binary decisions. A classical procedure fits the reflection vectors, and a deterministic decoder pools all measurement outcomes. The analysis derives exact gate counts and identifies when zero-padding leaves every class probability unchanged. On 2,000 synthetic decisions, noiseless simulation yielded 72.85% accuracy at seven qubits and 72.75% at eight. The paired 95% interval for the difference ranged from $-1.35$ to $1.50$ percentage points. Seven qubits required 50.6% fewer routed controlled-$Z$ gates on the selected subgraphs. On 3,080 Banking77 examples, expanding the register from seven to eight qubits with 127 hash buckets preserved every ideal prediction, while the dense implementation more than doubled its controlled-X count. Increasing the number of buckets to 255 at eight qubits raised ideal accuracy from 65.29% to 70.81%. A ten-qubit refit preserved all predictions at 255 buckets. With 1,023 buckets, ideal accuracy reached 75.62%, compared with 89.09% for logistic regression on the same features. On AG News, increasing both width and projection rank raised ideal accuracy by 2.68 points. At 4,096 shots, the sampled difference was $-0.14$ points. Under modeled gate errors, however, all three eight-qubit probes approached the class distribution of a maximally mixed register. These results separate the effects of feature dimension, circuit cost, sampling, and gate noise.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-22T00:47:16Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 67709,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "compilation-architecture",
+        "open-systems"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "finance"
+      ]
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors study fixed Householder-reflection circuits that assign labels to a register of six to ten qubits, with the reflection vectors fitted classically and labels read out through a modulo decoder. On synthetic typed decisions and two text benchmarks, noiseless simulations reach accuracy close to, but usually below, a matched ridge classifier, while wider dense circuits need many more two-qubit gates. Under modelled gate errors the eight-qubit outputs move toward the decoder's baseline distribution, and the authors report no evidence of a quantum advantage.",
+    "key_facts": {
+      "main_claim": "Fixed Householder circuits reach accuracy near a matched classical ridge classifier in noiseless simulation, but their gate counts grow quickly with width and label count, and gate noise pushes the outputs toward the decoder baseline.",
+      "method": "The reflection vectors are fitted classically, the circuits are simulated noiselessly with sampling, exact emitted gate counts are derived, and a density-matrix noise sweep with Fez-based error rates is run on representative probes.",
+      "platform_or_code": "Qiskit Aer simulation of fixed Householder reflection circuits, with an IBM Fez connectivity snapshot used for routing",
+      "headline_numbers": [
+        {
+          "quantity": "noiseless accuracy at seven qubits on 2,000 synthetic decisions",
+          "value": "72.85%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "noiseless accuracy at eight qubits on 2,000 synthetic decisions",
+          "value": "72.75%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in routed controlled-Z gates, seven versus eight qubits",
+          "value": "50.6%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "ideal accuracy on Banking77 with 1,023 buckets",
+          "value": "75.62%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "accuracy of logistic regression on the same Banking77 features",
+          "value": "89.09%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "change in ideal accuracy on AG News from increasing width and projection rank",
+          "value": "2.68 points",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "Householder reflection circuits",
+      "QCeNN-Laya",
+      "modulo label decoding",
+      "gate count scaling",
+      "circuit routing",
+      "Banking77",
+      "AG News"
+    ],
+    "builds_on": "Extends the authors' earlier QCeNN-Laya preprint, which studied parity cells and coherent prefix routing with a 24-qubit multiple-choice experiment; this work uses a different fixed-reflection implementation with six to ten qubits and reports exact gate counts and noise sweeps."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.17792"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2023.3253761"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-024-00796-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0980-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.040504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.032308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.032430"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab4eb5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-10-09-340"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-22539-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-022-00311-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.030101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2025.3541882"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-026-39392-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00401706.1970.10488634"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/320941.320947"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.93.032318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2005.855930"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-03-15-412"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.71.052330"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic5.6-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1613/jair.1.14329"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neunet.2024.107004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neunet.2025.107123"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-025-17651-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/(sici)1097-4571(199009)41:6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1553374.1553516"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.109.012602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-49287-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/01621459.1963.10500830"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1198/016214506000001437"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10994-023-06336-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1509.01626"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.18653/v1/2020.nlp4convai-1.5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/aos/1176344552"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3297858.3304023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2023.3301899"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jss.2024.112224"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0375-9601(02)01272-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-025-00792-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.045005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02536-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-45882-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0916069"
+      ]
+    }
+  ]
+}

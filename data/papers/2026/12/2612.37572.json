@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "id": "2612.37572",
+  "version": 1,
+  "title": "Probing CO Adsorption on $Rh_{1}Co_{3}-ZSM-5$ Hydroformylation Catalysts using Quantum-Classical Computation",
+  "authors": [
+    "Christopher Lamb",
+    "Tianyou Mou",
+    "Layla Hormozi",
+    "Robert M. Konik",
+    "Ping Liu",
+    "Ananda Roy"
+  ],
+  "affiliations": [
+    {
+      "name": "Christopher Lamb",
+      "affiliations": [
+        "Department of Physics and Astronomy, Rutgers University, Piscataway, NJ 08854-8019, USA"
+      ]
+    },
+    {
+      "name": "Tianyou Mou",
+      "affiliations": [
+        "Chemistry Division, Brookhaven National Laboratory, Upton, NY 11973-5000, USA"
+      ]
+    },
+    {
+      "name": "Layla Hormozi",
+      "affiliations": [
+        "Computing and Data Sciences Directorate, Brookhaven National Laboratory, Upton, NY 11973-5000, USA"
+      ]
+    },
+    {
+      "name": "Robert M. Konik",
+      "affiliations": [
+        "Division of Condensed Matter Physics and Materials Science, Brookhaven National Laboratory, Upton, NY 11973-5000, USA"
+      ]
+    },
+    {
+      "name": "Ping Liu",
+      "affiliations": [
+        "Chemistry Division, Brookhaven National Laboratory, Upton, NY 11973-5000, USA"
+      ]
+    },
+    {
+      "name": "Ananda Roy",
+      "affiliations": [
+        "Department of Physics and Astronomy, Rutgers University, Piscataway, NJ 08854-8019, USA"
+      ]
+    }
+  ],
+  "abstract": "Design of high-performance catalysts requires accurate modeling of complex catalytic behavior at an atomic level, which remains challenging for traditional classical methods like density functional theory and ab-initio numerical techniques. Hybrid quantum-classical algorithms provide a complementary route for tackling this problem. Here, we present a quantum-classical workflow for the analysis of catalytic processes on current noisy quantum hardware. The workflow is benchmarked by computation of the carbon monoxide (CO) binding energy on $Rh_{1}Co_{3}-ZSM-5$, an effective descriptor to probe the hydroformylation behaviors. This calculation entails consistent basis and energy treatments with balanced active-space selection across the isolated CO, the catalyst, and the combined system. Specifically, density functional theory calculations truncate the realistic $Rh_{1}Co_{3}-ZSM-5$ catalyst to the $Rh_{1}Co_{3}$ cluster, which dominantly contributes to the CO binding energy. Classical wavefunction calculations of the truncated system assess the Gaussian-basis model and evaluate the CO binding with ghost-basis counterpoise corrections. Density-difference analysis and coupled-cluster natural orbitals then guide the construction of reduced Hamiltonians suitable for current quantum hardware. The resulting Hamiltonians are analyzed using a hybrid quantum-classical algorithm relying on the Euler-Cartan circuit ansatz. The CO binding energy computed on $\\texttt{ibm_phoenix}$ is found to deviate by only 0.24 eV from the classical complete active-space configuration interaction reference for the same reduced Hamiltonians. This workflow connects a realistic catalyst model to a quantum-hardware calculation, providing a framework for tackling more complex catalysis problems that lie beyond the reach of modern-day classical computers.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-22T17:45:00Z",
+  "license": null,
+  "comment": "10 pages, 10 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 84955,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-algorithms",
+        "error-mitigation",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": [
+        "materials-industry"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors estimate how carbon monoxide binds to a rhodium-cobalt site in a zeolite catalyst for hydroformylation. They truncate the periodic catalyst to a small cluster, build reduced electronic Hamiltonians with classical methods, and evaluate them on a superconducting IBM processor using a particle-number-conserving variational circuit with error cancellation. The hardware result differs from the classical active-space reference by 0.24 eV.",
+    "key_facts": {
+      "main_claim": "A hybrid quantum-classical workflow run on an IBM processor gives the CO binding energy on a Rh1Co3 catalyst model within 0.24 eV of the classical CASCI reference.",
+      "method": "Periodic DFT truncates the catalyst to a cluster, Gaussian-basis CCSD and CASCI with counterpoise correction and density-difference plus natural-orbital active spaces define the Hamiltonians, and a number-conserving Euler-Cartan ansatz is evaluated on hardware with probabilistic error cancellation and shaded lightcones.",
+      "platform_or_code": "IBM Nighthawk r2 processor (ibm_phoenix); Euler-Cartan circuit ansatz",
+      "headline_numbers": [
+        {
+          "quantity": "deviation of hardware CO binding energy from the CASCI reference",
+          "value": "0.24 eV",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "CO binding energy on the Rh1Co3 cluster from plane-wave DFT",
+          "value": "-2.30 eV",
+          "section": "II.1 Classical pre-processing"
+        },
+        {
+          "quantity": "qubits used for the CO/Rh1Co3 complex",
+          "value": "12",
+          "section": "II.4 Quantum Simulation"
+        },
+        {
+          "quantity": "CASCI target binding energy for the reduced Hamiltonians",
+          "value": "-1.148 eV",
+          "section": "II.4 Quantum Simulation"
+        },
+        {
+          "quantity": "PEC randomizations for the CO/Rh1Co3 complex",
+          "value": "8,192-16,384",
+          "section": "II.4 Quantum Simulation"
+        },
+        {
+          "quantity": "shots per randomization",
+          "value": "64",
+          "section": "II.4 Quantum Simulation"
+        }
+      ]
+    },
+    "keywords": [
+      "CO adsorption",
+      "hydroformylation",
+      "Rh1Co3-ZSM-5",
+      "density-difference orbitals",
+      "natural-orbital active space",
+      "probabilistic error cancellation",
+      "counterpoise correction"
+    ],
+    "builds_on": "Extends the density-difference plus natural-orbital workflow of Ref. [19] and the earlier hardware studies of surface reaction steps (Refs. [5, 3]) from surface steps to a CO adsorption step, with separately chosen orbitals for the two fragments."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.50.17953"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00268977000101561"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c01407"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41524-024-01460-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41929-024-01155-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.04401"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/cr3001803"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-04-15-433"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2302.12292"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.15917"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.54.1703"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3382344"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-019-10988-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-023-00753-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.59.7413"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/catal10050510"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.58.3641"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-648x/aa680e"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1412.6980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.54.11169"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.59.1758"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.9.031041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-03-05-128"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.chempr.2022.07.020"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1710.07629"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1912.01703"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2408.12583"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic16.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.13711854"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/q257-nzc2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2412.17781"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1710.08717"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6c00401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/wcms.1340"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0006074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.020310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.180509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2022.08.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2303.06496"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-023-02042-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.032620"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.2770708"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.040502"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1909.02659"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/jacs.5c01105"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07342-y"
+      ]
+    }
+  ]
+}

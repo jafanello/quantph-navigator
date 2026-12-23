@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "id": "2612.36032",
+  "version": 1,
+  "title": "Efficient Trotter Term Ordering for Molecular Hamiltonians Using Perturbative Estimates",
+  "authors": [
+    "Shamminuj Aktar",
+    "Alexander J. White",
+    "Abhijith Jayakumar",
+    "Brendan K. Krueger",
+    "Stephan Eidenbenz"
+  ],
+  "affiliations": [
+    {
+      "name": "Shamminuj Aktar , Alexander J. White , Abhijith Jayakumar , Brendan K. Krueger , Stephan Eidenbenz",
+      "affiliations": [
+        "1 Computing and Artificial Intelligence Division, Los Alamos National Laboratory, Los Alamos, NM 87545, USA",
+        "2 Theoretical Division, Los Alamos National Laboratory, Los Alamos, NM 87545, USA"
+      ]
+    }
+  ],
+  "abstract": "Trotterization approximates molecular time evolution by applying Hamiltonian-term exponentials in sequence. Because these terms generally do not commute, choosing a better ordering can reduce error at fixed Trotter order and step count. Simulation-driven search can find effective orderings, but evaluating each candidate requires a state-vector simulation whose cost grows exponentially with qubit count. We replace candidate simulations with perturbative objective scores derived from the leading ordering-dependent correction to the effective Hamiltonian. From the full leading-order state-error estimate Q, we develop two approximate scores. The diagonal score J_diag uses computational-basis diagonal energies to describe how correction amplitudes accumulate and cancel over time. The configuration-interaction score CI_diag captures the Hartree-Fock (HF) state's evolution within a small selected space before the correction. Both scores support incremental updates under term moves, allowing simulated annealing (SA) to evaluate candidates without full state-vector evolution. Across nine diatomic molecules with 4-20 qubits, J_diag SA with 100 proposals per nonidentity Pauli term achieves a median per-instance error reduction of about 8x relative to the best coefficient sort at first order, with second-order medians ranging from 1.6x to 16x across sizes at T=5. At 20 qubits, first-order J_diag SA takes a median of about two minutes per Hamiltonian, roughly 10^6 times faster than the estimated simulation-driven search cost at the same budget. At T=100, CI_diag^(2) SA, using HF plus two selected determinants, further reduces the median error by 1.2-1.9x relative to J_diag SA. These results demonstrate practical molecular term-ordering optimization at lower classical search cost.",
+  "categories": [
+    "quant-ph",
+    "physics.chem-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-21T23:59:37Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 48057,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-simulation",
+        "compilation-architecture"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors seek better orderings of the terms in Trotter formulas for simulating molecular time evolution. They replace the full state-vector simulation of each candidate with perturbative scores that update incrementally under term moves inside simulated annealing. On nine diatomic molecules with 4 to 20 qubits, the scores give large error reductions over the best coefficient sort at a much lower classical search cost.",
+    "key_facts": {
+      "main_claim": "Perturbative scores can replace candidate simulations in Trotter term-ordering search, giving much lower state error than coefficient sorting at a far smaller classical cost.",
+      "method": "Simulated annealing is run on scores derived from the leading-order correction to the effective Hamiltonian, with amplitudes updated incrementally under term swaps and reinsertions.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "median per-instance error reduction over the best coefficient sort, first order",
+          "value": "about 8x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "second-order median error reduction range across sizes",
+          "value": "1.6x to 16x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "system sizes studied",
+          "value": "4-20 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "median search time per Hamiltonian at 20 qubits, first-order J_diag SA",
+          "value": "about two minutes",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "speed-up over simulation-driven search at 20 qubits",
+          "value": "roughly 10^6 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "further error reduction from CI_diag at T=100",
+          "value": "1.2-1.9x",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "Trotter term ordering",
+      "simulated annealing",
+      "perturbative estimates",
+      "molecular Hamiltonians",
+      "Jordan-Wigner",
+      "configuration-interaction score"
+    ],
+    "builds_on": "Tranter et al., who studied coefficient sorting and error-operator objectives for molecular term ordering using full simulation; this work replaces such simulation with perturbative scores that need no state-vector evolution."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2609.31977"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.27171"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/100788860"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.91.022311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.043155"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.107.l040201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.070503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-09-02-182"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.75.486"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic15.1-2-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1679199"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01331938"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/dac56929.2023.10247886"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.220.4598.671"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.11162"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.128.210501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5144964"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.03672"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.043035"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/d5dd00185d"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.19465"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.451548"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic15.5-6-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/chem.200800987"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/9781108587280"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0705041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.529425"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.23138"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icrc53822.2021.00013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.220502"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.27864"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/e21121218"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0002-9939-1959-0108732-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tac.1978.1101743"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.90.022305"
+      ]
+    }
+  ]
+}

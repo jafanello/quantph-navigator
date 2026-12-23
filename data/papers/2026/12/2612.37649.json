@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "id": "2612.37649",
+  "version": 1,
+  "title": "Orthogonal quantum Krylov diagonalization with time evolution and its relation to quantum phase estimation",
+  "authors": [
+    "Alexandre Perrin",
+    "Jérémie Messud",
+    "Sébastien Burdin",
+    "Matthieu Saubanère"
+  ],
+  "affiliations": [
+    {
+      "name": "Alexandre Perrin",
+      "affiliations": [
+        "Université de Bordeaux, CNRS, LOMA, UMR 5798, F-33400 Talence, France"
+      ]
+    },
+    {
+      "name": "Jérémie Messud",
+      "affiliations": [
+        "TotalEnergies, 2 place Jean Millier, 92078 Paris La Défense Cedex, France"
+      ]
+    },
+    {
+      "name": "Sébastien Burdin",
+      "affiliations": [
+        "Université de Bordeaux, CNRS, LOMA, UMR 5798, F-33400 Talence, France"
+      ]
+    },
+    {
+      "name": "Matthieu Saubanère",
+      "affiliations": [
+        "Université de Bordeaux, CNRS, LOMA, UMR 5798, F-33400 Talence, France"
+      ]
+    }
+  ],
+  "abstract": "Quantum Krylov diagonalization (QKD) is a candidate for ground-state energy estimation on early fault-tolerant quantum computers, but suffers from an ill-conditioned generalized eigenvalue problem. Orthogonal QKD (OQKD) overcomes this challenge by preparing orthonormal Lanczos vectors, at the price of a block encoding of the Hamiltonian $H$. In this paper we propose an implementation of OQKD in which the only quantum operation is the unitary propagator $U=e^{-i\\tau H}$. Applied to $U$ instead of $H$, the Lanczos construction is driven by the Szegő recursion for orthogonal polynomials on the unit circle, with one complex expectation value per iteration. We call this approach orthogonal quantum Szegő diagonalization (OQSD). Interestingly, we show that quantum phase estimation (QPE) can be related to an OQSD recursion evaluated as if the time-evolved states were orthonormal, and that its outcome probabilities depend on the same spectral moments as the Szegő recursion. Practically, we show that a few iterations of OQSD can prepare a QPE initial state that reduces the total time of QPE by a factor of ten to a few hundred on a 14-site Hubbard chain and a $4\\times6$ $J_1$-$J_2$ model, without prior knowledge of the ground-state energy. OQSD and real-time QKD, which use the same propagator, are complementary: OQSD needs no threshold on small overlap-matrix eigenvalues and converges with shallower circuits, down to ground-state weights of $10^{-20}$, with a number of shots that can approach the $w_0^{-1}$ scaling of QPE, whereas real-time QKD needs fewer shots when the circuit depth is not limited.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-22T18:20:53Z",
+  "license": null,
+  "comment": "22 pages, 12 figures, 3 tables. Code and data: https://github.com/DrAlex26/orthogonal-quantum-szego-diagonalization",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 86720,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "both",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "quantum-simulation"
+      ],
+      "application_area": [
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors build an orthonormal Krylov basis using only the unitary time propagator, through a recursion from the theory of orthogonal polynomials on the unit circle that needs one complex expectation value per step. They show that a few such iterations produce a starting state for phase estimation that greatly reduces its cost on two lattice benchmarks. The approach is compared with orthogonal Krylov methods and with real-time Krylov diagonalization.",
+    "key_facts": {
+      "main_claim": "A few iterations of the propagator-only orthogonal Szegő recursion prepare a phase-estimation initial state that substantially reduces the runtime of phase estimation on a 14-site Hubbard chain and a 4x6 J1-J2 model.",
+      "method": "A Szegő-type recursion for the unitary propagator is derived and its circuit realisation with generalized quantum signal processing and Hadamard tests is specified; the benchmarks are studied numerically.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "reduction factor of the total phase-estimation time",
+          "value": "a factor of ten to a few hundred",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "ground-state weights reached by the orthogonal method",
+          "value": "10^-20",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "number of sites in the Hubbard chain",
+          "value": "14",
+          "section": "V Results"
+        },
+        {
+          "quantity": "ground-state weight of the Néel state for the Hubbard chain",
+          "value": "8.2 × 10^-3",
+          "section": "V Results"
+        },
+        {
+          "quantity": "ground-state fidelity after ten iterations on the J1-J2 model",
+          "value": "F_n ≈ 0.3",
+          "section": "IV Ground-state preparation for QPE with Krylov methods"
+        },
+        {
+          "quantity": "relative spectral gap of the Hubbard chain",
+          "value": "0.0046",
+          "section": "V Results"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum Krylov diagonalization",
+      "Szegő recursion",
+      "orthogonal polynomials on the unit circle",
+      "quantum phase estimation",
+      "Hubbard chain",
+      "J1-J2 model",
+      "GQSP"
+    ],
+    "builds_on": "Extends orthogonal quantum Krylov diagonalization (OQKD, Ref. [56]) and the quantum Szegő quadrature of Ref. [24], replacing the block encoding of H with the propagator alone."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/6hpp-zl5h"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.18.1049"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.11788"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.012612"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/conm/305/05215"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/16m1087072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1998.0164"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040352"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.022417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-10-02-1487"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.020331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.040305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/21m145954x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0377-0427%2893%2990294-l"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.12031"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1112/blms/21.2.113"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-05-23-1018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-12-16-2309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-08-29-1457"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.020323"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.6028/jres.045.026"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aea127"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-09-19-1477"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-37587-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/sapm1946251261"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/3n75-vkxf"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-12-14-372"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.010318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-11-11-361"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/hpt6-9tnk"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/pb2g-j9cw"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/26m1861760"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040203"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020368"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2516-1075/ad3592"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0704-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-11-06-1165"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c00194"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aafb8e"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0717059"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9781611970739"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.010333"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-07-25-1066"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/coll054.1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jmaa.2006.06.076"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ab5c60"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.9b01125"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/coll/023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.030503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-59716-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.043095"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-08-13-1438"
+      ]
+    }
+  ]
+}

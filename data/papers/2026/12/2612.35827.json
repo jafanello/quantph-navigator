@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "id": "2612.35827",
+  "version": 1,
+  "title": "OrcheQ: A Multi-Agent Orchestrated System for Quantum Circuit Code Generation, Optimization, and Verification",
+  "authors": [
+    "Sharmin Afrose",
+    "Nicholas Stapleton",
+    "Ethan Seefried",
+    "Vicente Leyton Ortega",
+    "Travis S. Humble",
+    "Tirthankar Ghosal"
+  ],
+  "affiliations": [],
+  "abstract": "Large language models (LLMs) can write quantum programs, but existing systems usually handle a single subtask, such as generation or optimization, in a single programming framework, and few of them check their own output. We present OrcheQ, an eight-agent system built on CrewAI that takes a natural-language request through code generation, gate optimization, quantum error correction (QEC) analysis, verification, and simulation. A semantic router classifies the request, retrieval-augmented generation (RAG) draws on three domain-specific vector stores, and a four-layer verifier combines semantic similarity, syntax validation, intent keywords, and a critique from a second LLM. OrcheQ generates code for nine quantum programming frameworks and runs it on ten simulator backends exposed through a Model Context Protocol (MCP) server; runtime errors are returned to the generator for regeneration. On the 151-task Qiskit HumanEval benchmark, OrcheQ solves 64.2% of tasks on its first pass and 71.5% after re-running 11 stochastic failures, compared with 66.2% for zero-shot Claude Opus 4.6 and 56.3% for the best fine-tuned open model. On a new 70-circuit benchmark, the cross-LLM verifier reaches an F1 score of 0.70, the optimizer preserves the output distribution of 39 of 40 circuits, every one of the ten backends runs its framework-coverage circuit, and the QEC agent scores 5/5 on all ten error-correction cases.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-21T20:39:53Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 41999,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-machine-learning",
+        "compilation-architecture",
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors build an eight-agent language-model system that turns a plain-language request into quantum circuit code, optimises the gates, runs an error-correction analysis, checks the output with a second model and executes it on simulators. On 151 Qiskit programming tasks it reaches 64.2% on the first attempt and 71.5% after re-running eleven failed tasks, against 66.2% for a single zero-shot model call. Its cross-model verifier still accepts between 17% and 25% of buggy circuits in the authors' test corpus.",
+    "key_facts": {
+      "main_claim": "A multi-agent system can cover code generation, gate optimisation, error-correction analysis, verification and simulator execution across several quantum frameworks, with a pass rate close to a strong single model.",
+      "method": "A CrewAI pipeline of eight agents with retrieval-augmented generation over three vector stores, a four-layer verifier that includes a critique from a second model, and execution on ten simulator backends through a Model Context Protocol server, evaluated on Qiskit HumanEval and a 70-circuit benchmark.",
+      "platform_or_code": "CrewAI multi-agent framework; nine quantum programming frameworks (including Qiskit, PennyLane and Cirq) and ten simulator backends",
+      "headline_numbers": [
+        {
+          "quantity": "number of tasks in the Qiskit HumanEval benchmark",
+          "value": "151",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "pass rate on Qiskit HumanEval, first pass",
+          "value": "64.2%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "pass rate on Qiskit HumanEval after re-running 11 stochastic failures",
+          "value": "71.5%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "pass rate of zero-shot Claude Opus 4.6 on Qiskit HumanEval",
+          "value": "66.2%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "F1 score of the cross-LLM verifier on the new 70-circuit benchmark",
+          "value": "0.70",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "circuits whose output distribution the optimizer preserves",
+          "value": "39 of 40",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "multi-agent LLM",
+      "CrewAI",
+      "retrieval-augmented generation",
+      "cross-LLM verification",
+      "Qiskit HumanEval",
+      "Model Context Protocol",
+      "gate optimisation"
+    ],
+    "builds_on": "Extends single-framework LLM code generators such as Agent-Q [6] and QSpark [9] by adding a separate cross-model verifier, QEC analysis and execution across nine frameworks."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-65836-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.15760"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2502.01196"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.20907"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.02497"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2507.12642"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.00967"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.20008"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.07961"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

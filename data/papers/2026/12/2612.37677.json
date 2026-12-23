@@ -1,0 +1,869 @@
+{
+  "schema_version": 1,
+  "id": "2612.37677",
+  "version": 1,
+  "title": "Quantum Fourier Transforms over Unitary Groups",
+  "authors": [
+    "Alexander Schmidhuber",
+    "Aram W. Harrow"
+  ],
+  "affiliations": [
+    {
+      "name": "Alexander Schmidhuber",
+      "affiliations": [
+        "Center for Theoretical Physics – a Leinweber Institute, MIT"
+      ]
+    },
+    {
+      "name": "Aram W. Harrow",
+      "affiliations": [
+        "Center for Theoretical Physics – a Leinweber Institute, MIT"
+      ]
+    }
+  ],
+  "abstract": "Efficient implementations of the quantum Fourier transform are known almost exclusively for finite or abelian groups, yet most fundamental symmetry groups of physics, such as $SU(2)$ and $SO(3)$, are neither. In this work, we construct efficient quantum Fourier transforms over all unitary groups $U(d)$ and $SU(d)$. On the irreducible representations whose highest weights have entries bounded by a bandlimit $B$, our circuits implement the transform up to error $\\varepsilon$ with $\\mathrm{poly}(d,\\log B,\\log(1/\\varepsilon))$ gates. Our construction is based on an efficient quantum Howe transform, which generalizes the Schur transform from qudits to bosonic modes. Building on the structure theory of Lie groups, we further extend our techniques to every compact Lie group, including the orthogonal, symplectic, and exceptional groups. As consequences, we obtain efficient circuits for Clebsch-Gordan transforms with symmetric powers, for the Jacobi, Hahn and Racah transforms with real parameters, and for spherical harmonic transforms in every dimension. We give two main applications. First, we generalize phase estimation from $U(1)$ to all unitary groups, and use it to obtain an efficient algorithm that learns an unknown unitary or isometry from a number of queries that is optimal in all parameters. Second, we use the transform to switch between the electric and the magnetic basis of a lattice gauge theory. This gives a simulation of $SU(N)$ gauge theories for all $N$, at a cost that is polynomial in $N$ and in the logarithm of the electric cutoff. Finally, we discuss the hidden subgroup problem over $SU(2)$.",
+  "categories": [
+    "quant-ph",
+    "cs.DS",
+    "hep-lat"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-22T18:37:04Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 640531,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "quantum-simulation"
+      ],
+      "application_area": [
+        "high-energy-nuclear"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors construct quantum Fourier transforms over the unitary and special unitary groups, and over general compact Lie groups, using circuits whose size grows polynomially in the dimension and logarithmically in a bandlimit. The main tool is a quantum Howe transform, a bosonic-mode generalisation of the Schur transform, combined with a reduction to SU(2) through harmonic-oscillator states. Applications include learning unknown unitaries with near-optimal query counts and simulating SU(N) lattice gauge theories.",
+    "key_facts": {
+      "main_claim": "Efficient quantum Fourier transforms exist over U(d), SU(d) and every compact Lie group, with gate counts polynomial in the relevant parameters.",
+      "method": "Circuits are assembled from a quantum Howe transform and a reduction to SU(2), with the SU(2) case built from harmonic-oscillator eigenstates.",
+      "platform_or_code": null,
+      "headline_numbers": []
+    },
+    "keywords": [
+      "quantum Fourier transform",
+      "compact Lie groups",
+      "quantum Howe transform",
+      "Schur transform",
+      "Clebsch-Gordan transform",
+      "lattice gauge theory",
+      "unitary learning"
+    ],
+    "builds_on": "Extends the Schur transform (cited as [5]) and the open SU(2) problem raised by Low and Harrow in 2007 to all unitary and compact Lie groups, with a construction that differs from the classical-algorithm route."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.64.050302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0510092"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-1-4757-8137-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.97.170502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic8.5-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.69.050303"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.08866"
+      ],
+      "dois": [
+        "10.1103/k8f6-yft8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.34.829"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.79.555"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.107.l031503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/258533.258548"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aadb71"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1205.3928"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.00755"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-018-0071-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.26819"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/conm/305/05215"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.28569"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.22640"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.09151"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.73.022328"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1503.08461"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.17369"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.03639"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.82.1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.3439"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.180503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.72.042338"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.98.190403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1998.0164"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0201067"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.23923"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-1-4613-8643-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.17115"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/aama.1994.1008"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.06651"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2591796.2591860"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01474575"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1201/b19172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-1-4612-0979-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.88.012128"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/10652469.2013.772172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.20599"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-0-387-79852-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0208112"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.08443"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.106.114501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1801.03922"
+      ],
+      "dois": [
+        "10.1109/focs.2018.00041",
+        "10.1137/18m1231511"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2302.14066"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2411.13161"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-319-13467-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s009753970139450x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.29388"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0512255"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0305-4470/31/20/006"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.38145"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00041-003-0018-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.03673"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0002-9947-1989-0986027-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4099/jjm1924.22.0%5f63"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.15180"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.04929"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.27611"
+      ],
+      "dois": [
+        "10.1140/epjc/s10052-026-15753-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2109.08392"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0811.0562"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.75.022326"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2107.12769"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s0129055x06002565"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9511026"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-642-05014-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.11.395"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00041-008-9013-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-02-14-122"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539703436345"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.100.034518"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2005.12688"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1805.00675"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2305.04908"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.10214"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0807.2128"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.93.085012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s1570-7954%2806%2980006-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1198513.1198525"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2493252.2493256"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1508.01907"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf00252910"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.07788"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.86.4160"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.17727"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.03581"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.17325"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.040347"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2311.11928"
+      ],
+      "dois": [
+        "10.1140/epjc/s10052-024-13037-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/9781108587280"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2172/4389568"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.36127"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-0-387-49158-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.12199"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539795293172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2110.06942"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/0270"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10543-006-0045-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.07952"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9603028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.210501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.21260"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.39280"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.20608"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1998.0162"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0407140"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.91.054506"
+      ]
+    }
+  ]
+}

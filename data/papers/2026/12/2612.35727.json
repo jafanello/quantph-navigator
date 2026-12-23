@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "id": "2612.35727",
+  "version": 1,
+  "title": "Invertibility and the variational bound in neural canonical transformations for fermions at finite temperature",
+  "authors": [
+    "Sam Cochran",
+    "James Stokes",
+    "Shravan Veerapaneni"
+  ],
+  "affiliations": [
+    {
+      "name": "Sam Cochran",
+      "affiliations": [
+        "Sygaldry Technologies Inc., Ann Arbor, MI, USA.",
+        "Department of Mathematics, University of Michigan, Ann Arbor, Michigan, USA"
+      ]
+    },
+    {
+      "name": "James Stokes",
+      "affiliations": [
+        "Department of Mathematics, University of Michigan, Ann Arbor, Michigan, USA"
+      ]
+    },
+    {
+      "name": "Shravan Veerapaneni",
+      "affiliations": [
+        "Department of Mathematics, University of Michigan, Ann Arbor, Michigan, USA"
+      ]
+    }
+  ],
+  "abstract": "We study invertibility in neural canonical transformations, which apply a learned coordinate map to orthonormal base states to model interacting fermions at finite temperature. An invertible map keeps the transformed states orthonormal, which guarantees that the ensemble free energy is an upper bound on the exact value. Continuous normalizing flows (CNFs) are invertible by construction but require solving an ordinary differential equation; unconstrained residual networks avoid this cost but are not invertible in general. We show that the bound is no longer guaranteed once such a network develops a fold, where its Jacobian determinant changes sign. Past a generic fold, the ensemble free energy and the variance of its Monte Carlo estimate are infinite; if the free energy remains finite, we bound how far it can fall below the exact value. We observe that training drives the network toward folds, as its Jacobian determinant shrinks to build the Coulomb hole. For two electrons, we construct an invertible pair map with two parameters that provides the hole directly. In a two-dimensional harmonic trap, residual networks fold at strong coupling for two electrons and at every coupling tested for four electrons. When composed with the pair map, the network stays well away from a fold; at the strongest coupling, the error in the free energy falls by about a quarter, and the variance of its estimate by a factor of over 100. With the pair map, a CNF can also replace the residual network with matching accuracy and a guaranteed bound.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.stat-mech",
+    "physics.comp-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-21T19:37:30Z",
+  "license": null,
+  "comment": "15 pages, 4 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 70799,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "many-body-physics"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors study when a learned coordinate map used in variational Monte Carlo for finite-temperature fermions stays invertible, which is needed for the free energy to be an upper bound. They show that an unconstrained residual network can fold during training and lose this guarantee, and that a two-parameter invertible pair map supplying the electron-electron correlation hole keeps the network away from folds. Tests on two and four electrons in a two-dimensional harmonic trap support this.",
+    "key_facts": {
+      "main_claim": "Once an unconstrained residual coordinate map folds, the ensemble free energy can fall below the exact value, and an invertible pair map for two electrons removes the tendency toward folds.",
+      "method": "Variational Monte Carlo with neural canonical transformations on two and four electrons, comparing residual maps, the residual map with a pair map, and a continuous normalizing flow, with monitoring of the Jacobian determinant during training.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "reduction in the error of the free energy at the strongest coupling",
+          "value": "about a quarter",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "increase in the variance of the free energy estimate without the pair map",
+          "value": "a factor of over 100",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "agreement in free energy between the continuous normalizing flow and the residual map",
+          "value": "within 0.005 ω",
+          "section": "Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "neural canonical transformation",
+      "invertibility",
+      "fold",
+      "residual network",
+      "continuous normalizing flow",
+      "Coulomb hole",
+      "finite-temperature variational Monte Carlo"
+    ],
+    "builds_on": "Extends the continuous-normalizing-flow neural canonical transformation of ref. 37 and the residual-network version of ref. 38 by analysing invertibility loss and adding a two-parameter invertible pair map."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aag2302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.18486"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1904.05903"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0375-9474%2897%2900805-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/oso/9780198511960.001.0001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.73.33"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1609/aaai.v39i1.31996"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4064/cm-64-1-93-101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41570-023-00516-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.013284"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/cpa.3160100201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tpami.2020.2992934"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42256-024-00794-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/8zn5-6dnt"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1699114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.060601"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.04663"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.033429"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.74.1283"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c00590"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11785-025-01874-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.64.024512"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/acc8b9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2211.13672"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4208/jml.220113"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.14.6.154"
+      ]
+    }
+  ]
+}

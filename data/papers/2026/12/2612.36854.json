@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "id": "2612.36854",
+  "version": 1,
+  "title": "Accurate fermion nodes in diffusion Monte Carlo from a thousand parameters",
+  "authors": [
+    "M. D. Towler"
+  ],
+  "affiliations": [
+    {
+      "name": "M. D. Towler",
+      "affiliations": [
+        "Vallico Academy, via del Collegio 22, Vallico Sotto, 55021 Fabbriche di Vergemoli (LU), Italy"
+      ]
+    }
+  ],
+  "abstract": "Fixed-node diffusion Monte Carlo solves the stationary many-electron Schrödinger equation to within the error set by the nodal surface on which a trial wave function changes sign. With a single determinant that error is ten to seventeen millihartree per atom across the first row, an order of magnitude worse than chemical accuracy, and removing it across the row has hitherto required either large multideterminant expansions or deep neural networks carrying hundreds of thousands of opaque weights. Here I show that of order a thousand physically transparent parameters suffice to bring fixed-node energy errors below one millihartree across every atom from beryllium to neon and in prototype covalent and weakly bound multireference dimers, running on ordinary desktop and workstation processors. Coupling the two spin populations in a single $N\\times N$ determinant, with orbital values that respond to the positions of other electrons, breaks the artificial spin factorisation of Hartree-Fock theory, fuses spurious nodal pockets and removes up to ninety-five per cent of the nodal error. Adding configurations in which valence electrons are promoted in pairs removes much of the remainder at little additional computational cost. These results show that accurate fermion nodes can be built from simple correlations between pairs of electrons, despite the high dimensionality of the many-electron wave function.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.str-el",
+    "physics.chem-ph",
+    "physics.comp-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-22T11:46:09Z",
+  "license": null,
+  "comment": "14 pages, 2 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 64837,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The author builds a single determinant for diffusion Monte Carlo in which the two spin populations are coupled by two-body orbital corrections, and adds a few promoted valence-pair columns. Applied to first-row atoms, LiH, Li2 and Be2 with roughly a thousand parameters, the fixed-node errors fall to about one millihartree or less on desktop computing.",
+    "key_facts": {
+      "main_claim": "Dressing the orbitals of one determinant across spin, plus tied valence-pair promotions, removes most of the fixed-node error for first-row atoms and small molecules.",
+      "method": "The Jastrow, dressing and promotion parameters are optimised variationally in VMC, and fixed-node DMC is then run in casino with extrapolation to zero time step.",
+      "platform_or_code": "casino quantum Monte Carlo software (classical computation)",
+      "headline_numbers": [
+        {
+          "quantity": "fixed-node error of a single Hartree-Fock determinant per atom",
+          "value": "10 to 17 mHa",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "fixed-node energy error with dressed orbitals, first-row atoms",
+          "value": "below one millihartree",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "share of nodal error removed by spin coupling",
+          "value": "up to ninety-five per cent",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "total variational parameters",
+          "value": "590 to 1,390",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "fixed-node error of the single dressed determinant on beryllium",
+          "value": "0.462(13) mHa",
+          "section": "VI First-row atoms: beryllium to neon"
+        }
+      ]
+    },
+    "keywords": [
+      "fixed-node diffusion Monte Carlo",
+      "fermion nodal surface",
+      "orbital dressing",
+      "valence-pair promotion",
+      "Slater-Jastrow",
+      "first-row atoms",
+      "casino"
+    ],
+    "builds_on": "Extends spin-factored coordinate backflow and orbital-dependent backflow, and neural-network nodal ansatze such as FermiNet, by coupling the two spin populations inside one determinant."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.73.33"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.2743972"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.2908237"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3554625"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1139/cjc-2013-0017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.033429"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2211.13672"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.71.1253"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0106062"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.96.240402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.74.066701"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.99.085121"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.86.115120"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1604379"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.96.130201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.77.115112"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jcp.2022.111765"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.70.235119"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.86.036703"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/adnd.1993.1003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1940588"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jcp.2024.113351"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.465195"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.93.241118"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.87.030502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.062501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.052512"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3554211"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.73.022503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3264688"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.8b00845"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.47.3649"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/jp952803s"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2103.12570"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

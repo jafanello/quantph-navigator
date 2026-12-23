@@ -1,0 +1,523 @@
+{
+  "schema_version": 1,
+  "id": "2612.37745",
+  "version": 1,
+  "title": "Learning to Control Topological Correlations in Superconducting Neural Fields",
+  "authors": [
+    "A. Barış Özgüler"
+  ],
+  "affiliations": [
+    {
+      "name": "A. Barış Özgüler",
+      "affiliations": [
+        "GeeQChiQ Technologies LLC, Berkeley, California, USA",
+        "Haas School of Business, University of California, Berkeley, California 94720, USA"
+      ]
+    }
+  ],
+  "abstract": "We control vortex pairing in simulated multiterminal Josephson junction arrays while keeping the distribution of global coherence close to a prescribed target. A neural controller inspects each phase configuration before choosing a perturbation. Its task is to set how often every possible pairing of vortices and antivortices requires at least one long link. Near the ordering crossover, the controller can make this event more frequent in fields of lower coherence or reverse the ordering. For both requests at two gate settings, simultaneous error bounds establish an advantage over every field-independent mixture of the same perturbations. An affine softmax controller with the same inputs performs comparably. The policies transfer between gates at the tested array size and crossover scale. Changing the size or temperature reduces their accuracy. We also prove an exact limit on inference from a binary phase measurement. Local readings predict vortex activity, yet reflection symmetry hides the direction of circulation even from a complete ideal binary snapshot. The array thus provides a model for topological neural network field theory in which the measurement limits and the attainable control can both be quantified.",
+  "categories": [
+    "cond-mat.supr-con",
+    "cond-mat.stat-mech",
+    "quant-ph"
+  ],
+  "primary_category": "cond-mat.supr-con",
+  "is_cross_list": true,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-22T18:59:13Z",
+  "license": null,
+  "comment": "75 pages, 41 figures including the Supplemental Material. Ancillary files include a trained controller, a field generator, summary data and statistical checks",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 221231,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "hardware",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "hardware-other",
+        "many-body-physics"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "low",
+      "nature": "high"
+    },
+    "summary": "The authors simulate classical phase configurations of superconducting multiterminal Josephson junction arrays, in which vortex-antivortex pairs govern global coherence. A neural controller picks a perturbation for each field so that the chance of a long vortex link is raised in low-coherence fields and lowered in high-coherence fields, while the coherence distribution stays near a target. They also show that a binary phase snapshot cannot reveal the direction of circulation.",
+    "key_facts": {
+      "main_claim": "A controller that inspects each field reverses the association between global coherence and vortex separation, and beats every fixed mixture of the same perturbations within simultaneous error bounds.",
+      "method": "Simulates the lattice phase field with a heat-bath sampler and trains a controller on features of each field that selects one of ten perturbation actions, with simultaneous confidence bounds on the achieved rates and on the coherence distribution.",
+      "platform_or_code": "multiterminal Josephson junction arrays, single-path and parallel-branch geometries at two gate settings",
+      "headline_numbers": [
+        {
+          "quantity": "median full-law total variation error of the learned four-phase energy fit",
+          "value": "0.788%",
+          "section": "II.3 A four-phase correlation invisible to triples"
+        },
+        {
+          "quantity": "crossing energy at width 32, gate A",
+          "value": "1.07310 μeV",
+          "section": "III Learning long wavelengths near the ordering crossover"
+        },
+        {
+          "quantity": "number of simulated equilibrium fields in the temperature scan",
+          "value": "348 160",
+          "section": "III.1 Coherence on doubling the array size"
+        },
+        {
+          "quantity": "retained squared order when the side doubles from 128 to 256 at 1.10 T*",
+          "value": "24.8%",
+          "section": "III.1 Coherence on doubling the array size"
+        },
+        {
+          "quantity": "upper bound on the maximum CDF and rate error at gate A",
+          "value": "2.54 pp",
+          "section": "VI Targeted topological generation"
+        },
+        {
+          "quantity": "upper bound on the maximum CDF and rate error at gate B",
+          "value": "2.93 pp",
+          "section": "VI Targeted topological generation"
+        }
+      ]
+    },
+    "keywords": [
+      "Josephson junction arrays",
+      "vortex pairing",
+      "neural network field theory",
+      "BKT crossover",
+      "heat-bath sampling",
+      "targeted generation"
+    ],
+    "builds_on": "The neural network field theory approach to compact fields and earlier lattice sampling with topological moves; here a controller steers the generator to a prescribed vortex-matching probability instead of only reproducing equilibrium statistics."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/abeca3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2112.04527"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2307.03223"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.21588"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.02313"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.06376"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys4035"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.97.045207"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.99.032142"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-23952-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.132.207301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.111.024112"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjc/s10052-021-09677-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.031051"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-33682-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1800044115"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.109.l241407"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.40346"
+      ],
+      "dois": [
+        "10.1515/ot-2026-0046"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1207.3174"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0022-3719/6/7/010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.47.1542"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0370-1573(01)00022-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.104.165132"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.86.045139"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2205.03548"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-5468/2013/09/p09001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.14.5.123"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2101.08176"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.l042024"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1809.10606"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.062311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qcs56647.2022.00010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.38.2009"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/ss/1177011136"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/20-ba1221"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.07855"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.13464"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020340"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.13369"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/mnrasl/sly029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/mnras/stz1900"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1506.02169"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1912789117"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.106.115130"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1561/2200000001"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1610.06545"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1706.03762"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1709.01662"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2202.08177"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0610099"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1802.02840"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "cond-mat/0508216"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/2987782"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0907.4646"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms11167"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.23390"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00018732.2017.1341604"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fncom.2017.00024"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.021045"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.89.013308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.110.034504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.105.134516"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2210.11145"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1148/radiology.143.1.7063747"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2003.810633"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/e22101100"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/aop/1176990746"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/biomet/26.4.404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/01621459.1963.10500830"
+      ]
+    }
+  ]
+}

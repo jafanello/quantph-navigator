@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "id": "2612.36616",
+  "version": 1,
+  "title": "Memory requirements and learning horizons in autoregressive neural quantum states",
+  "authors": [
+    "Dongheng Qian",
+    "Jing Wang"
+  ],
+  "affiliations": [
+    {
+      "name": "Dongheng Qian",
+      "affiliations": [
+        "State Key Laboratory of Surface Physics and Department of Physics, Fudan University, Shanghai 200433, China",
+        "Shanghai Research Center for Quantum Sciences, Shanghai 201315, China",
+        "Shanghai Artificial Intelligence Laboratory, Shanghai 200232, China"
+      ]
+    },
+    {
+      "name": "Jing Wang",
+      "affiliations": [
+        "State Key Laboratory of Surface Physics and Department of Physics, Fudan University, Shanghai 200433, China",
+        "Shanghai Research Center for Quantum Sciences, Shanghai 201315, China",
+        "Institute for Nanoelectronic Devices and Quantum Computing, Fudan University, Shanghai 200433, China",
+        "Hefei National Laboratory, Hefei 230088, China"
+      ]
+    }
+  ],
+  "abstract": "When neural quantum states fail, it is usually unclear whether the network is too small to represent the target state or whether training cannot find a representation that exists. Here, we address both questions for autoregressive neural quantum states and show that they are governed by different mechanisms. We first show that the size of a network is bounded from below by the information it must store at a cut, which is the sum of two contributions from the amplitudes and the phases, so that a state with uniform probabilities can still require a large memory because of its phases. Explicit recurrent networks for the two-dimensional cluster state and a family of parity-constrained states show that this bound is tight. On the other hand, we show that learnability is set by how far this information must be carried through the network. A recurrent network has an empirical learning horizon, a distance in its computational graph beyond which correlations are not learned even by much wider networks, equally for phases and probabilities. On two-dimensional lattices, local correlations exceed the horizon as the lattice grows, so that plain recurrent networks fail even at widths far above the required memory. We further demonstrate that skip connections restore learnability, and a memory that scales as the lower bound then suffices to learn both examples. Our results thus distinguish failures of neural quantum states that call for a larger memory from those that call for shorter paths through the network, thereby providing guidance for the design of more efficient architectures.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.dis-nn",
+    "cond-mat.str-el"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-22T09:21:31Z",
+  "license": null,
+  "comment": "8+12 pages, 3+6 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 75715,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "many-body-physics",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors ask why neural network representations of quantum many-body states sometimes fail, and separate failures caused by too little network memory from failures where training cannot find an existing representation. They derive a lower bound on the memory of autoregressive networks from the information a cut must carry, with an amplitude part and a phase part, and test it with explicit recurrent constructions and trained networks. They also find that plain recurrent networks have a learning horizon set by the distance information must travel through the network, which skip connections can extend.",
+    "key_facts": {
+      "main_claim": "The memory an autoregressive neural quantum state needs at a cut is bounded below by the sum of an amplitude contribution and a phase contribution, and plain recurrent networks lose learnability beyond a distance-limited horizon that skip connections can enlarge.",
+      "method": "An information-theoretic bound on the entropy of conditional states at a cut, checked on stabilizer states with explicit recurrent constructions, and tested by training tanh, GRU and LSTM networks on controlled-Z and parity-constrained states.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "lattice size up to which the networks were verified numerically",
+          "value": "L=48 for the parity-constrained family, L=32 for the cluster state",
+          "section": "Two examples"
+        },
+        {
+          "quantity": "learning horizon of GRU networks of width 16 for a single bond",
+          "value": "ell*=32",
+          "section": "A learning horizon"
+        },
+        {
+          "quantity": "smallest cell width for lattice-skip networks that still learn the states",
+          "value": "D_min=2 for L>=8",
+          "section": "Two dimensions"
+        }
+      ]
+    },
+    "keywords": [
+      "autoregressive neural quantum states",
+      "memory bound",
+      "learning horizon",
+      "skip connections",
+      "recurrent networks",
+      "stabilizer states",
+      "phase contribution"
+    ],
+    "builds_on": "Generalises an earlier memory bound for autoregressive networks that relies only on Born-distribution correlations across the cut, adding a phase-driven term that such correlations cannot detect."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aag2302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.021021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.96.205152"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ad7168"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.02794"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.07566"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-74028-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-018-0048-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42256-019-0028-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.226401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.033429"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41557-020-0544-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.023358"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.236401"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2211.13672"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.110.035108"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/qxc3-bkc7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02566-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-024-01732-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jcp.2024.113351"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/qklf-knf7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.065301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.106.115138"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/rpj5-cns6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.23468"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.23152"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/2cfz-dm5f"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.00505"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.03294"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.97.035116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.98.104426"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.033075"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.100.125124"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-020-15402-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adg9774"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/fqxr-r8vw"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.10.6.147"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2508.09870"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.080602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.020503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.95.110503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.l032001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.63.105"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1023/a:1010388907793"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.68.042318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/72.279181"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1162/neco.1997.9.8.1735"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/72.548162"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1602.08210"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1710.02224"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42256-021-00401-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.08661"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.23468"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.63.105"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1023/a:1010388907793"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.95.110503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.68.042318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.023358"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/293347.293351"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2207.08799"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.11262"
+      ],
+      "dois": []
+    }
+  ]
+}

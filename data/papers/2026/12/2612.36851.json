@@ -1,0 +1,492 @@
+{
+  "schema_version": 1,
+  "id": "2612.36851",
+  "version": 1,
+  "title": "Fast Entanglement Spectroscopy Algorithm for Quantum Computers",
+  "authors": [
+    "Yousef Mafi",
+    "Ali G. Moghaddam",
+    "Teemu Ojanen"
+  ],
+  "affiliations": [
+    {
+      "name": "Yousef Mafi",
+      "affiliations": [
+        "Computational Physics Laboratory, Physics Unit, Faculty of Engineering and Natural Sciences, Tampere University, P.O. Box 692, FI-33014 Tampere, Finland",
+        "Helsinki Institute of Physics P.O. Box 64, FI-00014, Finland"
+      ]
+    },
+    {
+      "name": "Ali G. Moghaddam",
+      "affiliations": [
+        "Computational Physics Laboratory, Physics Unit, Faculty of Engineering and Natural Sciences, Tampere University, P.O. Box 692, FI-33014 Tampere, Finland",
+        "Helsinki Institute of Physics P.O. Box 64, FI-00014, Finland",
+        "Department of Applied Physics, Aalto University, 02150 Espoo, Finland"
+      ]
+    },
+    {
+      "name": "Teemu Ojanen",
+      "affiliations": [
+        "Computational Physics Laboratory, Physics Unit, Faculty of Engineering and Natural Sciences, Tampere University, P.O. Box 692, FI-33014 Tampere, Finland",
+        "Helsinki Institute of Physics P.O. Box 64, FI-00014, Finland"
+      ]
+    }
+  ],
+  "abstract": "Entanglement is a central diagnostic of quantum many-body states, but measuring it on quantum hardware is costly because it is a nonlinear function of the state. We introduce a fast quantum algorithm that extracts multiple Rényi entanglement entropies $S_n$ from a single circuit, for states prepared by a known unitary $U$, the standard setting of digital quantum simulation. Applying the inverse $U^\\dagger$ turns the moments $\\mathrm{Tr}\\,\\rho_A^n$ into return probabilities, so that entropies are obtained by counting a single outcome rather than by averaging an observable. For odd $n$, the required number of shots scales as $e^{(n-1)S_n}$, independently of the number of qubits $N$, and is quadratically smaller than in swap-test protocols; all lower odd orders come at no extra cost. For even $n$, the same run yields $S_n$ at shot cost comparable to the best available swap test, but additionally yields all odd orders up to $2n-1$ without extra cost. This gives efficient and tomography-free access to properties of the entanglement spectrum, including its Rényi non-flatness, as a witness of non-local magic. A qubit-efficient variant runs on a fixed $2N$ qubits for any odd order, with an effective depth between reset and measurement of at most four times that of $U$. On a superconducting processor, we measure $S_2$ and $S_3$ of 30-qubit GHZ states across a symmetric bipartition and extract the non-flatness in dual-unitary and Heisenberg XXZ brickwork dynamics, establishing the algorithm as practical on present-day hardware.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.stat-mech"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-22T11:45:38Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 61019,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-algorithms",
+        "information-theory",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors propose a quantum algorithm that reads several Rényi entanglement entropies of a state prepared by a known circuit from a single set of runs. It runs the circuit forward, swaps subsystems between copies, applies the inverse circuit, and counts one all-zero outcome, which needs fewer shots than swap-test methods for odd orders. On a superconducting processor they measured second and third Rényi entropies of 30-qubit GHZ states and tracked the Rényi non-flatness in two brickwork circuits.",
+    "key_facts": {
+      "main_claim": "Odd-order Rényi entropies can be obtained from the probability of a single all-zero bitstring, with a shot cost well below that of swap-test protocols.",
+      "method": "A forward circuit followed by its inverse on swapped subsystem copies, with readout correction, parity postselection and Clifford calibration, run on IBM superconducting hardware.",
+      "platform_or_code": "IBM superconducting processor ibm_aachen with heavy-hex connectivity",
+      "headline_numbers": [
+        {
+          "quantity": "GHZ state size for the S2 and S3 measurement",
+          "value": "30 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "circuit size with the largest GHZ run",
+          "value": "60 qubits",
+          "section": "III.1 GHZ states: scaling with system size"
+        },
+        {
+          "quantity": "agreement with exact ln 2 for circuits up to 56 qubits",
+          "value": "within 3.5%",
+          "section": "III.1 GHZ states: scaling with system size"
+        },
+        {
+          "quantity": "S2 = S3 at 60 qubits",
+          "value": "0.76 ± 0.03",
+          "section": "III.1 GHZ states: scaling with system size"
+        },
+        {
+          "quantity": "shots per circuit in the GHZ experiments",
+          "value": "50k-100k",
+          "section": "Appendix C"
+        },
+        {
+          "quantity": "processor size",
+          "value": "156 qubits",
+          "section": "Appendix C"
+        }
+      ]
+    },
+    "keywords": [
+      "Rényi entropy",
+      "entanglement spectroscopy",
+      "return probability",
+      "GHZ state",
+      "non-flatness",
+      "non-local magic",
+      "brickwork circuits"
+    ],
+    "builds_on": "Extends swap-test and Bell-sampling entanglement estimators by using the known preparation circuit and its inverse, so that odd Rényi orders are read as one bitstring probability rather than an expectation value."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.91.021001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.017003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.80.517"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/7/1/170"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.9.021033"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.210601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.062339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.042605"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aau4963"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-5468/2004/06/p06002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/z3vr-w5c5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-26-592"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.109.020505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04940-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.82.277"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.88.217901"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.050406"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.20.064027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.87.052330"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2006.09.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2017.2719044"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.81.865"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep02%282016%29004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.041036"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/9n1d-7jwj"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature15750"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.96.195136"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aaf6725"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.96.110404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.031057"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.96.110405"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.101.010504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2012.0737"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.273.5278.1073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.180501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.031016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2014.06.013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2897518.2897544"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.30.1610"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.83.032302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01409-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2005.855930"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040330"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/aaf54d"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.104.022428"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.109.l040401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.270502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.032620"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.82.2417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2024.3399014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-09-02-535"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-06-30-2146"
+      ]
+    }
+  ]
+}

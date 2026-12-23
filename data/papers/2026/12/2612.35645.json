@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "id": "2612.35645",
+  "version": 1,
+  "title": "Sequence Dependence in the Partial Distillation of Graph States",
+  "authors": [
+    "Mingyuan Wang"
+  ],
+  "affiliations": [
+    {
+      "name": "Mingyuan Wang",
+      "affiliations": [
+        "Department of Physics, University of Massachusetts Amherst, Amherst, Massachusetts 01003-9337, USA"
+      ]
+    }
+  ],
+  "abstract": "Conventional graph state purification consumes multiple copies of the target. For large graphs, even a second copy can be difficult to prepare and distribute with sufficient fidelity. We use the term partial distillation for protocols that purify a single target with auxiliary states on small subgraphs. An auxiliary state on a vertex and its neighbors lets us check that vertex's stabilizer generator. Although the generators commute, reordering the checks can turn a fidelity loss into a gain. Even ideal circuits can transfer auxiliary-state errors after the last opportunity to detect them. Checking $n$ generators once each gives $n!$ sequences. Greedily maximizing immediate fidelity avoids exhaustive search but can eliminate every purifying sequence. Fidelity alone cannot reveal which errors remain detectable. To guide sequence selection, we develop PairMoment, a reduced model that uses pairwise stabilizer correlations to predict how postselection changes error probabilities. It reduces storage per candidate state from $2^n$ graph-basis coefficients to $O(n^2)$ moments. Exhaustive comparisons confirm that PairMoment achieves near-optimal output fidelity across graph topologies and noise levels. In our resource comparison, PairMoment yields higher mean fidelity than random selection while using fewer auxiliary qubits per accepted output on average. On larger graphs, our sequences raise the target fidelity even when every randomly sampled sequence lowers it. Check order thus provides an additional degree of freedom in protocol design.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-21T19:00:13Z",
+  "license": null,
+  "comment": "24 pages, 7 figures, 2 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 103459,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "communication-networks",
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The author proposes purifying a single large graph state by checking one stabilizer generator at a time with small auxiliary star graph states, rather than consuming complete extra copies. Analysis shows that the order of these checks alone changes the output fidelity, and a reduced model called PairMoment, which tracks pairwise correlations, selects orders close to the optimum. Exhaustive comparisons on small graphs support this, and on larger graphs the selected orders raise the target fidelity where random orders lower it.",
+    "key_facts": {
+      "main_claim": "For partial distillation of graph states, the order of the stabilizer checks can turn a fidelity loss into a gain, and the PairMoment model finds near-optimal orders.",
+      "method": "Exhaustive enumeration of check orders on small graphs using analytical propagation of the graph-basis coefficients, followed by a second-order moment model with a maximum-entropy estimate of the third moment for larger graphs.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "Largest fidelity difference between best and worst check order on the seven-vertex graph",
+          "value": "9.5 percentage points",
+          "section": "II.2 A complete pass and its output fidelity"
+        },
+        {
+          "quantity": "Fraction of check orders that raise the fidelity above the input at the marked setting",
+          "value": "17.8%",
+          "section": "II.3 Sequence dependence of the output fidelity"
+        },
+        {
+          "quantity": "Lowest and highest output fidelity over all orders at the marked setting",
+          "value": "0.741 to 0.821",
+          "section": "II.2 A complete pass and its output fidelity"
+        },
+        {
+          "quantity": "Largest fidelity difference between best and worst order on RGS-K6",
+          "value": "19.4 percentage points",
+          "section": "IV.2 PairMoment updates and fidelity estimation"
+        }
+      ]
+    },
+    "keywords": [
+      "graph state purification",
+      "partial distillation",
+      "stabilizer check ordering",
+      "PairMoment",
+      "postselection",
+      "auxiliary star graph states",
+      "localized entanglement purification"
+    ],
+    "builds_on": "The localized entanglement purification of Stloukalova et al., whose greedy one-step choice of check the paper shows can rule out every purifying order; this work instead scores complete orders with a pairwise-moment model."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.86.5188"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.68.022312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms7787"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.041023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.91.107903"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.71.012319"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.02428"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.74.052316"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.01710"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.69.062311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.74.032318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.106.620"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1968.1054142"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.021071"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06195-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10676-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-02-18-123"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-12-09-2295"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.23809"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1561/2200000001"
+      ]
+    }
+  ]
+}

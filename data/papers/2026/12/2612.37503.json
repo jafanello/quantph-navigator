@@ -1,0 +1,606 @@
+{
+  "schema_version": 1,
+  "id": "2612.37503",
+  "version": 1,
+  "title": "Identifying and correcting finite-pulse-time errors in trapped-ion entangling gates via SPELL",
+  "authors": [
+    "Daniel Cohen",
+    "Michael Fromm",
+    "Theeraphot Sriarunothai",
+    "Koray Dinçer",
+    "Niklas Rohling",
+    "Christian Piltz",
+    "Martin Kliesch",
+    "Michael Johanning"
+  ],
+  "affiliations": [
+    {
+      "name": "Daniel Cohen",
+      "affiliations": [
+        "eleQtron GmbH, Heeserstr. 5, 57072 Siegen, Germany"
+      ]
+    },
+    {
+      "name": "Michael Fromm",
+      "affiliations": [
+        "eleQtron GmbH, Heeserstr. 5, 57072 Siegen, Germany"
+      ]
+    },
+    {
+      "name": "Theeraphot Sriarunothai",
+      "affiliations": [
+        "eleQtron GmbH, Heeserstr. 5, 57072 Siegen, Germany"
+      ]
+    },
+    {
+      "name": "Koray Dinçer",
+      "affiliations": [
+        "eleQtron GmbH, Heeserstr. 5, 57072 Siegen, Germany"
+      ]
+    },
+    {
+      "name": "Niklas Rohling",
+      "affiliations": [
+        "Hamburg University of Technology, Institute for Quantum Inspired and Quantum Optimization, 21079 Hamburg, Germany"
+      ]
+    },
+    {
+      "name": "Christian Piltz",
+      "affiliations": [
+        "eleQtron GmbH, Heeserstr. 5, 57072 Siegen, Germany"
+      ]
+    },
+    {
+      "name": "Martin Kliesch",
+      "affiliations": [
+        "Hamburg University of Technology, Institute for Quantum Inspired and Quantum Optimization, 21079 Hamburg, Germany"
+      ]
+    },
+    {
+      "name": "Michael Johanning",
+      "affiliations": [
+        "eleQtron GmbH, Heeserstr. 5, 57072 Siegen, Germany"
+      ]
+    }
+  ],
+  "abstract": "Progress in quantum computing requires understanding the mechanisms that limit gate performance, devising schemes to suppress them, and validating them experimentally. Here, we demonstrate a diagnosis--repair--validation cycle for an entangling gate in a microwave-driven trapped-ion register with a static magnetic-field gradient. Compressive gate-set tomography (GST) reveals an unwanted qubit-qubit interaction and an incorrect entangling gate angle, both caused by the finite duration of dynamical-decoupling pulses, which are required to enter the high-fidelity regime. These pulses modify the effective interaction, making a single maximally entangling gate-time calibration insufficient for all input product states. We suppress the unwanted interaction while preserving the intended coupling by interleaving decoupling blocks with Hadamard sign patterns, a scheme we call the sign-patterned exchange-eliminating layer (SPELL). Implemented as virtual Z gates through drive-phase changes, this correction requires no additional pulses or gate time. GST on two qubits and robust phase estimation on up to four qubits confirm suppression to the noise floor and restoration of the target angle through the predicted timing correction, in quantitative agreement with a parameter-free model. These results establish finite pulse duration as a predictable and correctable error source in interaction-preserving dynamical decoupling entangling gates.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-22T17:14:24Z",
+  "license": null,
+  "comment": "38 pages, 12 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 96922,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "control-characterisation",
+        "hardware-trapped-ions"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors characterise a two-qubit entangling gate on a microwave-driven trapped-ion register with compressive gate-set tomography and find that the finite duration of decoupling pulses both shortens the conditional phase and adds unwanted transverse couplings. They correct the gate time and interleave a sign-patterned layer of virtual Z rotations that removes the transverse terms without extra pulses or gate time. The correction restores the target phase and reduces leakage in phase-estimation runs on two and four ions.",
+    "key_facts": {
+      "main_claim": "Finite-duration decoupling pulses in a trapped-ion entangling gate create a state-dependent error and a under-rotated conditional phase, and a virtual-Z sign-patterned layer removes the parasitic terms.",
+      "method": "Compressive gate-set tomography of the two-qubit gate under three configurations (uncorrected or corrected gate time, with or without the virtual-Z layer), compared with an analytical effective-Hamiltonian model, plus robust phase estimation on two and four ions.",
+      "platform_or_code": "Microwave-driven 171Yb+ trapped-ion register in a static magnetic-field gradient (eleQtron processor), using the MAGIC interaction",
+      "headline_numbers": [
+        {
+          "quantity": "Measured conditional phase of the uncorrected entangling gate",
+          "value": "-0.390(4)π",
+          "section": "3 Measurement: initial experiment with an under-rotated entangling gate"
+        },
+        {
+          "quantity": "Number of repeated UR(8) sequences in the experimental gate",
+          "value": "14",
+          "section": "2.1 Microwave-driven ion register"
+        },
+        {
+          "quantity": "Bare dephasing time on the sigma transition",
+          "value": "T2 < 1 ms",
+          "section": "2.1 Microwave-driven ion register"
+        },
+        {
+          "quantity": "Microwave Rabi frequency",
+          "value": "2π × 24.9 kHz",
+          "section": "2.1 Microwave-driven ion register"
+        },
+        {
+          "quantity": "Magnetic-field gradient",
+          "value": "14.4 T/m",
+          "section": "2.1 Microwave-driven ion register"
+        },
+        {
+          "quantity": "Under-rotation predicted for the uncorrected gate time",
+          "value": "0.053π",
+          "section": "4.2 Consequences for the decoupled entangling gate"
+        }
+      ]
+    },
+    "keywords": [
+      "trapped-ion entangling gate",
+      "compressive gate-set tomography",
+      "dynamical decoupling",
+      "UR sequence",
+      "virtual Z gates",
+      "SPELL",
+      "robust phase estimation",
+      "MAGIC interaction"
+    ],
+    "builds_on": "Extends the UR-decoupled MAGIC entangling gate and compressive GST of the thesis of Brieger, and the Hadamard sign-matrix decoupling of Leung, by analysing finite pulse duration and applying a virtual-Z version of the sign matrix."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539799359385"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.85.052324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.97.052312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/acd4db"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01011339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0953-4075/44/15/154002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2008.11.001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.020335"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1310.4492"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms14485"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.010325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ab1800"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.102.090502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.67.042308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.15.034055"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1464-4266/7/10/021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.89.062321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02650179"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.043001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.118.133202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/15/9/095004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.175.453"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.80.580"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2212.06181"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.020357"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.10.054059"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1139/p07-060"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0953-4075/42/15/154009"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/jmre.1999.1890"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.95.180501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.108.220502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.062315"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.010201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.77.012307"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.1601540"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.61.042310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/09500340110109674"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.273.5278.1073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.180504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.85.042311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.109.080505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/cpa.3160070404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.96.022330"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.87.062119"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.87.257904"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/adc1fe"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-10-05-557"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab8aa4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.15.021079"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.80.022328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.110.200501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5679"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.1600093"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.130502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040338"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.06698"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-09-11-321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539795293172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.240501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-03809-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.64.052301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.98.100504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.82.2417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.90.037901"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/17/11/113020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-01-29-47"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.220501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/jmra.1994.1159"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.73.062317"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aa7b22"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.80.2245"
+      ]
+    }
+  ]
+}

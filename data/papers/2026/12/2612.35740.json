@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "id": "2612.35740",
+  "version": 1,
+  "title": "Does Quantum Advantage Survive Classical Baseline Tuning? ECG and Collider Anomaly Detection",
+  "authors": [
+    "Georgios Kritopoulos",
+    "Georgios Neofotistos",
+    "Georgios D. Barmparis",
+    "Giorgos P. Tsironis"
+  ],
+  "affiliations": [
+    {
+      "name": "Georgios Kritopoulos",
+      "affiliations": [
+        "TUM School of Computation, Information and Technology, Technical University of Munich, 80333 Garching, Germany",
+        "Department of Physics, University of Crete, Heraklion 71003, Greece"
+      ]
+    },
+    {
+      "name": "Georgios Neofotistos",
+      "affiliations": [
+        "Department of Physics, University of Crete, Heraklion 71003, Greece",
+        "John A. Paulson School of Engineering and Applied Sciences, Harvard University, Cambridge, MA 02138, USA",
+        "Faculty of Energy Engineering, Tashkent University of Technology, 100095 Tashkent, Uzbekistan"
+      ]
+    },
+    {
+      "name": "Georgios D. Barmparis",
+      "affiliations": [
+        "Department of Physics, University of Crete, Heraklion 71003, Greece",
+        "Institute of Electronic Structure and Laser (IESL), Foundation for Research and Technology Hellas (FORTH), 71110 Heraklion, Greece"
+      ]
+    },
+    {
+      "name": "Giorgos P. Tsironis",
+      "affiliations": [
+        "Department of Physics, University of Crete, Heraklion 71003, Greece",
+        "John A. Paulson School of Engineering and Applied Sciences, Harvard University, Cambridge, MA 02138, USA",
+        "Faculty of Energy Engineering, Tashkent University of Technology, 100095 Tashkent, Uzbekistan",
+        "Institute of Electronic Structure and Laser (IESL), Foundation for Research and Technology Hellas (FORTH), 71110 Heraklion, Greece"
+      ]
+    }
+  ],
+  "abstract": "Quantum kernels are sometimes reported to outperform classical methods, but some comparisons rely on untuned classical baselines or random data splits. We test this claim on ECG and Collider anomaly detection. A convolutional autoencoder compresses each heartbeat into a latent vector, an eight-qubit feature map embeds it, and the resulting fidelity kernel is used in a one-class support vector machine trained on normal beats only. We use the MIT-BIH and PTB-XL databases with patient-disjoint training, validation and test sets. The hyperparameters of every detector are chosen on the validation patients, using their labelled anomalies. Following the default setting of the released code of Belis et al., the test patients are then scored once, after an earlier exploratory run, on a balanced sample of 720 events in five folds, for five repeats with different random-number-generator (RNG) seeds. On MIT-BIH the best quantum kernel reaches an AUC of 0.821 (95% CI 0.728 to 0.898). This is not distinguishable from the best-tuned classical kernel (difference-0.003, CI-0.038 to 0.034). We detect no effect of entangling gates on either dataset, although the intervals allow effects of up to about 0.05. On PTB-XL the quantum kernel beats an untuned RBF kernel by 0.083, but not a tuned one, and it stays below an RBF trained on all data (-0.050). On PTB-XL the apparent advantage therefore depends on how carefully the classical baseline is tuned. The reconstruction error of the autoencoder alone has the highest AUC on MIT-BIH (0.872). A reassessment of the original LHC benchmark reproduces its reported quantum-default-RBF gap, but finds that it does not persist in AUC against a validation-tuned classical RBF and Laplacian kernels in the examined settings.",
+  "categories": [
+    "cs.AI",
+    "cs.LG",
+    "quant-ph"
+  ],
+  "primary_category": "cs.AI",
+  "is_cross_list": true,
+  "announced": "2026-12-23",
+  "submitted": "2026-11-17T13:30:41Z",
+  "license": null,
+  "comment": "11 pages, 4 figures, 7 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 43121,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-machine-learning"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "other"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors check whether quantum fidelity-kernel anomaly detectors truly beat classical ones once every model is tuned on validation patients and test patients are kept separate. They run heartbeat recordings from two ECG databases through a convolutional autoencoder and an eight-qubit simulated kernel inside a one-class support vector machine, and reassess a published collider benchmark. Once the classical baselines are tuned, the quantum kernels match them on one ECG set, and the advantage over an untuned baseline on the other set disappears.",
+    "key_facts": {
+      "main_claim": "The best quantum kernel is statistically indistinguishable from the best tuned classical kernel on MIT-BIH, and its apparent gain over an untuned RBF on PTB-XL vanishes once the classical kernel is tuned.",
+      "method": "Exact statevector fidelity kernels on eight qubits, with entangling and product-state feature maps, are compared with classical one-class SVMs and other detectors, all tuned on validation patients and scored once on patient-disjoint test sets over five random seeds.",
+      "platform_or_code": "Qiskit Machine Learning FidelityStatevectorKernel (classical simulation of an eight-qubit circuit)",
+      "headline_numbers": [
+        {
+          "quantity": "test AUC of the best quantum kernel on MIT-BIH",
+          "value": "0.821",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "difference between best quantum and best classical kernel on MIT-BIH",
+          "value": "-0.003",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "AUC gain of the quantum kernel over an untuned RBF on PTB-XL",
+          "value": "0.083",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "test AUC of the reconstruction-error autoencoder on MIT-BIH",
+          "value": "0.872",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "balanced test sample size",
+          "value": "720 events",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum kernel",
+      "one-class SVM",
+      "ECG anomaly detection",
+      "patient-disjoint evaluation",
+      "classical baseline tuning",
+      "fidelity kernel",
+      "healthcare"
+    ],
+    "builds_on": "Extends the quantum feature-map kernel anomaly detector of Belis et al., originally for LHC collision events, to ECG data, and re-tests their default RBF baseline with validation-based tuning."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0055673"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.107.065301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0187655"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41371-024-00969-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1111/jch.14200"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.7696203"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-024-01811-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/342009.335388"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0157940"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/europace/euae195"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tbme.2004.827359"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1161/01.cir.101.23.e215"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0980-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-22539-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ichi.2018.00092"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1412.6980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/aimed1030023"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2106.03747"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icdm.2008.17"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.heliyon.2024.e41517"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1497700"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/diagnostics13061099"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-02-06-226"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2689746.2689747"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1186/s13040-026-00519-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1162/089976601750264965"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.040504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphys.2022.961724"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.042407"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.201900070"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/aimed1040026"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-49287-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-81946-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41597-020-0495-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.13026/9njx-6322"
+      ]
+    }
+  ]
+}

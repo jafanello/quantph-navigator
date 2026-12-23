@@ -1,0 +1,585 @@
+{
+  "schema_version": 1,
+  "id": "2612.37397",
+  "version": 1,
+  "title": "Performing fault-tolerant logical measurements with little to no qubit overhead via dissection",
+  "authors": [
+    "Keller Blackwell",
+    "Parsa Bonderson",
+    "Andrew W. Cross",
+    "Bence Hetényi",
+    "Ryan V. Mishmash",
+    "Balint Pato",
+    "Emily Pritchett",
+    "Theodore J. Yoder"
+  ],
+  "affiliations": [
+    {
+      "name": "Keller Blackwell",
+      "affiliations": [
+        "IBM Quantum"
+      ]
+    },
+    {
+      "name": "Parsa Bonderson",
+      "affiliations": [
+        "IBM Quantum"
+      ]
+    },
+    {
+      "name": "Andrew W. Cross",
+      "affiliations": [
+        "IBM Quantum"
+      ]
+    },
+    {
+      "name": "Bence Hetényi",
+      "affiliations": [
+        "IBM Quantum"
+      ]
+    },
+    {
+      "name": "Ryan V. Mishmash",
+      "affiliations": [
+        "IBM Quantum"
+      ]
+    },
+    {
+      "name": "Balint Pato",
+      "affiliations": [
+        "IBM Quantum"
+      ]
+    },
+    {
+      "name": "Emily Pritchett",
+      "affiliations": [
+        "IBM Quantum"
+      ]
+    },
+    {
+      "name": "Theodore J. Yoder",
+      "affiliations": [
+        "IBM Quantum"
+      ]
+    }
+  ],
+  "abstract": "We explore an extended design space for quantum code surgery in which a target logical Pauli operator is measured by dissecting it into a product of low-weight section checks. We find explicit examples where the right dissection needs no auxiliary qubits whatsoever to guarantee a phenomenological fault-distance of surgery equal to that of memory. When combined with the mid-cycle or morphing method for check measurements, no additional qubits are introduced for measuring the sections either, leaving the qubit count required for logical Pauli measurements exactly equal to that required for memory. This broader design space of quantum code surgery includes minimally-invasive surgery in which no checks other than those of the memory and the sections need to be measured, naturally keeping check weight low and favoring fixed-connectivity architectures. We combine surgery with a custom morphing circuit scheduling framework to optimize logical measurement circuits for codes in the bivariate bicycle code family that we benchmark using Pauli circuit noise simulation. This scheduling framework can also be used to mitigate the effect of defective components. Finally, we explore some of the many tradeoffs that exist in general dissection-based surgery with examples, including how many auxiliary qubits to use, whether to perform invasive or minimally-invasive surgery, and time-overhead versus logical error rate.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-23",
+  "submitted": "2026-12-22T16:18:46Z",
+  "license": null,
+  "comment": "66 pages, 37 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 287008,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-23T07:42:47+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "low",
+      "nature": "medium"
+    },
+    "summary": "The authors extend quantum code surgery so that a logical Pauli operator is measured by splitting it into low-weight section checks, and show that for bivariate bicycle codes this can avoid auxiliary qubits while keeping the fault distance of the memory. An integer-programming scheduler builds the morphing circuits, and circuit-noise simulations show logical measurements that perform similarly to or better than earlier constructions with fewer couplers and qubits.",
+    "key_facts": {
+      "main_claim": "Logical Pauli measurements on bivariate bicycle codes can be built by dissection with no auxiliary qubits, keeping the qubit count equal to that of memory.",
+      "method": "Dissection-based surgery analysed in a spacetime stabilizer framework, with morphing circuits scheduled by an ILP and benchmarked by circuit-noise decoding simulations.",
+      "platform_or_code": "bivariate bicycle (gross and two-gross) qLDPC codes with qubit degree up to seven",
+      "headline_numbers": [
+        {
+          "quantity": "qubits in the three-gross mid-cycle code that gives certifiable circuit distance 18 for memory",
+          "value": "432 qubits",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "auxiliary qubits used by the Clifford-complete surgery gadgets",
+          "value": "36 total auxiliary qubits",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "qubit overhead of the Clifford dissection block over memory",
+          "value": "12.5%",
+          "section": "II Outlook"
+        },
+        {
+          "quantity": "reduction of in-module logical error rate at p=10^-3 for X and Y measurements",
+          "value": "roughly 7.6× and 2×",
+          "section": "II Outlook"
+        },
+        {
+          "quantity": "inter-module X-bar tensor X-bar logical error rate, dissection versus prior construction",
+          "value": "5.4×10^-6 versus 3.5×10^-6",
+          "section": "II Outlook"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum code surgery",
+      "dissection",
+      "morphing circuits",
+      "bivariate bicycle codes",
+      "auxiliary-free surgery",
+      "Relay-BP decoding",
+      "logical Pauli measurement"
+    ],
+    "builds_on": "Surgery on BB codes of Ref. [76] and the morphing memory of Ref. [58]; the present work removes the auxiliary qubits needed there by dissecting the logical operator into sections."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.10871"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jsac.2020.2968997"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.04521"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.11079"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.25500822"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.03507"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.5.031043"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.28627"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.54.1098"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.02157"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.03920"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.04699"
+      ],
+      "dois": [
+        "10.1103/86j7-cmsw"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.08247"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.14895"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.26973"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2407.09423"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2407.18393"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-12-11-1936"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qsw72780.2026.00025"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.115.050502"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1611.07164"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2305.12046"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9807006"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1310.2984"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1812.11193"
+      ],
+      "dois": [
+        "10.1063/5.0021068"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-10-19-564"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2102.10030"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.10390"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.08116"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.03682"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1710.07256"
+      ],
+      "dois": [
+        "10.1103/physrevx.8.021047"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0003-4916%2802%2900018-0",
+        "10.1016/s0003-4916(02)00018-0"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.13087"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.03827"
+      ],
+      "dois": [
+        "10.1103/rmy6-9n89"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2306.16400"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.19073"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.06749"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.01779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.09797"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.793"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.05481"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.29986"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3315508.3329973"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.08771"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.11457"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.21249"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.21898"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.01943"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2016.2522434"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.03094"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.05082"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.08523"
+      ],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "id": "2612.39406",
+  "version": 1,
+  "title": "Trees and Frames: Cutting the CNOT Cost of Loading Large Data Sets with QROMs",
+  "authors": [
+    "Athena Caesura",
+    "Joseph Peetz"
+  ],
+  "affiliations": [
+    {
+      "name": "Athena Caesura",
+      "affiliations": [
+        "PsiQuantum, 700 Hansen Way, Palo Alto, CA 94304, USA"
+      ]
+    },
+    {
+      "name": "Joseph Peetz",
+      "affiliations": [
+        "PsiQuantum, 700 Hansen Way, Palo Alto, CA 94304, USA"
+      ]
+    }
+  ],
+  "abstract": "A unary-iteration QROM pays one CNOT for every set bit of the table it loads. We give three techniques that reduce this cost and combine to halve it on a large QROM used in chemistry simulations. Tree sharing places CNOTs along other selector ancillae so that a single CNOT can serve multiple addresses. An algorithm borrowed from phylogenetics places the CNOTs optimally along a tree graph on which each node represents an ancilla. The other two techniques are one construction applied twice. We call a pair of CNOTs around a set of write CNOTs a frame. Output frames place the pair on the output register, so that one write CNOT serves several correlated output bits. Ancilla frames place the pair on the selector tree's ancillae, so that one set of write CNOTs serves several nodes. This requires keeping ancillae alive longer, which costs CNOTs and qubits but no additional Toffolis. On the inner PREP table of a DFTHC block encoding, tree sharing and output frames reduce the whole-circuit CNOT count from 24,054 to 14,734, a 38.7% reduction with no additional qubits. Adding ancilla frames halves it to 12,107 for 57 additional qubits, a 49.7% reduction in CNOTs for an 18.8% increase in qubit count. We derive an analytic model of the savings on random tables, and with explicitly built circuits we show that substituting this construction for the unary-iteration QROMs inside SelectCopy reduces its cost by up to 41%.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T16:00:26Z",
+  "license": null,
+  "comment": "26 pages, 24 figures, 9 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 85189,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "compilation-architecture",
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors cut the number of CNOT gates needed by a unary-iteration table lookup, which otherwise pays one CNOT for every set bit of the table. They group these writes over the binary selector tree, and add shared controls built from output and ancilla registers, then check the circuits by simulation. On a chemistry block-encoding table the total CNOT count is roughly halved, for a modest number of extra qubits.",
+    "key_facts": {
+      "main_claim": "Three techniques that reduce CNOT counts in unary-iteration QROMs together halve the CNOT count of loading a large table, with a further reduction from a SelectCopy construction.",
+      "method": "Tree sharing, output frames and ancilla frames are placed by greedy searches on the selector tree, and the resulting circuits are built and bit-simulated at every address.",
+      "platform_or_code": "DFTHC block encoding inner PREP table for chemistry simulation; SelectCopy QROM",
+      "headline_numbers": [
+        {
+          "quantity": "CNOT count of the whole circuit before optimisation",
+          "value": "24,054 CNOTs",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "CNOT count after all three techniques",
+          "value": "12,107 CNOTs",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in CNOTs with all three techniques",
+          "value": "49.7%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "additional qubits for ancilla frames",
+          "value": "57 additional qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in CNOTs with tree sharing and output frames, no extra qubits",
+          "value": "38.7%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction of SelectCopy cost by substituting this construction",
+          "value": "up to 41%",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "QROM",
+      "unary iteration",
+      "CNOT count reduction",
+      "tree sharing",
+      "ancilla frames",
+      "output frames",
+      "SelectCopy"
+    ],
+    "builds_on": "Extends the unary-iteration QROM of the cited prior work [1] and the SelectCopy construction [6] by reducing CNOT rather than Toffoli counts, using a phylogenetics-derived placement on the selector tree and XOR-based frames."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "1805.03662"
+      ],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1902.02134"
+      ],
+      "dois": [
+        "10.22331/q-2019-12-02-208"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2011.03494"
+      ],
+      "dois": [
+        "10.1103/prxquantum.2.030305"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.15882"
+      ],
+      "dois": [
+        "10.1103/pb2g-j9cw"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1812.00954"
+      ],
+      "dois": [
+        "10.22331/q-2024-06-17-1375"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.20334"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/2412116"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1709.06648"
+      ],
+      "dois": [
+        "10.22331/q-2018-06-18-74"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/2529676"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/1385-7258(77)90055-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.09582"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2501.06165"
+      ],
+      "dois": [
+        "10.1103/yngp-5fpm"
+      ]
+    }
+  ]
+}

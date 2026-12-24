@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "id": "2612.38815",
+  "version": 1,
+  "title": "MBQuIDE: An interactive editor for measurement-based quantum computing",
+  "authors": [
+    "Adrian Mülthaler",
+    "Korbinian Staudacher"
+  ],
+  "affiliations": [],
+  "abstract": "We introduce MBQuIDE, a web-based interactive editor for the design and analysis of measurement-based quantum computation (MBQC). The editor provides an intuitive interface for visualizing measurement patterns using a compact graph representation, while simultaneously displaying flow properties essential for deterministic computation. MBQuIDE supports both conversions from quantum circuits to measurement patterns as well as constructing measurement patterns from scratch via an interactive drag-and-drop interface. Leveraging a high-performance C++ backend, MBQuIDE facilitates the application of flow-preserving rewrite rules and offers a responsive visual simulation of measurement-based quantum computations. By combining powerful computational capabilities with an accessible user experience, MBQuIDE may serve as a valuable resource for researchers seeking to design and optimize MBQC patterns, as well as for students learning the principles of measurement-based quantum computing.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T10:48:56Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 51015,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture",
+        "classical-simulation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors present a web-based editor for measurement-based quantum computing that draws measurement patterns as compact graphs, checks Pauli flow, applies flow-preserving rewrite rules and simulates patterns step by step. The simulator offers a dense state-vector backend and a tensor-network backend, and benchmarks show the tensor-network backend handles sparsely entangled patterns of around 60 vertices, where the dense backend fails beyond about 30.",
+    "key_facts": {
+      "main_claim": "An interactive editor with a flow-aware graph view, rewrite tools and a dynamically allocated simulator makes measurement-based patterns easier to design and check.",
+      "method": "A React frontend talks to a C++ backend through a REST API; the simulator activates qubits on demand and compares dense and matrix-product-state backends on random circuits, with correctness checked by ZX-diagram comparison in PyZX.",
+      "platform_or_code": "MBQuIDE software (React/TypeScript frontend, C++ backend with Crow web framework); PyZX used for testing and random circuit generation",
+      "headline_numbers": [
+        {
+          "quantity": "largest pattern size simulated on the tensor-network backend",
+          "value": "around 60 vertices",
+          "section": "VII-A Performance"
+        },
+        {
+          "quantity": "pattern size beyond which the dense backend ran out of memory",
+          "value": "around 30 vertices",
+          "section": "VII-A Performance"
+        },
+        {
+          "quantity": "peak memory of the tensor-network backend on sparse patterns",
+          "value": "under roughly 3 KB",
+          "section": "VII-A Performance"
+        },
+        {
+          "quantity": "qubit count of the random circuits in the backend comparison",
+          "value": "from 4 to 24 qubits",
+          "section": "VII-A Performance"
+        },
+        {
+          "quantity": "largest state vector shown in the editor",
+          "value": "7 qubits",
+          "section": "VI-B Dynamic memory allocation"
+        },
+        {
+          "quantity": "reduction-cost ratio of Reduce Edges to Reduce Nodes at the largest sizes",
+          "value": "around 7 times",
+          "section": "VII-A Performance"
+        }
+      ]
+    },
+    "keywords": [
+      "measurement-based quantum computing",
+      "Pauli flow",
+      "graph states",
+      "pattern rewriting",
+      "tensor-network simulation",
+      "ZX-calculus",
+      "interactive editor"
+    ],
+    "builds_on": "Complements the Graphix framework of Ref. [36], which rewrites and simulates measurement patterns automatically but does not offer interactive step-by-step editing or simulation."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-03-25-421"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.13035"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4204/eptcs.426.4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-36493-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.tcs.2008.12.046"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/9/8/250"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1707.03429"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1219092.1219096"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.74.052310"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1907.09415"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-06-04-279"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.69.062311"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-019-47174-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4204/eptcs.318.14"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.022406"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature08812"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4204/eptcs.384.12"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-642-54429-3%5f12"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-07-16-2163"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/ae2999"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511976667"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.86.5188"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.68.022312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.procs.2015.05.374"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4204/eptcs.343.4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4204/eptcs.394.3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.24781"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.91.147902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature03347"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qcs56647.2022.00012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

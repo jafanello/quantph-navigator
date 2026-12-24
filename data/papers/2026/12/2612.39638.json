@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "id": "2612.39638",
+  "version": 1,
+  "title": "When convergence tests mislead: Truncated simulations of the 127-qubit kicked-Ising circuit graded against exact values through ten steps",
+  "authors": [
+    "Roberto dos Reis"
+  ],
+  "affiliations": [
+    {
+      "name": "Roberto dos Reis",
+      "affiliations": [
+        "Department of Materials Science & Engineering, Northwestern University, Evanston, IL 60208, USA",
+        "International Institute of Nanotechnology, Northwestern University, Evanston, IL 60208, USA",
+        "The NUANCE Center, Northwestern University, Evanston, IL 60208, USA"
+      ]
+    }
+  ],
+  "abstract": "How reliably does agreement between simulations predict accuracy? We use numerically exact values of $\\langle Z_{62}\\rangle$ through ten steps of the 127-qubit kicked-Ising circuit to grade the first estimate a stopping rule would return. On a dense sequence of Pauli term caps, three successive runs agree within $0.02$ at every interior angle yet give an inaccurate answer at five of six tested depths. Starting the same sweep at $10^5$ terms gives two wrong answers and one abstention. In a separate comparison, disagreement with a tensor network using belief-propagation readout flags inaccurate Pauli grids even when both methods fail. This check also rejects some accurate estimates. We report both the fraction of estimates accepted and the fraction of accepted estimates outside tolerance. We provide the reference grids and code to evaluate other stopping rules.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T18:05:11Z",
+  "license": null,
+  "comment": "15 pages, 2 figures, 15 tables. Code and data: https://doi.org/10.5281/zenodo.25512282",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 67279,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "classical-simulation",
+        "quantum-simulation",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "low",
+      "nature": "medium"
+    },
+    "summary": "The author computes the expectation value of one qubit's Z observable in a 127-qubit kicked-Ising circuit with several approximate classical methods, and grades them against numerically exact reference values through ten steps. Successive runs that agree closely can still return answers far outside tolerance, and the outcome depends on the truncation schedule. The reference grids and scoring code are released so that other stopping rules can be tested.",
+    "key_facts": {
+      "main_claim": "Agreement between successive approximate simulations of the 127-qubit kicked-Ising observable does not reliably indicate accuracy, judged against exact values through ten steps.",
+      "method": "Exact reference values come from split tensor-network contractions, and capped sparse Pauli propagation, matrix-product states and belief-propagation tensor networks are replayed over resource schedules and stopping rules.",
+      "platform_or_code": "127-qubit heavy-hex kicked-Ising circuit modelled on the IBM Eagle topology; sparse Pauli propagation, MPS and simple update with belief-propagation readout",
+      "headline_numbers": [
+        {
+          "quantity": "maximum absolute error of the stopped estimate at T = 10 with three runs of 3000, 5000 and 7000 coefficients",
+          "value": "0.115",
+          "section": "III Stopping at the first agreement"
+        },
+        {
+          "quantity": "largest range among the three estimates at every interior angle",
+          "value": "0.01984",
+          "section": "III Stopping at the first agreement"
+        },
+        {
+          "quantity": "accepted grids that are inaccurate under adjacent-cap agreement at the marked thresholds",
+          "value": "55",
+          "section": "III.1 Errors among accepted results and coverage"
+        }
+      ]
+    },
+    "keywords": [
+      "kicked-Ising circuit",
+      "sparse Pauli propagation",
+      "belief propagation",
+      "simple update",
+      "stopping rule",
+      "heavy-hex",
+      "exact reference grid"
+    ],
+    "builds_on": "Tests the threshold-refinement stopping protocol of Gharibyan et al. [9] and the sparse Pauli results of Begusic, Gray and Chan [6] on the same circuit, by grading each stopping decision against new exact values through T = 10."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/lh6x-7rc3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.020302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adk4321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/y8ft-m61w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-03-15-410"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.15253"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.future.2023.12.002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06096-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.06574"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.17262"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/7jzt-xhn6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.013326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/6vd7-l9bn"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-026-02789-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.120603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.010337"
+      ]
+    }
+  ]
+}

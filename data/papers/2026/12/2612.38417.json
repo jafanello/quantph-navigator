@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "id": "2612.38417",
+  "version": 1,
+  "title": "Conservation Laws in Parameterized Quantum Circuits: Complete Characterizations and Rank Separation",
+  "authors": [
+    "Viet Nguyen",
+    "Tung Dao",
+    "Hoang Ta",
+    "Nhat Ho",
+    "Tuan Quang Dam"
+  ],
+  "affiliations": [
+    {
+      "name": "Viet Nguyen",
+      "affiliations": [
+        "Hanoi University of Science and Technology"
+      ]
+    },
+    {
+      "name": "Tung Dao",
+      "affiliations": [
+        "Hanoi University of Science and Technology"
+      ]
+    },
+    {
+      "name": "Hoang Ta",
+      "affiliations": [
+        "Hanoi University of Science and Technology"
+      ]
+    },
+    {
+      "name": "Nhat Ho",
+      "affiliations": [
+        "The University of Texas at Austin"
+      ]
+    },
+    {
+      "name": "Tuan Quang Dam",
+      "affiliations": [
+        "Hanoi University of Science and Technology"
+      ]
+    }
+  ],
+  "abstract": "Conservation laws provide a precise description of parameter combinations that cannot change under gradient flow. While such invariants have been studied extensively in classical neural networks, their role in parameterized quantum circuits (PQCs) is substantially less understood because the trainable unitary, the measurement observable, and the circuit architecture jointly determine which parameter directions are visible to optimization. We develop a geometric theory of local smooth data-independent conservation laws for PQCs and use it to characterize the active training dimension of widely used Basic Entangler and Strongly Entangling architectures. Using the differential geometry of the measurement map, we expose two distinct sources of inactive directions: unitary-parametrization redundancies and nontrivial unitary motions that are invisible to the readout observable. For commuting trainable blocks, we show that all conservation laws arise from linear invariants associated with a fixed matrix nullspace, yielding a complete characterization of Basic Entangler circuits at arbitrary width and depth. For noncommuting circuits, we derive stabilizer-induced laws and establish completeness for two-layer Strongly Entangling circuits and a class of two-layer circuits with Clifford entanglers under explicit readout and support conditions. We further construct circuits whose Lie closure rank exceeds the instantaneous Jacobian rank by an amount that grows with circuit width, showing that invisible directions at a single point can overestimate the number of conservation laws. Experiments on synthetic data and CIFAR-10 confirm the predicted invariants during training.",
+  "categories": [
+    "quant-ph",
+    "cs.AI",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T06:22:05Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 159872,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "quantum-algorithms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors derive which parameter combinations of two common variational circuit families stay fixed during gradient-based training, using differential geometry of the measurement map and Lie-closure ranks. They give complete lists of such invariants for commuting circuits and for two-layer circuits of the strongly entangling and Clifford types, and show that the number of invisible directions at a point can exceed the number of true invariants. Numerical training runs on synthetic data and a binary CIFAR-10 task confirm the predicted fixed parameters.",
+    "key_facts": {
+      "main_claim": "Complete sets of training-invariant parameter combinations are found for Basic Entangler circuits and for two-layer strongly entangling and Clifford circuits, and the Lie-closure rank can exceed the instantaneous Jacobian rank by an amount that grows with circuit width.",
+      "method": "The measurement map is analysed through its differential, its kernel and the Lie closure of the gradient fields, and the resulting linear and stabilizer-induced invariants are checked by SGD runs.",
+      "platform_or_code": "Basic Entangler and Strongly Entangling parameterized circuits (PennyLane templates); no hardware platform.",
+      "headline_numbers": [
+        {
+          "quantity": "Optimization variables of the two-qubit, two-layer Strong circuit after applying five conservation laws",
+          "value": "12 to 7",
+          "section": "4.4 Training Benefits with Conservation Laws"
+        },
+        {
+          "quantity": "Measurement settings at n=8 for the reconstructed gradient estimator versus the parameter-shift baseline",
+          "value": "96 to 38",
+          "section": "C.2 Finite-shot numerical validation"
+        },
+        {
+          "quantity": "Empirical gradient mean-squared error at n=8 with 128 shots",
+          "value": "0.173 to 0.085",
+          "section": "C.2 Finite-shot numerical validation"
+        },
+        {
+          "quantity": "Empirical gradient mean-squared error at n=8 with 256 shots",
+          "value": "0.086 to 0.042",
+          "section": "C.2 Finite-shot numerical validation"
+        }
+      ]
+    },
+    "keywords": [
+      "conservation laws",
+      "parameterized quantum circuits",
+      "gradient flow",
+      "Lie closure rank",
+      "Clifford entanglers",
+      "parameter-shift rule",
+      "Strongly Entangling layers"
+    ],
+    "builds_on": "Extends the conservation-law framework that Marcotte et al. (2023) developed for classical models to parameterized quantum circuits, where the readout observable adds invisible directions; differs from Funcke et al. (2021) and Haug et al. (2021), which count effective or redundant parameters without characterising invariants."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1811.04968"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.12888"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.06194"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2407.03848"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2306.01870"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1312.6120"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.032331"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1902.10416"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.17816"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

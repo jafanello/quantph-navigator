@@ -1,0 +1,568 @@
+{
+  "schema_version": 1,
+  "id": "2612.37819",
+  "version": 1,
+  "title": "Scaling up quantum-classical Monte Carlo with symmetry-adapted randomized measurements",
+  "authors": [
+    "Francesco Nappi",
+    "Mirko Arienzo",
+    "David C. Malaspina",
+    "Matthew Kiser",
+    "Martin Kliesch",
+    "Fedor Sǐmkovic"
+  ],
+  "affiliations": [
+    {
+      "name": "Francesco Nappi",
+      "affiliations": [
+        "IQM Quantum Computers, Georg-Brauchle-Ring 23-25, 80992, Munich, Germany",
+        "Ludwig Maximilian University of Munich, Geschwister-Scholl-Platz 1, 80539 Munich, Germany"
+      ]
+    },
+    {
+      "name": "Mirko Arienzo",
+      "affiliations": [
+        "Department of Physics, University of Helsinki, FI-00014 Helsinki, Finland",
+        "Institute for Quantum Inspired and Quantum Optimization, Hamburg University of Technology, Germany"
+      ]
+    },
+    {
+      "name": "David C. Malaspina",
+      "affiliations": [
+        "IQM Quantum Computers, Spaces Castellana, Paseo de la Castellana 200, oficina 909, 28046, Madrid, Spain"
+      ]
+    },
+    {
+      "name": "Matthew Kiser",
+      "affiliations": [
+        "IQM Quantum Computers, Georg-Brauchle-Ring 23-25, 80992, Munich, Germany"
+      ]
+    },
+    {
+      "name": "Martin Kliesch",
+      "affiliations": [
+        "Institute for Quantum Inspired and Quantum Optimization, Hamburg University of Technology, Germany"
+      ]
+    },
+    {
+      "name": "Fedor Šimkovic IV",
+      "affiliations": [
+        "IQM Quantum Computers, Georg-Brauchle-Ring 23-25, 80992, Munich, Germany"
+      ]
+    }
+  ],
+  "abstract": "Quantum computers can prepare trial states that guide classical auxiliary-field quantum Monte Carlo and thereby reduce its bias. The trial state enters only through its overlaps with Slater determinants, which are estimated from randomized measurements. So far, this readout has been the bottleneck: its classical post-processing becomes prohibitively expensive beyond a few tens of qubits. Here, we show that random orbital rotations, which conserve the particle number, yield complex-valued overlaps without ancillary qubits and admit error mitigation with rigorous guarantees. Rotating the two spin species separately further halves the number of gates and allows errors to be detected in each spin sector. At equal statistical accuracy, these measurements reduce the classical cost by up to three orders of magnitude compared to previous approaches, with the largest gains achieved when few electrons occupy many orbitals. On a superconducting quantum processor, we perform the largest quantum--classical Monte Carlo calculation to date in which the measurement data directly guide the walkers, computing the barrier of a Diels--Alder reaction from trial states prepared on $36$ qubits in a basis of $552$ orbitals. These results pave the way for quantum-enhanced simulations of larger molecules.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-22T19:07:22Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 264725,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "classical-simulation",
+        "control-characterisation",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors make quantum-classical auxiliary-field Monte Carlo cheaper by estimating overlaps between walkers and a quantum-prepared trial state from randomized measurements that conserve particle number. The new estimators need no ancilla qubits and reduce classical post-processing cost by orders of magnitude at low filling. On a 54-qubit superconducting processor they compute the barrier of a Diels-Alder reaction, using a trial state on 36 qubits in a basis of 552 orbitals.",
+    "key_facts": {
+      "main_claim": "Particle-number-preserving randomized measurements give ancilla-free estimates of complex overlaps that make the classical cost of quantum-classical Monte Carlo much lower than with matchgate shadows.",
+      "method": "Random number-conserving orbital rotations, with the two spin sectors rotated separately in the spin-separated variant, are applied before Fock-basis measurement; the snapshots are then post-processed classically to estimate overlaps and guide the walkers.",
+      "platform_or_code": "IQM Emerald 54-qubit superconducting processor; quantum-classical auxiliary-field quantum Monte Carlo (QC-AFQMC)",
+      "headline_numbers": [
+        {
+          "quantity": "Reduction of classical cost at equal statistical accuracy relative to previous approaches",
+          "value": "up to three orders of magnitude",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Qubits holding the trial state for the Diels-Alder calculation",
+          "value": "36 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Orbitals in the basis of the Diels-Alder calculation",
+          "value": "552 orbitals",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "QC-AFQMC barrier of the Diels-Alder reaction",
+          "value": "27 ± 12 mHa",
+          "section": "II.3 Experimental results"
+        },
+        {
+          "quantity": "Qubits of the superconducting device used for shadows",
+          "value": "54-qubit",
+          "section": "II.3 Experimental results"
+        }
+      ]
+    },
+    "keywords": [
+      "QC-AFQMC",
+      "classical shadows",
+      "particle-number-preserving fermionic shadows",
+      "spin-separated shadows",
+      "Diels-Alder reaction",
+      "virtual correlation energy",
+      "robust shadow estimation"
+    ],
+    "builds_on": "Zhao et al.'s particle-number-preserving overlap estimator, which needs ancilla modes; this work drops the ancillas and adds spin-separated and noise-robust variants."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0146934"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511801334"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/10367"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.020305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic23.11-12-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.9b00829"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.120502"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.24212"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030348"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/047174882x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c01407"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/9781108591034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-022-00535-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-1-4612-0979-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0704.3576"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c01351"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.033154"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0723-0869%2803%2980036-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2501.01079"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2212.06181"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01015-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.043063"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-04351-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0002-9939-2014-12362-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.013038"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/imrn/rnv242"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.4c01280"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6c01749"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.010201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-08-16-776"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.30601"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.2c00802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1009.2836"
+      ],
+      "dois": [
+        "10.1016/j.jfa.2010.11.017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/d4cp01314j"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0087047"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.92.015003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0710024"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/wcms.1364"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.19239"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.26813"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c00375"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6c01211",
+        "10.1021/acs.jctc.6c01211/69336246/acs.jctc.6c01211.pdf"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.02056"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1665118"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/p29760000052"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-023-04844-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/9781316848142"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.27254"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.01429"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00836-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c01138"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0296390"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-023-02325-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.21081"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.90.136401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.110504"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.03103"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/n1tf-8kr7"
+      ]
+    }
+  ]
+}

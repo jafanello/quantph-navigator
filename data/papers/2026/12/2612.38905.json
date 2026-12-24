@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "id": "2612.38905",
+  "version": 1,
+  "title": "Quadratic quantum speedups for static AND/OR search in polynomial space",
+  "authors": [
+    "Mathurin Verclytte",
+    "Johannes Jakubik"
+  ],
+  "affiliations": [
+    {
+      "name": "Mathurin Verclytte",
+      "affiliations": [
+        "IBM Research – Europe",
+        "École Polytechnique Fédérale de Lausanne (EPFL)"
+      ]
+    },
+    {
+      "name": "Johannes Jakubik",
+      "affiliations": [
+        "IBM Research – Europe"
+      ]
+    }
+  ],
+  "abstract": "Many polynomial-space exact algorithms for constraint optimisation search an AND/OR tree. They fix variables until the instance splits into independent sub-problems, solve these recursively and add their optima. Examples are AND/OR search over pseudo-trees and the fastest such algorithms for Max-Cut on sparse graphs. Quantum backtracking searches a single tree in the square root of its size, but it cannot add the optima of independent sub-problems. We show that when the branching depends only on the constraint graph and the tree is searched in full, a quantum algorithm takes the square root of the classical time up to a polynomial factor, with bounded error and in polynomial space, for every height and bit length. The key ingredient is an exact maximum-finding transducer whose cost is independent of the bit length, composed with a constant factor only where the sub-problem size at least halves, at most $\\log_2 n$ times along a path. Given a pseudo-tree of depth $t$ and fixed $k$, weighted Max $k$-CSP thus takes quantum time $r^{t/2}\\mathrm{poly}(n,b,r)$ for $n$ variables with $r$ values and $b$-bit integer scores. With independent black-box sub-problems, depth $d$ needs $\\Omega(r^{d/2})$ queries. As an application, Edwards' separator trees with Gaspers' bisections give weighted Max-Cut on cubic graphs in time $1.0642^n\\mathrm{poly}(b)$, the square root of the best known polynomial-space bound among classical algorithms polynomial in the bit length.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T11:45:50Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 162079,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "complexity"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors give a quantum algorithm that evaluates the AND/OR search trees behind polynomial-space exact solvers for constraint optimisation. Evaluating the recursion on a quantum computer costs roughly the square root of the classical time, with only polynomial overhead in space and in the score bit length. Applied to weighted Max-Cut on cubic graphs, this gives a time bound of 1.0642^n times a polynomial in the bit length.",
+    "key_facts": {
+      "main_claim": "For static separator-tree recursions, quantum evaluation takes the square root of the classical time up to a polynomial factor, in polynomial space and with bounded error.",
+      "method": "Exact maximum-finding transducers, with cost independent of the score bit length, are placed at every node of a separator tree and composed so that complexities multiply along a path while times add.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "time for weighted Max-Cut on cubic graphs in polynomial space (exponential base)",
+          "value": "1.0642^n poly(b)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "classical polynomial-space bound for Max-Cut via bisections (exponential base)",
+          "value": "1.133^n",
+          "section": "III Separator trees and and / or search"
+        }
+      ]
+    },
+    "keywords": [
+      "AND/OR search",
+      "separator trees",
+      "seeded maximum finding",
+      "quantum backtracking",
+      "Max-Cut",
+      "exact transducers",
+      "tree-depth"
+    ],
+    "builds_on": "Extends quantum backtracking and branch-and-bound, which give the square root of one search tree but cannot add the optima of independent sub-problems, to the classical and/or recursion over separator trees, using the classical bisection-based algorithms of Edwards and Gaspers."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "quant-ph/9605043"
+      ],
+      "dois": [
+        "10.1145/237814.237866"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1509.02374"
+      ],
+      "dois": [
+        "10.4086/toc.2018.v014a015"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1906.10375"
+      ],
+      "dois": [
+        "10.1103/physrevresearch.2.013056"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.artint.2006.11.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ejc.2005.01.010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3154856"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jcss.2015.11.013"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1404.0753"
+      ],
+      "dois": [
+        "10.1145/3111499"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.05146"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.disopt.2007.08.001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ipl.2005.10.012"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9607014"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.01141"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2311.15873"
+      ],
+      "dois": [
+        "10.22331/q-2024-08-23-1444"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0004-3702(00)00069-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2202.08186"
+      ],
+      "dois": [
+        "10.4230/lipics.tqc.2022.11"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1704.06774"
+      ],
+      "dois": [
+        "10.1145/3055399.3055444"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.22405"
+      ],
+      "dois": [
+        "10.1137/1.9781611978964.24"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.032323"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0710.5794"
+      ],
+      "dois": [
+        "10.1007/978-3-540-89304-2_2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0907.1623"
+      ],
+      "dois": [
+        "10.1137/1.9781611973082.43"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.35511"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2209.14146"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2210.06419"
+      ],
+      "dois": [
+        "10.1145/3723884"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2401.08355"
+      ],
+      "dois": [
+        "10.4230/lipics.stacs.2025.54"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2311.16401"
+      ],
+      "dois": [
+        "10.4230/lipics.icalp.2025.9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.04973"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1908.07943"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.02133"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.30013"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/3-540-45061-0_25"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2012.09376"
+      ],
+      "dois": [
+        "10.1007/s00224-023-10146-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.02233"
+      ],
+      "dois": [
+        "10.4230/lipics.esa.2026.37"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.09249"
+      ],
+      "dois": [
+        "10.22331/q-2026-03-23-2039"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.07322"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1907.00529"
+      ],
+      "dois": [
+        "10.1007/s00453-022-00976-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2311.08042"
+      ],
+      "dois": [
+        "10.4230/lipics.icalp.2024.69"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.06393"
+      ],
+      "dois": [
+        "10.4230/lipics.esa.2026.104"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2212.01513"
+      ],
+      "dois": [
+        "10.1145/3564246.3585203"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jcss.2011.05.010"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2411.04124"
+      ],
+      "dois": [
+        "10.4230/lipics.icalp.2026.111"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/080715482"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jda.2005.12.009"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0505030"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0022-0000(83)90006-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0904.2759"
+      ],
+      "dois": [
+        "10.1109/focs.2009.55"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2102.06901"
+      ],
+      "dois": [
+        "10.4230/lipics.icalp.2021.87"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00453-014-9883-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.tcs.2014.01.010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.tcs.2005.09.023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ipl.2005.11.013"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2404.16349"
+      ],
+      "dois": [
+        "10.1137/1.9781611978322.63"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.28627"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2009.00598"
+      ],
+      "dois": [
+        "10.37236/11085"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "cs/0604079"
+      ],
+      "dois": [
+        "10.1145/1597036.1597049"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-319-24318-4_4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.24963/ijcai.2022/262"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1609/aaai.v37i4.25503"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1807.05209"
+      ],
+      "dois": [
+        "10.1137/1.9781611975482.107"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.010103"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.27184"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.37236/2378"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jcss.2004.02.002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.23883489"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.37236/1819"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/rsa.20547"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1401.4197"
+      ],
+      "dois": [
+        "10.1017/s096354831600033x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1308.0266"
+      ],
+      "dois": [
+        "10.1016/j.jctb.2016.07.009"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.08531"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2108.12840"
+      ],
+      "dois": [
+        "10.1007/978-3-030-89543-3_51"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.tcs.2012.09.022"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.12374"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2305.10310"
+      ],
+      "dois": [
+        "10.22331/q-2025-12-02-1922"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10107-008-0235-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.07518"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rsta.1899.0003"
+      ]
+    }
+  ]
+}

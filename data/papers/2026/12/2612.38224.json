@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "id": "2612.38224",
+  "version": 1,
+  "title": "RESQALE: Reducing Bit Precision in Superconducting Qubit Readout",
+  "authors": [
+    "Maxwell Phillips",
+    "Chaithanya Naik Mude",
+    "Swamit Tannu"
+  ],
+  "affiliations": [],
+  "abstract": "Frequency-division multiplexing lets superconducting qubits share a readout line. The controller must separate the qubit tones in every sample, yet it classifies each qubit only once per readout. In our five-qubit reference design, demodulation requires about 15$\\times$ as many multiplications as the five neural networks combined for a 1000 ns readout. We ask, how many bits per sample does the controller need? Since the classifier draws evidence from an entire trace of noisy samples, readout is tolerant to small errors in individual samples. RESQALE exploits this property to reduce bit precision throughout the readout pipeline,from digitization and demodulation to filtering and classification. Compared with 14-bit ADCs and floating-point processing, RESQALE uses 6-bit ADCs to cut the data rate by 57%, replaces general multiplications in digital demodulation with bit-wise operations, and reduces combined storage for filter coefficients and network weights by up to 73%. Replaying experimental five-qubit recordings [1], we find classification accuracy reduces by only 0.14 percentage points at 1000 ns and by 0.31 percentage points at 250 ns.",
+  "categories": [
+    "cs.AR",
+    "quant-ph"
+  ],
+  "primary_category": "cs.AR",
+  "is_cross_list": true,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T03:12:12Z",
+  "license": null,
+  "comment": "4 pages, 2 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 21126,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "hardware",
+      "nature": "theory",
+      "research_area": [
+        "hardware-superconducting",
+        "control-characterisation",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors ask how many bits per sample a readout controller for superconducting qubits actually needs. They lower numerical precision stage by stage, from the analogue-to-digital converter through digital demodulation and filtering to a small neural-network classifier, retraining the models at each step. On recorded five-qubit traces, the resulting design keeps classification accuracy within about 0.14 to 0.31 percentage points of the 14-bit reference, depending on readout length.",
+    "key_facts": {
+      "main_claim": "A readout pipeline with 6-bit converters, bit-shift demodulation and low-precision filters and classifiers loses only a fraction of a percentage point of five-qubit classification accuracy.",
+      "method": "Precision is reduced one stage at a time, with the filters and network retuned and quantization-aware trained, and the result is evaluated by replaying recorded five-qubit readout traces.",
+      "platform_or_code": "Five-qubit superconducting readout with frequency-division multiplexing",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in ADC data rate",
+          "value": "57%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in combined storage for filter coefficients and network weights",
+          "value": "up to 73%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "drop in classification accuracy at 1000 ns readout",
+          "value": "0.14 percentage points",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "drop in classification accuracy at 250 ns readout",
+          "value": "0.31 percentage points",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "ratio of demodulation multiplications to the five neural networks combined",
+          "value": "about 15x",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "superconducting qubit readout",
+      "fixed-point quantization",
+      "bit-shift demodulation",
+      "matched filter",
+      "quantization-aware training",
+      "frequency-division multiplexing",
+      "crosstalk",
+      "RESQALE"
+    ],
+    "builds_on": "Extends the five-qubit readout design of Ref. [5] and the analogue-demodulation approach of DIRAC [3] by reducing precision in every stage of the pipeline, not only in the classifier."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.17.014024"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.23448"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3579371.3589042"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/dac63849.2025.11133314"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/dac63849.2025.11132854"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3814576.3814580"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

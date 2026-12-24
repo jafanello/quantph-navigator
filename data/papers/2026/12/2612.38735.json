@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "id": "2612.38735",
+  "version": 1,
+  "title": "Deploying Tensor Network classifiers on IBM quantum computers",
+  "authors": [
+    "Maximilian R. Scharf",
+    "Carlo Divari",
+    "Gino Bishop",
+    "Timo Felser",
+    "Marco Trenti"
+  ],
+  "affiliations": [
+    {
+      "name": "Maximilian R. Scharf",
+      "affiliations": [
+        "Tensor AI Solutions GmbH, 89284 Pfaffenhofen an der Roth, Germany",
+        "Institute for Complex Quantum Systems, Ulm University, 89081 Ulm, Germany",
+        "Dipartimento di Fisica e Astronomia G. Galilei, Università degli Studi di Padova, I-35131 Padova, Italy"
+      ]
+    },
+    {
+      "name": "Carlo Divari",
+      "affiliations": [
+        "Tensor AI Solutions GmbH, 89284 Pfaffenhofen an der Roth, Germany"
+      ]
+    },
+    {
+      "name": "Gino Bishop",
+      "affiliations": [
+        "Tensor AI Solutions GmbH, 89284 Pfaffenhofen an der Roth, Germany"
+      ]
+    },
+    {
+      "name": "Timo Felser",
+      "affiliations": [
+        "Tensor AI Solutions GmbH, 89284 Pfaffenhofen an der Roth, Germany"
+      ]
+    },
+    {
+      "name": "Marco Trenti",
+      "affiliations": [
+        "Tensor AI Solutions GmbH, 89284 Pfaffenhofen an der Roth, Germany"
+      ]
+    }
+  ],
+  "abstract": "We deploy a predictor for the full 10-class MNIST handwritten digits dataset and the Fashion-MNIST dataset on the latest Nighthawk R2 ibm_phoenix chip, setting a new record on reported test accuracies from quantum inference. To that end, we develop Quantum Tree Tensor Networks (QTTN) for standard Quantum Machine Learning (QML) applications, leveraging their unique architecture to enable dynamical reuse of qubits. This allows for trading circuit width against depth and consequently addressing quantum problems that were previously beyond the reach of NISQ hardware capabilities. As circuits are trained classically, keeping the QTTN's bond dimension low confines the depth of the transpiled circuits to practical bounds, albeit at the cost of the models' expressivity. Mapped to quantum hardware, we achieve test accuracies of 88.2% and 75.9%, for the MNIST and Fashion-MNIST dataset, respectively. To the best of our knowledge, these are the highest numbers reported to date achieved via quantum inference, indicating that QTTNs are a viable path for scaling QML beyond toy problems on current NISQ devices.",
+  "categories": [
+    "quant-ph",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T09:52:22Z",
+  "license": null,
+  "comment": "10 pages, 10 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 33516,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-machine-learning",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors train tree-structured tensor network circuits classically, one binary classifier per digit or garment class, and then run them for inference only on an IBM 120-qubit chip. Qubit reuse through mid-circuit resets lets a 128-qubit circuit fit on the device, and the reported result is ten-class accuracy on the full MNIST and Fashion-MNIST test sets.",
+    "key_facts": {
+      "main_claim": "Classically trained tree tensor network classifiers run for inference on an IBM processor reach 88.2% test accuracy on MNIST and 75.9% on Fashion-MNIST.",
+      "method": "Classical training of one-vs-rest tree tensor network circuits, compiled with qubit-reuse reorderings using mid-circuit resets and a shared calibration-aware physical layout, then executed on hardware without error suppression or mitigation.",
+      "platform_or_code": "IBM ibm_phoenix (Nighthawk R2) chip, 120 programmable qubits",
+      "headline_numbers": [
+        {
+          "quantity": "MNIST test accuracy on hardware",
+          "value": "88.2%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Fashion-MNIST test accuracy on hardware",
+          "value": "75.9%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "programmable qubits of the target device",
+          "value": "120 qubits",
+          "section": "Methods"
+        },
+        {
+          "quantity": "logical qubits of the original circuit",
+          "value": "128 logical qubits",
+          "section": "Methods"
+        },
+        {
+          "quantity": "measurement shots in the selected configuration",
+          "value": "2^10 shots",
+          "section": "Results .2 Classification performance on quantum hardware"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum tree tensor network",
+      "qubit reuse",
+      "mid-circuit reset",
+      "MNIST",
+      "Fashion-MNIST",
+      "Mapomatic layout",
+      "one-vs-rest classification"
+    ],
+    "builds_on": "Builds on the quantum tree tensor network circuits and qubit-efficient reordering of prior work, moving from simulated or binary-task hardware demonstrations to full ten-class inference on a 120-qubit device."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3620665.3640354"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-63099-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-04-13-974"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01037-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0648-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-032-17635-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-021-00443-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/9mb1-t3w4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-018-0116-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aaea94"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-021-00061-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2407.02553"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physleta.2022.128056"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-022-00095-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.28229"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.010327"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-023-00685-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.041011"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.05957"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.25755"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3489517.3530400"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-27045-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.00870"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1708.07747"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01174-y"
+      ]
+    }
+  ]
+}

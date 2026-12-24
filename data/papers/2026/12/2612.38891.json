@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "id": "2612.38891",
+  "version": 1,
+  "title": "Mitigating Dimensional Bottlenecks in Hybrid Quantum Vision Transformers for Medical Image Classification",
+  "authors": [
+    "Carlos Ribes-García",
+    "Yolanda Vives-Gilabert",
+    "José-David Martín-Guerrero"
+  ],
+  "affiliations": [
+    {
+      "name": "Carlos Ribes-García",
+      "affiliations": [
+        "IDAL, Department of Electronic Engineering, Universitat de València, Avgda. Universitat, Burjassot, 46100, Valencia, Spain"
+      ]
+    },
+    {
+      "name": "Yolanda Vives-Gilabert",
+      "affiliations": [
+        "IDAL, Department of Electronic Engineering, Universitat de València, Avgda. Universitat, Burjassot, 46100, Valencia, Spain"
+      ]
+    },
+    {
+      "name": "José D. Martín-Guerrero",
+      "affiliations": [
+        "IDAL, Department of Electronic Engineering, Universitat de València, Avgda. Universitat, Burjassot, 46100, Valencia, Spain",
+        "Valencian Graduate School and Research Network of Artificial Intelligence (ValgrAI), 46011, Valencia, Spain"
+      ]
+    }
+  ],
+  "abstract": "Integrating Variational Quantum Circuits (VQCs) into classical neural networks offers theoretical expressivity advantages but is severely constrained by the dimensional bottlenecks of noisy intermediate-scale quantum (NISQ) devices. Scaling qubits to match standard Transformer embedding dimensions creates intractable computational overhead. In this paper, we systematically evaluate VQC substitutions for standard linear layers within a Vision Transformer (ViT) backbone on three MedMNIST benchmarks (Derma, Breast and Tissue), comparing every hybrid configuration with a classical counterpart of the same architecture over 30 independent runs. We further evaluate two structural modifications for managing the dimensional bottleneck: (1) attention-based filtering of non-salient patches, and (2) a Q-Stride architecture that processes the slices of a widened bottleneck with a shared shallow VQC. Under these matched conditions, shallow VQCs match the classical layer in almost every configuration and never significantly exceed it; however, circuits without trainable parameters perform almost as well, and entangling layers bring no measurable benefit, indicating that the classical projections around the circuit carry most of the learning. Attention filtering halves the number of tokens, and of circuit evaluations, at no measurable cost on two of the three datasets and costs about 0.3 AUC points on the third (Tissue). Q-Stride improves the AUC on TissueMNIST, but the classical counterpart improves comparably, so the gain stems from the widened classical projection rather than from the quantum layer. These results support shallow VQCs as drop-in replacements for classical layers under NISQ constraints, while showing that, at the scales studied, the benefits of both modifications are classical.",
+  "categories": [
+    "cs.CV",
+    "cs.AI",
+    "quant-ph"
+  ],
+  "primary_category": "cs.CV",
+  "is_cross_list": true,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T11:38:15Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 79596,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-machine-learning",
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "navigation-sensing"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors replace the feed-forward layer of a small Vision Transformer with a shallow variational quantum circuit and train it on three MedMNIST image classification tasks. Each hybrid model is compared with a classical twin of the same architecture over 30 runs, and two ways of handling large embeddings are also tested. The quantum layers match the classical layer but never clearly beat it, and the gains from the two modifications appear in the classical counterpart too.",
+    "key_facts": {
+      "main_claim": "Shallow variational circuits match a classical linear layer in a Vision Transformer on three MedMNIST tasks but do not significantly beat it, and the benefits of both modifications come from the classical projections.",
+      "method": "The feed-forward block of a ViT is replaced by a PennyLane variational circuit, each hybrid is compared with a matched classical model over 30 runs, and patch filtering and channel slicing are evaluated in isolation and combined.",
+      "platform_or_code": "PennyLane, noiseless simulated variational quantum circuits of up to 6 qubits",
+      "headline_numbers": [
+        {
+          "quantity": "independent runs per configuration",
+          "value": "30",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "AUC cost of attention-based filtering on TissueMNIST",
+          "value": "about 0.3 AUC points",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Q-Stride AUC gain on TissueMNIST per doubling of the stride",
+          "value": "0.035 – 0.068 points",
+          "section": "5 Conclusions and future work"
+        },
+        {
+          "quantity": "maximum qubits per circuit in the simulations",
+          "value": "6 qubits",
+          "section": "5 Conclusions and future work"
+        }
+      ]
+    },
+    "keywords": [
+      "variational quantum circuit",
+      "vision transformer",
+      "MedMNIST",
+      "Q-Stride",
+      "attention-based patch filtering",
+      "medical image classification",
+      "PennyLane"
+    ],
+    "builds_on": "Uses the matched classical control argued for by Chen and Kuo (2026) and the dressed-circuit design of Mari et al. (2020), applied here to ViT feed-forward layers with Q-Stride and patch filtering."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab4eb5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1811.04968"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23474"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-63099-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae8b21"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icassp43922.2022.9747369"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-02-22-1265"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0648-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tpami.2022.3152247"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0980-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-020-00012-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-021-00061-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2406.04305"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1412.6980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-12-22-881"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11432-023-3879-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-10-09-340"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cosrev.2024.100619"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.032308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.040504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.032430"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tnnls.2024.3504828"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.201900070"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41597-022-01721-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2504.02730"
+      ],
+      "dois": []
+    }
+  ]
+}

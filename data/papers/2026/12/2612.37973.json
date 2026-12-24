@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "id": "2612.37973",
+  "version": 1,
+  "title": "The Resource Cost of Qubit-to-Oscillator State Transfer in Hybrid Quantum Processors",
+  "authors": [
+    "Jim Furches",
+    "Carlos Ortiz Marrero"
+  ],
+  "affiliations": [
+    {
+      "name": "Jim Furches",
+      "affiliations": [
+        "Physical Detection Systems and Deployment Division, Pacific Northwest National Laboratory, Richland, WA 99354, USA"
+      ]
+    },
+    {
+      "name": "Carlos Ortiz Marrero",
+      "affiliations": [
+        "Physical Detection Systems and Deployment Division, Pacific Northwest National Laboratory, Richland, WA 99354, USA",
+        "Department of Computer Science, Colorado State University, Fort Collins, CO 80524, USA"
+      ]
+    }
+  ],
+  "abstract": "Hybrid quantum processors pair discrete qubits with oscillator modes for protocols such as the bosonic quantum Fourier transform, bosonic error correction, and quantum transduction. Transfer-based implementations require encoding an unknown multi-qubit state into these modes. Combining quantum data compression with photon-number truncation, this work establishes a lower bound on the average photon number needed for approximate state transfer under any encoding or decoding protocol. For a maximally mixed input and fixed error, this minimum mean photon number grows exponentially with the number of qubits encoded per mode. For fixed qubits per mode, the bound is tight in the many-mode limit, matching the lowest-energy Fock-state encoding. This energy lower bound directly translates into circuit cost: without squeezing or high-energy initial states, standard unitary hybrid gate sets require exponentially large displacement amplitudes or sideband gate counts. An explicit circuit encoding qubits across both oscillator quadratures matches this displacement scaling, and numerical simulations of native hybrid circuits confirm these trade-offs. Active inline squeezing proportional to the qubits per mode reduces transfer time to polynomial scaling, yet cannot reduce the final mean photon number. Scalable transfer-based hybrid protocols must therefore scale the number of oscillator modes with the number of transferred qubits.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-22T21:50:32Z",
+  "license": null,
+  "comment": "27 pages, 2 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 136395,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "information-theory",
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "low",
+      "nature": "high"
+    },
+    "summary": "The authors ask how many oscillator photons are needed to move an n-qubit register into a bosonic hybrid processor, allowing approximate fidelity and any encoder. Combining one-shot blind compression with Fock-space truncation, they derive a lower bound on mean photon number that grows exponentially with the number of qubits per mode. A simple Fock-state encoding reaches the same scaling, so scalable architectures must add oscillator modes as the qubit count grows.",
+    "key_facts": {
+      "main_claim": "Approximate transfer of an n-qubit state into bosonic modes needs a mean photon number that grows exponentially with the qubits per mode, and the bound is tight in the many-mode limit.",
+      "method": "Analytic bound from one-shot blind compression and Fock-cutoff truncation, with gate-by-gate energy-growth bounds for three hybrid instruction sets, checked by numerical statevector simulations.",
+      "platform_or_code": "Hybrid CV-DV quantum processors; native gate sets of Liu et al.; Hybridlane software",
+      "headline_numbers": [
+        {
+          "quantity": "Optimal mean photon number per qubit at one qubit per mode",
+          "value": "0.29(1-ε) photons per qubit",
+          "section": "III.1.1 Energy scaling with qubits per mode"
+        },
+        {
+          "quantity": "Mean photon number per qubit when each qubit is encoded independently in one mode",
+          "value": "0.5 photons per qubit",
+          "section": "III.1.1 Energy scaling with qubits per mode"
+        },
+        {
+          "quantity": "Largest native circuit benchmarked in statevector simulation",
+          "value": "up to five qubits",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "hybrid CV-DV processor",
+      "qubit-to-oscillator state transfer",
+      "photon-number lower bound",
+      "blind compression",
+      "Fock-space encoding",
+      "active squeezing",
+      "bosonic Fourier transform"
+    ],
+    "builds_on": "Extends the state-transfer protocols of Liu et al. and Bierman et al. with an encoder-independent photon-number lower bound, instead of their circuit-specific cost analysis."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/4rf7-9tfx"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/s5bn-z4jq"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2511.13882"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511976667"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0201067"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.54.139"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.84.621"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tsp.2025.3599462"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.12157"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.128.110503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/fdx5-kftm"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.64.012310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.6.031006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.011058"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.010335"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-08642-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10822-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.250501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/t4cv-y398"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.104.032605"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.010511"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.040503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.16.064044"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.18.054061"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6633/ae74e0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/46503"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.30628"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/kkvv-y7zy"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.66.481"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.63.032312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-016-2609-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.18854"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/4ww5-4yww"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.021014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.032305"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.14658"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/x758-5lc2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-01-08-1960"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/9781316809976"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1604.07450"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2013.2283723"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1403.2543"
+      ],
+      "dois": [
+        "10.1109/tit.2014.2366994"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8113/49/44/445304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-025-05282-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.10919"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.54.2614"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/09500349414552191"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.51.2738"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-319-21891-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.54.4707"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.57.3364"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9907077"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0305-4470/34/35/304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.66.032321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jsait.2020.3016899"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/isit.2006.261709"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0610003"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2006.889463"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2009.2018340"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2013.2276628"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys444"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.063605"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-05-05-2095"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-12-04-1551"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-025-03086-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-05-20-2110"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.40226"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.08545"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.82.1784"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-023-01952-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/vd8s-75px"
+      ]
+    }
+  ]
+}

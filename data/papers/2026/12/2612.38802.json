@@ -1,0 +1,800 @@
+{
+  "schema_version": 1,
+  "id": "2612.38802",
+  "version": 1,
+  "title": "Digital Adiabatic Doping of the Fermi-Hubbard Model",
+  "authors": [
+    "Dong Chen",
+    "Xin-Xin Yang",
+    "Yangsen Ye",
+    "Xiaopeng Li"
+  ],
+  "affiliations": [
+    {
+      "name": "Dong Chen",
+      "affiliations": [
+        "State Key Laboratory of Surface Physics, Institute of Nanoelectronics and Quantum Computing, and Department of Physics, Fudan University, Shanghai 200433, China",
+        "Shanghai Qi Zhi Institute, AI Tower, Xuhui District, Shanghai 200232, China",
+        "Shanghai Research Center for Quantum Sciences, Shanghai 201315, China"
+      ]
+    },
+    {
+      "name": "Xin-Xin Yang",
+      "affiliations": [
+        "Shanghai Qi Zhi Institute, AI Tower, Xuhui District, Shanghai 200232, China",
+        "State Key Laboratory of Surface Physics, Institute of Nanoelectronics and Quantum Computing, and Department of Physics, Fudan University, Shanghai 200433, China"
+      ]
+    },
+    {
+      "name": "Yangsen Ye",
+      "affiliations": [
+        "Hefei National Research Center for Physical Sciences at the Microscale and School of Physical Sciences, University of Science and Technology of China, Hefei 230026, China",
+        "Shanghai Research Center for Quantum Science and CAS Center for Excellence in Quantum Information and Quantum Physics, University of Science and Technology of China, Shanghai 201315, China"
+      ]
+    },
+    {
+      "name": "Xiaopeng Li",
+      "affiliations": [
+        "State Key Laboratory of Surface Physics, Institute of Nanoelectronics and Quantum Computing, and Department of Physics, Fudan University, Shanghai 200433, China",
+        "Shanghai Qi Zhi Institute, AI Tower, Xuhui District, Shanghai 200232, China",
+        "Shanghai Research Center for Quantum Sciences, Shanghai 201315, China",
+        "Hefei National Laboratory, University of Science and Technology of China, Hefei 230088, China"
+      ]
+    }
+  ],
+  "abstract": "Preparing low-entropy states of the doped Fermi-Hubbard model remains a longstanding challenge, hindering access to the competing orders relevant to high-$T_c$ cuprates. Digital quantum simulation offers a programmable and potentially fault-tolerant path into this low-energy regime. Here, using the Derby-Klassen compact encoding, we develop a digital adiabatic protocol for doping a half-filled Mott insulator through local-potential modulation. Matrix-product-state simulations demonstrate that moderate evolution times yield pronounced Luttinger-liquid signatures in a 196-site ring and antiphase stripe correlations on four-leg ladders up to $24\\times4$ sites, reaching excitation energy densities $\\lesssim 10^{-2}t$ (with hopping amplitude $t$). For a $24\\times24$ lattice at the classical simulation frontier, implementing this protocol requires $1693$ logical qubits and $7.4\\times10^6$ non-Clifford T gates, a gate count two to three orders of magnitude below fault-tolerant benchmarks for RSA-2048 factoring and FeMoco quantum chemistry. These results thus highlight the promise of fault-tolerant digital adiabatic evolution for probing strongly correlated quantum orders.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.str-el"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T10:42:00Z",
+  "license": null,
+  "comment": "8 pages, 5 figures (main text + End Matter); 19 pages, 3 figures, 7 tables (Supplemental Material )",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 107192,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-simulation",
+        "resource-estimation",
+        "compilation-architecture"
+      ],
+      "application_area": [
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors encode the doped Fermi-Hubbard model with a compact fermion-to-qubit mapping and propose a digital adiabatic protocol: holes pinned on chosen sites are released by ramping a local potential to zero. Tensor-network simulations show Luttinger-liquid correlations along a 196-site ring and stripe-like antiphase patterns on ladders with four legs, up to 24 rungs. A cost estimate for a 24 by 24 lattice gives 1693 logical qubits and about 7.4 million T gates.",
+    "key_facts": {
+      "main_claim": "Slowly releasing pinned holes in a digitally encoded Fermi-Hubbard model reproduces Luttinger-liquid and stripe correlations at modest evolution times, with a logical resource cost within fault-tolerant reach.",
+      "method": "Matrix-product-state time-dependent variational simulations of linear potential ramps, combined with a T-gate compilation count for a Trotterised circuit on the Derby-Klassen encoding.",
+      "platform_or_code": "Derby-Klassen compact fermion encoding, for planar superconducting grids or reconfigurable neutral-atom arrays",
+      "headline_numbers": [
+        {
+          "quantity": "size of the Hubbard ring used for Luttinger-liquid simulation",
+          "value": "196 sites",
+          "section": "Luttinger-liquid behavior in one dimension."
+        },
+        {
+          "quantity": "evolution time for the Luttinger-liquid ring simulation",
+          "value": "100\\hbar/t",
+          "section": "Luttinger-liquid behavior in one dimension."
+        },
+        {
+          "quantity": "ground-state overlap reached at the longest ring ramp",
+          "value": "0.17",
+          "section": "Luttinger-liquid behavior in one dimension."
+        },
+        {
+          "quantity": "largest four-leg ladder simulated for stripe correlations",
+          "value": "24\\times 4 sites",
+          "section": "Stripe correlations on four-leg ladders."
+        },
+        {
+          "quantity": "logical qubits for a 24x24 lattice",
+          "value": "1693 logical qubits",
+          "section": "Logical resource estimates."
+        },
+        {
+          "quantity": "non-Clifford T gates for the 24x24 ramp",
+          "value": "7.4\\times 10^{6}",
+          "section": "Logical resource estimates."
+        }
+      ]
+    },
+    "keywords": [
+      "Fermi-Hubbard model",
+      "digital adiabatic evolution",
+      "Derby-Klassen encoding",
+      "matrix product states",
+      "TDVP",
+      "stripe order",
+      "T-count"
+    ],
+    "builds_on": "Extends the digital adiabatic state preparation of Refs. [24, 13] by doping a half-filled Mott insulator through a released local pinning potential, rather than preparing the doped state directly."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-conmatphys-031620-102024"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aam7127"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.031016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aal5304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adh7691"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.011007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.ade9194"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.94.170201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature22362"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05437-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08270-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09112-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2525539123"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10875-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-33335-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-025-02931-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.26845"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.26300"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.02125"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.04025"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09848-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.062318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.90.015002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2022.08.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.83.5162"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-12-14-372"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.109.030502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.233603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.9b00829"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.92.015003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-37587-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.104.035118"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.043018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.102.235122"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.96.250402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.64.2831"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.81.205120"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.94.165116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aay2354"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.91.136403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05434-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06481-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09475-0"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.30321"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-73249-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-07-16-296"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.1.020312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01091-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac3110"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-04-15-433"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.15917"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/pb2g-j9cw"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02479-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.03094"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.20546"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.022408"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.104.032422"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-43479-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.111.062610"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/gr4t-b1w5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.69.2863"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic13.7-8-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic16.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.042306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-06-18-74"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-04-30-135"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-12-18-1208"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.76.022101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.99.100603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.080502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.9.011034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.104.035118"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.043018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.69.2863"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.94.165116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.64.2831"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.81.205120"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aay2354"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.91.136403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aam7127"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.76.022101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.99.100603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.90.015002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.080502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.9.011034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05434-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06481-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09475-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09848-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic16.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.042306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-12-18-1208"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-07-16-296"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac3110"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-06-18-74"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.1.020312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01091-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic13.7-8-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-04-30-135"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/gr4t-b1w5"
+      ]
+    }
+  ]
+}

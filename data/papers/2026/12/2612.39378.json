@@ -1,0 +1,425 @@
+{
+  "schema_version": 1,
+  "id": "2612.39378",
+  "version": 1,
+  "title": "Variational quantum optimization with qudit correlation encoding",
+  "authors": [
+    "XinZhu Liu",
+    "JunLi Jiang",
+    "YanHan Yang",
+    "Xue Yang",
+    "MingXing Luo"
+  ],
+  "affiliations": [
+    {
+      "name": "Xin-Zhu Liu",
+      "affiliations": [
+        "School of Information Science and Technology, Southwest Jiaotong University, Chengdu 610031, China"
+      ]
+    },
+    {
+      "name": "Jun-Li Jiang",
+      "affiliations": [
+        "School of Information Science and Technology, Southwest Jiaotong University, Chengdu 610031, China"
+      ]
+    },
+    {
+      "name": "Yan-Han Yang",
+      "affiliations": [
+        "School of Information Science and Technology, Southwest Jiaotong University, Chengdu 610031, China"
+      ]
+    },
+    {
+      "name": "Xue Yang",
+      "affiliations": [
+        "School of Information Science and Technology, Southwest Jiaotong University, Chengdu 610031, China"
+      ]
+    },
+    {
+      "name": "Ming-Xing Luo",
+      "affiliations": [
+        "School of Information Science and Technology, Southwest Jiaotong University, Chengdu 610031, China",
+        "Hefei National Laboratory, University of Science and Technology of China, Hefei, Anhui 230088, China"
+      ]
+    }
+  ],
+  "abstract": "Efficient use of limited quantum resources is essential for extending variational quantum computation to large combinatorial optimization problems. In this work, we develop high-dimensional correlation encoding (HDCE), which uses the enlarged local operator basis of qudits to represent binary variables through the signs of multiqudit correlations. At fixed carrier count and correlation order, the uniform-generator encoding capacity grows quadratically with local dimension. Grouped readout in common local eigenbases uses only a linearly growing number of measurement settings. To examine how this increased encoding capacity translates into optimization performance, we construct a variational qutrit solver for MaxCut and study the balance between solution quality and quantum resource requirements. The implementation represents hundreds of binary variables with small qutrit registers and achieves comparable cut quality to its qubit counterpart using fewer physical carriers and logical entangling gates. The circuit-depth and finite-shot studies further characterize how circuit and measurement resources support the quality of the decoded solutions. These results show high-dimensional correlations is a resource for expanding the scale of variational optimization with compact quantum registers.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T15:46:40Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 73277,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors encode binary variables as the signs of correlators on qutrit registers, using the larger local space of a qudit to pack more variables into fewer carriers. A variational qutrit circuit is trained on MaxCut instances by state-vector simulation. The reported cut quality is comparable to qubit encoding, while using fewer carriers and entangling gates.",
+    "key_facts": {
+      "main_claim": "A qutrit version of correlation encoding reaches MaxCut solution quality close to the qubit version while needing fewer carriers and logical entangling gates.",
+      "method": "A variational circuit of single-qutrit rotations and controlled modular-addition gates is trained with an smooth relaxation of the cut loss, using exact correlators and analytic gradients, and decoded by the signs of the correlators.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "number of binary variables encoded",
+          "value": "384 variables",
+          "section": "V Conclusion"
+        },
+        {
+          "quantity": "mean cut ratio of the qutrit solver at the target",
+          "value": "0.9421",
+          "section": "V Conclusion"
+        },
+        {
+          "quantity": "qutrit register size",
+          "value": "eight qutrits",
+          "section": "V Conclusion"
+        },
+        {
+          "quantity": "logical entangling gates of the qutrit circuit",
+          "value": "40 TAdd gates",
+          "section": "V Conclusion"
+        },
+        {
+          "quantity": "reduction in carrier count",
+          "value": "27.3%",
+          "section": "V Conclusion"
+        },
+        {
+          "quantity": "reduction in logical entangling-gate count",
+          "value": "54.5%",
+          "section": "V Conclusion"
+        }
+      ]
+    },
+    "keywords": [
+      "qudit computation",
+      "high-dimensional correlation encoding",
+      "qutrit variational circuit",
+      "MaxCut",
+      "carrier-efficient encoding",
+      "Gell-Mann generators"
+    ],
+    "builds_on": "Extends the qubit Pauli correlation encoding (PCE) of its reference [42] to qudits, using generalized Gell-Mann generators in place of Pauli operators."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.013035"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.94.015004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.120502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2024.03.002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1201/9781420035377"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10107-002-0352-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.040309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-28767-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-006-1554-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.107.062410"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.87.012325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.020349"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2024.3421294"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.090601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/227683.227684"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0960-0779%2898%2900218-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.98.220503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/rqkg-dw31"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjqt/s40507-024-00262-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.202400033"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscore.7.2.032"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2006.883612"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.97.021003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-15-1594"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.202300309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01007-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11433-014-5551-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.250502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-025-02797-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.62.052309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/jacs.5c03336"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-51434-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.033142"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-11-21-1186"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/lpwm-65hr"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-022-01658-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-55346-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/42w2-6ccy"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-05-04-454"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01186-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.050601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-27045-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.68.062303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.19.024027"
+      ]
+    }
+  ]
+}

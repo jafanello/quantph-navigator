@@ -1,0 +1,469 @@
+{
+  "schema_version": 1,
+  "id": "2612.37793",
+  "version": 1,
+  "title": "Classical Versus Quantum Bitstring Selection for Sample-Based Krylov Diagonalization",
+  "authors": [
+    "Emil Otis Rosanowski",
+    "Jurek Eisinger",
+    "Johann Ostmeyer",
+    "Lena Funcke",
+    "Tobias Hartung",
+    "Ferdinand Schmidt-Kaler"
+  ],
+  "affiliations": [
+    {
+      "name": "Emil Otis Rosanowski",
+      "affiliations": [
+        "Transdisciplinary Research Area \"Building Blocks of Matter and Fundamental Interactions\" (TRA Matter), University of Bonn, 53115 Bonn, Germany",
+        "Helmholtz Institute for Radiation and Nuclear Physics (HISKP), University of Bonn, 53115 Bonn, Germany"
+      ]
+    },
+    {
+      "name": "Jurek Eisinger",
+      "affiliations": [
+        "QUANTUM, University of Mainz, Department of Physics, Staudingerweg 7, Germany"
+      ]
+    },
+    {
+      "name": "Johann Ostmeyer",
+      "affiliations": [
+        "Helmholtz Institute for Radiation and Nuclear Physics (HISKP), University of Bonn, 53115 Bonn, Germany"
+      ]
+    },
+    {
+      "name": "Lena Funcke",
+      "affiliations": [
+        "Transdisciplinary Research Area \"Building Blocks of Matter and Fundamental Interactions\" (TRA Matter), University of Bonn, 53115 Bonn, Germany",
+        "Helmholtz Institute for Radiation and Nuclear Physics (HISKP), University of Bonn, 53115 Bonn, Germany"
+      ]
+    },
+    {
+      "name": "Tobias Hartung",
+      "affiliations": [
+        "Department of Computing, Northeastern University–London, Devon House, St Katharine Docks, London E1W 1LP, United Kingdom",
+        "Khoury College of Computer Sciences, Northeastern University, #202, West Village Residence Complex H, 440 Huntington Ave, Boston, 02115, MA, USA"
+      ]
+    },
+    {
+      "name": "Ferdinand Schmidt-Kaler",
+      "affiliations": [
+        "QUANTUM, University of Mainz, Department of Physics, Staudingerweg 7, Germany"
+      ]
+    }
+  ],
+  "abstract": "Sample-based Krylov quantum diagonalization (SKQD) uses quantum real-time evolution to identify computational basis states, onto which the Hamiltonian is then projected and diagonalized classically. While SKQD provably converges in polynomial time under assumptions on ground-state sparsity, initial-state overlap and the spectral gap, it remains unclear whether similar performance could not be achieved with a fully classical algorithm. To address this, we introduce the Bitstring-based Algorithm for Recursive Krylov Space Sampling (BARK), a simple graph-search algorithm building the subspace based on the connectivity structure of the Hamiltonian. It is physically motivated through imaginary-time evolution, which, unlike the real-time evolution in SKQD, explicitly drives towards the ground state. We show that BARK achieves lower median infidelities and a higher convergence rate and follows the optimal ordering of bitstrings more closely for various Heisenberg Hamiltonians, while showing less dependence on the choice of the initial state. As a practical example, we include the 49-qubit Hamiltonian of Kirby et al. (arXiv:2603.03496) to show BARK outperforming SKQD. Overall, for the physically motivated Hamiltonians studied here, we find no benefit from SKQD's quantum time evolution, and recommend classical algorithms.",
+  "categories": [
+    "quant-ph",
+    "physics.comp-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-22T19:00:05Z",
+  "license": null,
+  "comment": "20 pages, 9 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 63845,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors compare sample-based Krylov quantum diagonalization, which chooses basis states through real-time quantum evolution, with BARK, a purely classical graph-search rule whose score is inspired by imaginary-time evolution. On random Heisenberg spin Hamiltonians of up to 12 sites, and on a published 49-qubit instance, BARK reaches lower infidelities at equal subspace size and converges more often. The authors conclude that the quantum time evolution brings no benefit for the cases studied, while also constructing examples where the quantum method wins.",
+    "key_facts": {
+      "main_claim": "A simple classical bitstring selection rule gives lower median infidelities and faster convergence than sample-based Krylov diagonalization on the Heisenberg instances studied.",
+      "method": "Classical numerical simulation of both subspace-selection schemes at fixed subspace budgets, over a large ensemble of random Heisenberg Hamiltonians and initial states.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "qubit count of the literature Hamiltonian studied",
+          "value": "49-qubit",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "number of setups investigated",
+          "value": "17,280",
+          "section": "III Hamiltonian"
+        },
+        {
+          "quantity": "number of Hamiltonians investigated",
+          "value": "4,679",
+          "section": "III Hamiltonian"
+        },
+        {
+          "quantity": "system sizes considered",
+          "value": "N=6 to N=12",
+          "section": "III Hamiltonian"
+        },
+        {
+          "quantity": "ground-state configurations selected first by BARK on the 49-qubit problem",
+          "value": "512",
+          "section": "IV.1 Guided Sparse Ground State Problem"
+        }
+      ]
+    },
+    "keywords": [
+      "sample-based Krylov diagonalization",
+      "BARK",
+      "imaginary-time selection score",
+      "bitstring subspace selection",
+      "Heisenberg Hamiltonian",
+      "classical graph search"
+    ],
+    "builds_on": "Sample-based Krylov quantum diagonalization (Ref. [58]), which samples basis states from real-time evolution; this work replaces that quantum sampling step with a classical, imaginary-time-motivated graph search."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-03-25-1669"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-35364-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.032404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.012420"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-conmatphys-040721-022705"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0305-4470/15/10/028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3193710"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.070503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040352"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.0c00447"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01386390"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.020331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/21m145954x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.9b01125"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.111.022419"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1679199"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539704445226"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-05-23-1018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-08-29-1457"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9511026"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.020323"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0002-9939-1956-0078686-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-09-19-1477"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.010318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.06260"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/e28040367"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0704-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-019-0086-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.19184"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2508.02578"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/j.1538-7305.1957.tb01515.x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c00375"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adu9991"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.26951"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.25539788"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.99.092501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.010333"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-07-25-1066"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.8b01217"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ad3a97"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.94.170201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4955109"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4943113"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-27045-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11704-026-51794-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-59716-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2501.09702"
+      ],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,441 @@
+{
+  "schema_version": 1,
+  "id": "2612.37806",
+  "version": 1,
+  "title": "Tensor-Network Balanced Truncation for Open Quantum Dynamics",
+  "authors": [
+    "Huanhai Zhou",
+    "Bo-Rui Jin",
+    "Jin-Guo Liu"
+  ],
+  "affiliations": [
+    {
+      "name": "Huanhai Zhou",
+      "affiliations": [
+        "Thrust of Advanced Materials, Function Hub, The Hong Kong University of Science and Technology (Guangzhou), Guangzhou 511453, China"
+      ]
+    },
+    {
+      "name": "Bo-Rui Jin",
+      "affiliations": [
+        "Thrust of Advanced Materials, Function Hub, The Hong Kong University of Science and Technology (Guangzhou), Guangzhou 511453, China"
+      ]
+    },
+    {
+      "name": "Jin-Guo Liu",
+      "affiliations": [
+        "Thrust of Advanced Materials, Function Hub, The Hong Kong University of Science and Technology (Guangzhou), Guangzhou 511453, China",
+        "QudeLeap Research, Shanghai 200030, China"
+      ]
+    }
+  ],
+  "abstract": "Long-time simulation of open quantum systems is key to understanding photosynthetic energy transfer, ultrafast spectroscopy, and collective quantum emission. In realistic environments, strong system-bath coupling challenges perturbation theory, while tracking non-Markovian memory across thousands of active bath modes makes direct simulation prohibitively expensive. Tensor networks are state-of-the-art non-perturbative tools at these scales, yet rapid bond-dimension growth limits simulation times and system sizes. In this work, we identify the standard truncation rule as a key bottleneck in tensor-network simulations. Truncating by instantaneous weight alone can discard small memory components that feed back later and strongly alter future observables. We therefore develop tensor-network balanced truncation (TNBT), which retains states by their future impact on system observables. Our TNBT solvers cut computational cost by up to $10^4\\times$ relative to a standard path-integral solver and extend converged simulations of phonon-coupled superradiance to 40 quantum dots. TNBT also achieves the first non-perturbative simulation of room-temperature two-dimensional electronic spectroscopy for the full 27-site light-harvesting complex 2 with explicit quantum baths. Without fitting model parameters to the measured spectra, TNBT reproduces experiment with correlations of 0.93-0.97. The same truncation rule enables both time-local and path-integral solvers to reach experimental scales.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.str-el",
+    "physics.chem-ph",
+    "physics.comp-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-22T19:01:20Z",
+  "license": null,
+  "comment": "17 pages, 7 figures, 5 tables. Code: https://github.com/fliingelephant/TNBT ; Data: https://doi.org/10.5281/zenodo.25513008",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 74822,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "open-systems",
+        "molecular-chemical-physics"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors simulate open quantum systems, such as excitons coupled to vibrational baths, with tensor networks and change how the network chooses which states to discard. Each discard decision is weighted by how strongly a dropped state would later affect the observables of the system, found by evolving probe operators backward in time. At fixed accuracy the method is far cheaper than earlier solvers, and it reaches 40 quantum dots and the full 27-site light-harvesting complex 2 without fitted parameters.",
+    "key_facts": {
+      "main_claim": "Weighting tensor-network truncation by future impact on system observables lowers the cost of open-system simulations by orders of magnitude and allows larger systems to be reached.",
+      "method": "The standard singular-value truncation is replaced by a weighted truncation whose weight comes from an observability guide built by propagating system probes backward with the same solver.",
+      "platform_or_code": "Tensor-network open-system solvers: a time-local operator comb and the path-integral CCTEMPO solver",
+      "headline_numbers": [
+        {
+          "quantity": "computational cost reduction relative to a standard path-integral solver",
+          "value": "up to 10^4x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "quantum dots in the phonon-coupled superradiance simulation",
+          "value": "40",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "correlation with room-temperature 2D spectroscopy measurements",
+          "value": "0.93-0.97",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "sites in the light-harvesting complex simulated with explicit baths",
+          "value": "27 sites",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "cost reduction from weighted truncation for the FMO complex at 1% error",
+          "value": "21x",
+          "section": "III.1 Fenna–Matthews–Olson Complex"
+        },
+        {
+          "quantity": "cost reduction for quantum-dot superradiance relative to C++ CCTEMPO at 12 emitters",
+          "value": "370x",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "tensor-network balanced truncation",
+      "observability Gramian",
+      "CCTEMPO",
+      "non-Markovian superradiance",
+      "light-harvesting complex 2",
+      "2D electronic spectroscopy",
+      "truncation rule"
+    ],
+    "builds_on": "Extends the unweighted local SVD used in prior open-system tensor networks (TEMPO, CCTEMPO, HEOM-based solvers) by weighting each cut with future observability, following balanced truncation from control theory."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1529/biophysj.105.079483"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.0908989106"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.ady6751"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.8b00628"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-019-09039-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.107.l201115"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.nanolett.8b01133"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.100402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-020-20113-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/acprof:oso/9780199213900.001.0001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.89.015001"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.09850"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jpcb.0c05180"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.033231"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3271348"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0093828"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-019-0086-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.105.050404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3490188"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00018732.2014.933502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-017-08901-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.090402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.207204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.207205"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.116.237201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-017-01511-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.030402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5026753"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5099416"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.100502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0153870"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-05617-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.240602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.033078"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-022-01544-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.14.011010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.132.200403"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.10259"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.71.235329"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0022-2836(03)00024-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jpclett.5c03917"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1529/biophysj.105.072652"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/jp5043156"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.4c00413"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.97.035127"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.102.035147"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.033021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tac.1981.1102568"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00207170410001713448"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9780898718713"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tac.2021.3086319"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.6.031011"
+      ]
+    }
+  ]
+}

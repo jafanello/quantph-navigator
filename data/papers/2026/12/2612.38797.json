@@ -1,0 +1,796 @@
+{
+  "schema_version": 1,
+  "id": "2612.38797",
+  "version": 1,
+  "title": "Stacked-plane neutral-atom architecture for efficient fault-tolerant execution: Instruction-set-level capabilities of a megaquop instance",
+  "authors": [
+    "Antoine Cornillot",
+    "Paul Rousset-Rouard",
+    "Evan Philip",
+    "Henrique Silverio",
+    "Pauline Mathiot",
+    "Victor Onofre",
+    "Igor O. Sokolov",
+    "François-Marie Le Régent",
+    "Loic Henriet",
+    "Mourad Beji",
+    "Philippe Faist",
+    "Pascal Scholl",
+    "Louis Vignoli"
+  ],
+  "affiliations": [
+    {
+      "name": "Antoine Cornillot",
+      "affiliations": [
+        "Pasqal"
+      ]
+    },
+    {
+      "name": "Paul Rousset-Rouard",
+      "affiliations": [
+        "Pasqal"
+      ]
+    },
+    {
+      "name": "Evan Philip",
+      "affiliations": [
+        "Pasqal"
+      ]
+    },
+    {
+      "name": "Henrique Silverio",
+      "affiliations": [
+        "Pasqal"
+      ]
+    },
+    {
+      "name": "Pauline Mathiot",
+      "affiliations": [
+        "Pasqal"
+      ]
+    },
+    {
+      "name": "Victor Onofre",
+      "affiliations": [
+        "Pasqal"
+      ]
+    },
+    {
+      "name": "Igor O. Sokolov",
+      "affiliations": [
+        "Pasqal"
+      ]
+    },
+    {
+      "name": "François-Marie Le Régent",
+      "affiliations": [
+        "Pasqal"
+      ]
+    },
+    {
+      "name": "Loic Henriet",
+      "affiliations": [
+        "Pasqal"
+      ]
+    },
+    {
+      "name": "Mourad Beji",
+      "affiliations": [
+        "Pasqal"
+      ]
+    },
+    {
+      "name": "Philippe Faist",
+      "affiliations": [
+        "Dahlem Center for Complex Quantum Systems, Freie Universität Berlin"
+      ]
+    },
+    {
+      "name": "Pascal Scholl",
+      "affiliations": [
+        "Pasqal"
+      ]
+    },
+    {
+      "name": "Louis Vignoli",
+      "affiliations": [
+        "Pasqal"
+      ]
+    }
+  ],
+  "abstract": "Fault-tolerant quantum computers perform syndrome extraction continuously. We propose a neutral-atom architecture designed to make the syndrome extraction cycle simple, efficient, and scalable. Atoms sit in planes stacked along the third dimension, each plane equipped with its own set of controls, which spatially separates atom loading, readout, and processing. Every ancilla then makes the same short hop between planes, whatever the size of the array. Instead of fixed zones, selective sequential illumination of strips of atoms enables high-fidelity entangling gates with strip-level addressability. The architecture is independent of the error-correcting code used for fault-tolerant execution. We describe a concrete instance of the architecture, a megaquop-capable processor holding up to 100 distance-7 surface-code patches, and define its programming layer with a companion logical instruction set architecture (ISA). With this ISA, we evaluate the fault-tolerant arithmetic capability of the processor: we compile adders and magic-state factories at increasing levels of detail, from Clifford+T logical circuits to synchronized ISA programs, and find the largest computation allowed by the processor. Within a failure probability of $10^{-2}$, the processor runs a 22-bit adder in 3.6s. The same methodology applies to any architecture described by such an ISA. Because the architecture is independent of the code, high-rate codes would make the processor more cost-efficient.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T10:36:50Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 199642,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "compilation-architecture",
+        "error-correction",
+        "hardware-neutral-atoms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The authors propose a neutral-atom processor in which atoms sit in three planes stacked along the tweezer axis, so that ancilla transfers between planes take the same distance whatever the array size. Entangling gates are done by sweeping a Rydberg light sheet strip by strip across the processing plane. Using a logical instruction set and a compiler, they find that the design runs a 22-bit ripple-carry adder within a 10^-2 failure probability.",
+    "key_facts": {
+      "main_claim": "A stacked-plane neutral-atom layout with sequential Rydberg illumination can run a 22-bit adder on up to 100 distance-7 surface-code patches within a failure probability of 10^-2.",
+      "method": "Architecture design followed by compilation of logical circuits into synchronized instruction-set programs, with a logical error model used to bound the failure probability.",
+      "platform_or_code": "Rubidium neutral atoms in optical tweezers; rotated surface code at distance 7",
+      "headline_numbers": [
+        {
+          "quantity": "surface-code patches in the processor",
+          "value": "up to 100 distance-7 patches",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "runtime of a 22-bit adder within the failure probability",
+          "value": "3.6s",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "failure probability bound for the adder",
+          "value": "10^-2",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "duration of one syndrome extraction round",
+          "value": "1.75 ms",
+          "section": "3.1 Logical qubits and Clifford gates"
+        }
+      ]
+    },
+    "keywords": [
+      "neutral atoms",
+      "stacked-plane architecture",
+      "surface code",
+      "syndrome extraction",
+      "Rydberg light sheet",
+      "instruction set architecture",
+      "ripple-carry adder",
+      "magic-state factories"
+    ],
+    "builds_on": "The zoned neutral-atom layouts of Sunami et al. and the stacked storage, gate and readout planes of Huang et al.; here the planes are arranged so that inter-plane transport distance stays fixed as the array grows."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2612.35071"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010337"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.04079"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.28846"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/ycwc-3myc"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.3457"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-018-0450-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/n1ll-yxtt"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06927-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09848-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04592-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9906054"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.71.022316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.104.050503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/ol.596039"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.13587"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.28627"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.240602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/y14y-7kp3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/m7tq-9v3g"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09596-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.17380"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.05232"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-11-10-2267"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.10713"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0410184"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/dck4-x9c2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic6.1-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.17313"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.102.110502"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.19928"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.27053"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06481-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aei1312"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2501.10291"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.12698"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1905.08916"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1708.00054"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-06-18-74"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2012.01624"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2302.12292"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-04-08-1310"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.15917"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/isit.2013.6620283"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.09398"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.28149"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.10390"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.01628"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.21609"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.120801"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.01316"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.11719"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/j2fw-ccmy"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/5q1v-ry3y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.87.022328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.2.031007"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.19735"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.09099"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.20927"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04566-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.l022045"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3528416.3530237"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.032618"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/17/2/023037"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-03-05-128"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.04156"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/opticaq.583554"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09641-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.06828"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.042316"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.14202"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-10-13-1884"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.device.2026.101178"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3723153"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.180601"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.02235"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/iccad66269.2025.11240721"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.18979"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3658617.3697778"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.90.062320"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.15.021057"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01322-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.17992"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.08906"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.04459"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.04969"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02479-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.15.021065"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.17189"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.08508"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3695053.3731039"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09543-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.62.052316"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.07454"
+      ],
+      "dois": []
+    }
+  ]
+}

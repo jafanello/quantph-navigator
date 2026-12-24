@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "id": "2612.37910",
+  "version": 1,
+  "title": "Quantum Echo State Networks for Multi-Step Forecasting of Chaotic Dynamics",
+  "authors": [
+    "Giorgio Panichi",
+    "Francesco Monzani",
+    "Enrico Prati"
+  ],
+  "affiliations": [
+    {
+      "name": "Giorgio Panichi",
+      "affiliations": [
+        "Dipartimento di Fisica \"Aldo Pontremoli\", Università degli Studi di Milano, Via Celoria 16, 20133, Milan, Italy"
+      ]
+    },
+    {
+      "name": "Francesco Monzani",
+      "affiliations": [
+        "Dipartimento di Fisica \"Aldo Pontremoli\", Università degli Studi di Milano, Via Celoria 16, 20133, Milan, Italy"
+      ]
+    },
+    {
+      "name": "Enrico Prati",
+      "affiliations": [
+        "Dipartimento di Fisica \"Aldo Pontremoli\", Università degli Studi di Milano, Via Celoria 16, 20133, Milan, Italy"
+      ]
+    }
+  ],
+  "abstract": "Predicting chaotic dynamical systems is a central challenge in climate science and Earth observation. We show that a quantum echo state network (QESN) implemented on superconducting hardware with fewer than 10 qubits achieves multi-step forecasts of the three-dimensional Lorenz-63 state vector with accuracy comparable to classical echo state networks under a feature-parity benchmarking protocol, as assessed through horizon-resolved NRMSE on a five-step forecast from one test origin. Direct multi-step forecasting avoids recursively feeding predictions back as inputs, which a measured quantum reservoir cannot support efficiently. A scalability analysis compares larger simulated QESNs and larger classical ESNs on longer time series, achieving median valid prediction times beyond one Lyapunov time. The results assess current device feasibility and scaling opportunities for chaotic time-series forecasting relevant to Earth observation.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-22T20:48:00Z",
+  "license": null,
+  "comment": "15 pages, 5 figures, 2 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 39367,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-machine-learning",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors run a quantum reservoir, built from three small registers of superconducting qubits driven by the coordinates of the Lorenz-63 system, on an IBM processor. Each forecast horizon gets its own linear readout trained by ridge regression, so no predictions are fed back into the device. Over a short five-step window the hardware result is comparable to a feature-matched classical echo state network, and simulations of larger registers reach longer forecast horizons.",
+    "key_facts": {
+      "main_claim": "A quantum echo state network on superconducting hardware with fewer than 10 qubits forecasts five steps of the Lorenz-63 state with error comparable to a matched classical echo state network, and simulated larger registers reach median valid prediction times beyond one Lyapunov time.",
+      "method": "Each scalar input is encoded in a fixed circuit with entangling gates and repeated mid-circuit measurements, Pauli-Z and ZZ expectation values form the features, and one ridge readout per horizon is trained classically.",
+      "platform_or_code": "IBM Marrakesh superconducting processor; Qiskit with a FakeMarrakesh noise model for simulations",
+      "headline_numbers": [
+        {
+          "quantity": "number of qubits on the superconducting hardware",
+          "value": "fewer than 10",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean normalised forecast error of the eight-qubit hardware QESN",
+          "value": "0.1471",
+          "section": "4.1 Trajectory reconstruction"
+        },
+        {
+          "quantity": "median valid prediction time of the 16-qubit QESN with linear history",
+          "value": "1.39 τL",
+          "section": "4.4 Scalability analysis"
+        },
+        {
+          "quantity": "median valid prediction time of the joint-input classical ESN",
+          "value": "1.74 τL",
+          "section": "4.4 Scalability analysis"
+        },
+        {
+          "quantity": "shots per hardware run",
+          "value": "1 000",
+          "section": "3.3 Classical ESN baseline"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum echo state network",
+      "reservoir computing",
+      "Lorenz-63",
+      "mid-circuit measurement",
+      "feature-parity benchmark",
+      "valid prediction time"
+    ],
+    "builds_on": "Uses the quantum reservoir circuit and the ancilla-based damping surrogate of Refs. [30, 39]; differs by a direct multi-horizon readout bank in place of recursive feedback, which a measured reservoir cannot support."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.043082"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2025.0550"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0024890"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.14.024065"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.06799"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-023-45015-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.8.024030"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-25801-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-025-18261-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/math10203886"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/e26121009"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-51162-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1091277"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/e27080871"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3934/dcdsi.a260101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cosrev.2009.03.005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-642-35289-8%5f36"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1162/089976602760407955"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0020014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neucom.2025.130391"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.202100027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.024102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5010300"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-6596/880/1/012018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neunet.2021.05.004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01229-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.mlwa.2022.100300"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1175/bams-d-22-0031.1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2006.08999"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neucom.2024.129032"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neunet.2020.02.016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.aec5049"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-45187-1"
+      ]
+    }
+  ]
+}

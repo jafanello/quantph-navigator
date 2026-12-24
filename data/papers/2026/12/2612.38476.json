@@ -1,0 +1,503 @@
+{
+  "schema_version": 1,
+  "id": "2612.38476",
+  "version": 1,
+  "title": "End-to-end inverse design of 3D printed micro ion traps for quantum computing",
+  "authors": [
+    "Nathaniel Morrison",
+    "Kento Taniguchi",
+    "Abhinav Parakh",
+    "Xujia He",
+    "Nathaniel Q. Burdick",
+    "Xiaoxing Xia",
+    "Hartmut Häffner",
+    "Eric Y. Ma"
+  ],
+  "affiliations": [
+    {
+      "name": "Nathaniel Morrison",
+      "affiliations": [
+        "Department of Physics, University of California, Berkeley, CA 94720, USA"
+      ]
+    },
+    {
+      "name": "Kento Taniguchi",
+      "affiliations": [
+        "Department of Physics, University of California, Berkeley, CA 94720, USA",
+        "Challenge Institute for Quantum Computation, University of California, Berkeley, CA 94720, USA"
+      ]
+    },
+    {
+      "name": "Abhinav Parakh",
+      "affiliations": [
+        "Materials Engineering Division, Lawrence Livermore National Laboratory, Livermore, CA, USA"
+      ]
+    },
+    {
+      "name": "Xujia He",
+      "affiliations": [
+        "Department of Physics, University of California, Berkeley, CA 94720, USA"
+      ]
+    },
+    {
+      "name": "Nathaniel Q. Burdick",
+      "affiliations": [
+        "Quantinuum, Brooklyn Park, MN, USA"
+      ]
+    },
+    {
+      "name": "Xiaoxing Xia",
+      "affiliations": [
+        "Materials Engineering Division, Lawrence Livermore National Laboratory, Livermore, CA, USA"
+      ]
+    },
+    {
+      "name": "Hartmut Häffner",
+      "affiliations": [
+        "Department of Physics, University of California, Berkeley, CA 94720, USA",
+        "Challenge Institute for Quantum Computation, University of California, Berkeley, CA 94720, USA"
+      ]
+    },
+    {
+      "name": "Eric Y. Ma",
+      "affiliations": [
+        "Department of Physics, University of California, Berkeley, CA 94720, USA",
+        "Lawrence Berkeley National Laboratory, Berkeley, CA 94720, USA",
+        "Department of Electrical Engineering and Computer Sciences, University of California, Berkeley, CA 94720, USA"
+      ]
+    }
+  ],
+  "abstract": "Ion traps are a leading platform for scalable quantum computers. State-of-the-art implementations use surface traps that are highly scalable but suffer from reduced depth, lower frequencies, and greater noise compared to macroscopic 3D traps. Recently, 3D printed micro ion traps have emerged as a compelling alternative that retains the benefits of both approaches and opens up a large 3D design space difficult to explore with conventional design methods. Here we demonstrate end-to-end freeform inverse design of 3D printed micro ion traps. We directly minimize two qubit gate infidelity by co-designing electrode geometries and gate protocols, combining GPU-accelerated simulation with a differentiable ten-channel error model. We realize infidelity reductions of 5.1-8.2 relative to heuristic designs and fabricate the optimized structures. These results demonstrate the potential of freeform inverse design acting directly on high-level performance metrics for future quantum hardware.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T07:20:30Z",
+  "license": null,
+  "comment": "10 pages, 3 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 31515,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "hardware",
+      "nature": "experiment",
+      "research_area": [
+        "hardware-trapped-ions",
+        "control-characterisation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "high",
+      "nature": "low"
+    },
+    "summary": "The authors use automatic differentiation to shape freeform 3D printed electrodes of an ion trap, together with the parameters of a two-qubit entangling gate, so that the predicted gate infidelity is minimised directly rather than through proxy quantities. Two designs, one for cryogenic and one for room-temperature operation, were optimised in a ten-channel error model and then fabricated by two-photon polymerisation and imaged by electron microscopy. The predicted infidelity falls by factors of 5.1 to 8.2 relative to a published printed trap, but these gains rest on literature noise inputs and have not been measured on the devices.",
+    "key_facts": {
+      "main_claim": "Co-optimising 3D printed electrode geometry and a Mølmer–Sørensen gate protocol against a differentiable infidelity model lowers the predicted gate infidelity by factors of 8.2 at 12 K and 5.1 at room temperature relative to a conventional printed trap.",
+      "method": "Gradients from automatic differentiation and an adjoint boundary-element electrostatic solver drive 200 Adam iterations over about a thousand geometry and gate variables, with fabrication constraints projected at each step.",
+      "platform_or_code": "3D printed vertical Paul micro ion trap for a QCCD processor, with 138Ba+–171Yb+–171Yb+–138Ba+ four-ion crystal",
+      "headline_numbers": [
+        {
+          "quantity": "infidelity reduction relative to the conventional design",
+          "value": "5.1-8.2",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "predicted total gate infidelity of the cryogenic design at 12 K",
+          "value": "3.87×10^-5",
+          "section": "Inverse-designed traps"
+        },
+        {
+          "quantity": "predicted total gate infidelity of the conventional design at 12 K",
+          "value": "3.19×10^-4",
+          "section": "Optimization procedure"
+        },
+        {
+          "quantity": "predicted total gate infidelity of the room-temperature design",
+          "value": "2.27×10^-4",
+          "section": "Inverse-designed traps"
+        },
+        {
+          "quantity": "number of Adam iterations per campaign",
+          "value": "200",
+          "section": "Optimization procedure"
+        },
+        {
+          "quantity": "median iteration time",
+          "value": "1.4 min",
+          "section": "Optimization procedure"
+        }
+      ]
+    },
+    "keywords": [
+      "3D printed ion trap",
+      "inverse design",
+      "two-qubit gate infidelity",
+      "differentiable simulation",
+      "Mølmer–Sørensen gate",
+      "QCCD",
+      "two-photon polymerisation"
+    ],
+    "builds_on": "The printed vertical Paul trap of Xu et al. [13], which serves as the starting and baseline design; here electrode shape and gate protocol are optimised jointly against total gate infidelity rather than geometric proxies such as trap depth."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5088164"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.060504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.060505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.130505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/h4wk-v31j"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature00784"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-03318-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2511.05465"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.96.253003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/e27060576"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09842-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09474-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/prop.200610324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.82.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac07ee"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.17275"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.173202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.78.033402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.102.233002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/12/3/033031"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/15/3/033004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aa6918"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ac7db6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.87.1419"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.97.020302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.61.063418"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.77.040302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physleta.2008.11.045"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.75.042329"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.107.032413"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1502.05767"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-5468/ac3ae9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2023.108802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0238444"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.79.050305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.100.013001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.82.1971"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.62.022311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1464-4266/7/10/025"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0375-9601(02)01272-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/s16050616"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.84.053425"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1023/a:1011430410075"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1412.6980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.81.1525"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.81.317"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tap.1984.1143304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/8.247786"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1116/1.5126186"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.72.062316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s12532-020-00179-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-020-2649-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41592-019-0686-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/nme.2579"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

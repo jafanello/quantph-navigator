@@ -1,0 +1,545 @@
+{
+  "schema_version": 1,
+  "id": "2612.38137",
+  "version": 1,
+  "title": "Multivariate Quantum Signal Processing on Commuting Hermitian Operators",
+  "authors": [
+    "Chao Wang",
+    "Xi-Ning Zhuang",
+    "Menghan Dou",
+    "Zhao-Yun Chen",
+    "Guo-Ping Guo"
+  ],
+  "affiliations": [
+    {
+      "name": "Chao Wang",
+      "affiliations": [
+        "Origin Quantum Computing Technology (Hefei) Co., Ltd., Hefei, Anhui, 230026, China"
+      ]
+    },
+    {
+      "name": "Xi-Ning Zhuang",
+      "affiliations": [
+        "Origin Quantum Computing Technology (Hefei) Co., Ltd., Hefei, Anhui, 230026, China",
+        "Anhui Province Key Laboratory of Quantum Network, University of Science and Technology of China, Hefei 230026, China"
+      ]
+    },
+    {
+      "name": "Menghan Dou",
+      "affiliations": [
+        "Origin Quantum Computing Technology (Hefei) Co., Ltd., Hefei, Anhui, 230026, China"
+      ]
+    },
+    {
+      "name": "Zhao-Yun Chen",
+      "affiliations": [
+        "Institute of Artificial Intelligence, Hefei Comprehensive National Science Center, Hefei, Anhui, 230088, China"
+      ]
+    },
+    {
+      "name": "Guo-Ping Guo",
+      "affiliations": [
+        "Laboratory of Quantum Information, University of Science and Technology of China, Hefei, Anhui, 230026, China",
+        "Anhui Province Key Laboratory of Quantum Network, University of Science and Technology of China, Hefei 230026, China",
+        "Institute of Artificial Intelligence, Hefei Comprehensive National Science Center, Hefei, Anhui, 230088, China",
+        "Origin Quantum Computing Technology (Hefei) Co., Ltd., Hefei, Anhui, 230026, China"
+      ]
+    }
+  ],
+  "abstract": "Quantum signal processing links polynomial degree directly to query complexity for one block-encoded operator, yet the multivariate case for commuting Hermitian operators $H_1,\\ldots,H_m$ ($\\|H_j\\|\\le 1$) remains open. We establish tight query bounds, algebraic criteria, and compact circuits for implementing $p(H_1,\\ldots,H_m)/C$, where $°p\\le d$ and $M=\\max_{x\\in[-1,1]^m}|p(x)|>0$ is the optimal scale. Under coherent indexed access to arbitrary exact block encodings of $H_j$ and their inverses, exact synthesis at $C=2M$ has worst-case cost $\\Theta(md)$ for $d\\ge 3$: an $\\mathcal{O}(md)$ upper bound holds independent of coefficient size, while positive real polynomials with $\\mathcal{O}(m)$ Chebyshev terms require $\\Omega(md)$ queries. Bounding the Chebyshev coefficient sum of $p/M$ by $K$ ($d\\ge 3$) reveals a sharp threshold at $K=2$: $d$ queries suffice for $1\\le K\\le 2$, whereas for $2<K\\le 3$ and error $0\\le\\epsilon\\le 1/8$ the worst-case cost is $\\Theta(d[1+\\min\\{m,\\log_+((K-2)/\\epsilon)\\}])$, jumping discontinuously in $m$ from $d$ to $\\Theta(md)$ at $\\epsilon=0$. At optimal scale $C=M$, finite-query exact synthesis is equivalent to a weighted sum-of-squares certificate for $1-|p/M|^2$ on $[-1,1]^m$. Exact circuits can fail even for $1-(1-x)(1-y)/4$, giving worst-case scaling $\\Theta_{m,d}((\\epsilon+\\delta)^{-1/4})$ at fixed $m,d\\ge 2$ as error $\\epsilon$ and slack $\\delta$ vanish. We also give a fixed-budget SDP gate test, geometric tests for real quadratics and normal matrices, optimal 3-to-5-query linear-sum circuits, and a 4-query, 5-angle reflection encoding triangular-lattice spin-1/2 Ising and anisotropic spin-1 Hamiltonians $F$ at unit scale; alternating it with the signal reflection encodes $T_t(F)$ in $4t$ queries with an exponential normalization advantage over direct Pauli and color-sublattice bipartite expansions.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T01:28:39Z",
+  "license": null,
+  "comment": "102 pages (22 pages main text + appendices), 14 figures, 5 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 426301,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "complexity"
+      ],
+      "application_area": [
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The paper asks how many queries are needed to apply a polynomial of several commuting Hermitian operators, given a normalisation factor. It derives tight worst-case query bounds and algebraic criteria for exact circuits, using a sum-of-squares condition on the unused amplitude. Compact circuits are given, including a four-query circuit for frustrated triangular-lattice spin Hamiltonians, while exact circuits at the optimal normalisation can fail in two variables.",
+    "key_facts": {
+      "main_claim": "Exact synthesis at twice the optimal normalisation has a worst-case query cost of order md for degree d and m operators.",
+      "method": "Query bounds are derived from a weighted sum-of-squares characterisation of the amplitude left outside the target subspace, and circuits are built from reflections and Chebyshev composition.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "worst-case queries for exact synthesis at twice the optimal normalisation",
+          "value": "Theta(md)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "worst-case query scaling near the optimal normalisation at fixed m and d",
+          "value": "(epsilon+delta)^(-1/4)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "queries and universal angles in the spin-model reflection circuit",
+          "value": "4 queries, 5 angles",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "queries for the Chebyshev moment operator T_t(F)",
+          "value": "4t",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "multivariate quantum signal processing",
+      "commuting Hermitian operators",
+      "weighted sum-of-squares",
+      "block encoding",
+      "query complexity",
+      "triangular-lattice Ising model"
+    ],
+    "builds_on": "Extends single-variable QSP and QSVT to several commuting operators; unlike the Gram-matrix characterisation of multivariate QSP for fixed query sequences by Low, it covers forward and inverse indexed access and all unitary completions."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-319-51963-0%5f19"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-025-05509-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.150603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/18m117563x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/23m1555430"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0305-4470/15/10/028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ccc.2003.1214419"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/502090.502097"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2591796.2591854"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.114.090502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/conm/305/05215"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.tqc.2022.6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.19086/da.8805"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/16m1087072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic12.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.icalp.2017.17"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.042419"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-0346-0347-8%5f14"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10107-015-0977-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jpaa.2003.12.011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/227683.227684"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00037-001-8192-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0304-3975%2800%2900157-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/jctb.2001.2051"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-10-07-190"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-05-12-2102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-662-47672-7%5f62"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-02-20-1641"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-03-13-2025"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s1052623400366802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/moor.28.4.871.20508"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9780898718805.ch16"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11117-015-0367-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs.2011.75"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.ccc.2016.17"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.118.010501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-03-27-2048"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040203"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00453-013-9826-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-10-29-1512"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020368"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10107-013-0680-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10107-003-0387-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1512/iumj.1993.42.42045"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.022408"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-09-20-811"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.68381/jca26046"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jalgebra.2005.01.043"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs.2008.74"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/jctb.2001.2101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3934/naco.2024024"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jmva.2011.05.002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.79.357"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.78.275"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3938/jkps.62.1495"
+      ]
+    }
+  ]
+}

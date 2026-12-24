@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "id": "2612.39346",
+  "version": 1,
+  "title": "Multi-Copy Inversion of an Unknown Qubit Unitary",
+  "authors": [
+    "Yu-Ao Chen"
+  ],
+  "affiliations": [
+    {
+      "name": "Yu-Ao Chen",
+      "affiliations": [
+        "School of Software, Beihang University"
+      ]
+    }
+  ],
+  "abstract": "Given only forward access to an unknown qubit unitary $U\\in\\mathrm{SU}(2)$, we study the exact and deterministic implementation of $(U^\\dagger)^{\\otimes n}$. We prove that for circuits in fixed causal order with all $n$ inputs available together, the minimum worst-case number of forward queries is $n+\\ln n+\\Theta((\\ln n)^{1/3})$. The optimal query cost per copy thus tends to one, compared with three when each output must be delivered before the next input arrives under a fixed query schedule. On the fully symmetric subspace, any exact inversion circuit can be made covariant without additional queries, and the state between queries is then a superposition of partial inversions. Building on this structure, we design a recursive algorithm in which a quantum walk allows these components to interfere. We control this interference by explicitly constructing the weight distribution at each step and deriving the relative phases that realize it. Conversely, we bound the mean progress of each query in an arbitrary covariant realization. Treating the queries separately yields the logarithmic overhead, while requiring consecutive queries to share the same intermediate weight distribution forces the additional cube-root term.",
+  "categories": [
+    "quant-ph",
+    "cs.CC",
+    "cs.DS"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T15:28:35Z",
+  "license": null,
+  "comment": "38 pages, 12 figures, 2 tables, including Appendices A-E",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 142713,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "complexity",
+        "quantum-algorithms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The paper asks how many uses of an unknown single-qubit unitary are needed to implement the inverse of its n-fold tensor power exactly and deterministically when all n inputs are available together. The author proves matching lower and upper bounds of the form n plus a logarithmic term, obtained with a covariant circuit analysis and a recursive construction in which a quantum walk over spin sectors carries the weight. The joint processing lowers the cost per copy from three queries under sequential delivery to a value tending to one.",
+    "key_facts": {
+      "main_claim": "For exact deterministic inversion of the n-fold tensor power of an unknown qubit unitary with all inputs available together, the minimum number of forward queries is n plus a logarithmic term, so the query cost per copy tends to one.",
+      "method": "A lower bound from the covariant realization of any circuit and a mean-height argument over queries, and an upper bound from a recursive construction in which a quantum walk with explicitly chosen weights and relative phases links two smaller inversions.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "minimum worst-case forward queries for n copies with inputs available together",
+          "value": "n+ln n+Θ((ln n)^{1/3})",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "queries per copy when each output must be delivered before the next input arrives",
+          "value": "three",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "queries needed for inversion of a single qutrit gate",
+          "value": "at least nine queries",
+          "section": "Discussion"
+        }
+      ]
+    },
+    "keywords": [
+      "qubit unitary inversion",
+      "forward queries",
+      "query complexity",
+      "covariant circuits",
+      "quantum walk",
+      "Schur-Weyl duality"
+    ],
+    "builds_on": "The single-copy inversion protocols of Yoshida et al., Quintino and Ebler and Odake et al.; this work processes all n copies jointly, which reduces the per-copy query cost from three to one asymptotically."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.101.060401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.80.022339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.210502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.100.062339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-03-31-679"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.120602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-00979-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2403.04704"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/drp2-rzzw"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3798129.3800847"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.12664"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.81.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.107.022407"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3131375"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.101.180504"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.07100"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.109.032625"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.97.170502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physleta.2004.03.005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.062326"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.18264"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.07100"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0804.0129"
+      ],
+      "dois": [
+        "10.1103/physrevlett.101.180504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-03-31-679"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0904.4483"
+      ],
+      "dois": [
+        "10.1103/physreva.80.022339"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.12664"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1102.2555"
+      ],
+      "dois": [
+        "10.1103/physreva.83.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2011.10031"
+      ],
+      "dois": [
+        "10.1103/physreva.109.032625"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2209.02907"
+      ],
+      "dois": [
+        "10.1103/physrevlett.131.120602"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0312062"
+      ],
+      "dois": [
+        "10.1016/j.physleta.2004.03.005"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1609.06711"
+      ],
+      "dois": [
+        "10.1103/physreva.95.062326"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2105.02859"
+      ],
+      "dois": [
+        "10.1103/prxquantum.2.040203"
+      ]
+    }
+  ]
+}

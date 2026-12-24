@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "id": "2612.38080",
+  "version": 1,
+  "title": "Multipartite entanglement generation with frozen language models. A spectral objective for quantum circuit search",
+  "authors": [
+    "Adriano Macarone-Palmieri"
+  ],
+  "affiliations": [],
+  "abstract": "How strongly is each pair of qubits entangled with the rest of a register? For a pure state, the answer can vary from pair to pair even when every individual qubit is maximally mixed. We use this variation to guide circuit search. We weight each edge of a graph by the linear entropy of the corresponding two-qubit state and combine the graph's algebraic connectivity with the Meyer--Wallach measure. For pure states of at least three qubits, we prove that the normalized connectivity vanishes exactly for fully separable states and reaches one exactly for 2-uniform states. A frozen language model revises earlier circuits using feedback from a state-vector simulator. In two settings with 20 qubits, 35 gates and 45 proposals per run, all 80 retained circuits scored above 0.9. None of 100 simulated annealing runs reached 0.9 at the same evaluation budget. In 32 of the 80 circuits, all 190 two-qubit purities lay within $10^{-3}$ of their minimum of $1/4$. We also bound the error in estimating the score from randomized single-qubit measurements.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T00:20:13Z",
+  "license": null,
+  "comment": "9 pages, 2 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 28316,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "information-theory",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors score a multi-qubit pure state by building a graph whose edge weights are the entanglement of each qubit pair with the rest of the register, and then taking the algebraic connectivity of that graph. They combine this score with the Meyer–Wallach measure and prove that it vanishes for fully separable states and equals one for states in which every pair is maximally mixed. A frozen language model, steered by feedback from a state-vector simulator, searches 35-gate circuits on 20 qubits, and its retained circuits all score above 0.9 while none of the simulated annealing runs does.",
+    "key_facts": {
+      "main_claim": "A pair-level entanglement graph score, combined with the Meyer–Wallach measure, lets a frozen language model find 20-qubit circuits that score above 0.9 where simulated annealing does not.",
+      "method": "The language model proposes revisions of stored circuits, a parent-selection rule over a memory of earlier circuits uses their best descendant rewards, and each candidate is scored from its one- and two-qubit purities in a state-vector simulation.",
+      "platform_or_code": "State-vector simulation of gate sequences built from Hadamard, CNOT and RY gates; no specific hardware platform.",
+      "headline_numbers": [
+        {
+          "quantity": "qubits in the register",
+          "value": "20 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "gates per circuit",
+          "value": "35 gates",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "proposals per search run",
+          "value": "45 proposals per run",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "retained circuits scoring above 0.9",
+          "value": "80 circuits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "simulated annealing runs, none reaching 0.9",
+          "value": "100 runs",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "circuits with all two-qubit purities within 10^-3 of their minimum",
+          "value": "32 of the 80 circuits",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "Meyer–Wallach measure",
+      "algebraic connectivity",
+      "Fiedler value",
+      "pairwise entanglement graph",
+      "language model circuit search",
+      "simulated annealing",
+      "multipartite entanglement"
+    ],
+    "builds_on": "The authors' earlier language-model circuit search, which used only the Meyer–Wallach single-qubit score and a one-step memory; this work adds a pair-level graph score and a tree memory of earlier circuits."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.140501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aau4963"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-023-00744-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/13/4/043016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.042411"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-79876-5%5f37"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.88.217901"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.050406"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.200501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.90.245129"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cdc.2006.377282"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-019-10988-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/0-306-48056-5%5f10",
+        "10.1007/0-306-48056-5_10"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.110.030501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.85.022321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.220.4598.671"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4204/eptcs.318.14"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.fmre.2024.03.031"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/s746-92nr"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.03466"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1497700"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2401.09253"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06924-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10472-011-9258-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.023019"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.69.052330"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature24270"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.18653/v1/2026.eacl-long.333"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.042329"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jnlest.2022.100159"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae2d8e"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11222-007-9033-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.52202/075280-0944"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11280-024-01297-w"
+      ]
+    }
+  ]
+}

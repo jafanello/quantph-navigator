@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "id": "2612.39519",
+  "version": 1,
+  "title": "Quantum-kernel diagnostics for multivariate time-series forecasting",
+  "authors": [
+    "Bruna G. M. Araújo",
+    "Jenny Holzbauer",
+    "Mitchell Bordelon",
+    "Jean Utke",
+    "David E. Bernal Neira"
+  ],
+  "affiliations": [],
+  "abstract": "Quantum kernel methods map classical data into high-dimensional quantum state spaces for prediction, and geometric diagnostics have been proposed to screen promising circuits before training. Geometric difference measures how strongly a quantum similarity matrix departs from a classical reference, yet its reliability on real-world time series under regularization and hardware noise remains unclear. Here we show across five electricity markets, multi-season tests, and IBM superconducting processors that geometric difference fails to rank time-series forecasters and inverts against accuracy when regularized or minimized over rich classical kernel families. Spectral bounds and synthetic controls link this inversion to unit-diagonal trace conservation and exponential quantum-state concentration, whereas target-aware alignment preserves shortlist quality and a Weyl bound with finite-shot and Bloch-vector diagnostics quantifies how measurement perturbations inflate geometric difference without degrading accuracy. These results establish target-subspace alignment, temporal baselines, and perturbation checks as essential foundations for evaluating quantum kernels on sequential data.62 pages, 10 figures, including Supplementary Information",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T17:05:41Z",
+  "license": null,
+  "comment": "62 pages, 10 figures, including Supplementary Information",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 182223,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-machine-learning",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "batteries-energy"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors test whether a geometric diagnostic, often used to pre-screen quantum kernel circuits before training, still ranks them correctly for electricity price and load forecasting. Across five markets, many circuit configurations, statevector simulations and runs on IBM superconducting processors, the diagnostic is unreliable and turns anti-correlated with accuracy under stronger regularisation. A target-aware alignment score tracks held-out accuracy far better, although prospective validation finds no advantage over classical baselines.",
+    "key_facts": {
+      "main_claim": "The geometric difference diagnostic does not reliably rank quantum kernels for time-series forecasting, whereas a target-aware centered alignment score does.",
+      "method": "Quantum kernels from 34 data re-uploading circuits were scored on electricity price forecasting in simulation and on IBM hardware, and the diagnostics were compared with held-out accuracy using rank correlations and shortlist retention.",
+      "platform_or_code": "IBM superconducting processors (Nighthawk R2 and Heron R2), with statevector simulation",
+      "headline_numbers": [
+        {
+          "quantity": "Spearman correlation of centered regression alignment with test R2, PJM SVR",
+          "value": "+0.939",
+          "section": "Spectral trace conservation and target alignment govern geometric pre-screening"
+        },
+        {
+          "quantity": "Spearman correlation of regularized geometric difference with test R2, PJM SVR",
+          "value": "-0.014",
+          "section": "Spectral trace conservation and target alignment govern geometric pre-screening"
+        },
+        {
+          "quantity": "Test winners retained by the top-quarter alignment shortlist",
+          "value": "15 of 20",
+          "section": "Spectral trace conservation and target alignment govern geometric pre-screening"
+        },
+        {
+          "quantity": "Top-decile models retained by fixed-RBF geometric difference at epsilon 1e-2",
+          "value": "5.1% (28/552)",
+          "section": "Spectral trace conservation and target alignment govern geometric pre-screening"
+        },
+        {
+          "quantity": "Prospective PJM blocks in which alignment retains the best SVR kernel",
+          "value": "10 of 12 blocks",
+          "section": "Prospective seasonal validation and out-of-domain benchmarks bound practical transferability"
+        },
+        {
+          "quantity": "Market-regressor pairs where retrospective 24-hour quantum gains stay significant against both references",
+          "value": "1 of 10",
+          "section": "Matched baselines and paired uncertainty narrow retrospective quantum gains"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum kernel",
+      "geometric difference",
+      "centered kernel-target alignment",
+      "data re-uploading",
+      "electricity price forecasting",
+      "regularization",
+      "shortlist retention"
+    ],
+    "builds_on": "Extends the unregularized geometric difference of Ref. [8] and the regularized form used as a target-free ranking score in applied workflows, testing both on real forecasting tasks and proposing target-aware alignment instead."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0980-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.040504"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2101.11020"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-022-00311-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-49287-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2011.01938"
+      ],
+      "dois": [
+        "10.1038/s41467-021-22539-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2206.15284"
+      ],
+      "dois": [
+        "10.1007/s42484-023-00107-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2105.02276"
+      ],
+      "dois": [
+        "10.1103/physreva.106.042431"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.04652"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.21749"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1609/aaai.v37i9.26317"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tkde.2012.35"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2403.07059"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2310.11891"
+      ],
+      "dois": [
+        "10.1007/s42484-024-00172-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.04406"
+      ],
+      "dois": [
+        "10.1007/s42484-025-00273-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2211.16551"
+      ],
+      "dois": [
+        "10.1103/physreva.107.062417"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.05602"
+      ],
+      "dois": [
+        "10.1088/2058-9565/ade7ad"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.20168"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2203.08884"
+      ],
+      "dois": [
+        "10.1103/physreva.107.032428"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2406.15783"
+      ],
+      "dois": [
+        "10.1103/prxquantum.5.040325"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2412.13769"
+      ],
+      "dois": [
+        "10.5220/0013395500003890"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce60285.2024.00190"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce60285.2024.10246"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.41649"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.24252"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.17698"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.13360"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2103.16774"
+      ],
+      "dois": [
+        "10.22331/q-2021-08-30-531"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2407.15776"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.20377"
+      ],
+      "dois": [
+        "10.3390/quantum8030093"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.apenergy.2021.116983"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1907.02085"
+      ],
+      "dois": [
+        "10.22331/q-2020-02-06-226"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.062441"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2310.00361"
+      ],
+      "dois": [
+        "10.1103/physreva.110.012409"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/aos/1176347265"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/07350015.1995.10524599"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.13196"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1609/aaai.v35i12.17325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3491418.3530766"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3569951.3597559"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2011.01938"
+      ],
+      "dois": [
+        "10.1038/s41467-021-22539-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.13196"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-49287-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

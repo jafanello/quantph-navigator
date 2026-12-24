@@ -1,0 +1,476 @@
+{
+  "schema_version": 1,
+  "id": "2612.39327",
+  "version": 1,
+  "title": "Measurement-efficient hybrid quantum-classical reservoir computing on a Rydberg processor",
+  "authors": [
+    "Filip Wudarski",
+    "Lorenzo Moro",
+    "Evan Philip",
+    "Shaheen Acheche",
+    "Antonio Sannia",
+    "Roberta Zambrini",
+    "Antonio A. Gentile",
+    "Davide Venturelli"
+  ],
+  "affiliations": [
+    {
+      "name": "Filip Wudarski",
+      "affiliations": [
+        "USRA Research Institute for Advanced Computer Science (RIACS), CA"
+      ]
+    },
+    {
+      "name": "Lorenzo Moro",
+      "affiliations": [
+        "Pasqal SaS, France"
+      ]
+    },
+    {
+      "name": "Evan Philip",
+      "affiliations": [
+        "Pasqal SaS, France"
+      ]
+    },
+    {
+      "name": "Shaheen Acheche",
+      "affiliations": [
+        "Pasqal SaS, France"
+      ]
+    },
+    {
+      "name": "Antonio Sannia",
+      "affiliations": [
+        "USRA Research Institute for Advanced Computer Science (RIACS), CA"
+      ]
+    },
+    {
+      "name": "Roberta Zambrini",
+      "affiliations": [
+        "Institute for Cross-Disciplinary Physics and Complex Systems (IFISC), Spain"
+      ]
+    },
+    {
+      "name": "Antonio A. Gentile",
+      "affiliations": [
+        "Pasqal SaS, France"
+      ]
+    },
+    {
+      "name": "Davide Venturelli",
+      "affiliations": [
+        "USRA Research Institute for Advanced Computer Science (RIACS), CA"
+      ]
+    }
+  ],
+  "abstract": "Quantum reservoir computers are often defined by quantum dynamics producing exact expectation values of observables, although estimating these on hardware requires many repeated measurements. This sampling cost is critical in autonomous forecasting, where measurement errors propagate through the feedback loop. We study how the feature map sets the sampling requirement in a hybrid reservoir that couples a globally driven neutral-atom register to classical recurrent memory. On a standard benchmark for forecasting chaotic dynamics, the conventional expectation-value feature map (EV-QRC) is highly sensitive to finite-sampling noise. We propose a discrete-Fourier-transform feature map (DFT-QRC), which builds nonlinear features directly from the measurement record and is approximately a function of single-atom outcome probabilities. In emulation, we uncover a trade-off between forecast horizon and measurement cost: exact EV-QRC gives the longest forecasts, but matching it by sampling is prohibitively expensive even for the shallowest circuit; DFT-QRC forecasts less far but needs only tens to a thousand shots per time step. We demonstrate its feasibility on Pasqal's Fresnel processor, running both training and autonomous prediction with eight-atom registers multiplexed on a 48-atom array. The map from measurement record to features is therefore a design parameter of quantum reservoir computing, to be chosen jointly with the input encoding to suit the available measurement budget.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T15:19:01Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 123503,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-machine-learning",
+        "hardware-neutral-atoms"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors build a hybrid reservoir computer in which a neutral-atom register driven by global laser pulses supplies measurement-based features to a classical recurrent memory, and use it to forecast the chaotic Lorenz-63 system. They compare the usual expectation-value features with a new feature built from a Fourier transform of the measurement record, which keeps forecasts usable at tens of shots per time step. The full training and closed-loop forecast was run on Pasqal's Fresnel processor, where the hardware horizon was 64% of its noiseless emulator twin.",
+    "key_facts": {
+      "main_claim": "A feature map built from the measurement record forecasts chaotic dynamics with 60 sampled shots per time step, whereas the expectation-value feature map would need on the order of 10^10 shots to reach the same horizon.",
+      "method": "Emulation of a hybrid reservoir with an eight-atom register and a classical leaky reservoir, followed by a training and closed-loop forecast run on the Fresnel neutral-atom processor with six register copies multiplexed on a 48-atom array.",
+      "platform_or_code": "Pasqal Fresnel neutral-atom processor, programmed with Pulser",
+      "headline_numbers": [
+        {
+          "quantity": "sampled shots per time step for the DFT feature map",
+          "value": "60 sampled shots",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "shots per time step for the expectation-value map to recover the exact horizon",
+          "value": "order 10^10 shots per time step",
+          "section": "III.1 Shot requirements of EV-QRC"
+        },
+        {
+          "quantity": "hardware valid prediction time",
+          "value": "2.31 Lyapunov times",
+          "section": "III.3 Hardware demonstration on the Fresnel processor"
+        },
+        {
+          "quantity": "noiseless twin valid prediction time",
+          "value": "3.61 Lyapunov times",
+          "section": "III.3 Hardware demonstration on the Fresnel processor"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum reservoir computing",
+      "discrete Fourier transform feature map",
+      "shot-limited forecasting",
+      "Rydberg atom array",
+      "Lorenz-63",
+      "valid prediction time"
+    ],
+    "builds_on": "The expectation-value reservoir of Kornjača et al. and the authors' earlier hybrid neutral-atom reservoir [15]; here the features are taken from the measurement record through a Fourier transform instead of from expectation values."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-025-00261-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02128236"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0024890"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.030325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0733-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.14.024065"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1929.0151"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.8.024030"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-25801-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rsta.2025.0085"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ae06c4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-09-21-327"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00401706.1970.10488634"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.041020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1091277"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2012.11.019"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.040325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/pkhd-pl3w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1175/1520-0469%281963%29020%3c0130%3adnf%3e2.0.co%3b2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cosrev.2009.03.005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1162/089976602760407955"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.100502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-023-00682-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.202100027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.024102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.033176"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.043242"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-03-20-1291"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.19308"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01068419"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/jknv-3tx7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/wzwv-7rk2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-01-24-629"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41566-022-00973-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.132.160802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-022-05061-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neunet.2020.02.016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/01621459.1927.10502953"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,478 @@
+{
+  "schema_version": 1,
+  "id": "2612.39759",
+  "version": 1,
+  "title": "Explicit logarithmic-depth block encodings of the Fermi-Hubbard model",
+  "authors": [
+    "Filippo Della Chiara",
+    "Yizhi Shen",
+    "Martina Nibbi",
+    "Roel Van Beeumen"
+  ],
+  "affiliations": [
+    {
+      "name": "Filippo Della Chiara",
+      "affiliations": [
+        "Department of Computer Science, KU Leuven, University of Leuven, 3001 Leuven, Belgium"
+      ]
+    },
+    {
+      "name": "Yizhi Shen",
+      "affiliations": [
+        "Applied Mathematics and Computational Research Division, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, USA"
+      ]
+    },
+    {
+      "name": "Martina Nibbi",
+      "affiliations": [
+        "Technical University of Munich, School of Computation, Information and Technology, Boltzmannstraße 3, 85748 Garching, Germany"
+      ]
+    },
+    {
+      "name": "Roel Van Beeumen",
+      "affiliations": [
+        "Department of Computer Science, KU Leuven, University of Leuven, 3001 Leuven, Belgium",
+        "Applied Mathematics and Computational Research Division, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, USA"
+      ]
+    }
+  ],
+  "abstract": "Block encodings are fundamental building blocks of quantum algorithms and often dominate their implementation cost. We construct explicit block encodings of the Fermi-Hubbard model on open chains and rectangular lattices within the Fast One-Qubit Controlled Select LCU (FOQCS-LCU) framework. By encoding Pauli operators directly rather than their term indices, we reduce the SELECT oracle to two Clifford layers and exploit the structure of the fermionic Hamiltonian for efficient ancilla state preparation. Assuming all-to-all connectivity and parallel execution of disjoint gates, our block encodings for an $N$-site model achieve $O(\\log N)$ depth on $O(N)$ qubits, reducing the space-time volume per query from $\\Theta(N^2)$ for conventional unary-iteration LCU constructions to $O(N\\log N)$ while retaining comparable normalization factors. The circuits require $O(N)$ CNOT gates and $O(N)$ T gates, excluding the synthesis cost of only 8 arbitrary single-qubit rotations, independent of the system size. We give explicit, non-asymptotic resource counts and demonstrate how the modular construction extends to inhomogeneous couplings, long-range hopping, and nearest-neighbor density interactions. Our results demonstrate a systematic approach to exploiting the structure of fermionic Hamiltonians to construct efficient block encodings.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T18:59:09Z",
+  "license": null,
+  "comment": "42 pages, 9 figures, 9 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 376717,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "resource-estimation",
+        "quantum-simulation"
+      ],
+      "application_area": [
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors construct explicit quantum circuits that block-encode the Fermi-Hubbard Hamiltonian on open chains and rectangular lattices. The Pauli strings of the model are encoded directly in an ancilla register, so the select step is shallow and the state-preparation step is designed to have logarithmic depth in the number of sites. Explicit, non-asymptotic counts of qubits, CNOT and T gates are given, and the construction is extended to inhomogeneous and long-range couplings.",
+    "key_facts": {
+      "main_claim": "Block encodings of the Fermi-Hubbard model on chains and lattices can be built with logarithmic depth on a linear number of qubits, with linear CNOT and T counts.",
+      "method": "The Hubbard Hamiltonian is written in Jordan-Wigner Pauli form and encoded in the FOQCS-LCU framework, with state preparation assembled from Dicke-state trees and CNOT ladders that are made logarithmic in depth.",
+      "platform_or_code": "FOQCS-LCU block-encoding framework; hardware-independent, assuming all-to-all connectivity and parallel two-qubit gates",
+      "headline_numbers": [
+        {
+          "quantity": "circuit depth of the block encoding for an N-site model",
+          "value": "O(log N)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "number of system and ancilla qubits",
+          "value": "O(N)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "CNOT gate count",
+          "value": "O(N)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "T gate count",
+          "value": "O(N)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "arbitrary single-qubit rotations needed for synthesis",
+          "value": "8, independent of system size",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "space-time volume per query",
+          "value": "O(N log N), compared with Theta(N^2) for unary-iteration LCU",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "block encoding",
+      "FOQCS-LCU",
+      "Fermi-Hubbard model",
+      "Jordan-Wigner transformation",
+      "PREPARE oracle",
+      "SELECT oracle",
+      "logarithmic depth",
+      "Dicke state preparation"
+    ],
+    "builds_on": "Extends the FOQCS-LCU framework of Ref. [30] from spin Hamiltonians to fermionic ones, and improves on the unary-iteration LCU of Ref. [5] and the SWAP-UP and sparse oracles of Refs. [25, 26] for the same model by reducing the space-time volume per query."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.118.010501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040203"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020368"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.041041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1963.0204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.5.041041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-conmatphys-031620-102024"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-conmatphys-090921-033948"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.062318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-07-16-296"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-25196-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac3110"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-33335-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01331938"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce53715.2022.00029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/22m1484298"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-01-11-1226"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.042427"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3862631"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic12.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-01-12-380"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.08644"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jocs.2024.102480"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-12-22-1953"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/add9c1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2507.20887"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10676-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06481-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.18767"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.40.1371"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-021-00456-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020338"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.93.99"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-25027-0_9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce53715.2022.00027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-97063-4_11"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic16.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic14.15-16-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.3457"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.93.022311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-03-05-128"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-04-15-433"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010337"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-06-18-74"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.91.165108"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.6.011029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.53.2327"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.61.16377"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0410184"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.1.020312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.53.2855"
+      ]
+    }
+  ]
+}

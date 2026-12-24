@@ -1,0 +1,769 @@
+{
+  "schema_version": 1,
+  "id": "2612.38153",
+  "version": 1,
+  "title": "Adaptive thermal-state preparation with qubits and qumodes",
+  "authors": [
+    "Gloria Tejedor-García",
+    "Dimitrios Athanasakos",
+    "Mafalda Ramôa",
+    "Bharath Sambasivam",
+    "Sophia E. Economou",
+    "Felix Ringer"
+  ],
+  "affiliations": [
+    {
+      "name": "Gloria Tejedor-García",
+      "affiliations": [
+        "Department of Physics and Astronomy, Stony Brook University, Stony Brook, NY 11794, USA"
+      ]
+    },
+    {
+      "name": "Dimitrios Athanasakos",
+      "affiliations": [
+        "Quantum Technologies Group, HSBC, Singapore, 117439, Singapore",
+        "Department of Physics and Astronomy, Stony Brook University, Stony Brook, NY 11794, USA"
+      ]
+    },
+    {
+      "name": "Mafalda Ramôa",
+      "affiliations": [
+        "Department of Physics, Virginia Tech, Blacksburg, VA 24061, USA",
+        "Virginia Tech Center for Quantum Information Science and Engineering, Blacksburg, VA 24061, USA"
+      ]
+    },
+    {
+      "name": "Bharath Sambasivam",
+      "affiliations": [
+        "Department of Physics, Virginia Tech, Blacksburg, VA 24061, USA",
+        "Virginia Tech Center for Quantum Information Science and Engineering, Blacksburg, VA 24061, USA"
+      ]
+    },
+    {
+      "name": "Sophia E. Economou",
+      "affiliations": [
+        "Department of Physics, Virginia Tech, Blacksburg, VA 24061, USA",
+        "Virginia Tech Center for Quantum Information Science and Engineering, Blacksburg, VA 24061, USA"
+      ]
+    },
+    {
+      "name": "Felix Ringer",
+      "affiliations": [
+        "Department of Physics and Astronomy, Stony Brook University, Stony Brook, NY 11794, USA"
+      ]
+    }
+  ],
+  "abstract": "Thermal fluctuations and quantum correlations shape the physics of interacting bosons, lattice field theories, and coupled light-matter systems. Simulating these systems at finite temperature on quantum devices requires preparing thermal ensembles rather than individual ground and excited eigenstates. We develop an adaptive approach to thermal-state preparation that combines qubits with bosonic modes, or qumodes. A central ingredient is a family of qubit-controlled loading circuits that encodes finite-rank thermal mixtures while respecting the symmetries of the physical system. Starting from these reference ensembles, the algorithm adaptively constructs a circuit that captures interactions by minimizing the physical free energy. We consider several representative lattice models, such as the Bose-Hubbard model across different interaction regimes, as well as hybrid light-matter systems such as the Jaynes-Cummings-Hubbard model and a molecule coupled to an optical cavity. We obtain efficient circuits and accurate finite-rank thermal states in both bosonic (qumode) and hybrid (qubit-qumode) settings. We further use the prepared states to compute time-dependent thermal correlation functions, including autocorrelations and out-of-time-ordered correlators, testing the thermal states on dynamical observables that are not included in the optimization objective. Together, these developments establish an efficient framework for investigating equilibrium properties and finite-temperature dynamics with qubit-qumode hybrid platforms.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.stat-mech",
+    "hep-lat",
+    "nucl-th",
+    "physics.chem-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T01:51:52Z",
+  "license": null,
+  "comment": "34 pages, 17 figures, 13 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 134605,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "quantum-simulation",
+        "quantum-algorithms",
+        "hardware-other"
+      ],
+      "application_area": [
+        "chemistry",
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors extend an adaptive variational method for thermal states to bosonic and hybrid qubit-qumode systems. Symmetry-respecting loading circuits prepare orthogonal reference states, and an adaptive circuit with native oscillator and qubit-qumode gates is optimised to minimise the free energy. The resulting finite-rank thermal states are benchmarked on several lattice and molecule-cavity models, including dynamical correlators that were not part of the optimisation.",
+    "key_facts": {
+      "main_claim": "Adaptive free-energy minimisation with symmetry-adapted reference loading gives accurate finite-rank thermal states on qumode and hybrid qubit-qumode benchmarks.",
+      "method": "A circuit is grown from a gate pool by screening candidates by trial free energy, while the branch weights and circuit parameters are optimised jointly.",
+      "platform_or_code": "Hybrid qubit-qumode architecture; benchmarks on the Bose-Hubbard, bosonic Kitaev chain with Kerr term, Jaynes-Cummings-Hubbard and Pauli-Fierz molecule-cavity models.",
+      "headline_numbers": [
+        {
+          "quantity": "gates needed to reach the free-energy target with five-gate screening (Bose-Hubbard)",
+          "value": "32 gates",
+          "section": "II.3 Adaptive circuit construction and temperature transfer"
+        },
+        {
+          "quantity": "gates needed to reach the same target with direct gradient selection (Bose-Hubbard)",
+          "value": "60 gates",
+          "section": "II.3 Adaptive circuit construction and temperature transfer"
+        },
+        {
+          "quantity": "native gates in the structured rescue block of the molecular circuit",
+          "value": "27 native gates",
+          "section": "D.2 Native gate counts for the molecular circuit"
+        }
+      ]
+    },
+    "keywords": [
+      "TEPID-ADAPT",
+      "qumodes",
+      "thermal-state preparation",
+      "free-energy minimisation",
+      "Bose-Hubbard model",
+      "Jaynes-Cummings-Hubbard model"
+    ],
+    "builds_on": "Extends TEPID-ADAPT, which builds thermal states of qubit systems from orthogonal references, and CV-ADAPT-VQE, to interacting bosonic and hybrid DV-CV models with symmetry-adapted loading circuits for the reference ensemble."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2610.32882"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.00167"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep04%282026%29122",
+        "10.1007/jhep04(2026)122"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.76.031805"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.00201"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/kbv4-jj51"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.23408"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aec3d1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-025-00259-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.06077"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.06815"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.77.513"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-47186-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2511.22286"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.020355"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09583-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2311.09207"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/1l5j-dfh4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.104.094514"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.012445"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/s5bn-z4jq"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.11245"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.043072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.042405"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-026-03389-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.14.011055"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.4c00544"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-022-01776-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020315"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.26245"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.40.546"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1615509114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0970-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.128.140601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys466"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-019-10988-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ad9fa2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c01313"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2407.15629"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys462"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-017-07770-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/proc.1963.1664"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41570-024-00595-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.2.041014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/app12020759"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.013254"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.76.1055"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.75.281"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/aba19d"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/4rf7-9tfx"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.82.1784"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0008057"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/d1sc02142g"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.042312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep08%282016%29106",
+        "10.1007/jhep08(2016)106"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.100.032107"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041031"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-019-0704-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.1.033062"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/jacs.5c03336"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.220502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep03%282026%29125",
+        "10.1007/jhep03(2026)125"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.20681"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.091602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6455/aa9c99"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0953-4075/37/19/009"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.2c00788"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.14490"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-026-03400-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-0278-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adn2618"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/c7sc04602b"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2005.855930"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/jhep03%282014%29067",
+        "10.1007/jhep03(2014)067"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-06-12-1040"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/09500349314551321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-020-00036-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.65.042323"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/wcms.1340"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.010317"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ac5002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.104.032609"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.27389"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.020310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature09770"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-65198-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-026-03402-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41557-023-01300-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.110.064501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1910.02071"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41592-019-0686-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.l051301"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.28453"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.053315"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.16.054035"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2203.12757"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.84.621"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.220502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-08-572"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-021-00730-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/srep03589"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.020502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.104.075159"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.3c01113"
+      ]
+    }
+  ]
+}

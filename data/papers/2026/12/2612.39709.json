@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "id": "2612.39709",
+  "version": 1,
+  "title": "Classical Simulation of Quantum Annealing via Coherent Cores",
+  "authors": [
+    "Federico Tomás B. Pérez",
+    "Pablo Bermejo",
+    "M. Cerezo"
+  ],
+  "affiliations": [
+    {
+      "name": "Federico Tomás B. Pérez",
+      "affiliations": [
+        "Information Sciences, Los Alamos National Laboratory, Los Alamos, New Mexico 87545, USA",
+        "IFLP - CONICET, Departamento de Física, Facultad de Ciencias Exactas, Universidad Nacional de La Plata, C.C. 67, 1900 La Plata, Argentina"
+      ]
+    },
+    {
+      "name": "Pablo Bermejo",
+      "affiliations": [
+        "Donostia International Physics Center, Paseo Manuel de Lardizabal 4, E-20018 San Sebastián, Spain",
+        "Department of Applied Physics, University of the Basque Country (UPV/EHU), 20018 San Sebastián, Spain"
+      ]
+    },
+    {
+      "name": "M. Cerezo",
+      "affiliations": [
+        "Information Sciences, Los Alamos National Laboratory, Los Alamos, New Mexico 87545, USA",
+        "Quantum Science Center, Oak Ridge, TN 37931, USA"
+      ]
+    }
+  ],
+  "abstract": "We employ coherent-core simulation (CCS) to study the dynamics of disordered quantum Ising magnets realized on D-Wave's Advantage2 processor. The idea behind CCS is that predicting a physical quantity may only require retaining a subset of the quantum correlations generated during the evolution. Here, we investigate to what extent spin correlations can be recovered from the quantum dynamics of smaller regions of the lattice. At short annealing times, we reconstruct the correlators from independent simulations of overlapping regions by exploiting representations in which the correlations exhibit a more local structure. For a 64-spin lattice at annealing times of 2 and 7ns, we obtain mean relative errors below $0.43\\%$ with respect to high-bond-dimension matrix product state reference calculations performed on supercomputers. At longer annealing times, we find it beneficial to couple the regions through compressed quantum baths, obtaining mean relative errors between $1.05\\%$ and $1.67\\%$ across three lattices. Remarkably, all our simulations are performed on a laptop, with representative calculations taking less than 16 seconds at short annealing times and less than 36 minutes at longer times, recorded peak host memory usage below 500MiB, and estimated speedups of up to 184-fold over previously reported tensor-network techniques. Across all five benchmarks and every disorder realization, our predictions are closer to the reference calculations than the measurements obtained with Advantage2. Our results establish CCS as a promising framework for simulating quantum annealing and highlight the importance of quantity-specific simulation techniques when assessing claims of quantum advantage.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.str-el"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T18:38:07Z",
+  "license": null,
+  "comment": "8+11 pages, 5+2 figures, 4 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 70761,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "many-body-physics",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "low",
+      "nature": "medium"
+    },
+    "summary": "The authors simulate the time evolution of disordered Ising spin models of the kind realised in quantum annealers, using classical methods that keep quantum correlations only inside small overlapping regions or in compressed baths. Short anneals are handled by combining independently computed regional correlations through matrix reconstructions, while longer anneals use a blocked matrix-product-state evolution. On a 64-spin lattice the resulting spin correlations deviate from high-accuracy reference calculations by well under one percent for short anneals, and they agree with the references better than the measured hardware data do.",
+    "key_facts": {
+      "main_claim": "Classical coherent-core simulation on a laptop reproduces the longitudinal spin correlations of D-Wave Advantage2 quantum annealing benchmarks more accurately than the hardware measurements do.",
+      "method": "Overlapping small quantum cores are evolved independently and their correlation matrices are recombined through inverse or logarithmic reconstructions; at longer annealing times the cores are coupled through a bond-dimension-limited matrix product state.",
+      "platform_or_code": "D-Wave Advantage2 benchmark instances (classical simulation of the annealing dynamics, not run on hardware)",
+      "headline_numbers": [
+        {
+          "quantity": "mean relative correlation error, 64-spin lattice, short annealing times",
+          "value": "below 0.43%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean relative correlation error, longer annealing times across three lattices",
+          "value": "between 1.05% and 1.67%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "wall time of a representative calculation, short annealing times",
+          "value": "less than 16 seconds",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "wall time of a representative calculation, longer annealing times",
+          "value": "less than 36 minutes",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "peak host memory usage",
+          "value": "below 500 MiB",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "estimated speed-up over previously reported tensor-network techniques",
+          "value": "up to 184-fold",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "coherent-core simulation",
+      "quantum annealing",
+      "D-Wave Advantage2",
+      "disordered Ising magnets",
+      "matrix logarithm reconstruction",
+      "matrix product state",
+      "classical simulation"
+    ],
+    "builds_on": "Extends the coherent-core simulation framework of Ref. [25] to annealing dynamics, and benchmarks against the Advantage2 measurements and MPS reference of Ref. [21] and the tensor-network simulations of Ref. [22]; the new element is recombining overlapping-core correlations through inverse and logarithmic reconstructions, with compressed baths for longer times."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.95.245701"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00018732.2010.514702"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.95.105701"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.033369"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-022-01741-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-05867-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.51.6411"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.54.3328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.72.4137"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.53.8486"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07647-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-018-0410-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030317"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-54701-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abe2824"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.17.044046"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.020317"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-36760-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adf6631"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-67568-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.ado6285"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.08247"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.15759"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.17309"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.17283"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.29058"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.25068"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.06180"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.97.187202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.9.3.031"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1710.07696"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2018.06.001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/2528966"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0024-3795(84)90207-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/13-aos1162"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-319-72456-0_51"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.040502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-5468/2004/04/p04005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.78.012356"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.14063693"
+      ]
+    }
+  ]
+}

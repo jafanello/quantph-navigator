@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "id": "2612.38341",
+  "version": 1,
+  "title": "Bayesian MPC for Two-Qubit Bell-State Preparation under Decoherence and Exchange-Coupling Uncertainty",
+  "authors": [
+    "Thanana Nuchkrua",
+    "Sudchai Boonto",
+    "Xiaoqi Liu",
+    "Woraphrut Kornmaneesang"
+  ],
+  "affiliations": [
+    {
+      "name": "Thanana Nuchkrua",
+      "affiliations": [
+        "Department of Mechanical Engineering, Indian Institute of Technology Bombay, Mumbai, India"
+      ]
+    },
+    {
+      "name": "Sudchai Boonto",
+      "affiliations": [
+        "Department of Control Systems and Instrumentation Engineering, King Mongkut’s University of Technology Thonburi, Bangkok, Thailand"
+      ]
+    },
+    {
+      "name": "Xiaoqi Liu",
+      "affiliations": [
+        "Department of Computer Science, University of Illinois Chicago, Chicago, USA"
+      ]
+    },
+    {
+      "name": "Woraphrut Kornmaneesang",
+      "affiliations": [
+        "Department of Mechatronic Engineering, National Taiwan Normal University, Taipei, Taiwan"
+      ]
+    }
+  ],
+  "abstract": "Preparing a two-qubit Bell state by a fixed deadline is hard when decoherence acts and the exchange coupling is known only through finite-shot data. We develop Bayesian model predictive control (BMPC) that learns the coupling while it prepares the state. Multinomial shot batches update a coupling posterior. Exact Lindblad propagation over each control interval then predicts how one bounded control sequence performs across the plausible couplings. A trace-distance sensitivity bound limits the regularized cost that a globally optimal Bayesian plan can lose. The comparison is with a globally optimal known-coupling plan at the same decision instant and state. Under local regularity assumptions, a second bound limits how far the sequence departs from a local known-coupling solution. This bound includes scenario compression and solver stationarity error. In simulations at a low and a high coupling mismatch, BMPC improves the mean terminal fidelity over nominal MPC at both. Comparisons with fixed-prior ensemble and certainty-equivalent MPC show that the gains come mainly from updating the posterior, not from averaging over scenarios. Robust non-learning designs gain more at the high mismatch but lose at the low one. Only the controllers that update their posterior beat nominal MPC at both.",
+  "categories": [
+    "eess.SY",
+    "quant-ph"
+  ],
+  "primary_category": "eess.SY",
+  "is_cross_list": true,
+  "announced": "2026-12-24",
+  "submitted": "2026-12-23T05:05:35Z",
+  "license": null,
+  "comment": "8 pages, 3 figures, 3 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 48630,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-24T07:33:15+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "control-characterisation",
+        "open-systems"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors prepare a two-qubit Bell state under decoherence when the exchange coupling is unknown. A Bayesian model predictive controller updates a posterior over the coupling from simulated measurement shots and plans each control sequence with exact Lindblad propagation. Simulations show higher terminal fidelity than nominal control at two coupling mismatches, and the gain comes mainly from updating the posterior rather than from averaging over scenarios.",
+    "key_facts": {
+      "main_claim": "A posterior-updating model predictive controller gives higher Bell-state fidelity than nominal control at both tested coupling mismatches, and posterior updating is the source of the gain.",
+      "method": "Numerical simulation of a two-qubit Lindblad model with Bayesian updates of the coupling posterior from multinomial shot batches, plus bounds on suboptimality relative to a known-coupling controller.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "mean terminal fidelity of BMPC at the low coupling mismatch (J*/Jnom = 0.70)",
+          "value": "0.8837 ± 0.0003",
+          "section": "Closed-loop benchmark"
+        },
+        {
+          "quantity": "mean terminal fidelity of BMPC at the high coupling mismatch (J*/Jnom = 1.30)",
+          "value": "0.7803 ± 0.0022",
+          "section": "Closed-loop benchmark"
+        },
+        {
+          "quantity": "recovered percentage of the oracle advantage at J*/Jnom = 0.70",
+          "value": "27.8%",
+          "section": "Closed-loop benchmark"
+        },
+        {
+          "quantity": "recovered percentage of the oracle advantage at J*/Jnom = 1.30",
+          "value": "45.1%",
+          "section": "Closed-loop benchmark"
+        }
+      ]
+    },
+    "keywords": [
+      "Bayesian model predictive control",
+      "Lindblad master equation",
+      "exchange-coupling uncertainty",
+      "Bell-state preparation",
+      "posterior update",
+      "trace-distance sensitivity bound"
+    ],
+    "builds_on": "Extends the authors' preliminary single-qubit study (Nuchkrua et al., 2026) to fixed-deadline two-qubit Bell-state preparation, and compares against certainty-equivalent MPC (Mesbah, 2018) and GRAPE-type robust designs (Khaneja et al., 2005; Chen et al., 2014)."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.23919/acc63710.2025.11107998"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/77qg-p68k"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-06-27-1388"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.89.023402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-10-13-837"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/14/10/103013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jmr.2004.11.004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cdc56724.2024.10886028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01065-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-023-41688-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.arcontrol.2017.11.001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/9.704989"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.112.190501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.102.062605"
+      ]
+    }
+  ]
+}

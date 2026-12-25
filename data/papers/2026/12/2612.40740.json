@@ -1,0 +1,603 @@
+{
+  "schema_version": 1,
+  "id": "2612.40740",
+  "version": 1,
+  "title": "Real-Time Dynamic Decoding for Fast Transversal Architectures",
+  "authors": [
+    "Marco Venere",
+    "M. Subhi Abo Rdan",
+    "Adrian Liu",
+    "Andi Gu",
+    "Juan Pablo Bonilla Ataides",
+    "Ipek Eryilmaz",
+    "Marco D. Santambrogio",
+    "Soonwon Choi",
+    "Mikhail Lukin",
+    "Susanne F. Yelin",
+    "Jason Cong",
+    "Hengyun Zhou"
+  ],
+  "affiliations": [],
+  "abstract": "Large-scale fault-tolerant quantum computing relies on quantum error correction, which requires fast and accurate decoders to infer errors from syndrome measurements. Universal quantum circuits impose an additional requirement: decoded mid-circuit measurement outcomes determine subsequent logical operations, so the decoding problem itself must adapt in real time as the circuit executes. While literature mostly focused on memory experiments and fixed circuits, whose sequence of instructions is static and known in advance, decoding dynamic circuits in real time introduces novel challenges. Here, we develop methods for this dynamic decoding problem, focusing on fast transversal architectures. These architectures require only a constant number of syndrome extraction rounds per logical gate, significantly improving the logical clock speed, but introduce correlations across logical qubits that make dynamic decoding more challenging. To address these challenges, we first exploit the locality of the decoding problem to develop a detector error model (DEM) compiler that assembles precomputed components and updates them on the fly as measurement outcomes determine which gates are executed. This reuse of operation-specific components also guides the design of TRAQ (Transversal, Real-time, Adaptive Quantum decoder), a mixture-of-experts neural decoder in which gate-specific experts are selected dynamically to follow the executed circuit. We implement TRAQ on an FPGA, demonstrating real-time dynamic decoding of transversal surface code circuits, including feed-forward of decoded outcomes on chip, with a microsecond-level latency. Our work paves the way for integrating real-time dynamic decoding into large-scale fault-tolerant quantum computation.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-25",
+  "submitted": "2026-12-24T10:42:24Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 75298,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-25T07:29:22+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "error-correction",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors decode mid-circuit measurements of transversal surface-code circuits in real time, where later gates depend on earlier outcomes. They combine a compiler that rebuilds the detector error model from precomputed blocks with a recurrent neural decoder whose experts are chosen by the executed gate. The neural decoder runs on an FPGA with on-chip feed-forward and gives microsecond-level reaction times, with lower logical failure rates than BP+OSD in simulation.",
+    "key_facts": {
+      "main_claim": "Real-time dynamic decoding is feasible for transversal surface-code circuits with feed-forward, on an FPGA with microsecond-scale latency.",
+      "method": "A detector error model compiler assembles precomputed gate blocks at runtime, and a gate-selected mixture-of-experts neural decoder is trained in simulation and then implemented in FPGA logic.",
+      "platform_or_code": "Rotated surface code; AMD RFSoC 4x2 FPGA, with a port to AMD Alveo V80",
+      "headline_numbers": [
+        {
+          "quantity": "reaction time at distance 3",
+          "value": "0.84 µs",
+          "section": "1. Introduction"
+        },
+        {
+          "quantity": "reaction time at distance 5",
+          "value": "1.26 µs",
+          "section": "1. Introduction"
+        },
+        {
+          "quantity": "decoding time per SE round at distance 3 on the RFSoC",
+          "value": "less than 1 µs",
+          "section": "1. Introduction"
+        },
+        {
+          "quantity": "logical failure rate compared with BP+OSD at distance 3",
+          "value": "up to 4× less often",
+          "section": "1. Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "real-time decoding",
+      "dynamic decoding",
+      "transversal gates",
+      "feed-forward",
+      "detector error model",
+      "mixture-of-experts",
+      "FPGA",
+      "ConvGRU"
+    ],
+    "builds_on": "Extends the compositional DEM work of Microsoft's deq and extended DEMs (Kliuchnikov et al.) and the convolutional Cascade decoder (Gu et al.); here the gate-specific experts cover all transversal Clifford gates including the fold-transversal S, and the decoder is built for on-chip hardware."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/ac0ea1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41928-024-01319-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.13630"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3706628.3708878"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.00054"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08148-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2211.07629"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06927-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.04846"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-06-13-1372"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.13587"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-73331-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.22149"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.14895"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3503222.3507707"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1748-0221/13/07/p07027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1808.06709"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2103.02202"
+      ],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.15917"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.08358"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3609335"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.11719"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.26447"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.13087"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.023181"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce65121.2025.00129"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.21600"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.21660"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.13388"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02295996"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.01779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.12483"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0801.1241"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.07737"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/sk5y-25b1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/nx6p-hjqy"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2208.05758"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3020078.3021744"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.013029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3579371.3589037"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2407.20976"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.26784"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.03073"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3676641.3716005"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.04892"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.25027"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2305.15767"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.08508"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09543-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.16613"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-66773-x"
+      ]
+    }
+  ]
+}

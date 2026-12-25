@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "id": "2612.40045",
+  "version": 1,
+  "title": "Decoembedder: Simultaneous QUBO Decomposition and Minor-Embedding for Quantum Annealers",
+  "authors": [
+    "Aitor Gómez-Tejedor",
+    "Jose P. Pinilla",
+    "Eneko Osaba",
+    "Esther Villar-Rodriguez",
+    "Carlos Gorria-Corres"
+  ],
+  "affiliations": [
+    {
+      "name": "Aitor Gómez-Tejedor",
+      "affiliations": [
+        "TECNALIA, Basque Research and Technology Alliance (BRTA), 48160 Derio, Spain",
+        "University of the Basque Country (UPV/EHU), 48013 Bilbao, Spain"
+      ]
+    },
+    {
+      "name": "Jose P. Pinilla",
+      "affiliations": [
+        "Qulomb, Vancouver, Canada"
+      ]
+    },
+    {
+      "name": "Eneko Osaba",
+      "affiliations": [
+        "TECNALIA, Basque Research and Technology Alliance (BRTA), 48160 Derio, Spain"
+      ]
+    },
+    {
+      "name": "Esther Villar-Rodriguez",
+      "affiliations": [
+        "TECNALIA, Basque Research and Technology Alliance (BRTA), 48160 Derio, Spain"
+      ]
+    },
+    {
+      "name": "Carlos Gorria-Corres",
+      "affiliations": [
+        "University of the Basque Country (UPV/EHU), 48013 Bilbao, Spain"
+      ]
+    }
+  ],
+  "abstract": "The limited connectivity of quantum annealers restricts the size of QUBO problems that can be directly embedded into current hardware. We propose Decoembedder, a methodology that jointly performs QUBO decomposition and minor-embedding to generate high-quality warm starts for larger instances. Decoembedder combines a variable-selection strategy that promotes the retention of coefficient mass within blocks with an incremental embedding procedure that adapts block sizes to hardware connectivity. We derive upper bounds on the expected optimality gap of the resulting warm starts, distinguishing subproblem solution errors from decomposition errors. We further introduce a centered formulation that halves the contribution of cut interactions to the error bound without additional embedding requirements. Experiments on 150 QUBO instances using a D-Wave Advantage2 quantum annealer show that Decoembedder embeds larger subproblems, preserves a greater fraction of the original objective's coefficient mass within them, and produces lower-energy warm starts than a baseline decomposition method. The centered formulation generally improves warm-start quality across both benchmark families and decomposition methods.",
+  "categories": [
+    "quant-ph",
+    "cs.ET"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-25",
+  "submitted": "2026-12-23T22:32:21Z",
+  "license": null,
+  "comment": "This paper has been submitted for review to the journal Expert Systems with Applications",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 76955,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-25T07:29:22+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-algorithms",
+        "compilation-architecture",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The authors split a large QUBO problem into blocks that fit the connectivity of a quantum annealer, growing each block by the coefficient mass it keeps while checking that it can still be embedded. They also add a centred linear-bias variant that tightens an error bound on the combined warm start. On tests with a D-Wave Advantage2 device across 150 instances, the method keeps more of the objective inside its subproblems and gives lower-energy warm starts than the baseline decomposer.",
+    "key_facts": {
+      "main_claim": "Choosing QUBO blocks and their minor embeddings jointly gives warm starts with lower energy than the Energy Impact baseline on a D-Wave Advantage2 annealer.",
+      "method": "Greedy block growth driven by a priority queue, with clique embedding and iterative Minorminer extension, plus a centred linear-bias formulation that halves the cut-interaction term in the error bound.",
+      "platform_or_code": "D-Wave Advantage2 quantum annealer",
+      "headline_numbers": [
+        {
+          "quantity": "number of QUBO instances in the experiments",
+          "value": "150 QUBO instances",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "median centred warm-start gap on synthetically clustered instances at 0.1 ms and 1 ms embedding timeout",
+          "value": "0.053 and 0.034",
+          "section": "Trade-off between construction time and warm-start quality"
+        },
+        {
+          "quantity": "lowest median centred gap on synthetically clustered instances at 10 ms timeout",
+          "value": "0.017",
+          "section": "Trade-off between construction time and warm-start quality"
+        },
+        {
+          "quantity": "reduction in median disagreement at 10 ms, induced formulation, clustered instances",
+          "value": "approximately 19 percentage points",
+          "section": "Assignment stability in Hamming distance"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum annealing",
+      "minor embedding",
+      "QUBO decomposition",
+      "warm start",
+      "D-Wave Advantage2",
+      "energy impact decomposer"
+    ],
+    "builds_on": "Extends D-Wave's Energy Impact decomposer and its clique and Minorminer embedding tools by growing blocks only as far as embedding feasibility allows."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs.2006.44"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tc.2021.3138629"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.286.5439.509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-021-00039-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2014.00056"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/access.2021.3070490"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-015-1150-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1406.2741"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0004-3702%2890%2990046-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jat.2024.106116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5486/pmd.1959.6.3-4.12"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/spe.4380211102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.future.2026.108481"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01541028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-021-82740-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-026-05293-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2211.02184"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2014.00005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-018-38388-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/e28080886"
+      ]
+    }
+  ]
+}

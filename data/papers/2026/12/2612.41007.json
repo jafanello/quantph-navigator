@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "id": "2612.41007",
+  "version": 1,
+  "title": "Reducing the Cost of Formally Verified Quantum Phase Estimation for FeMoco",
+  "authors": [
+    "Hao Wu",
+    "Honghui Shang"
+  ],
+  "affiliations": [
+    {
+      "name": "Hao Wu",
+      "affiliations": [
+        "State Key Laboratory of Precision and Intelligent Chemistry, Hefei National Laboratory, University of Science and Technology of China, Hefei, China"
+      ]
+    },
+    {
+      "name": "Honghui Shang",
+      "affiliations": [
+        "State Key Laboratory of Precision and Intelligent Chemistry, Hefei National Laboratory, University of Science and Technology of China, Hefei, China"
+      ]
+    }
+  ],
+  "abstract": "We verify three quantum phase estimation circuits for a 76-orbital, 113-electron fixed-point FeMoco Hamiltonian. Lean 4 certifies a 1 mHa capped root-mean-square error bound for every eigenstate in the 113-electron sector. On 333-qubit P450, independent search cuts verified T gates by 0.57%. On FeMoco, schedule shortening and walk recompilation cut T gates by 9.02% from our baseline to $2.50 \\times 10^9$ on 734 logical qubits. With four factories, we estimate 6.454 h of magic-state supply per shot, 25.9% below Low et al. and 17.4% below Fu and Shang in the same model.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-25",
+  "submitted": "2026-12-24T13:56:37Z",
+  "license": null,
+  "comment": "8 pages, 5 figures, 4 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 30423,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-25T07:29:22+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "resource-estimation",
+        "quantum-algorithms",
+        "compilation-architecture"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors check, with a Lean 4 proof, that several quantum phase estimation circuits for the iron-molybdenum cofactor compute a molecular energy to a stated accuracy. They shorten the query schedule and recompile the walk to lower the count of T gates and the magic-state supply time, which they compare with earlier published designs under one cost model.",
+    "key_facts": {
+      "main_claim": "A machine-checked FeMoco phase estimation circuit reduces the T gate count by 9.02 percent relative to the authors' own baseline and needs about 6.45 hours of magic-state supply per shot with four factories.",
+      "method": "Schedule shortening and walk recompilation are applied to a double-factorised walk circuit, with the energy readout guarantee and the gate counts certified in Lean 4 and the supply time estimated with a surface-code model.",
+      "platform_or_code": "Lean 4 proof framework and the OpenFermion resource estimator, for a surface-code fault-tolerant model",
+      "headline_numbers": [
+        {
+          "quantity": "T gate count of the verified FeMoco circuit",
+          "value": "2.50 × 10^9",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Logical qubits of the verified FeMoco circuit",
+          "value": "734",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Reduction in T gates from the baseline on FeMoco",
+          "value": "9.02%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Magic-state supply time per shot with four factories",
+          "value": "6.454 h",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Reduction in supply time relative to Low et al.",
+          "value": "25.9%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Capped root-mean-square error bound for each eigenstate",
+          "value": "1 mHa",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "lean 4 formal verification",
+      "quantum phase estimation",
+      "feMoco",
+      "cytochrome p450",
+      "walk recompilation",
+      "magic-state factories",
+      "t count"
+    ],
+    "builds_on": "Extends the verified P450 phase estimation of Shirobokov et al. and the FeMoco resource estimates of Low et al. and Fu and Shang, by shortening the query schedule and packing the walk register so that both query count and per-query cost fall."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.9b00829"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.85.5098"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-12-02-208"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/f6l1-cdz7",
+        "10.1103/yngp-5fpm"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-79876-5%5f37"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3456877"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-04-30-135"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-06-18-74"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2203533119"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3434318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6b00407"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1679199"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/m3fj-m4rm"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.110501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-37587-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5063376"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/pb2g-j9cw"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab8ebc"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3723153"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2210/pdb3u7q/pdb"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1619152114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.17066718"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1214025"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.033055"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.1c00385"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.aeg7106"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3571222"
+      ]
+    }
+  ]
+}

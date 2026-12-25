@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "id": "2612.40562",
+  "version": 1,
+  "title": "Synthesizing Low-Depth Quantum Circuits of Linear Layers",
+  "authors": [
+    "Namil Kim",
+    "Seungjun Baek",
+    "Wonwoo Song",
+    "Jongsung Kim"
+  ],
+  "affiliations": [],
+  "abstract": "We present LOWER (Layer-wise Optimization With Exploration and Refinement), a matrix-decomposition framework for synthesizing low-depth, ancillafree controlled-NOT (CNOT) circuits for cryptographic linear layers. LOWER jointly selects compatible row or column operations from the same matrix state and updates the matrix once per layer. It combines probabilistic exploration during layer construction with depth-oriented local refinement and global rescheduling to reduce circuit depth and CNOT gate count. Across 73 targets, LOWER improves the best reported CNOT depth for 45, matches it for 14, and provides the first reported ancilla-free CNOT circuits for the remaining 14. For the MixColumn transformation of the Advanced Encryption Standard (AES), LOWER reduces depth from 10 to 9 and CNOT gate count from 105 to 98 relative to the previous depth-oriented circuit. Our circuit for the full 320 * 320 Ascon linear layer uses 1,326 CNOT gates at depth 15. For all four SHA-256 linear functions, LOWER improves on prior ancilla-free CNOT circuits in both depth and CNOT gate count. To our knowledge, it also provides the first reported ancilla-free CNOT circuits for all four SHA-512 linear functions. We further evaluate the impact of our optimized MixColumn circuits on the overall gate count and depth of existing quantum implementations of AES-128.",
+  "categories": [
+    "quant-ph",
+    "cs.CR"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-25",
+  "submitted": "2026-12-24T08:19:23Z",
+  "license": null,
+  "comment": "38 pages, 8 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 117084,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-25T07:29:22+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "compilation-architecture"
+      ],
+      "application_area": [
+        "other"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "low"
+    },
+    "summary": "The authors introduce LOWER, a synthesis method that builds ancilla-free CNOT circuits for invertible binary matrices by choosing one layer of compatible row or column additions at a time from a common matrix state. A refinement stage resynthesises windows of consecutive layers and reschedules the fixed gates globally. On 73 linear-layer targets it improves the best reported depth for 45, and for the AES MixColumn and a full Ascon linear layer it gives shallower circuits than previous work.",
+    "key_facts": {
+      "main_claim": "Layer-wise selection of compatible operations yields ancilla-free CNOT circuits with lower depth, and often lower gate count, than prior methods for most of 73 cryptographic linear-layer targets.",
+      "method": "Greedy layer construction via maximum-weight matching on Hamming-weight score gains, with zero-gain exploration, window resynthesis and CP-SAT global rescheduling.",
+      "platform_or_code": "LOWER, a matrix-decomposition synthesis framework",
+      "headline_numbers": [
+        {
+          "quantity": "targets for which best reported CNOT depth is improved",
+          "value": "45 of 73",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "AES MixColumn circuit depth, new versus previous depth-oriented circuit",
+          "value": "10 to 9",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "AES MixColumn CNOT gate count, new versus previous depth-oriented circuit",
+          "value": "105 to 98",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "full 320 x 320 Ascon linear layer CNOT gate count and depth",
+          "value": "1,326 CNOT gates at depth 15",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "ancilla-free CNOT circuits",
+      "linear layer synthesis",
+      "MixColumn",
+      "Ascon",
+      "SHA-2",
+      "CP-SAT rescheduling",
+      "cryptographic linear layers"
+    ],
+    "builds_on": "Extends the operation-wise depth-oriented synthesis of Shi and Feng [35] and the matrix-decomposition framework of Xiang et al. [41] by updating the matrix once per feasible layer instead of once per operation."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-018-1864-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/socc62300.2024.10737862"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-662-53018-4%5f23"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.6028/jres.069b.013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2021.3091648"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-319-29360-8%5f3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/237814.237866"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.46586/tches.v2025.i1.656-683"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-91107-1%5f6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.62056/ay11zo-3y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tetc.2025.3546648"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-45724-2%5f10"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.46586/tosc.v2017.i4.130-168"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.46586/tches.v2025.i1.586-631"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9781611975994.13"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.46586/tches.v2026.i3.1152-1176"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2020.2965697"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1049/ise2.12074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-662-52993-5%5f7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-023-04002-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-662-52993-5%5f6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-981-99-8727-6%5f3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.6028/nist.fips.197"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.6028/nist.fips.180-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/math12091337"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/svcc61185.2024.10637311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic8.3-4-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.46586/tches.v2018.i2.298-336"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.46586/tosc.v2016.i1.95-113"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-319-59870-3%5f1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-981-96-0944-4%5f12"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-662-48116-5%5f23"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.6028/nist.sp.800-232"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-032-13301-4%5f15"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-09-21-2212"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.46586/tosc.v2020.i2.120-145"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.46586/tosc.an2i89ylpgf9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.46586/tosc.v2024.i2.322-347"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tc.2024.3449094"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-26553-2%5f7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-022-03518-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-64834-3%5f24"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-022-03477-x"
+      ]
+    }
+  ]
+}

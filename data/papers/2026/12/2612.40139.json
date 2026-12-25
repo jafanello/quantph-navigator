@@ -1,0 +1,997 @@
+{
+  "schema_version": 1,
+  "id": "2612.40139",
+  "version": 1,
+  "title": "Classically trained IQP ensembles for Gibbs state preparation on a quantum computer",
+  "authors": [
+    "Marlene Funck",
+    "Carla Sophie Rieger",
+    "Ricard Puig",
+    "Rebecca Chang",
+    "Quoc Chuong Nguyen",
+    "Sergi Ramos-Calderer",
+    "Supanut Thanasilp",
+    "Roland C. Farrell"
+  ],
+  "affiliations": [
+    {
+      "name": "Marlene Funck",
+      "affiliations": [
+        "Institut für Theoretische Physik, Leibniz Universität Hannover, Germany"
+      ]
+    },
+    {
+      "name": "Carla Sophie Rieger",
+      "affiliations": [
+        "Peter Grünberg Institut — Quantum Computing Analytics (PGI 12), Forschungszentrum Jülich, 52425 Jülich, Germany",
+        "Department of Engineering and Design, Technical University of Munich, Munich, Germany"
+      ]
+    },
+    {
+      "name": "Ricard Puig",
+      "affiliations": [
+        "Institute of Physics, École Polytechnique Fédérale de Lausanne (EPFL), CH-1015 Lausanne, Switzerland",
+        "Centre for Quantum Science and Engineering, École Polytechnique Fédérale de Lausanne (EPFL), CH-1015 Lausanne, Switzerland"
+      ]
+    },
+    {
+      "name": "Rebecca Chang",
+      "affiliations": [
+        "Department of Computer Science, University of Warwick"
+      ]
+    },
+    {
+      "name": "Quoc Chuong Nguyen",
+      "affiliations": [
+        "Institute of Fundamental and Applied Sciences, Duy Tan University, Ho Chi Minh City, 700000, Vietnam",
+        "Faculty of Natural Sciences, Duy Tan University, Da Nang 550000, Vietnam"
+      ]
+    },
+    {
+      "name": "Sergi Ramos-Calderer",
+      "affiliations": [
+        "Centre for Quantum Technologies, National University of Singapore, Singapore"
+      ]
+    },
+    {
+      "name": "Supanut Thanasilp",
+      "affiliations": [
+        "Chula Intelligent and Complex Systems Center of Excellence, Department of Physics, Faculty of Science, Chulalongkorn University, Bangkok, Thailand, 10330",
+        "Siam Quantum Square, Faculty of Science, Chulalongkorn University, Bangkok, Thailand"
+      ]
+    },
+    {
+      "name": "Roland C. Farrell",
+      "affiliations": [
+        "Institute for Quantum Information and Matter, California Institute of Technology"
+      ]
+    }
+  ],
+  "abstract": "Preparing Gibbs states on quantum computers offers a route to exploring equilibrium phases and finite-temperature dynamics. Here, we introduce a classically trainable variational ansatz for preparing approximate Gibbs states and use it to study a quantum spin glass on Quantinuum's trapped-ion quantum computer. The ansatz requires no ancillas and consists of an ensemble of generalized IQP circuits controlled by an autoregressive belief network. Its structure permits efficient classical evaluation of the free energy, enabling training via free-energy minimization. Despite this, we present arguments that sampling measurement outcomes from subfamilies of the ansatz can be classically hard. We apply our ansatz to the transverse-field Ising model with random couplings and deploy the trained circuit ensembles on up to 96 qubits of the quantum processor. As the target temperature is lowered, we observe a transition from a paramagnet to a quantum spin glass that is consistent with quantum Monte Carlo calculations. The onset of glassy order is detected through both long-range spin-spin correlations and statistics of the measured bitstrings. Our ansatz can be applied to a broad range of systems and provides a NISQ-friendly starting point for quantum simulations at finite temperature.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-25",
+  "submitted": "2026-12-24T01:08:38Z",
+  "license": null,
+  "comment": "47 pages, 11 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 181187,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-25T07:29:22+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-simulation",
+        "hardware-trapped-ions",
+        "many-body-physics"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors train a variational circuit classically to approximate thermal states of a random transverse-field Ising spin glass, using an ensemble of IQP-type circuits with a classical belief network controlling the input bitstrings. The trained circuits are then run on a trapped-ion processor with up to 96 qubits, where the measured transition temperature agrees with classical quantum Monte Carlo within error bars. Glassy order is also visible in the clustering of the measured bitstrings.",
+    "key_facts": {
+      "main_claim": "A classically trained ensemble of generalized IQP circuits prepares approximate Gibbs states that show a paramagnet-to-spin-glass transition when run on a trapped-ion quantum computer.",
+      "method": "The free energy is minimized classically with a warm-start schedule over decreasing temperatures, and the trained circuit ensemble is then sampled on the quantum device with a fresh input bitstring for each shot.",
+      "platform_or_code": "Quantinuum Helios-1 trapped-ion quantum processor",
+      "headline_numbers": [
+        {
+          "quantity": "number of qubits on the quantum processor",
+          "value": "up to 96 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "critical inverse temperature measured on the device",
+          "value": "1.35 with +0.22 / -0.11 uncertainty",
+          "section": "IV.1 Observables"
+        },
+        {
+          "quantity": "fidelity per spin for the ansatz at N between 14 and 20",
+          "value": "f = 0.9879(5)",
+          "section": "III.1 Ansatz fidelity"
+        }
+      ]
+    },
+    "keywords": [
+      "IQP circuits",
+      "Gibbs state preparation",
+      "quantum spin glass",
+      "autoregressive belief network",
+      "warm-start training",
+      "mixed-state negativity",
+      "trapped-ion processor"
+    ],
+    "builds_on": "Extends the mixed-state ansatz of Ref. [80], which pairs an autoregressive distribution with a general circuit, by restricting the circuit to IQP+1q form so that the free energy can be trained classically at scale."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.83.5162"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.03640"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jsait.2020.3015235"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae2202/meta"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/276698.276708"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2310.08912"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2501.04776"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac7d06"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.93.032123"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.25409"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.13844"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2403.16850"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.93.025003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.66.066110"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.080501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2010.0301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2017-04-25-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.33144"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-5468/2005/04/p04010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/t59v-8flk"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.78.012335"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-12-21-114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09583-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2303.18224"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2311.09207"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-68536-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1998.0164"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-08999-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.012445"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-00288-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.00529"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-026-03389-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs54457.2022.00038"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.26245"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.109.114510"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020315"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-026-03436-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.040339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/srep25598"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/rw81-k8vk"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10445-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/b6mc-w34s"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qua.27021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aat2025"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.26577"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0375-9601%2897%2900416-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.06675"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.03974"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "pii/0375960"
+      ],
+      "dois": [
+        "10.1016/0375-9601%2893%2990880-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1143/jpsj.65.1604"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0022-3719/18/33/013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/m5kb-4f43"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/09500349414552171"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.108.042406"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2011.04672"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.30149"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-05867-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9511026"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.211602"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.12582"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.11195"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.18515"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.11014"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.02404"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.08476"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.12.021022"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.23165"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-642-10589-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-025-00813-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.78.134424"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.15608"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.14576"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.23546"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6633/ab1ca4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-03-09-2014"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.15184"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/aba19d"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/cbrd-ssnm"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.41.9301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.100.032107"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21105/joss.00205"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.37236/1819"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/pl00011099"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.07889"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adh9932"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.06260"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-5468/aa5286"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.100.176403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ppnp.2022.103991"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.40250"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21231/906p-4d78"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21231/0kvz-ve57"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.01320"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-02-01-1239"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.00268"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-6596/78/1/012057"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.06137"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.010317"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.28536"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9781611978322.30"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10676-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.39.11828"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.52.384"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.02934"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00902-0"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.04878"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.06180"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.220401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.109.032408"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/csie.2009.950"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/j.1538-7305.1948.tb01338.x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.11042"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2008.0443"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.93.022128"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.35.1792"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.09749"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.27815"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.010317"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.81.174407"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.56.1082"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.32388"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic11.9-10-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.74.197"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1910.02071"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.65.032314"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0034-4885/66/12/r01"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052325"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.02600"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-27045-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-55354-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.22.054005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.05947"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.140603"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.25784"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.013183"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1167343"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/qr72-51v1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/m538-45pk"
+      ]
+    }
+  ]
+}

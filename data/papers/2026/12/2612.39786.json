@@ -1,0 +1,656 @@
+{
+  "schema_version": 1,
+  "id": "2612.39786",
+  "version": 1,
+  "title": "A Pfaffian Weight Formula for Simulations of Interacting Majorana Zero Modes",
+  "authors": [
+    "Mark Johnston",
+    "Emilie Huffman"
+  ],
+  "affiliations": [
+    {
+      "name": "Mark Johnston",
+      "affiliations": [
+        "Department of Physics and Center for Functional Materials, Wake Forest University, Winston-Salem, North Carolina 27109, USA"
+      ]
+    },
+    {
+      "name": "Emilie Huffman",
+      "affiliations": [
+        "Department of Physics and Center for Functional Materials, Wake Forest University, Winston-Salem, North Carolina 27109, USA"
+      ]
+    }
+  ],
+  "abstract": "Majorana zero modes (MZMs) can emerge as the collective behavior of fermions on a lattice. Any platform dense enough to engineer a useful number of qubits, such as a vortex lattice in an iron-based superconductor, an array of nanowires, or a patterned topological-insulator surface, must host many interacting Majorana modes. The collective behavior is difficult to simulate with conventional nonperturbative quantum many-body methods such as quantum Monte Carlo (QMC), because the Majorana models have no conserved particle number, and the standard QMC weight is a square root of a determinant with an unresolved sign. This work describes a way around that obstacle. Here the weight of an interaction-expansion configuration is shown to be a single Pfaffian of a matrix whose dimension is set by the expansion order alone, and which resolves the sign of the weight. This is in contrast to the known result in quantum information called the matchgate-shadow formula, which involves Pfaffians of matrices whose dimensions are the lattice size times the number of operators, which will grow to be very large as timestep $d\\tau\\rightarrow 0$. We demonstrate the use of this Pfaffian formula by applying it to QMC simulations of a new interacting Zigzag Majorana-Hubbard model on the honeycomb lattice that is time-reversal symmetric. After introducing the model, we give an effective description of it as a Kitaev honeycomb magnet, study it numerically for interaction coupling $g>0$, and show that its phase diagram consists of an extended semimetal phase for nonzero $g$ which favors the Haldane mass channel, but any potential phase transition will be at some finite $g$ outside of our simulation window. This is in contrast to the previously studied Majorana-Hubbard model on the honeycomb lattice which breaks time-reversal and has a massive Haldane phase already at arbitrarily small $g>0$.",
+  "categories": [
+    "cond-mat.str-el",
+    "hep-lat",
+    "nucl-th",
+    "quant-ph"
+  ],
+  "primary_category": "cond-mat.str-el",
+  "is_cross_list": true,
+  "announced": "2026-12-25",
+  "submitted": "2026-12-23T19:00:01Z",
+  "license": null,
+  "comment": "33 pages, 6 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 113656,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-25T07:29:22+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "many-body-physics"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors derive a closed Pfaffian expression for the weights of a continuous-time expansion of interacting Majorana fermion models. Its matrix size depends only on the expansion order, not on the system volume, and it is shown to agree with an existing matchgate formula. They apply it in quantum Monte Carlo to a new time-reversal-symmetric Majorana-Hubbard model on the honeycomb lattice, which shows a semimetal phase at positive coupling with any transition lying outside the simulated range.",
+    "key_facts": {
+      "main_claim": "A Pfaffian whose dimension depends only on the expansion order gives a sign-resolved weight for interacting Majorana models, and the new honeycomb model stays semimetallic at positive coupling within the simulated window.",
+      "method": "Grassmann integration over the expansion configuration turns the trace of Majorana binomials into a Pfaffian, which is checked against the matchgate formula and then used in quantum Monte Carlo simulations.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "largest system simulated",
+          "value": "288 sites",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "Pfaffian weight formula",
+      "Majorana-Hubbard model",
+      "quantum Monte Carlo",
+      "Zigzag Majorana-Hubbard model",
+      "Haldane mass",
+      "Kitaev honeycomb magnet"
+    ],
+    "builds_on": "Extends the square-lattice Majorana-Hubbard Pfaffian work of the same authors and the matchgate trace formula of Wan et al., by giving a Pfaffian whose dimension grows with expansion order rather than with system volume times order."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.96.125121"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0034-4885/75/7/076501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-540-74686-7%5f10"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02710281"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.108.042505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.24.2278"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0404180"
+      ],
+      "dois": [
+        "10.26421/qic5.3-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aam.2012.12.001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.81.109"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.aay0443"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.91.165402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/npjqi.2015.1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05585-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.81.134509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41578-021-00336-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.100.096407"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.105.085151"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1248253"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.83.349"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.61.2015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/zcv7-bj92"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.21631"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.96.035129"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.97.146401"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.24887"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.98.186809"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.166802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.96.114502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.101.074501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.89.111101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.86.268"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.102.017205"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.105.045120"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.26881"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2008.0189"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.98.161409"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.95.235305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-018-0274-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.115.157202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1070/1063-7869/44/10s/s29"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2005.10.005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-5468/2014/11/p11006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.76.075103"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.08944"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.98.115123"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.100.195146"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04744-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.91.241117"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.267002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-conmatphys-033117-054307"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41578-018-0003-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.105.077001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41563-019-0397-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/ptep/ptad084"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08445-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.92.085139"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2515-7639/ad5763"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physletb.2018.02.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1222360"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.80.1083"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0029-5582%2866%2990096-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.105.177002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.206403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.031006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6633/ab28ef"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.99.085110"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.115.166401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.92.235123"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.61.10267"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevc.79.021302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.72.035122"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.43.5950"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.53.2449"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.95.045144"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.037209"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.116.257003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-019-0038-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.023189"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.94.170201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.103.115128"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.5.041038"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.98.245120"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-023-04844-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aao1797"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.115.250601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.116.250601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.110.075146"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2331130.2331138"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.114.017001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.226501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.ade0850"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aan4596"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aax0274"
+      ]
+    }
+  ]
+}

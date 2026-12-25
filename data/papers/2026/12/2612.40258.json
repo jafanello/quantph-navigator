@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "id": "2612.40258",
+  "version": 1,
+  "title": "DQI-Inspired Polynomial Filters for Molecular Trial States",
+  "authors": [
+    "Yusheng Yang",
+    "Xuhong Song"
+  ],
+  "affiliations": [
+    {
+      "name": "Xuhong Song",
+      "affiliations": [
+        "Arclight Quantum Computing Inc., Beijing, China"
+      ]
+    }
+  ],
+  "abstract": "We construct molecular trial states by weighting basis states with a polynomial of their diagonal energies. At fixed label probabilities, we bound the energy gain obtainable by changing relative signs with Pauli $Z$ gates. For a degree-four diagonal fit in a Clifford basis, the bound certifies an energy below the lowest allowed diagonal entry at 35 of 39 geometries of $\\mathrm{H}_4$, $\\mathrm{H}_6$ and $\\mathrm{H}_2\\mathrm{O}$. A conditional expectation algorithm finds such signs at all 39. When we optimize the full energy, selecting determinants lowers the mean error, while rotating the selected basis gives no further mean improvement. We simulate two ways to prepare the resulting degree-four $\\mathrm{H}_4$ states. Decoded quantum interferometry (DQI) with postselection costs 65.7 CNOTs per copy on average. Grouping coefficients classically before loading costs 13.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-25",
+  "submitted": "2026-12-24T03:47:02Z",
+  "license": null,
+  "comment": "8 pages, 2 figures, 3 tables. Code and data available at [https://github.com/yushengyangchem/dqi-mts](https://github.com/yushengyangchem/dqi-mts)",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 22238,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-25T07:29:22+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-algorithms",
+        "quantum-simulation"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The authors build molecular trial states by weighting Clifford-basis basis states with a polynomial of their diagonal energies, then flipping relative signs with Pauli Z gates. They derive an energy bound showing that sign changes alone can push the energy below the lowest diagonal entry at most of the tested geometries of H4, H6 and H2O. For H4 they also compare the gate cost of decoded quantum interferometry with direct loading of classically grouped coefficients, which is far cheaper.",
+    "key_facts": {
+      "main_claim": "Sign changes at fixed label probabilities can lower the energy of a polynomial-weighted trial state below the lowest allowed diagonal entry, and classical grouping prepares the H4 state with fewer CNOTs than decoded quantum interferometry.",
+      "method": "Energy bounds from grouped off-diagonal couplings, a conditional expectation algorithm for choosing Z sign masks, and PySCF STO-3G calculations at 39 geometries, with gate counts for two preparation circuits.",
+      "platform_or_code": "PySCF (STO-3G) and Qiskit 2.6.2 (prepare_state, all-to-all connectivity)",
+      "headline_numbers": [
+        {
+          "quantity": "CNOTs per copy for the degree-four H4 state prepared by DQI with postselection",
+          "value": "65.7 CNOTs",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "CNOTs for the H4 state prepared by classical grouping of coefficients",
+          "value": "13 CNOTs",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "geometries where the energy bound certifies an energy below the lowest diagonal entry",
+          "value": "35 of 39",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "determinants retained after selection for H4",
+          "value": "20 to 8",
+          "section": "Section 4.1"
+        },
+        {
+          "quantity": "mean energy error in the Clifford basis before and after sign optimization",
+          "value": "477.9 mEh to 203.3 mEh",
+          "section": "Section 4.3"
+        }
+      ]
+    },
+    "keywords": [
+      "trial states",
+      "decoded quantum interferometry",
+      "Pauli Z sign masks",
+      "conditional expectation",
+      "Clifford diagonalization",
+      "H4 H6 H2O"
+    ],
+    "builds_on": "Decoded quantum interferometry and its Hamiltonian version [1, 2, 3], applied here to weight molecular basis states with a polynomial plus classically chosen Pauli Z signs, rather than to the self-consistent-field optimization or Clifford circuit search of the related works [6, 7]."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09527-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.10666"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.07913"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2209.09564"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2302.11734"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c00948"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3567955.3567958"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.21907"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.0c00008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-09-12-322"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.022417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0006074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.9b00829"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.032439"
+      ]
+    }
+  ]
+}

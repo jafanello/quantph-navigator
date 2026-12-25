@@ -1,0 +1,492 @@
+{
+  "schema_version": 1,
+  "id": "2612.39794",
+  "version": 1,
+  "title": "Super-resolution estimation of energy differences within and between Hamiltonians",
+  "authors": [
+    "Dáire Scully",
+    "Emily Haworth",
+    "Luis Escalera-Moreno",
+    "Bruno Murta",
+    "Peter Jung",
+    "Christian Gogolin",
+    "Martin Kliesch"
+  ],
+  "affiliations": [
+    {
+      "name": "Dáire Scully",
+      "affiliations": [
+        "Institute for Quantum Inspired and Quantum Optimization, Hamburg University of Technology, Germany"
+      ]
+    },
+    {
+      "name": "Emily Haworth",
+      "affiliations": [
+        "Institute for Quantum Inspired and Quantum Optimization, Hamburg University of Technology, Germany",
+        "Covestro Deutschland AG, Germany"
+      ]
+    },
+    {
+      "name": "Luis Escalera-Moreno",
+      "affiliations": [
+        "Institute for Quantum Inspired and Quantum Optimization, Hamburg University of Technology, Germany"
+      ]
+    },
+    {
+      "name": "Bruno Murta",
+      "affiliations": [
+        "Institute for Quantum Inspired and Quantum Optimization, Hamburg University of Technology, Germany"
+      ]
+    },
+    {
+      "name": "Peter Jung",
+      "affiliations": [
+        "German Aerospace Center (DLR) and Technical University Berlin"
+      ]
+    },
+    {
+      "name": "Christian Gogolin",
+      "affiliations": [
+        "Lorentz Institute for Theoretical physics, Leiden University, Netherlands",
+        "Covestro Deutschland AG, Germany"
+      ]
+    },
+    {
+      "name": "Martin Kliesch",
+      "affiliations": [
+        "Institute for Quantum Inspired and Quantum Optimization, Hamburg University of Technology, Germany"
+      ]
+    }
+  ],
+  "abstract": "Calculating the energy spectra of quantum-mechanical Hamiltonians is a promising application of quantum computers. Algorithmic shadow spectroscopy aims to achieve this by extracting energy differences from a large collection of time-evolved observables measured via classical shadows. In this work, we significantly improve upon the post-processing of algorithmic shadow spectroscopy by integrating it with super-resolution methods MUSIC and ESPRIT. For maximum evolution time $T$, these methods can achieve the Cramér--Rao bound scaling $\\propto T^{-1.5}$, compared with the original $\\propto T^{-1}$ scaling. As an application, we directly estimate ground-state energy differences $E_{0}-F_{0}$ between distinct Hamiltonians by generalizing the original setting. This is done by time-evolving a block-diagonal Hamiltonian which embeds the two target Hamiltonians. We benchmark this direct approach against estimating $E_{0}-F_{0}$ via estimation of $E_{0}$ and $F_{0}$ independently. When preparing exact ground states, we find that direct estimation can reduce $T$ by up to a factor of $2^{2/3}$ at the same shot count per time step as indirect estimation, or alternatively the total shot count can be reduced by up to a factor of $4$ for the same $T$. We find that these improvements decay with the overlap of the ground states $\\left|\\langle E_{0}| F_{0}\\rangle\\right|$. Lastly, when preparing initial states supported over many energy eigenstates, we identify a practical barrier to advantage with direct estimation.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-25",
+  "submitted": "2026-12-23T19:00:02Z",
+  "license": null,
+  "comment": "22 pages, 11 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 98741,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-25T07:29:22+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "quantum-simulation"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors improve algorithmic shadow spectroscopy, which extracts energy gaps from time-evolved Pauli observables, by replacing its Fourier post-processing with the super-resolution methods MUSIC and ESPRIT. They also propose estimating the difference between the ground-state energies of two Hamiltonians directly, using a block-diagonal embedding and a single ancilla. Analytic and numerical comparisons indicate that the direct route can save evolution time or shots, with gains that shrink as the two ground states overlap less.",
+    "key_facts": {
+      "main_claim": "Super-resolution post-processing reaches the Cramer-Rao scaling in the maximum evolution time, and direct estimation of a ground-state energy difference between two Hamiltonians can beat separate estimation when the two ground states overlap strongly.",
+      "method": "Root-MUSIC and ESPRIT applied to the autocorrelation matrix of classical-shadow time series, plus a single-ancilla controlled-evolution circuit on a block-diagonal Hamiltonian, compared with independent estimates by analysis and by numerical simulation of an H2O molecule.",
+      "platform_or_code": "Numerical simulation of an H2O molecule in the STO-3G basis; no hardware data",
+      "headline_numbers": [
+        {
+          "quantity": "precision scaling of the super-resolution estimator with maximum evolution time T",
+          "value": "proportional to T^-1.5",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in evolution time T for direct versus indirect estimation at the same shot count per time step",
+          "value": "up to a factor of 2^(2/3)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in total shot count for direct versus indirect estimation at the same T",
+          "value": "up to a factor of 4",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "accuracy of the estimated H2O gap with smoothed MUSIC and ESPRIT",
+          "value": "epsilon ~ 1.6 mHa",
+          "section": "III.3 Numerical Simulation: Water Molecule"
+        }
+      ]
+    },
+    "keywords": [
+      "algorithmic shadow spectroscopy",
+      "root-MUSIC",
+      "ESPRIT",
+      "temporal smoothing",
+      "direct energy difference estimation",
+      "Hamiltonian gadget",
+      "Loschmidt amplitude"
+    ],
+    "builds_on": "Extends algorithmic shadow spectroscopy of Ref. [10] by replacing its Fourier post-processing with root-MUSIC and ESPRIT, and extends the direct ground-state difference idea of Ref. [54] with an explicit block-diagonal Hamiltonian gadget and a cost comparison against separate estimation."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.sigpro.2008.03.015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icassp.1983.1172124"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.140601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/imaiai/iaaa005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.114.090502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/01621459.1970.10481180"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.070503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/cpa.21455"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2507.12438"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.010352"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs61266.2024.00137"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-10-02-1487"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.020331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0523074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.110.230601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-10-06-830"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1912.07636"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/imaiai/iaag024"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.105.044127"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/29.56027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s43670-026-00133-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2425026122"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.062315"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/78.139253"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sampta45681.2019.9030936"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tsp.2022.3204454"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.acha.2014.12.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.010318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/biomet/65.2.297"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.34266"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.110.230602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2746539.2746561"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/t-aiee.1928.5055024"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aafb8e"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/mxgl-96mv"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/29.45540"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/j.1538-7305.1976.tb02941.x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/29.32276"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.126.210501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tap.1986.1143830"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tassp.1985.1164649"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jrproc.1949.232969"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/74s6-3jsz"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ab5c60"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aa5e48"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/29.17564"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ac919c"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jpclett.1c03214"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jpclett.2c02737"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.3c00784"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0375-9601%2890%2990962-n"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0002-9939-1959-0108732-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.140504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-12-27-1579"
+      ]
+    }
+  ]
+}

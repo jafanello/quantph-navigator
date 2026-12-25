@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "id": "2612.41425",
+  "version": 1,
+  "title": "Automating Coherent-Error Compensation with a Learned Quantum Compiler",
+  "authors": [
+    "Zian Wang",
+    "Himanshu Gupta"
+  ],
+  "affiliations": [
+    {
+      "name": "Zian Wang",
+      "affiliations": [
+        "Stony Brook University , Stony Brook , NY , USA"
+      ]
+    },
+    {
+      "name": "Himanshu Gupta",
+      "affiliations": [
+        "Stony Brook University , Stony Brook , NY , USA"
+      ]
+    }
+  ],
+  "abstract": "Coherent errors can accumulate rapidly in quantum circuits; effective compensation requires deciding what hardware behavior to measure and how those measurements should modify a target circuit. Existing context-aware compilers rely on manually chosen diagnostics and hand-derived correction rules that may require redesign when hardware changes. We present a learning-based quantum compiler that jointly learns what to measure on the hardware and how to use those measurements to correct a target circuit. For a given circuit, a learned selector chooses a bounded set of short probes, and a graph neural network combines their measured responses with circuit structure to select legal correction actions and angles. The model supports end-to-end training from measured circuit-quality feedback, without requiring noise-model parameters or oracle probe/correction labels. Its learned policy is device-specific but shared across target circuits, amortizing training across workloads and enabling correction of unseen circuits without per-circuit retraining. We evaluate the full method using hardware-derived local training followed by fixed-weight deployment on three IBM Heron r2 QPUs under later hardware states. On 32 held-out 11-qubit circuits per device, the method reduces mean residual state infidelity by factors of $1.7\\times$ to $3.0\\times$ relative to no correction and achieves higher mean fidelity than dynamical decoupling and the tested CA-EC implementation. Separately, a reduced-budget experiment demonstrates that live QPU measurements can train the model from random initialization, improving fidelity over no correction on all 32 held-out circuits.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-25",
+  "submitted": "2026-12-24T18:54:45Z",
+  "license": null,
+  "comment": "22 pages, 7 figures, 10 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 120327,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-25T07:29:22+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "compilation-architecture",
+        "quantum-machine-learning",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors train a compiler that chooses short diagnostic probe circuits to run on an IBM superconducting processor and then inserts or fuses corrective rotations into a target circuit, with a graph neural network learning the choices from measured fidelity feedback. On three IBM Heron devices, corrections learned on a local simulator cut residual infidelity on 11-qubit test circuits by a factor of 1.7 to 3.0 and beat dynamical decoupling and a prior context-aware method.",
+    "key_facts": {
+      "main_claim": "A learned compiler that picks probes and correction actions from measured hardware feedback reduces coherent-error infidelity on held-out circuits across three IBM Heron r2 processors.",
+      "method": "A probe selector and a two-layer graph neural network are trained end to end on simulator data with hardware-derived noise profiles, using parameter-shift gradients for angles and a score-function estimator for discrete choices, then deployed with fixed weights on the devices.",
+      "platform_or_code": "IBM Heron r2 superconducting QPUs",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in mean residual state infidelity relative to no correction",
+          "value": "1.7x to 3.0x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "held-out test circuits per device, each with 11 qubits",
+          "value": "32",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "IBM Heron r2 QPUs used for deployment",
+          "value": "three",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "probe candidates in the pool and selected per circuit",
+          "value": "120 candidates, 90 selected",
+          "section": "C.4"
+        },
+        {
+          "quantity": "shots per probe or objective setting",
+          "value": "1024",
+          "section": "C.4"
+        }
+      ]
+    },
+    "keywords": [
+      "learned quantum compilation",
+      "coherent error compensation",
+      "probe selection",
+      "graph neural network",
+      "parameter-shift rule",
+      "IBM Heron"
+    ],
+    "builds_on": "Context-aware error compensation of Seif et al. (2024), which relies on hand-designed measurements and analytic correction rules; this work learns both the probes and the corrections from measured circuit quality instead."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2604.24397"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-26-592"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-05-05-1727"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3466752.3480059"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/micro50266.2020.00028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.20.064027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.230501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-03588-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0904.2557"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.80.580"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.041030"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/abe519"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce60285.2024.00048"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac57f1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/09500340110109674"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.11158"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3373376.3378477"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2204.14251"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2308.08781"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.121.220502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.150502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/hpca53966.2022.00029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2006.880059"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2307.15767"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.032331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/isca59077.2024.00031"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2105.01760"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.180509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qcnc69040.2026.00110"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2403.02294"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.18.024068"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-023-02042-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-12-10-1556"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.82.2417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052325"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.08454"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf00992696"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.17.034074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.210802"
+      ]
+    }
+  ]
+}

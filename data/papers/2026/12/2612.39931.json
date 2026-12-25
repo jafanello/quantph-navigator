@@ -1,0 +1,795 @@
+{
+  "schema_version": 1,
+  "id": "2612.39931",
+  "version": 1,
+  "title": "How much pure dephasing can a quantum photonic neural network tolerate?",
+  "authors": [
+    "Matthew Kozma",
+    "Stephen Hughes"
+  ],
+  "affiliations": [
+    {
+      "name": "Matthew Kozma",
+      "affiliations": [
+        "Department of Physics, Engineering Physics and Astronomy, Queen’s University, Kingston, Ontario K7L 3N6, Canada"
+      ]
+    },
+    {
+      "name": "Stephen Hughes",
+      "affiliations": [
+        "Department of Physics, Engineering Physics and Astronomy, Queen’s University, Kingston, Ontario K7L 3N6, Canada"
+      ]
+    }
+  ],
+  "abstract": "Pure dephasing is the decoherence that every solid-state quantum emitter experiences, from quantum dots to color centers. Quantum photonic neural networks (QPNNs) use such emitters as nonlinear nodes between trainable linear meshes, a promising route to deterministic photonic quantum gates, yet no network-level model includes emitter pure dephasing, and whether training can compensate for it has been unknown. We show that it cannot. For two-level emitters chirally coupled to a waveguide, we develop a network-level treatment that includes pure dephasing exactly in the coherent sector and to first order in the incoherent sector, validate it against all-orders matrix-product-state calculations, and apply it to a controlled-Z (CZ) gate and Bell-state analyzers with up to three nonlinear layers. Emitter-based gates lose their advantage over linear optics at a pure-dephasing rate of only $\\gamma_\\phi \\approx 0.017\\gamma$, five to ten times below that of the best present waveguide-coupled quantum dots, even for perfect waveguide coupling. Neither training, time gating nor network depth recovers the loss, and the strongest engineered alternative, repeated scattering off one emitter with a temporal trap, loses its advantage by $\\gamma_\\phi \\approx 0.005\\gamma$. The reason is general. Pure dephasing leaves the nonlinear phase intact but creates incoherent scattering events that stay in the circuit, arrive with the signal and carry no nonlinear interference. All results follow a single budget law, in which the fidelity falls toward a task-dependent fallback in proportion to the probability of such an event, set by the ratio $\\gamma_\\phi/\\gamma$. The law yields hardware targets: a CZ gate needs a five- to thirtyfold larger radiative rate than present devices. The cost of pure dephasing cannot be trained away; it must be engineered away, through Purcell enhancement and fewer emitter passages.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-25",
+  "submitted": "2026-12-23T20:26:49Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 90179,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-25T07:29:22+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "open-systems",
+        "hardware-photonics",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors model quantum photonic neural networks built from chirally coupled two-level quantum-dot emitters, adding emitter pure dephasing to the network-level description. They evaluate controlled-Z gates and Bell-state analyzers with up to three nonlinear layers, combining an analytic treatment of the coherent part with a first-order expansion of the incoherent scattering and checking it against matrix-product-state simulations. The main finding is that training, time gating and extra depth do not recover the loss, so emitter-based gates fall behind linear optics at a very small dephasing rate and the dephasing has to be reduced through hardware means such as Purcell enhancement.",
+    "key_facts": {
+      "main_claim": "Emitter pure dephasing cannot be compensated by training, time gating or network depth, and emitter-based gates lose their advantage over linear optics at a dephasing rate of about 0.017 times the radiative rate.",
+      "method": "A network-level model in which the coherent sector is treated exactly through temporal channels and the incoherent sector to first order in the dephasing rate, validated against an all-orders matrix-product-state calculation.",
+      "platform_or_code": "Chirally coupled two-level quantum-dot emitters in a dual-rail photonic neural network",
+      "headline_numbers": [
+        {
+          "quantity": "pure-dephasing rate at which emitter-based gates lose their advantage over linear optics",
+          "value": "0.017 gamma",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "pure-dephasing rate at which the repeated-scattering alternative loses its advantage",
+          "value": "0.005 gamma",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "required radiative rate for a CZ gate relative to present devices",
+          "value": "five- to thirtyfold larger",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "pure dephasing",
+      "quantum photonic neural network",
+      "chirally coupled emitter",
+      "quantum dot",
+      "controlled-Z gate",
+      "Bell-state analyzer",
+      "budget law"
+    ],
+    "builds_on": "Extends the authors' earlier two-photon pure-dephasing treatment to whole networks, and the full pulsed-emitter network of Boras Vazquez et al. (Ref. 12), which omits pure dephasing; idealised Kerr-node QPNN models (Steinbrecher et al., Ewaniuk et al.) are shown to miss the effect."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.093603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.023030"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/lp1b-yswm"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/p694-46xh"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-11-03-2258"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.96.023819"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-36493-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01096-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.63.155307"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.23798"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.87.157401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.080502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/fmpt-dp44"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s003400000484"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aab3642"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphoton.2014.192"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.033606"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2022.01.001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/optica.3.001460"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms11183"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/23746149.2017.1343097"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.78.012356"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/3fd4-x4d1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/15/12/123021"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/ome.10.000222"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.116.020401"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.14871"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.14807"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.nanolett.1c04700"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2208.06571"
+      ],
+      "dois": [
+        "10.1002/qute.202200125"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.14628"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.82.063821"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.68.233301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.91.127401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/%28sici%291521-3978%28199806%2946%3a4/5%3c401%3a%3aaid-prop401%3e3.0.co%3b2-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.118.253602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.96.085305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.98.045309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/1xsb-bf5r"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.59.2044"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.83.165313"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphoton.2017.101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-020-19341-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms9655"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.104.157401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.023168"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.123604"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.69.032305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/35051009"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/opticaq.601346"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.65.195313"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms9204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys2688"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.126.023603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-022-01720-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.010342"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41565-018-0188-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature21037"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.87.347"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.101.113903"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.031011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.117.240501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.75.205437"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.108.093602"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.10521"
+      ],
+      "dois": [
+        "10.1515/nanoph-2024-0044"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/12/11/113042"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.237401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0953-8984/28/10/103002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-66205-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.033514"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/17/2/023030"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.062304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1257671"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.116.093601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5117888"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.114.173603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.104.017402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.73.58"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.128.167403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.1.021009"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.247403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.89.021001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature01086"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.130502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.73.062305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.76.062709"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.98.153003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.033803"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.015002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nnano.2015.159"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphoton.2016.23"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2305.06839"
+      ],
+      "dois": [
+        "10.1038/s41467-024-51805-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0174-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0002-9939-1955-0069403-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-05617-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.116.033601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.nanolett.7b05016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.257401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1515/nanoph-2019-0126"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.247402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41565-021-00965-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.66.165312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.207204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.86.241304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.116.237201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.65.235311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/optica.423044"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.128.213603"
+      ]
+    }
+  ]
+}

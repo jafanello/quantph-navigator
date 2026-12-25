@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "id": "2612.40474",
+  "version": 1,
+  "title": "Gaussian optics as a native platform for Gaussian-process sampling",
+  "authors": [
+    "Aoi Hayashi",
+    "Joonsuk Huh",
+    "William J. Munro",
+    "Kae Nemoto"
+  ],
+  "affiliations": [
+    {
+      "name": "Aoi Hayashi",
+      "affiliations": [
+        "Okinawa Institute of Science and Technology Graduate University, Onna-son, Okinawa 904-0495, Japan"
+      ]
+    },
+    {
+      "name": "Joonsuk Huh",
+      "affiliations": [
+        "Department of Quantum Information, Yonsei University, Incheon 21983, Republic of Korea",
+        "Department of Chemistry, Yonsei University, Seoul 03722, Republic of Korea",
+        "Department of Computational Science and Engineering, Yonsei University, Seoul 03722, Republic of Korea"
+      ]
+    },
+    {
+      "name": "William J. Munro",
+      "affiliations": [
+        "Okinawa Institute of Science and Technology Graduate University, Onna-son, Okinawa 904-0495, Japan"
+      ]
+    },
+    {
+      "name": "Kae Nemoto",
+      "affiliations": [
+        "Okinawa Institute of Science and Technology Graduate University, Onna-son, Okinawa 904-0495, Japan"
+      ]
+    }
+  ],
+  "abstract": "The Gaussian process (GP) is a versatile machine learning model, for which extensive algorithmic development reduces its computational demand. Further efficiency calls for architectural implementations beyond silicon devices; however, it remains open which platform can natively and efficiently implement GPs. In this paper we propose a Gaussian optical implementation of GP sampling. We present three constructions, two of which draw samples with no per-shot arithmetic on the silicon side, and we characterize them against the digital implementation of the same linear-time sampler in latency, per-sample electronics, and indicative resource budgets. We also discuss generalizations to other kernels, including quantum kernels in continuous-variable and discrete-variable (CV-DV) hybrid systems, suggesting that Gaussian optics is a flexible physical platform for implementing GPs.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-25",
+  "submitted": "2026-12-24T07:23:10Z",
+  "license": null,
+  "comment": "13 pages, 3 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 58125,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-25T07:29:22+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "hardware-photonics"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "low",
+      "nature": "high"
+    },
+    "summary": "The authors map sampling from a Gaussian process posterior onto continuous-variable optics, using squeezed vacua, SUM gates, displacements and homodyne readout. They compare three optical circuit variants with a digital linear-time sampler in latency, per-sample electronics and photon budget. Two variants draw samples without per-shot arithmetic on the classical side, but one of them only handles test sets whose interpolation cells do not overlap.",
+    "key_facts": {
+      "main_claim": "Posterior samples of a one-dimensional Matern-1/2 Gaussian process can be drawn directly from a Gaussian optical circuit, with no per-shot classical arithmetic in two of the three proposed variants.",
+      "method": "The sparse precision matrix of the SKI-approximated kernel is factored by a Thomas recursion, and the resulting bidiagonal factor is compiled into squeezers, SUM gates and displacements read out by position homodyne detection.",
+      "platform_or_code": "Continuous-variable Gaussian optics (squeezed vacua, SUM gates, homodyne detection)",
+      "headline_numbers": [
+        {
+          "quantity": "Sampling-stage latency for n = 10^4 with back-substitution",
+          "value": "about 667 ns (sequential)",
+          "section": "III.4 Comparison"
+        },
+        {
+          "quantity": "Sampling-stage latency for n = 10^4 with cyclic reduction",
+          "value": "about 1.7 ns",
+          "section": "III.4 Comparison"
+        },
+        {
+          "quantity": "Per-sample energy of the digital sampling stage",
+          "value": "about 158 nJ",
+          "section": "III.4 Comparison"
+        },
+        {
+          "quantity": "Photon budget per shot for GOGP-net B, Nile-like dataset",
+          "value": "16.1 photons per shot",
+          "section": "III.4 Comparison"
+        }
+      ]
+    },
+    "keywords": [
+      "gaussian process sampling",
+      "structured kernel interpolation",
+      "matern-1/2 kernel",
+      "gaussian optics",
+      "sum gate",
+      "squeezed vacuum",
+      "homodyne readout",
+      "photon budget"
+    ],
+    "builds_on": "Extends the classical linear-time GMRF posterior sampler with sparse precision matrices and the LOVE low-rank method (ref. 7), by compiling the same sparse-precision sampler into a Gaussian optical circuit rather than changing the algorithm."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1807.02811"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2004.11280"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.052331"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2407.15776"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

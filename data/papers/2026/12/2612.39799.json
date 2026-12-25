@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "2612.39799",
+  "version": 1,
+  "title": "Tailoring polynomial filters for ground-state energy estimation guided by Riemannian geometry",
+  "authors": [
+    "Yudai Suzuki",
+    "René Zander",
+    "Andrew Wright",
+    "Li Xiaoyue",
+    "Thais L. Silva",
+    "Trong Duong",
+    "Oriel Kiss",
+    "Matic Petrič",
+    "Nelly H. Y. Ng",
+    "Marek Gluza"
+  ],
+  "affiliations": null,
+  "abstract": "Constructing polynomial eigenvalue filters of Hamiltonians offers a versatile approach to quantum algorithm design with a wide range of applications to computational tasks. In this work, we propose a method for tailoring polynomial filters based on geodesic gradient descent, i.e., gradient descent on a Riemannian manifold, with a particular focus on ground-state energy estimation. The key idea of our approach builds on a connection between geodesic gradient descent on the special unitary group and polynomial filter synthesis: the choice of step sizes in geodesic gradient descent determines the coefficients of the corresponding polynomial. To exploit this connection, we derive analytical expressions for the one-step optimal line search (OLS) in geodesic gradient descent. We then develop two strategies for polynomial filter synthesis based on these expressions. The first is greedy OLS (GOLS), which applies the OLS at each step. The second is root-adapted greedy OLS (RAGOLS), a heuristic that adaptively updates the roots of the filter polynomial using the OLS in pursuit of global optimality. We numerically demonstrate that, in the presence of measurement shot noise, RAGOLS can outperform the Krylov subspace method at the same cost of quantum circuit executions. Moreover, through matrix product state simulations of the XXZ model on an $8\\times 8$ square lattice, we investigate the usefulness of OLS for larger system sizes. These results highlight the potential of geodesic gradient descent as a foundation for constructing polynomial energy filters.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-25",
+  "submitted": "2026-12-23T19:00:03Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "abstract",
+  "fulltext_chars": null,
+  "truncated": null,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-25T07:29:22+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "quantum-simulation"
+      ],
+      "application_area": [
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors build polynomial eigenvalue filters for Hamiltonians by treating the filter construction as gradient descent on the special unitary group, where the step sizes set the polynomial coefficients. They derive an analytic optimal line search and use it in two greedy strategies, one of which adaptively updates the roots of the filter. Numerical tests with shot noise show an advantage over the Krylov subspace method at equal circuit cost, and matrix product state simulations of an XXZ model on an 8 by 8 lattice probe larger sizes.",
+    "key_facts": {
+      "main_claim": "Choosing step sizes in geodesic gradient descent on the special unitary group sets the coefficients of a polynomial energy filter, and an adaptive variant can outperform the Krylov subspace method under shot noise at the same cost of circuit executions.",
+      "method": "Analytic one-step optimal line search applied greedily, with an adaptive root update, tested numerically under shot noise and with matrix product state simulations.",
+      "platform_or_code": "XXZ model on an 8 by 8 square lattice (matrix product state simulation); no hardware",
+      "headline_numbers": [
+        {
+          "quantity": "system size of the XXZ model simulated with matrix product states",
+          "value": "8 x 8 square lattice",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "polynomial eigenvalue filter",
+      "geodesic gradient descent",
+      "special unitary group",
+      "optimal line search",
+      "RAGOLS",
+      "Krylov subspace method",
+      "XXZ model"
+    ],
+    "builds_on": "Positions itself against the Krylov subspace method for ground-state energy filtering, recasting filter synthesis as Riemannian gradient descent in which the step sizes play the role of polynomial coefficients."
+  },
+  "references": []
+}

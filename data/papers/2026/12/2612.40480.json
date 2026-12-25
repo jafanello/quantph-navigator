@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "id": "2612.40480",
+  "version": 1,
+  "title": "A Quantum Algorithm for Non-Markovian Open-System Dynamics via Pseudomode Embedding",
+  "authors": [
+    "Wencheng Zhao",
+    "Jiajun Ren",
+    "Wei-Hai Fang"
+  ],
+  "affiliations": [],
+  "abstract": "Accurate simulation of non-Markovian open quantum dynamics has long been computationally demanding for classical computers. Although quantum computing offers the potential to accelerate such simulations, efficiently representing environmental memory on quantum circuits remains a key challenge. In this work, we develop a quantum algorithm that combines pseudomode embedding with Stinespring dilation. We represent the environment by a set of coupled, damped oscillators whose parameters are optimized to reproduce the bath correlation functions. The resulting Lindblad dynamics of the enlarged system is then propagated without postselection. Benchmarks on the spin--boson model and nonadiabatic dynamics near a conical intersection in pyrazine show good agreement with analytical and time-dependent matrix product state results, respectively. We systematically assess the errors arising from environmental representation, quantum propagation, and finite sampling. For fixed system operators and a fixed number of environmental channels, both the qubit count and the number of Pauli strings in the dilation generator grow at most polynomially with the number of pseudomodes and the local Fock dimension. Importantly, the absence of postselection ensures that the number of samples sufficient to estimate a observable at a given time to a prescribed statistical precision is independent of the number of propagation steps. Our work provides a systematic framework for simulating non-Markovian dynamics on quantum computers.",
+  "categories": [
+    "physics.chem-ph",
+    "quant-ph"
+  ],
+  "primary_category": "physics.chem-ph",
+  "is_cross_list": true,
+  "announced": "2026-12-25",
+  "submitted": "2026-12-24T07:28:56Z",
+  "license": null,
+  "comment": "12 figures, 43 pages",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 67725,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-25T07:29:22+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-simulation",
+        "open-systems",
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors simulate open quantum systems whose environment has memory by replacing the bath with a small set of damped auxiliary oscillators, fitted to the bath correlation functions. The enlarged system is then propagated on a quantum circuit through a unitary dilation of its Lindblad evolution, without postselection. Benchmarks on a spin-boson model and on a molecular model of pyrazine agree with reference calculations, and the qubit and Pauli-term counts are shown to grow polynomially.",
+    "key_facts": {
+      "main_claim": "A pseudomode-based quantum algorithm simulates non-Markovian open-system dynamics without postselection, with qubit and Pauli-term counts growing polynomially in the number of pseudomodes and the Fock cutoff.",
+      "method": "Bath correlation functions are fitted by chains of damped oscillators, and the Lindblad evolution of the enlarged system is propagated by a first-order Stinespring dilation circuit, with errors assessed separately for discretisation, Trotterisation and sampling.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "maximum pointwise error in the real coherence of the spin-boson benchmark",
+          "value": "1.3263×10^-2",
+          "section": "3.3 Quantum simulation benchmark against the analytical solution"
+        },
+        {
+          "quantity": "maximum pointwise error in the dimensionless bath correlation function for pyrazine with two modes per channel",
+          "value": "1.315×10^-3",
+          "section": "3.5 Two-state, two-mode pyrazine LVC model"
+        },
+        {
+          "quantity": "mean final-time absolute error at 10000 samples",
+          "value": "0.00575",
+          "section": "3.4.2 Sampling error: time-resolved behavior and final-time scaling"
+        },
+        {
+          "quantity": "fitted scaling exponent of the Euler-Maruyama time-discretisation error with the number of Lindblad steps",
+          "value": "N_L^-0.9974",
+          "section": "3.4.1 Discretization errors"
+        }
+      ]
+    },
+    "keywords": [
+      "pseudomode embedding",
+      "Stinespring dilation",
+      "Lindblad dynamics",
+      "non-Markovian dynamics",
+      "spin-boson model",
+      "pyrazine conical intersection",
+      "Pauli string count"
+    ],
+    "builds_on": "Extends the first-order Lindblad quantum simulation scheme of Ding et al. (2024) by combining it with the damped auxiliary-mode representation of Mascherpa et al. (2020), and adds a parameter construction and circuit implementation for it."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.88.021002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/acprof%3aoso/9780199213900.001.0001",
+        "10.1093/acprof:oso/9780199213900.001.0001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.88.045005"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.40503"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.126.130403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-11-20-1917"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.050503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04940-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.64.053813"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.4c01565"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.89.015001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020332"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02650179"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.449017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.55.2290"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.86.153"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-02-05-1242"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0221087"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c00517"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-020-60321-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/qfkp-jc7s"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.90.032114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.032620"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.273.5278.1073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.118.010501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jpclett.4c00576"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3532408"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.052108"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.80.012104"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-319-99046-0%5f23",
+        "10.1007/978-3-319-99046-0_23"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/oso/9780198529798.001.0001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0268071"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043058"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0258227"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/18/7/073007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.91.062308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.120.030402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.41.6676"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0011599"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.013135"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ad17d8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/8334"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.14303"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.111.086601"
+      ]
+    }
+  ]
+}

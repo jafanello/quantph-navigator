@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "id": "2612.40853",
+  "version": 1,
+  "title": "Context-dependent coherent errors of CZ gates and their correction with virtual Z rotations",
+  "authors": [
+    "Unai Pérez Uribe",
+    "Aitor Moreno Fdz de Leceta"
+  ],
+  "affiliations": [
+    {
+      "name": "Unai Pérez Uribe",
+      "affiliations": [
+        "LKS Next Quantum Group, Goiru Kalea, 7, 20500 Arrasate-Mondragón, Gipuzkoa, Spain"
+      ]
+    },
+    {
+      "name": "Aitor Moreno Fdz de Leceta",
+      "affiliations": [
+        "LKS Next Quantum Group, Goiru Kalea, 7, 20500 Arrasate-Mondragón, Gipuzkoa, Spain"
+      ]
+    }
+  ],
+  "abstract": "Learning and correcting the coherent errors of quantum gates usually assumes that a gate makes the same error every time it is executed, whether it is characterized in isolation or in a periodic sequence. We test this assumption on layers of CZ gates of an IBM Heron processor, without access to its pulses, learning the effective rotation of every qubit and the conditional phase of every pair from untwirled tomographic data for sequences of up to six layers, over five calibrations and in two regions of the processor. The coherent error of a CZ gate depends on whether another CZ gate acts on the same pair immediately before or after it, to the point of changing sign, and so does its conditional phase. A model with one channel for each of four temporal contexts predicts deeper circuits that it has not seen. The effect fades within 64 ns for the most affected qubit, but not monotonically, and lasts longer for another, and an echo test places it in the gate that follows another one, consistent with a memory of the flux pulses. We correct it with virtual Z rotations that depend on the context of each gate, with predictions fixed before the experiments. With angles learned in the same calibration, in the region with the largest effect, the correction removes 92% of the error above the shot-noise floor in the one-body expectation values of circuits of four and six layers, and 85 to 87% in the two-body ones; what remains is the context-dependent conditional phase, as predicted, which no virtual rotation can cancel. In a second region, where no gate shows a large effect, it removes 56 to 65%. A correction calibrated on an isolated gate, in contrast, fails, and where the effect is large makes the circuit worse; there, one calibrated on a periodic sequence fails at depths other than the one used to calibrate it.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-25",
+  "submitted": "2026-12-24T11:56:58Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 123797,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-25T07:29:22+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "error-mitigation",
+        "control-characterisation",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors test whether a CZ gate on an IBM Heron processor makes the same coherent error wherever it sits in a circuit. They find that the error depends on whether neighbouring CZ gates act on the same pair just before or after it, sometimes flipping its sign, and they build a model with one channel per temporal context. Context-dependent virtual Z rotations remove most of the single-qubit error in deeper circuits, while a context-dependent conditional phase remains that no such rotation can cancel.",
+    "key_facts": {
+      "main_claim": "On an IBM Heron processor, the coherent error of a CZ gate depends on its temporal context, and a virtual Z correction chosen per context removes most of the single-qubit error in deeper circuits.",
+      "method": "Untwirled tomographic data from layers of CZ gates repeated up to six times were fitted with a per-context model of single-qubit rotations, Pauli noise and conditional phases, then used to set virtual Z corrections tested on later calibrations.",
+      "platform_or_code": "IBM Heron r2 processor (ibm_basquecountry)",
+      "headline_numbers": [
+        {
+          "quantity": "one-body error removed by the context-aware correction, largest-effect region",
+          "value": "92%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "share of the two-body error removed by the context-aware correction",
+          "value": "85 to 87%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "share of the one-body error removed by the correction in the second region",
+          "value": "56 to 65%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "time within which the context effect fades for the most affected qubit",
+          "value": "64 ns",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "size of the processor used",
+          "value": "156-qubit",
+          "section": "II.1 Device, layers and tomographic settings"
+        }
+      ]
+    },
+    "keywords": [
+      "context-dependent coherent error",
+      "virtual Z correction",
+      "conditional phase",
+      "untwirled tomography",
+      "IBM Heron",
+      "echo test",
+      "gate context"
+    ],
+    "builds_on": "Extends the authors' earlier untwirled noise-learning study of the same CZ layer on IBM Heron (Ref. [5]) and the Floquet and context-aware calibrations of Refs. [11, 12, 14] by testing whether a gate has the same error in every context."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "1512.01098"
+      ],
+      "dois": [
+        "10.1103/physreva.94.052325"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2010.00215"
+      ],
+      "dois": [
+        "10.1103/physrevx.11.041039"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1612.02058"
+      ],
+      "dois": [
+        "10.1103/physrevlett.119.180509"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2201.09866"
+      ],
+      "dois": [
+        "10.1038/s41567-023-02042-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1612.00858"
+      ],
+      "dois": [
+        "10.1103/physreva.96.022330"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2307.08741"
+      ],
+      "dois": [
+        "10.1103/physrevapplied.23.034014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-06-13-1367"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.08165"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.18000"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2012.00921"
+      ],
+      "dois": [
+        "10.1038/s41586-021-03576-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.21831"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2403.06852"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/lx8x-z29x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5133894"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2410.15041"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1903.02492"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.00939"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2412.17454"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2304.11119"
+      ],
+      "dois": [
+        "10.1038/s41586-024-07998-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.24059"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2303.17714"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2303.17565"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2103.09922"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1810.05651"
+      ],
+      "dois": [
+        "10.1103/physrevx.9.021045"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1907.09528"
+      ],
+      "dois": [
+        "10.1103/physrevx.10.011022"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.021058"
+      ]
+    }
+  ]
+}

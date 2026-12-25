@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "2612.41253",
+  "version": 1,
+  "title": "Bandwidth Overshoot in Quantum Feature Maps Under Distribution Shift",
+  "authors": [
+    "Akshay Bhagwan Sonawane",
+    "Sophie Choe",
+    "Lakshman Tamil"
+  ],
+  "affiliations": null,
+  "abstract": "Quantum feature-map bandwidth controls the geometry and sensitivity of quantum representations, yet it is typically selected using validation data from the source distribution. Whether this bandwidth remains suitable under distribution shift is less understood. We investigate this question using periodic ($R_Y$) and Gaussian radial basis function (RBF) fidelity kernels across three medical imaging distribution shifts and four same-source controls. All experiments used noiseless simulations, with preprocessing fitted exclusively on source data and hyperparameters selected through source validation. Across all three shifts, both kernel families exhibited bandwidth overshoot. The source-selected bandwidth exceeded the best-performing target bandwidth within the tested grid. The resulting loss in area under the receiver operating characteristic curve (AUC) ranged from 0.004 to 0.010 for the Organ view shifts and from 0.080 to 0.111 for the external oral-lesion cohort. At source-selected bandwidths, Gram matrices exhibited substantially higher effective ranks than at target-optimal bandwidths, consistent with a preference for smoother representations under shift. Trained four-qubit $R_Y$ and instantaneous quantum polynomial-time (IQP) circuits exhibited the same overshoot direction across five random seeds on the oral task. A retrospective $R_Y$-kernel probe closely tracked the trained circuit's target AUC across bandwidths (Spearman correlation = 0.964), although it required target labels. Logistic regression on the same frozen features outperformed both source-selected quantum kernels across all three shifts. These findings reveal a limitation of source validation for quantum encoding-scale selection. Bandwidths that perform well in distribution can produce overly sharp representations under distribution shift.",
+  "categories": [
+    "quant-ph",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-25",
+  "submitted": "2026-12-24T16:54:43Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "abstract",
+  "fulltext_chars": null,
+  "truncated": null,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-25T07:29:22+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-machine-learning"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "navigation-sensing"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The authors test whether the bandwidth of quantum feature-map kernels chosen on source data still works when the image data shift to a new distribution. Using noiseless simulations of two kernel families and of trained small circuits on medical images, they find that the source-selected bandwidth is too sharp for the target data and lowers the area under the ROC curve. A logistic regression on the same frozen features does better than both quantum kernels.",
+    "key_facts": {
+      "main_claim": "Source-validated kernel bandwidth overshoots under distribution shift, producing overly sharp representations and a loss of AUC on medical imaging targets.",
+      "method": "Noiseless simulations of periodic and Gaussian fidelity kernels and of trained four-qubit circuits, with preprocessing and hyperparameters fitted only on source data.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "AUC loss for the external oral-lesion cohort",
+          "value": "0.080 to 0.111",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "AUC loss for the Organ view shifts",
+          "value": "0.004 to 0.010",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Spearman correlation of the retrospective R_Y kernel probe with trained-circuit target AUC",
+          "value": "0.964",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum feature maps",
+      "bandwidth overshoot",
+      "distribution shift",
+      "fidelity kernel",
+      "IQP circuit",
+      "medical imaging",
+      "effective rank"
+    ],
+    "builds_on": null
+  },
+  "references": []
+}

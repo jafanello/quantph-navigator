@@ -1,0 +1,475 @@
+{
+  "schema_version": 1,
+  "id": "2612.40386",
+  "version": 1,
+  "title": "Belief-Matching with Pauli Envelopes for Atom-Loss Decoding on Surface Codes",
+  "authors": [
+    "Pengyu Liu",
+    "Steve Yueran Cao",
+    "Yunong Shi",
+    "Umut A. Acar"
+  ],
+  "affiliations": [
+    {
+      "name": "Pengyu Liu",
+      "affiliations": [
+        "Carnegie Mellon University , Pittsburgh , Pennsylvania , USA"
+      ]
+    },
+    {
+      "name": "Steve Yueran Cao",
+      "affiliations": [
+        "Carnegie Mellon University , Pittsburgh , Pennsylvania , USA"
+      ]
+    },
+    {
+      "name": "Yunong Shi",
+      "affiliations": [
+        "QuEra Computing Inc. , Boston , Massachusetts , USA",
+        "University of Michigan , Ann Arbor , Michigan , USA"
+      ]
+    },
+    {
+      "name": "Umut A. Acar",
+      "affiliations": [
+        "Carnegie Mellon University , Pittsburgh , Pennsylvania , USA"
+      ]
+    }
+  ],
+  "abstract": "Atom loss is a common error source in neutral-atom computing. With delayed loss detection, a missing atom is flagged only at readout, leaving the time of loss unknown. Since an atom can be lost at most once, its candidate loss times are mutually exclusive (loss exclusivity). Recent work has shown that exploiting loss exclusivity improves error correction but comes at the cost of efficiency. Specifically, the Envelope-MLE algorithm of Liu et al. (arXiv:2603.04156) can achieve asymptotically optimal loss distance by enforcing loss exclusivity exactly, but requires mixed-integer linear programming, which is NP-hard. By approximating loss exclusivity, Liu et al.'s minimum-weight perfect matching algorithm, Envelope-Matching, improves efficiency at the cost of decoding accuracy. This paper introduces Belief-Matching with Pauli Envelopes (BMPE) to bridge the accuracy-efficiency gap. The algorithm incorporates loss exclusivity into belief propagation and uses the posterior beliefs to weight the matching graph. We attach one exclusivity factor to each flagged atom, derive efficient update rules for it, and show that belief propagation with these updates recovers the exact posterior marginals on acyclic factor graphs. Compared to Envelope-Matching, BMPE lowers the per-round logical error rate, with reductions reaching $18.7\\times$ on rotated surface-code memory and $78.1\\times$ on repeated transversal-CNOT circuits under pure loss at $d=13$. At code distance $d=5$, BMPE comes within a factor of two of the Envelope-MLE algorithm in logical error rate while running roughly 100 times faster. Single-core decoding averages less than $0.41$ ms per syndrome round on memory circuits up to $d=11$ and less than $0.79$ ms on transversal CNOTs up to $d=9$, meeting the per-round throughput required for real-time decoding on neutral-atom hardware.",
+  "categories": [
+    "quant-ph",
+    "cs.IT"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-25",
+  "submitted": "2026-12-24T05:57:48Z",
+  "license": null,
+  "comment": "29 pages, 10 figures, 7 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 97814,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-25T07:29:22+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "hardware-neutral-atoms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors build a decoder for surface-code memory and transversal-CNOT circuits on neutral-atom hardware, where a lost atom is flagged only at readout and the loss time stays unknown. The method runs belief propagation that treats each flagged atom's candidate loss locations as mutually exclusive, then reweights one matching pass with the resulting beliefs. It lowers the per-round logical error rate relative to the earlier matching decoder and runs about 100 times faster than the exact integer-programming decoder at distance 5.",
+    "key_facts": {
+      "main_claim": "Belief-matching with Pauli envelopes lowers the per-round logical error rate compared with Envelope-Matching, with the largest reductions at distance 13, while staying fast enough for real-time decoding on neutral-atom hardware.",
+      "method": "Belief propagation over the full circuit detector error model with one exclusivity factor per raised loss flag, followed by a single minimum-weight perfect matching solve with the posterior-weighted edges, benchmarked by numerical simulation.",
+      "platform_or_code": "Rotated surface-code memory and two-patch transversal CNOT circuits under delayed atom-loss detection on neutral-atom hardware",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in per-round logical error rate versus Envelope-Matching, rotated surface-code memory at d=13",
+          "value": "18.7×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "per-round logical error reduction versus Envelope-Matching, transversal CNOT at d=13",
+          "value": "78.1×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "single-core decoding time per syndrome round, memory circuits up to d=11",
+          "value": "less than 0.41 ms",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "single-core decoding time per syndrome round, transversal CNOTs up to d=9",
+          "value": "less than 0.79 ms",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "speed relative to the Envelope-MLE algorithm at code distance d=5",
+          "value": "roughly 100 times faster",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "belief-matching",
+      "Pauli envelopes",
+      "atom loss",
+      "delayed loss detection",
+      "loss exclusivity",
+      "surface code decoding"
+    ],
+    "builds_on": "Extends the Envelope-Matching and Envelope-MLE decoders of Liu et al. (arXiv:2603.04156) and the belief-matching framework of Higgott et al.; it adds per-atom exclusivity factors inside belief propagation instead of static edge reweighting or a global integer program."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/ycwc-3myc"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06927-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09848-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04592-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/vjn1-mbxl"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5088164"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.13587"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2306.17142"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcomm.2005.852852"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.17014"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09596-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-08-27-1450"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-10-19-102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04940-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-12-02-595"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.033042"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.6028/jres.069b.013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4153/cjm-1965-045-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06481-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.013249"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/985g-58gd"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.35183"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-09-21-327"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3505637"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.031007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sips.2004.1363033"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-conmatphys-031119-050605"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.910572"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2833157.2833162"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.16311"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.04156"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.30843"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09641-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.38283"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-06-07-1037"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-22-585"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.29443"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-10-13-1884"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.24237"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic8.10-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2411.11822"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.82.2313"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2007.907507"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.1994.365700"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.102.200501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.34891"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.14269"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-32094-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2005.850085"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/msbj-fxw7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/zchg-x177"
+      ]
+    }
+  ]
+}

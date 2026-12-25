@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "id": "2612.40270",
+  "version": 1,
+  "title": "CASCO: Communication-Aware Circuit Co-Design Compiler for Zoned Neutral-Atom Architectures",
+  "authors": [
+    "Zefan Du",
+    "Panayiotis Christou",
+    "Zhiding Liang",
+    "Ying Mao"
+  ],
+  "affiliations": [],
+  "abstract": "Neutral-atom quantum computers (NAQCs) partition the atom array into long-lived storage zones and Rydberg-active entanglement zones. On such zoned hardware, atom transfer between zones takes ~42x longer than a Rydberg pulse, making movement the dominant compilation cost. Existing zoned compilers optimize placement and movement within the two-qubit dependency layering of the input circuit, but never move a two-qubit gate past a single-qubit operation or rewrite the circuit to expose new parallelism. This leaves cross-layer parallelism unrecoverable downstream. We present CASCO (Communication-Aware Circuit CO-design Compiler), the first NAQC compiler that treats two-qubit gates as logical communication events movable across layers of the gate dependency graph. CASCO couples a closed library of fourteen ZX-calculus rewrites over an extended native basis with a single global objective lex-prioritized on two-qubit depth $D_{2q}$, the Rydberg-stage count. The optimized circuit is then lowered through a zoned backend with multistep atom reuse and interaction-aware placement, together with a QEC frontend for surface-code syndrome rounds. Across all 71 QASMBench circuits, CASCO improves 15 with no regressions, an 11.0% geometric-mean $D_{2q}$ reduction over the in-layer floor that prior zoned compilers match. The gains concentrate on the circuit classes zoned NAQCs are built to run: CASCO eliminates every Rydberg stage on some arithmetic circuits, halves repetition-code syndrome depth, and holds surface-code atom transfers constant at 34 across rounds while input-order cost grows from 76 to 304. Head-to-head, it removes 4x more Rydberg stages than this http URL L3 (539 versus 132), and against a ZAC-style single-step-reuse baseline it cuts atom movement by up to 95.7% under a shared cost model. Cross-layer gate movement is a new optimization axis that composes with existing zoned compilers.",
+  "categories": [
+    "quant-ph",
+    "cs.AR"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-25",
+  "submitted": "2026-12-24T03:58:31Z",
+  "license": null,
+  "comment": "9 pages, 5 figures, 3 tables. Accepted at ICCD 2026",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 38379,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-25T07:29:22+00:00",
+    "tags": {
+      "regime": "both",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture",
+        "hardware-neutral-atoms",
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "CASCO is a compiler for zoned neutral-atom quantum computers that treats two-qubit gates as events that can move across circuit layers. It applies a set of ZX-calculus rewrites guided by a cost that minimizes two-qubit depth before placement and atom movement are planned. On QASMBench circuits and generated repetition and surface-code syndrome rounds, it improves depth on a subset of circuits and cuts atom movement relative to a single-step-reuse baseline.",
+    "key_facts": {
+      "main_claim": "Moving two-qubit gates across layers of the dependency graph before zoned placement and movement reduces the number of Rydberg stages and atom transfers on neutral-atom hardware.",
+      "method": "Fourteen ZX-calculus rewrite rules driven by a greedy lexicographic cost on two-qubit depth, followed by a zoned backend with multistep atom reuse and interaction-aware placement, benchmarked against an in-layer floor, a ZAC-style baseline, qiskit, tket and pyzx.",
+      "platform_or_code": "Zoned neutral-atom architecture with QuEra-class parameters; repetition and rotated surface codes",
+      "headline_numbers": [
+        {
+          "quantity": "circuits improved over the in-layer floor, out of 71",
+          "value": "15 / 71 circuits",
+          "section": "Section V-B"
+        },
+        {
+          "quantity": "geometric-mean reduction in two-qubit depth over the in-layer floor",
+          "value": "11.0%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Rydberg stages removed relative to qiskit L3 (CASCO compared with qiskit L3)",
+          "value": "539 versus 132",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in atom movement against the ZAC-style single-step-reuse baseline",
+          "value": "up to 95.7%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "surface-code atom transfers held constant across syndrome rounds",
+          "value": "34",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "two-qubit depth of adder_n118 for the in-layer floor and CASCO",
+          "value": "74 to 3",
+          "section": "Section V-C"
+        }
+      ]
+    },
+    "keywords": [
+      "zoned neutral-atom architecture",
+      "ZX-calculus rewriting",
+      "two-qubit depth",
+      "cross-layer gate movement",
+      "atom transfer",
+      "QASMBench"
+    ],
+    "builds_on": "The zoned neutral-atom compilers ZAC, PowerMove, ZAP and IDS, which keep the input two-qubit layering fixed; CASCO instead reorders two-qubit gates across layers before placement and movement, and adds a QEC frontend."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.10409"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2411.11822"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.15095"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2411.14037"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.13790"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.05779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.23840"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1906.07994"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2012.13966"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2504.21854"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

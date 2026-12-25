@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "2612.40449",
+  "version": 1,
+  "title": "A Simulated Single-Qubit Quantum Random Number Generator with Closed-Loop Calibration and Toeplitz Extraction under Gate Over-Rotation, Drift and Readout Memory",
+  "authors": [
+    "Ragul M",
+    "Midhun V",
+    "Rishikesh M",
+    "Aswani Kumar Cherukuri"
+  ],
+  "affiliations": null,
+  "abstract": "Quantum random number generators (QRNGs) that prepare a single qubit in an equal superposition and measure it are simple, but gate over-rotation, calibration drift and readout memory bias the raw stream and correlate successive bits. This work studies a single-qubit Ry(pi/2) generator simulated in Qiskit Aer, where measurement outcomes are drawn by the simulator's classical pseudo-random number generator, so the bits carry the correct quantum distribution but are not drawn from a physical quantum source. A hidden fault model combines a 12 degree over-rotation, a 10 degree sinusoidal drift and a readout memory q = 0.25, giving a raw lag-1 correlation of 0.11 and a Markov min-entropy of 0.50 bits per bit. A two-stage correction is evaluated: closed-loop calibration estimating the rotation error every 500 bits by inverting the Born rule, theta-hat = 2 arcsin sqrt(p-hat), then Toeplitz extraction sized by a NIST SP 800-90B min-entropy estimate. Across 20 trials of 20,000 bits in four fault scenarios, the method is the only one of six accepted in all four, retaining 0.71 bits per raw bit against 0.43 for extraction alone. Von Neumann and Peres debiasing fail once readout memory correlates successive bits. No security bound is proved for the closed-loop output.",
+  "categories": [
+    "quant-ph",
+    "cs.ET"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-25",
+  "submitted": "2026-12-24T07:03:56Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "abstract",
+  "fulltext_chars": null,
+  "truncated": null,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-25T07:29:22+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "hardware",
+      "nature": "theory",
+      "research_area": [
+        "control-characterisation",
+        "open-systems"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors simulate a single-qubit random number generator in a quantum simulator, with an injected fault model covering rotation error, drift and readout memory. They re-estimate the rotation error every 500 bits from measured frequencies and then apply Toeplitz extraction to the output. Of six methods tested, only their combined approach passes all four fault scenarios, but no security bound is proved.",
+    "key_facts": {
+      "main_claim": "Closed-loop rotation-angle calibration followed by Toeplitz extraction yields the only tested method accepted in all four fault scenarios, retaining more output per raw bit than extraction alone, though no security bound is proved.",
+      "method": "Numerical simulation of a Ry(pi/2) single-qubit generator with an injected fault model, periodic calibration by inverting the Born rule, and Toeplitz extraction sized by a NIST SP 800-90B min-entropy estimate, evaluated over repeated trials.",
+      "platform_or_code": "Single simulated qubit in Qiskit Aer (no physical device)",
+      "headline_numbers": [
+        {
+          "quantity": "injected gate over-rotation in the hidden fault model",
+          "value": "12 degree",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "raw lag-1 correlation under the hidden fault model",
+          "value": "0.11",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Markov min-entropy of the raw stream",
+          "value": "0.50 bits per bit",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "retained output per raw bit, closed-loop method versus extraction alone",
+          "value": "0.71 bits per raw bit against 0.43",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "interval between rotation-error estimates",
+          "value": "every 500 bits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "number of trials and bits per trial",
+          "value": "20 trials of 20,000 bits",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum random number generation",
+      "closed-loop calibration",
+      "Toeplitz extraction",
+      "readout memory",
+      "gate over-rotation",
+      "min-entropy"
+    ],
+    "builds_on": "Builds on Toeplitz extraction and compares against von Neumann and Peres debiasing; the closed-loop estimation of the rotation error is added before extraction."
+  },
+  "references": []
+}

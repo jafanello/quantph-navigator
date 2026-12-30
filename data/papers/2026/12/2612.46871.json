@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "id": "2612.46871",
+  "version": 1,
+  "title": "Higher Order Quantum Boltzmann Machines",
+  "authors": [
+    "Mark Seebode",
+    "Shivang Arora",
+    "Claudia Linnhoff-Popien",
+    "David Bucher",
+    "Jonas Stein"
+  ],
+  "affiliations": [
+    {
+      "name": "Mark Seebode",
+      "affiliations": [
+        "Department of Computer Science, LMU Munich, Munich, 80538, Bavaria, Germany"
+      ]
+    },
+    {
+      "name": "Shivang Arora",
+      "affiliations": [
+        "Department of Computer Science, LMU Munich, Munich, 80538, Bavaria, Germany"
+      ]
+    },
+    {
+      "name": "Claudia Linnhoff-Popien",
+      "affiliations": [
+        "Department of Computer Science, LMU Munich, Munich, 80538, Bavaria, Germany"
+      ]
+    },
+    {
+      "name": "David Bucher",
+      "affiliations": [
+        "Aqarios GmbH, Munich, 81677, Bavaria, Germany"
+      ]
+    },
+    {
+      "name": "Jonas Stein",
+      "affiliations": [
+        "Department of Computer Science, LMU Munich, Munich, 80538, Bavaria, Germany"
+      ]
+    }
+  ],
+  "abstract": "Quantum Boltzmann Machines (QBMs) generalize classical energy-based models by replacing classical energy functions with parameterized quantum Hamiltonians. Existing QBM approaches commonly increase expressivity by adding hidden units, but this directly increases the required number of qubits and is therefore challenging for early fault-tolerant quantum computing architectures. Early work on classical Boltzmann machines by Sejnowski suggested an alternative route, showing that higher-order interactions could enable significantly faster learning of internal representations than conventional second-order models. Despite this potential, higher-order models have remained comparatively underexplored, partly because of the difficulties associated with their training. Motivated by advances in QBMs and the Generalized Quantum Eigenvalue Transformation (GQET), we therefore investigate how the analogous extension to higher-order interaction terms affects the performance of quantum models. We refer to the resulting model class as Higher-Order Quantum Boltzmann Machines (HOQBMs). We study this model-level extension in supervised classification tasks and discuss GQET as a potential algorithm for Gibbs-state preparation. Using a particularly efficient classical simulation of the target function implemented by GQET, we compare models incorporating third-order interactions with conventional second-order models on a synthetic dataset and the UCI Cleveland Heart Disease dataset. Our results show that higher-order interactions can reduce the number of training epochs while preserving strong expressiveness and nonlinear decision-making capabilities with fewer units and, consequently, fewer qubits.",
+  "categories": [
+    "quant-ph",
+    "cs.LG"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-30",
+  "submitted": "2026-12-29T16:12:31Z",
+  "license": null,
+  "comment": "18 pages, 9 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 76691,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-30T07:30:07+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors extend quantum Boltzmann machines with interaction terms of order three built from noncommuting Pauli operators, rather than adding hidden units to gain expressivity. Gibbs-state preparation via a generalized quantum eigenvalue transformation is discussed as the route to train such models, but the comparisons use an efficient classical simulation of that transformation. On a synthetic dataset and a heart disease benchmark, third-order models reach higher accuracy in fewer training epochs than second-order models with the same number of qubits.",
+    "key_facts": {
+      "main_claim": "Higher-order interaction terms in quantum Boltzmann machines can reduce training epochs and model size compared with second-order models of equal qubit count.",
+      "method": "Third-order Hamiltonians are trained with a Golden-Thompson bound on the loss, and the models are evaluated by classical simulation of the target Gibbs operator.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "average test accuracy after the first epoch, third-order circles model",
+          "value": "99.2%",
+          "section": "IV.2 Circles Results"
+        },
+        {
+          "quantity": "peak test accuracy, third-order circles model",
+          "value": "99.7%",
+          "section": "IV.2 Circles Results"
+        },
+        {
+          "quantity": "average final-epoch test accuracy, best second-order circles model with two hidden units",
+          "value": "93.9%",
+          "section": "IV.2 Circles Results"
+        },
+        {
+          "quantity": "best overall test accuracy, third-order UCI Heart Disease model",
+          "value": "81.1%",
+          "section": "IV.3 UCI Results"
+        },
+        {
+          "quantity": "trainable parameters of third-order fully visible models",
+          "value": "more than 400",
+          "section": "IV.3 UCI Results"
+        }
+      ]
+    },
+    "keywords": [
+      "higher-order quantum Boltzmann machine",
+      "higher-order interactions",
+      "Gibbs state preparation",
+      "generalized quantum eigenvalue transformation",
+      "Golden-Thompson bound",
+      "circles dataset",
+      "UCI Heart Disease dataset"
+    ],
+    "builds_on": "Extends the quantum Boltzmann machine framework of Amin et al. and the classical higher-order Boltzmann machines of Sejnowski by adding noncommuting higher-order terms among the model units, not only through hidden units."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0364-0213%2885%2980012-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021050"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1903.01359"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.041052"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.94.015004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.78.012352"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2312.00696"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.010305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.010309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1742-5468/ac98a7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2507.20887"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-025-02353-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1806.01838"
+      ],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/ad370f"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.24432/c52p4x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-019-47174-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-025-34430-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.96.062327"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-023-00762-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2019.03.001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-023-01390-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020368"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/mwc.001.1900341"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.eswa.2016.10.020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce65121.2025.00233"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce57702.2023.10182"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.36246"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.104.032413"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5220/0012326100003636"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.00723"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature09770"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.104.032422"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00835-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-020-00033-7"
+      ]
+    }
+  ]
+}

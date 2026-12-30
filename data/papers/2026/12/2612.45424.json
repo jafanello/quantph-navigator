@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "id": "2612.45424",
+  "version": 1,
+  "title": "Leveraging Flexible Auxiliary Qubit Placement for Lattice Surgery Compilation on Color Codes",
+  "authors": [
+    "Hsuan-Chu Chen",
+    "Laura S. Herzog",
+    "Robert Wille"
+  ],
+  "affiliations": [
+    {
+      "name": "Hsuan-Chu Chen , Laura S. Herzog , Robert Wille",
+      "affiliations": [
+        "1 Chair for Design Automation, Technical University of Munich, Germany",
+        "2 MQSC, Garching near Munich, Germany"
+      ]
+    }
+  ],
+  "abstract": "Topological quantum error correcting codes are among the leading candidates for fault-tolerant large-scale quantum computation. Lattice surgery has emerged as a core paradigm for performing logical operations on two-dimensional architectures with nearest-neighbor connectivity using topological codes in general. Yet compilation efforts in this context have so far focused almost exclusively on the surface code. The color code, however, offers advantages over the surface code in this setting - in particular, the more flexible structure of its logical operators and the availability of transversal single-qubit Clifford gates. Yet color code compilation remains largely underexplored. In this work, we utilize the flexibility to move logical qubits during the measurement-based execution of the CNOT gate, applied to color codes. While this offers substantial potential, existing compilers utilize this degree of freedom just in a \"coarse-grained\" fashion, i.e., they do not explicitly specify the position of the auxiliary qubit during CNOT execution, effectively treating the entire path as blocked throughout as a simplifying assumption. Here, we leverage this flexibility: by separating the two phases of the lattice surgery CNOT, many crossing paths can be routed in parallel by a suitable choice of auxiliary qubit positions. This \"fine-grained\" routing applies directly to static logical qubit allocations, where control and target qubits remain fixed, and the auxiliary qubit is chosen somewhere along the shortest available path. Furthermore, the flexibility to place the auxiliary qubit can naturally be extended beyond the path itself, leading to the exploitation of movable logical qubits. Evaluations demonstrate that the \"fine-grained\" approach substantially reduces routed circuit depth compared to both the static and dynamic \"coarse-grained\" compilation schemes.",
+  "categories": [
+    "quant-ph",
+    "cs.ET"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-30",
+  "submitted": "2026-12-28T19:00:03Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 34933,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-30T07:30:07+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture",
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors improve how lattice-surgery CNOT gates on color-code logical qubits are routed across a two-dimensional layout. Rather than treating a whole CNOT path as blocked, they choose the position of the auxiliary qubit along the path and assign the two measurement segments to colours so that crossing paths can run in the same layer. Evaluations on random CNOT circuits, for static and movable logical qubits, show shorter routed depth than the earlier coarse-grained compiler.",
+    "key_facts": {
+      "main_claim": "Making the auxiliary qubit position explicit lets many crossing color-code CNOT paths be routed in parallel, which reduces routed circuit depth compared with coarse-grained compilation.",
+      "method": "A heuristic search over auxiliary-qubit positions and segment colourings, with a capped brute-force step inside a static router and an extension to movable logical qubits via tree-shaped paths, evaluated by simulation on random circuits.",
+      "platform_or_code": "color code on a 6.6.6 hexagonal lattice (lattice surgery)",
+      "headline_numbers": [
+        {
+          "quantity": "maximum relative reduction in routed circuit depth, fine-grained versus coarse-grained movable routing",
+          "value": "26.6%",
+          "section": "Performance Evaluation"
+        },
+        {
+          "quantity": "number of CNOT gates in the evaluated benchmark circuits",
+          "value": "2560",
+          "section": "Performance Evaluation"
+        }
+      ]
+    },
+    "keywords": [
+      "color code",
+      "lattice surgery",
+      "auxiliary qubit placement",
+      "CNOT routing",
+      "movable logical qubits",
+      "routed circuit depth",
+      "MQT"
+    ],
+    "builds_on": "The coarse-grained Clifford+T routing and movable-qubit compiler for color codes (ref. 14), which leaves the auxiliary qubit position unspecified and treats every path crossing as a conflict; this work makes that position explicit and resolves many crossings."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.020342"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8113/42/9/095302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.97.180501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.81.032301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.22112"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1808.06709"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.7907/rzr7-dt72"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aa5709"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-017-0035-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce65121.2025.00061"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3770743.3804359"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/5ct9-m7fn"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.06484"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/14/12/123011"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.23756"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.30228"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0003-4916%2802%2900018-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/hpca61900.2025.00033"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2508.15743"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.59350/qxsf5-r9s02"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.7907/059v-mg69"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aadd1a"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.24077"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.08182"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3720416"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.17368"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.04620"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.r2493"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.1996.548464"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.tqc.2024.1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.793"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21105/joss.09142"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.043125"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.18985"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.30747"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2412.15434"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/isca66397.2026.00072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-05-22-1354"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qsw62656.2024.00013"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.28504"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2601.23109"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.15099"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cgo57630.2024.10444874"
+      ]
+    }
+  ]
+}

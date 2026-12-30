@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "id": "2612.45463",
+  "version": 1,
+  "title": "Adapting Quantum Codes to New Errors",
+  "authors": [
+    "Ning Bao",
+    "Christian Ferko",
+    "Jacob March"
+  ],
+  "affiliations": [
+    {
+      "name": "Ning Bao",
+      "affiliations": [
+        "Department of Physics, Northeastern University, Boston, MA, 02115, USA",
+        "Computational Science Initiative, Brookhaven National Laboratory, Upton, NY 11973 USA"
+      ]
+    },
+    {
+      "name": "Christian Ferko",
+      "affiliations": [
+        "Department of Physics, Northeastern University, Boston, MA, 02115, USA",
+        "The NSF Institute for Artificial Intelligence and Fundamental Interactions"
+      ]
+    },
+    {
+      "name": "Jacob March",
+      "affiliations": [
+        "Department of Physics, Northeastern University, Boston, MA, 02115, USA"
+      ]
+    }
+  ],
+  "abstract": "Quantum error correcting codes are typically designed to correct arbitrary errors acting on up to a specified number of qubits, a requirement which limits their rate via the quantum Singleton bound. In practice, however, only a few specific multi-qubit errors may occur frequently enough to warrant correction, and new ones may become important as a device is characterized and improved. We present an algorithm that adapts an existing quantum error correcting code to correct additional, possibly non-Pauli, errors while seeking to minimize the number of added physical qubits. We use machine learning to rank several specialized code construction procedures, with direct minimization of the Knill-Laflamme loss as a fallback. On a benchmark of 110 problems involving up to 32 physical qubits, our algorithm solves an average of 96.7 problems within five minutes per problem, compared with 80.0 for the strongest of three competing approaches.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-30",
+  "submitted": "2026-12-28T19:18:00Z",
+  "license": null,
+  "comment": "29 pages, 2 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 77430,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-30T07:30:07+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "error-correction",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors present an algorithm that modifies an existing quantum error-correcting code so that it also corrects new, possibly non-Pauli, errors, while adding as few physical qubits as possible. A learned router chooses among structural shortcut procedures, and a fallback minimises the Knill-Laflamme violation directly, with every candidate checked against the full conditions. On a benchmark of 110 problems the method finds verified codes for 96.7 of them on average within five minutes each.",
+    "key_facts": {
+      "main_claim": "Adapting an existing code to new errors succeeds on more benchmark problems than the Stiefel-manifold, circuit and SAT-based comparison methods, and it is strongest on non-Pauli errors that act on many qubits.",
+      "method": "Router over eleven structural procedures with a machine-learned survival model, plus direct minimisation of a Knill-Laflamme loss as a fallback, with verification on the combined error set.",
+      "platform_or_code": "Quantum error-correcting codes (general codes, stabilizer codes, Clifford encoding circuits); benchmark uses synthetic device models",
+      "headline_numbers": [
+        {
+          "quantity": "benchmark problems",
+          "value": "110",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "problems solved on average by the algorithm within five minutes",
+          "value": "96.7",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "problems solved on average by the strongest competing approach",
+          "value": "80.0",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "largest physical qubit count in the benchmark",
+          "value": "32 physical qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "median time over solved problems for the algorithm",
+          "value": "0.26 s",
+          "section": "Results"
+        }
+      ]
+    },
+    "keywords": [
+      "DEMOGORQEN",
+      "Knill-Laflamme conditions",
+      "non-Pauli errors",
+      "code adaptation",
+      "procedure router",
+      "Stiefel manifold search"
+    ],
+    "builds_on": "The SAT-based stabilizer code design of DalFavero et al. (2026) and the VarQEC circuit search of Cao et al. (2022); this work accepts non-Pauli errors and may change the code itself while keeping its old protection."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-10-06-828"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/adb3c6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/qzd2-b2mx"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.56.1114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01155-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2012.2221677"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.031084"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aebdc4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0992-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2021.3130155"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1057357"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.55.900"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5089550"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.56.2567"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.82.4556"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.81.2594"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01432-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae98b1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.130506"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00920-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2022.3162264"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-12-16-215"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.782103"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040338"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-09-11-321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-026-02681-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.r2493"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.793"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.030501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-023-02042-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.771250"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.79.3306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.16735391"
+      ]
+    }
+  ]
+}

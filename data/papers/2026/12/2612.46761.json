@@ -1,0 +1,520 @@
+{
+  "schema_version": 1,
+  "id": "2612.46761",
+  "version": 1,
+  "title": "A Multiobjective Optimization Framework for Penalty Calibration in Quantum Annealing",
+  "authors": [
+    "Pascal Halffmann",
+    "David Ribes Marzá",
+    "Michael Trebing",
+    "Pedro Crespo del Granado",
+    "Tatiana González Grandón"
+  ],
+  "affiliations": [
+    {
+      "name": "Pascal Halffmann",
+      "affiliations": [
+        "Fraunhofer Institute for Industrial Mathematics ITWMFraunhofer-Platz 1, 67663 Kaiserslautern, Germany"
+      ]
+    },
+    {
+      "name": "David Ribes Marzá",
+      "affiliations": [
+        "Department of Industrial Economics and Technology ManagementNorwegian University of Science and Technology (NTNU), 7491 Trondheim, Norway"
+      ]
+    },
+    {
+      "name": "Michael Trebing",
+      "affiliations": [
+        "Fraunhofer Institute for Industrial Mathematics ITWMFraunhofer-Platz 1, 67663 Kaiserslautern, Germany"
+      ]
+    },
+    {
+      "name": "Pedro Crespo del Granado",
+      "affiliations": [
+        "Department of Industrial Economics and Technology ManagementNorwegian University of Science and Technology (NTNU), 7491 Trondheim, Norway"
+      ]
+    },
+    {
+      "name": "Tatiana González Grandón",
+      "affiliations": [
+        "Department of Industrial Economics and Technology ManagementNorwegian University of Science and Technology (NTNU), 7491 Trondheim, Norway"
+      ]
+    }
+  ],
+  "abstract": "Quantum annealers often handle constraints through penalty terms in a quadratic unconstrained binary optimization (QUBO) model. Weak penalties can favor infeasible solutions, while excessive penalties can obscure cost differences. With several constraint groups, the weights also determine which violations take precedence. We interpret penalty calibration as a lexicographic multiobjective optimization problem and develop a sequential calibration algorithm based on one-directional dichotomic search that preserves earlier priorities under arbitrary tie breaking. For real-valued QUBO criteria, we establish a polynomial bound on the number of exact weighted-sum solves, independent of coefficient magnitudes and without requiring prior knowledge of objective gaps. For inexact solves, we derive necessary and sufficient conditions for preserving the higher-priority optimum under a prescribed additive error tolerance and quantify the resulting loss in the lower-priority objective. Building on this framework, we develop iterative biobjective and multiobjective calibration methods that adapt penalty factors using sampled solutions and repaired reference points. We further propose a modified Nelder--Mead algorithm that exploits lexicographic comparisons to optimize multiple penalty factors jointly without requiring prior knowledge of an optimal solution. We evaluate these methods on 185 unit commitment instances using a D-Wave quantum annealer. Further, we develop a problem-specific repair mechanism. Biobjective calibration and modified Nelder--Mead each find feasible schedules on 182 instances. Biobjective calibration reaches $95\\%$ coverage in fewer calls, while Nelder--Mead more frequently returns the cheaper schedule when both methods succeed. A randomized classical baseline achieves comparable feasibility rates, while Gurobi solves the corresponding MIPs faster on every instance.",
+  "categories": [
+    "quant-ph",
+    "math.OC"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-30",
+  "submitted": "2026-12-29T15:05:53Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 120488,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-30T07:30:07+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-algorithms",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": [
+        "batteries-energy"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors treat the choice of penalty weights in a QUBO model for quantum annealing as a lexicographic multiobjective problem, so that constraint groups keep a prescribed priority order. They give a sequential calibration method with a polynomial bound on the number of exact solves, analyse how solver error affects the guarantees, and test several calibration variants on unit commitment instances run on a D-Wave annealer. A randomized classical baseline reaches similar feasibility, and a Gurobi MILP solver is faster on every instance.",
+    "key_facts": {
+      "main_claim": "Sequential penalty calibration can respect a prescribed priority among constraint groups, and the biobjective and modified Nelder-Mead variants each find feasible schedules on 182 of the 185 unit commitment instances run on a D-Wave annealer.",
+      "method": "A lexicographic multiobjective reformulation with one-directional dichotomic search sets exact penalty weights, and iterative biobjective, multiobjective and modified Nelder-Mead methods adapt the weights from sampled solutions, with problem-specific classical repair.",
+      "platform_or_code": "D-Wave Advantage quantum annealer",
+      "headline_numbers": [
+        {
+          "quantity": "unit commitment instances evaluated",
+          "value": "185",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "instances with feasible schedules for biobjective calibration and modified Nelder-Mead",
+          "value": "182",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "coverage reached by biobjective calibration",
+          "value": "95%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "QPU calls used to assess sampling accuracy",
+          "value": "25,715",
+          "section": "1.3 Our Contribution"
+        }
+      ]
+    },
+    "keywords": [
+      "QUBO penalty calibration",
+      "lexicographic multiobjective optimization",
+      "dichotomic search",
+      "unit commitment",
+      "power generation scheduling",
+      "Nelder-Mead"
+    ],
+    "builds_on": "Extends the authors' earlier sparse unit-commitment QUBO (Halffmann et al., 2023) and the Nelder-Mead penalty tuning of Montanez-Barrera et al. (2024) by adding a prescribed priority order and error guarantees for inexact solves."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.epsr.2023.109671"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.90.015002"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.02416"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01067-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-04148-8%5f11"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-95973-8%5f4",
+        "10.1007/978-3-031-95973-8_4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2003.00133"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10878-019-00511-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10288-022-00510-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2301.01108"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.36999"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ejor.2012.02.028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-008-0082-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/moor.2022.1326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ejor.2019.10.034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3520304.3528925"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2302.04196"
+      ],
+      "dois": [
+        "10.1088/2058-9565/ace474"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/mnsc.13.7.492"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.202300104"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/3-540-27659-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11590-018-1306-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/66pr-6j15"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/a15060202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-026-78377-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10288-019-00424-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.asoc.2023.111178"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/a12020034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10898-020-00898-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-24907-5%5f14"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/mcda.1780"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sscet69323.2026.11735614"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tii.2026.3697311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.58.5355"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-017-1639-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/ijoc.2019.0944"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce52317.2021.00035"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10462-025-11417-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cie.2010.12.013"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.27623"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s1052623496303470"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3712255.3726759"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2014.00005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s1052623496303482"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ad35e4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/en15041296"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tpwrs.2013.2251373"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/comjnl/7.4.308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tpwrs.2011.2162008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.compchemeng.2023.108161"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-032-13855-2%5f1",
+        "10.1007/978-3-032-13855-2_1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-025-96220-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.1992.267785"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-1-4613-0303-9%5f6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1186/s13362-026-00181-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-77980-1%5f5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf00934527"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0377-2217%2882%2990202-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10479-018-3003-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.06797"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.disopt.2020.100594"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10898-005-1649-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.012320"
+      ]
+    }
+  ]
+}

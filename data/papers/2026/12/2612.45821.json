@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "id": "2612.45821",
+  "version": 1,
+  "title": "Pathological Examples of Quantum Phase Estimation Ringing Error",
+  "authors": [
+    "Elijah Pelofske",
+    "Stephan Eidenbenz"
+  ],
+  "affiliations": [
+    {
+      "name": "Elijah Pelofske",
+      "affiliations": [
+        "Quantum & Condensed Matter Physics, Los Alamos National Laboratory, Los Alamos, NM, 87545, USA",
+        "Center for Quantum Computing, Los Alamos National Laboratory, Los Alamos, NM, 87545, USA"
+      ]
+    },
+    {
+      "name": "Stephan Eidenbenz",
+      "affiliations": [
+        "Information Sciences, Los Alamos National Laboratory, Los Alamos, NM, 87545, USA",
+        "Center for Quantum Computing, Los Alamos National Laboratory, Los Alamos, NM, 87545, USA"
+      ]
+    }
+  ],
+  "abstract": "We describe time evolution choices in standard Trotterized Quantum Phase Estimation (QPE), where the goal is to compute the minimum eigenvalue of a quantum Hamiltonian, which result in surprisingly large eigenvalue estimation errors. This occurs due to the inherent ringing in standard QPE, which becomes maximally amplified for evolution times that place the QPE phase in between two grid-points because of boundary discontinuity effects, and small evolution times then cause coarse energy resolution further amplifying decoded eigenvalue errors. In addition to spectral leakage, these mid-point evolution times also naturally maximize phase discretization error. We show that these pathological unitary evolution times can result in ringing, with $14$ phase qubits, which translates into eigenvalue estimates whose absolute magnitude are up to four orders of magnitude greater than either the true minimum or maximum eigenvalues of a quantum Hamiltonian, with a probability that is dependent on the exact time evolution used. This ringing error is an inherent property of standard Hadamard-initialized phase register QPE, and is not due to other types of QPE error such as Trotter error or imperfect initial state overlap. This evolution time choice is pathological in the sense that it is an extremely careful choice, which in fact requires knowing the minimum eigenvalue, and therefore does not report average case or best case QPE error rates. Instead, this shows worst-case evolution time parameter setting of QPE, and further motivates the use of existing techniques such as evolution time randomization, tapered coherent QPE, and optimizing the time evolution.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-30",
+  "submitted": "2026-12-29T02:51:40Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 23676,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-30T07:30:07+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The paper examines standard Trotterized quantum phase estimation used to find the minimum eigenvalue of a Hamiltonian, and asks what happens when the evolution time places the phase midway between two grid points. Using the exact phase distribution for a perfect ground state, the authors enumerate all such times and decode each phase into an eigenvalue estimate. They find that these times produce spectral leakage that can yield estimates far outside the true spectral range, an effect intrinsic to Hadamard-initialised phase registers that gets worse for small evolution times.",
+    "key_facts": {
+      "main_claim": "For standard QPE of a minimum eigenvalue, certain mid-grid-point evolution times cause ringing that produces eigenvalue estimates far outside the true spectrum.",
+      "method": "The exact rectangular-window QPE probability distribution is evaluated for a perfect ground state at every mid-point evolution time, and the decoded eigenvalues and their error measures are computed for each phase.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "phase qubits in the worst-case QPE example",
+          "value": "14 phase qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "size of spurious eigenvalue estimates relative to the true spectrum",
+          "value": "up to four orders of magnitude",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum phase estimation",
+      "spectral leakage",
+      "ringing error",
+      "evolution time",
+      "minimum eigenvalue",
+      "Fejer kernel"
+    ],
+    "builds_on": "The authors' earlier work on evolution-time choice for QPE (ref. 19), which favours high-entropy times and learning grid-aligned times; this paper instead isolates the worst-case mid-grid-point times that produce ringing."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9511026"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.83.5162"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.76.030306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.79.062314"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/j26w-w48j"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-07-16-296"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.6.031007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.150502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.1994.365700"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539795293172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac3110"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1619152114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.040339"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.20270"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-11-06-1164"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.25124"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.22349"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/l5y6-6zxv"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.110.022618"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1371/journal.pone.0019663"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/ac7f6c"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.91.022311"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.06249"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/proc.1978.10837"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevd.106.034503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/m85k-7q32"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.04643"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.06677"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.18992040"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/ynxb-p2xq"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-09-02-182"
+      ]
+    }
+  ]
+}

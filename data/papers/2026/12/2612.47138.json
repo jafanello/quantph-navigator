@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "id": "2612.47138",
+  "version": 1,
+  "title": "Projective Quantum Phase Estimation and Corresponding Fault Tolerant Cost",
+  "authors": [
+    "Hussain Ali Razvi",
+    "Vysakh Sajeevkumar",
+    "I-Chi Chen",
+    "Ivana Miháliková"
+  ],
+  "affiliations": [
+    {
+      "name": "Hussain Ali Razvi",
+      "affiliations": [
+        "Department of Computer Science, University of Illinois Urbana-Champaign, Urbana, IL, USA"
+      ]
+    },
+    {
+      "name": "Vysakh Sajeevkumar",
+      "affiliations": [
+        "Department of Photonics, Cochin University of Science and Technology, Kerala, India"
+      ]
+    },
+    {
+      "name": "I-Chi Chen",
+      "affiliations": [
+        "Los Alamos National Laboratory, Computing, Algorithms, and Inference Division, Los Alamos, NM, USA"
+      ]
+    },
+    {
+      "name": "Ivana Miháliková",
+      "affiliations": [
+        "IT4Innovations, VSB - Technical University of Ostrava, Ostrava, Czech Republic",
+        "Institute of Physics, Slovak Academy of Sciences, Bratislava, Slovakia",
+        "Matej Bel University, Banská Bystrica, Slovakia"
+      ]
+    }
+  ],
+  "abstract": "In this work, we combine symmetry projection with quantum phase estimation (QPE) and its iterative version (IQPE) to estimate the ground-state energies of many-body systems. The projection algorithm was originally formulated for spin systems. Here, we extend it to fermionic systems, where both spin and charge degrees of freedom need to be considered. The extension includes modified spin filters and rotations as well as an additional particle-number projection. The resulting algorithm is formulated using both the Jordan-Wigner and Derby-Klassen encodings. For the antiferromagnetic Heisenberg model on a $2\\times4$ lattice, the probability of obtaining the ground-state energy in QPE increases from $35.7\\%$ to $89.3\\%$ after successful projection. For the half-filled Fermi-Hubbard model on a $2\\times2$ lattice, this probability increases from $13.6\\%$ to $95.5\\%$. A comparison of QPE and IQPE under depolarizing noise on the estimation register shows that both algorithms yield identical energy distributions when noise is restricted to the active estimation qubit, while IQPE avoids the additional noise accumulated by idle estimation qubits in standard QPE. We also estimate the physical-qubit requirements and execution times of projective QPE for both models on $6\\times6$ lattices using surface-code and bivariate bicycle code architectures. The results show that not all parts of the circuit need to be executed in parallel. By combining serial symmetry projection and inverse quantum Fourier transform with parallel STAR-based controlled time evolution, the estimated number of physical qubits is reduced by approximately $71$-$84\\%$ compared to the fully parallel STAR-based implementation, with execution times of a few seconds per accepted shot under the considered architectural assumptions.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-30",
+  "submitted": "2026-12-29T18:36:58Z",
+  "license": null,
+  "comment": "15+15 pages, 10+5 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 125992,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-30T07:30:07+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "resource-estimation",
+        "quantum-simulation"
+      ],
+      "application_area": [
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors add a symmetry projection, which uses ancilla qubits and postselection to keep only the part of an initial state in the ground-state symmetry sector, in front of quantum phase estimation and its iterative variant. They test this on the Heisenberg and Fermi-Hubbard lattice models with exact state-vector simulation, including a Derby-Klassen encoding for the Hubbard case. They also estimate the physical-qubit cost and runtime for 6x6 lattices on surface-code and bivariate bicycle architectures, where a serial projection reduces the qubit count by approximately 71-84% compared with a fully parallel implementation.",
+    "key_facts": {
+      "main_claim": "Projecting the initial state onto the ground-state symmetry sector before phase estimation raises the probability of obtaining the ground-state energy for both lattice models.",
+      "method": "Symmetry filters are built from ancilla qubits and postselection, then QPE and IQPE are simulated with Trotterized time evolution and compared under depolarizing noise on the estimation register.",
+      "platform_or_code": "Surface-code and bivariate bicycle (BB) code architectures, with Heisenberg and Fermi-Hubbard lattice models as targets",
+      "headline_numbers": [
+        {
+          "quantity": "probability of obtaining the ground-state energy in QPE, Heisenberg model on 2x4 lattice, before projection",
+          "value": "35.7%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "probability of obtaining the ground-state energy in QPE, Heisenberg model on 2x4 lattice, after projection",
+          "value": "89.3%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "probability of obtaining the ground-state energy in QPE, Fermi-Hubbard model on 2x2 lattice, before projection",
+          "value": "13.6%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "probability of obtaining the ground-state energy in QPE, Fermi-Hubbard model on 2x2 lattice, after projection",
+          "value": "95.5%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in estimated physical qubits of serial projection versus fully parallel STAR-based implementation",
+          "value": "approximately 71-84%",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "symmetry projection",
+      "projective phase estimation",
+      "iterative QPE",
+      "Derby-Klassen encoding",
+      "surface code",
+      "bivariate bicycle code",
+      "STAR rotations"
+    ],
+    "builds_on": "Combines the symmetry projection algorithm of the authors' earlier variational work [48] and of refs. [60, 56] directly with QPE and IQPE, without a variational optimisation step."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.83.5162"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010337"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/93zr-1ykb"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-04-30-1327"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1113479"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.020327"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.28795"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.062339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.28627"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac3110"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0953-8984/27/39/393001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.10430"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/9kys-3whh"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.05232"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1998.0164"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.100501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.104.035118"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.76.030306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02650179"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.040339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/14/12/123011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1963.0204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/j2fw-ccmy"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.25011"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01331938"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9511026"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-07-16-296"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-12-18-1208"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.230502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-025-00813-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.5.041041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-37587-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.62.1201"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1724276"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-12-14-372"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-03-05-128"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.273.5278.1073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.97.1509"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1955.0200"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjqt/s40507-026-00592-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511976667"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-025-02931-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevc.107.034310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevc.110.064003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/gpvl-lg4c"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.104.062435"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-33335-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevc.108.l031306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.15.021057"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043142"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/p8tw-6kq9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.03094"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00839-4"
+      ]
+    }
+  ]
+}

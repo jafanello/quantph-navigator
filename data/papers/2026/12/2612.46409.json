@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "2612.46409",
+  "version": 1,
+  "title": "QShell: An FPGA Shell for Quantum Error Correction",
+  "authors": [
+    "Theofilos Augoustis",
+    "Peter Wegmann",
+    "Anubhav Panda",
+    "Emmanouil Giortamis",
+    "Pramod Bhatotia"
+  ],
+  "affiliations": null,
+  "abstract": "Fault-Tolerant Quantum Computing (FTQC) relies on repeated quantum measurements that produce a continuous syndrome stream, which classical decoders must process fast enough to avoid backlog. Dedicating an FPGA to each decoder fixes resource allocation while demand changes across program phases, code distances, and decoder families, leaving resources underutilized and unable to adapt to changing workloads. We propose QShell, an FPGA shell co-designed with a host control plane and programming interface that connects decoding requirements to hardware execution through virtual decoders realized as decoder services. Each service wraps a decoder implementation with a common interface and a contract describing its capabilities and timing characteristics, allowing operators to allocate and share resources independently of FPGA bitstreams. The control plane selects compatible services and schedules workloads dynamically, while the shell schedules decoder access, routes syndromes to decoders and tracks corrections in a Pauli frame, implementing a syndrome fast path without any host intervention. We evaluate QShell with Helios and MicroBlossom, representing clustering and matching decoders, on U280 and V80 FPGAs using implementation reports, RTL simulation, and resource-based models. The capacity model fits ten Helios services within 50.9% of V80 LUT resources, increasing the number of decoders supported without adding FPGA hardware. Sharing requires modest additional hardware, the shell and adapters costing approximately 1.8 percentage points of V80 LUT capacity for both decoder families. For Helios d=9, we measure only 44 ns of adapter overhead, approximately 3% of native decoding and interface latency.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-30",
+  "submitted": "2026-12-29T11:18:16Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "abstract",
+  "fulltext_chars": null,
+  "truncated": null,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-30T07:30:07+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "low",
+      "nature": "low"
+    },
+    "summary": "The paper proposes an FPGA-based shell that hosts several quantum error correction decoders as shared services, managed by a host control plane. Syndromes are routed to decoders and corrections are tracked in a Pauli frame without host involvement. Evaluation uses implementation reports, simulation and resource models for two decoder families on two FPGA boards, showing that many decoder services fit on one device at modest extra cost.",
+    "key_facts": {
+      "main_claim": "Sharing FPGA resources among decoder services increases the number of decoders one device can support, at a small added hardware cost.",
+      "method": "Co-designed FPGA shell with a host control plane and decoder service contracts, assessed through implementation reports, RTL simulation and resource-based capacity models.",
+      "platform_or_code": "Xilinx U280 and V80 FPGAs; Helios and MicroBlossom decoders",
+      "headline_numbers": [
+        {
+          "quantity": "Share of V80 LUT resources used by ten Helios services",
+          "value": "50.9%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Cost of shell and adapters in V80 LUT capacity",
+          "value": "approximately 1.8 percentage points",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Adapter overhead for Helios d=9",
+          "value": "44 ns",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "FPGA shell",
+      "decoder services",
+      "Pauli frame",
+      "syndrome fast path",
+      "Helios",
+      "MicroBlossom",
+      "clustering and matching decoders"
+    ],
+    "builds_on": null
+  },
+  "references": []
+}

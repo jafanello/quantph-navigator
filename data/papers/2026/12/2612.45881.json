@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "id": "2612.45881",
+  "version": 1,
+  "title": "Classical-Quantum Hybrid Support Vector Regression Based on Quantum Regression Loss Function",
+  "authors": [
+    "Lu An",
+    "Yuan-Hong Tao",
+    "Li Xu",
+    "Peng-Fei Ma",
+    "Shao-Ming Fei"
+  ],
+  "affiliations": [],
+  "abstract": "Kernel functions play a core role in support vector regression (SVR), directly affecting the feature representation and prediction performance of regression models. To improve SVR performance, this paper proposes a quantum regression loss function (QRL), which trains quantum kernels by aligning distances between samples in the quantum state space with continuous label differences, and incorporates the trained quantum kernels into classical SVR for regression modeling. Furthermore, we propose a classical-quantum hybrid support vector regression model (CQH-SVR), in which quantum circuits are used to compute relevant computational terms in the SVR dual optimization problem, while classical optimizers are employed to solve the dual problem. Experimental results on the financial market dataset, NASA Airfoil Self-Noise dataset, and California Housing dataset demonstrate that the proposed two methods achieve prediction performance comparable to classical kernel SVR models and outperform classical kernel SVR on some datasets, validating their effectiveness in regression tasks.",
+  "categories": [
+    "cs.LG",
+    "quant-ph"
+  ],
+  "primary_category": "cs.LG",
+  "is_cross_list": true,
+  "announced": "2026-12-30",
+  "submitted": "2026-12-29T03:57:44Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 63071,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-30T07:30:07+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "finance"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "low"
+    },
+    "summary": "The authors train the parameters of a quantum feature map with a loss that pulls the distances between quantum states toward differences between regression labels, then use the resulting quantum kernel inside support vector regression. They also propose a hybrid model in which a quantum circuit evaluates the dual objective and a classical optimizer solves it. Statevector simulations on three real datasets show the trained kernel beating its untrained version and several classical kernels on some tasks.",
+    "key_facts": {
+      "main_claim": "A label-aware loss trains quantum kernels that improve support vector regression on simulated tasks, and a hybrid model using them is comparable to classical kernel regression.",
+      "method": "Quantum feature map parameters are optimised by gradient descent on a label-weighted distance loss, the resulting kernel is used in classical SVR, and the hybrid dual problem is solved with a classical optimiser on a simulator.",
+      "platform_or_code": "Qiskit statevector simulator",
+      "headline_numbers": [
+        {
+          "quantity": "RMSE reduction of the trained versus untrained quantum kernel, financial dataset",
+          "value": "10.3%",
+          "section": "4.1 Numerical Experiments for Quantum Regression Loss"
+        },
+        {
+          "quantity": "RMSE reduction of the trained versus untrained quantum kernel, NASA dataset",
+          "value": "13.9%",
+          "section": "4.1 Numerical Experiments for Quantum Regression Loss"
+        },
+        {
+          "quantity": "qubits used for the financial dataset",
+          "value": "3 qubits",
+          "section": "4.1 Numerical Experiments for Quantum Regression Loss"
+        },
+        {
+          "quantity": "RMSE of CQH-SVR on the financial dataset",
+          "value": "0.135",
+          "section": "4.2 Numerical Experiments for CQH-SVR"
+        },
+        {
+          "quantity": "RMSE of CQH-SVR on the NASA dataset",
+          "value": "0.155",
+          "section": "4.2 Numerical Experiments for CQH-SVR"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum regression loss",
+      "trainable quantum feature map",
+      "quantum kernel",
+      "CQH-SVR",
+      "COBYLA",
+      "Bell-basis swap test"
+    ],
+    "builds_on": "Zhou et al., who introduced quantum kernel estimation into quantum SVR and trained feature maps by kernel alignment, and the trainable feature map of Ref. [17], designed for classification; here the training objective is a regression-specific label-distance loss."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2504.11079"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23474"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.121.040502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.114.110504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.130503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.114.140504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.040504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0980-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-0272-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.090506"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physleta.2020.126422"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.033221"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-023-04231-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-023-29495-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2309.07770"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.21.054056"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1703.07737"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-16452-1_41"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.107.022402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.107.032428"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-025-04674-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-024-00165-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0167-7152(96)00140-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s1000-9361(08)60082-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.87.052330"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aae94a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5555/2503308.2188413"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1710.10230"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce57702.2023.00036"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23879"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-0259-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.140504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.230401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.110503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.scib.2021.06.023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/abae7d"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2012.07725"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.042431"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.023017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.032331"
+      ]
+    }
+  ]
+}

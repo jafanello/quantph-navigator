@@ -1,0 +1,871 @@
+{
+  "schema_version": 1,
+  "id": "2612.45580",
+  "version": 1,
+  "title": "Twisted ring encoding for discrete angular optimization",
+  "authors": [
+    "Mitchell M. Bordelon"
+  ],
+  "affiliations": [
+    {
+      "name": "Mitchell M. Bordelon",
+      "affiliations": [
+        "Independent Researcher"
+      ]
+    }
+  ],
+  "abstract": "We present a method for encoding discrete angles with $2n$ levels in $n$ qubits using a frustrated Ising ring and apply it to quantum optimization. The ring consists of $n-1$ ferromagnetic bonds and one antiferromagnetic twist bond, which create $2n$ degenerate ground states that form a cycle under single spin flips. These states are the codewords of the Johnson (twisted ring, or Möbius) code and map to the vertices of a $2n$-sided zonogon, one per angle. We show that the phase factor $e^{i\\theta}$ is an exact linear function of the $n$ spins. Consequently, any pairwise cost built only from odd harmonics of each angle, together with arbitrary single-angle costs, compiles to an exact two-body Ising Hamiltonian with $n$ qubits per variable. We prove that two-body terms on twisted ring registers express exactly this class, and that no ancilla-free encoding with one codeword per value, one register per variable, and two-body couplers can represent it with fewer qubits. When $2n$ is a power of two or $n$ is an odd prime, the same bound holds for first-harmonic costs alone, as in PSK MIMO detection, phase-only beamforming, and phase synchronization. Such costs also leave every ground state valid at any positive ring strength, as invalid states map strictly inside the zonogon. We also give a constraint-preserving mixer with an exactly solvable spectrum and an $O(n)$ state-preparation circuit. As an initial test, we compare the twisted ring with binary, domain wall, and one-hot encodings in noiseless QAOA simulations of 8-PSK MIMO detection, a gate-model setting that favors binary encoding. The twisted ring matches the approximation ratios of one-hot with half the qubits and, for the circuits tested, about a third of the CNOTs. With the twisted ring mixer, binary reaches the same ratios with fewer qubits, but it cannot represent these costs with two-body couplers alone.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-30",
+  "submitted": "2026-12-28T21:29:56Z",
+  "license": null,
+  "comment": "40 pages, 8 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 185477,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-30T07:30:07+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "compilation-architecture"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": [
+        "telecommunications"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors encode 2n discrete angles in n qubits as the ground manifold of a frustrated Ising ring whose codewords form a Johnson code, so the phase factor is a linear function of the spins. Pairwise angular costs built from odd harmonics then compile to exact two-body Ising terms. In noiseless QAOA simulations of 8-PSK MIMO detection, the encoding matches one-hot encoding's approximation ratios while using half as many qubits.",
+    "key_facts": {
+      "main_claim": "A ring of n qubits with one antiferromagnetic bond represents 2n equally spaced angles, and this register supports exact two-body couplings for the angular costs it can express.",
+      "method": "Analytical proofs of the encoding's ground states, linear readout and qubit optimality, followed by noiseless QAOA simulations against binary, domain-wall and one-hot encodings.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "qubits per variable for 2n angle levels",
+          "value": "n qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "qubit count relative to one-hot encoding in the 8-PSK benchmark",
+          "value": "half the qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "CNOT count of the symmetric mixer layer per register at n=4",
+          "value": "18 CNOTs",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "CNOT count of the uniform-superposition preparation circuit",
+          "value": "4n-7 CNOTs",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "twisted ring encoding",
+      "Johnson code",
+      "frustrated Ising ring",
+      "QAOA",
+      "MIMO detection",
+      "PSK",
+      "constraint-preserving mixer",
+      "domain wall encoding"
+    ],
+    "builds_on": "Extends the domain-wall encoding of Ref. [24] by closing its open chain into a frustrated ring with one antiferromagnetic bond, so that 2n levels need n qubits instead of 2n-1."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2312.02279"
+      ],
+      "dois": [
+        "10.1038/s42254-024-00770-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/a12020034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.58.5355"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-94-015-8330-5_4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1907.10121"
+      ],
+      "dois": [
+        "10.1038/s41592-019-0686-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.09169"
+      ],
+      "dois": [
+        "10.1038/s41534-025-01082-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.24580"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.021067"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2306.09198"
+      ],
+      "dois": [
+        "10.1016/j.physrep.2024.03.002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2014.00005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10288-019-00424-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2412.04398"
+      ],
+      "dois": [
+        "10.1088/2058-9565/adcae6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1904.09314"
+      ],
+      "dois": [
+        "10.1103/physreva.101.012320"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2006.00354"
+      ],
+      "dois": [
+        "10.1109/qce49297.2020.00020"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2203.06095"
+      ],
+      "dois": [
+        "10.3390/a15060202"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2203.14432"
+      ],
+      "dois": [
+        "10.22331/q-2023-09-14-1111"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.disopt.2010.12.001"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1506.08479"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1711.04889"
+      ],
+      "dois": [
+        "10.1109/tits.2019.2891235"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1811.09465"
+      ],
+      "dois": [
+        "10.1007/978-3-030-14082-3_9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/access.2021.3081685"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-0278-0"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1903.05068"
+      ],
+      "dois": [
+        "10.1088/2058-9565/ab33c2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2108.12004"
+      ],
+      "dois": [
+        "10.1098/rsta.2021.0410"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2102.12224"
+      ],
+      "dois": [
+        "10.1109/tqe.2021.3094280"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.28234"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2404.01412"
+      ],
+      "dois": [
+        "10.22331/q-2025-11-06-1906"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2006.07685"
+      ],
+      "dois": [
+        "10.1038/s41534-022-00580-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tap.2023.3298134"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.29144"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.19938"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2311.16128"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/lsp.2005.862619"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01553893"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3341302.3342072"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2107.05020"
+      ],
+      "dois": [
+        "10.1109/tcomm.2022.3185287"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.13350"
+      ],
+      "dois": [
+        "10.1109/wcnc57260.2024.10571165"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physleta.2025.130541"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.30925"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2204.05126"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.02468"
+      ],
+      "dois": [
+        "10.1109/mcom.001.2500231"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.acha.2010.02.001"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2305.17953"
+      ],
+      "dois": [
+        "10.1049/rsn2.12490"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tap.2021.3137424"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.18932"
+      ],
+      "dois": [
+        "10.1109/jstsp.2025.3615527"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.00480"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.06048"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2507.03246"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tim.1969.4313775"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.22083"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2310.03011"
+      ],
+      "dois": [
+        "10.1017/9781009639651"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2511.09124"
+      ],
+      "dois": [
+        "10.1103/6r9l-lynr"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0022-3719/10/10/014"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1908.10876"
+      ],
+      "dois": [
+        "10.1088/1367-2630/aba064"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2002.07197"
+      ],
+      "dois": [
+        "10.1038/s42005-020-00486-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1909.00322"
+      ],
+      "dois": [
+        "10.1103/physreva.101.042317"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/acfbaa"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.17015"
+      ],
+      "dois": [
+        "10.1088/2058-9565/ade6a5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.07168"
+      ],
+      "dois": [
+        "10.1103/wwqn-c9cb"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.23074"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.12213"
+      ],
+      "dois": [
+        "10.1088/2058-9565/aec6d6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/acprof:oso/9780198509417.001.0001"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1803.02047"
+      ],
+      "dois": [
+        "10.1038/s41586-018-0410-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2309.02407"
+      ],
+      "dois": [
+        "10.1103/physrevb.109.l140408"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2403.00091"
+      ],
+      "dois": [
+        "10.1038/s41467-024-54701-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-1-4613-8431-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.24.398"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.24.5180"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/9780470316979"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/04061341x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/msp.2010.936019"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2311.07686"
+      ],
+      "dois": [
+        "10.1109/ojcoms.2024.3386559"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.42.1059"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-1-4614-1939-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0002-9939-1959-0108732-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.529425"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0705041"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9503016"
+      ],
+      "dois": [
+        "10.1103/physreva.52.3457"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1912.08854"
+      ],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0166-218x(82)90033-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1904.07358"
+      ],
+      "dois": [
+        "10.1007/978-3-030-25027-0_9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1912.01618"
+      ],
+      "dois": [
+        "10.1103/physreva.103.032414"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2002.800499"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511976667"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/16/3/033040"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1712.01859"
+      ],
+      "dois": [
+        "10.1088/2058-9565/aad8ca"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1812.04170"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2307.05420"
+      ],
+      "dois": [
+        "10.3389/frqst.2023.1200975"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/twc.2024.3383101"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2101.05742"
+      ],
+      "dois": [
+        "10.22331/q-2021-07-01-491"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/comjnl/7.4.308"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2212.01002"
+      ],
+      "dois": [
+        "10.1103/physreva.109.042601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0916069"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1809.03842"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0408140"
+      ],
+      "dois": [
+        "10.1103/physreve.72.026113"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1605.02774"
+      ],
+      "dois": [
+        "10.1103/physreva.95.012328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1163/15685530152116245"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-025-34346-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1115/1.3670532"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s12206-013-0605-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jsv.2013.04.044"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.16.1217"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0022-3697(58)90076-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.120.91"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.27.598"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1209.0472"
+      ],
+      "dois": [
+        "10.1088/1742-5468/2012/11/p11020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tec.1958.5222529"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.37236/11023"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2008.05012"
+      ],
+      "dois": [
+        "10.1103/physreva.103.042405"
+      ]
+    }
+  ]
+}

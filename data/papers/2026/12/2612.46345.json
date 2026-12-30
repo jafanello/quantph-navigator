@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "id": "2612.46345",
+  "version": 1,
+  "title": "Hybrid Quantum and Chaotic Cryptographic Random Number Generator: KURNAZ-32",
+  "authors": [
+    "Hakan Ö. Güneyi",
+    "O. Barış Malcıoğlu",
+    "M. Bilge Demirköz"
+  ],
+  "affiliations": [],
+  "abstract": "Quantum Random Number Generators (QRNGs) provide physical unpredictability and true randomness; in this study, we took measurements of uniform superposition states on Quantum Processing Units (QPUs) to generate quantum seeds. However, QPUs face hardware restrictions, such as decoherence, one- and two-qubit gate errors, and readout errors, that degrade quantum behavior in the Noisy Intermediate-Scale Quantum (NISQ) era. Conversely, chaotic systems are deterministic sources that offer rapid statistical mixing but lose physical unpredictability if initial conditions are known. To resolve both limitations simultaneously, this paper presents a quantum-chaotic hybrid framework, KURNAZ-32, on an IBM heavy-hex processor. The quantum circuit consists of eight physically connected Hadamard-Controlled-NOT (CNOT) pairs, each separated by at least one passive qubit. This study is part of a broader project and the CNOT gate measurements belong to another experiment on the same circuit. To avoid additional quantum measurement costs, CNOT measurements are included in the circuit but excluded in this paper. These seed chunks were then fed into a 4D chaotic map, expanding each 1 MiB stream to 32 MiB. Evaluations were conducted via NIST SP 800-90B for independent and identically distributed (IID)/non-IID track decision and entropy estimation, and NIST SP 800-22 Rev. 1a for statistical randomness. Raw data were shown to be non-IID in two of the four samples with a Min-Entropy estimate sample mean of 7.3396 bits/byte (worst-case 7.3301 bits/byte). After the chaotic layer, the data passed IID tests in 125/128 chunks and achieved a Most Common Value estimate sample mean of 7.8811 bits/byte, a sufficient estimate for IID sources, providing high-entropy IID random numbers.",
+  "categories": [
+    "cs.CR",
+    "quant-ph"
+  ],
+  "primary_category": "cs.CR",
+  "is_cross_list": true,
+  "announced": "2026-12-30",
+  "submitted": "2026-12-29T10:24:25Z",
+  "license": null,
+  "comment": "7 pages, 4 figures, 2 tables. Code, samples, and results are available at https://github.com/hoguneyi/KURNAZ-32",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 39087,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-30T07:30:07+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "cryptography",
+        "hardware-superconducting"
+      ],
+      "application_area": [],
+      "impact_field": [
+        "cybersecurity"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors measure Hadamard-prepared superposition states on an IBM superconducting processor to produce raw quantum random bits. These bits seed a four-variable chaotic map that expands them by a factor of 32. The expanded stream passes the NIST independent-and-identically-distributed test in most chunks and reaches near-full per-byte entropy, whereas the raw device bits fail several statistical tests on their own.",
+    "key_facts": {
+      "main_claim": "A quantum-chaotic hybrid random number generator yields high-entropy, IID-passing output, while the raw quantum bits from the processor do not pass the randomness tests alone.",
+      "method": "Hadamard measurements on a cloud superconducting processor supply 128-byte seeds to a 4D chaotic map, and the output is evaluated with NIST SP 800-90B and SP 800-22 Rev. 1a.",
+      "platform_or_code": "IBM superconducting QPU (ibm_fez) with a 4D trigonometric chaotic map",
+      "headline_numbers": [
+        {
+          "quantity": "MCV entropy estimate of the hybrid output (sample mean)",
+          "value": "7.8811 bits/byte",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Chunks passing the IID tests",
+          "value": "125/128",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Raw quantum-layer min-entropy estimate (sample mean)",
+          "value": "7.3396 bits/byte",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "NIST SP 800-22 sub-tests passed by the hybrid output",
+          "value": "751/752",
+          "section": "III"
+        },
+        {
+          "quantity": "Generation rate based on API job turnaround",
+          "value": "0.31 Mbit/s",
+          "section": "IV Conclusion"
+        }
+      ]
+    },
+    "keywords": [
+      "QRNG",
+      "KURNAZ-32",
+      "chaotic map",
+      "NIST SP 800-90B",
+      "IID entropy",
+      "ibm_fez"
+    ],
+    "builds_on": null
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icvadv63329.2025.10960919"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01397477"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/9781009417020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyslectnotes.126"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1175/1520-0469(1963)020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.6028/nist.sp.800-22r1a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ieeestd.1985.82928"
+      ]
+    }
+  ]
+}

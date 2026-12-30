@@ -1,0 +1,386 @@
+{
+  "schema_version": 1,
+  "id": "2612.46795",
+  "version": 1,
+  "title": "Eigenphase geometry and the query cost of block-encoded matrix functions",
+  "authors": [
+    "Xabier Gutiérrez",
+    "Lier Urquijo",
+    "Mikel Sanz"
+  ],
+  "affiliations": [
+    {
+      "name": "X. Gutiérrez",
+      "affiliations": [
+        "Department of Applied Physics, University of the Basque Country EHU, 48013 Bilbao, Spain",
+        "EHU Quantum Center, University of the Basque Country EHU, Apartado 644, 48080 Bilbao, Spain"
+      ]
+    },
+    {
+      "name": "L. Urquijo",
+      "affiliations": [
+        "EHU Quantum Center, University of the Basque Country EHU, Apartado 644, 48080 Bilbao, Spain",
+        "Department of Physical Chemistry, University of the Basque Country EHU, Apartado 644, 48080 Bilbao, Spain"
+      ]
+    },
+    {
+      "name": "M. Sanz",
+      "affiliations": [
+        "EHU Quantum Center, University of the Basque Country EHU, Apartado 644, 48080 Bilbao, Spain",
+        "Department of Physical Chemistry, University of the Basque Country EHU, Apartado 644, 48080 Bilbao, Spain",
+        "Basque Center for Applied Mathematics (BCAM), Alameda de Mazarredo 14, 48009 Bilbao, Spain",
+        "IKERBASQUE, Basque Foundation for Science, Plaza Euskadi 5, 48009, Bilbao, Spain"
+      ]
+    }
+  ],
+  "abstract": "Quantum signal processing and quantum singular value transformation have emerged as a unifying framework for quantum algorithm design, connecting it to approximation theory. They implement a polynomial $p(A)$ of an operator $A$ from its block-encoding, at a query cost set by the degree of $p$. We consider operators that satisfy a polynomial identity $p(A)=0$, so that their spectrum lies in a known set $S$ of $d$ points, the roots of $p$. Every function of $A$ is then a polynomial of degree $d-1$ in $A$, which these methods implement with $O(d\\Lambda)$ queries, where $\\Lambda$ is the Lebesgue constant of $S$: nearly optimal for Chebyshev nodes, exponentially large for equispaced ones. Higher degree allows polynomials bounded by one, at lower cost. We construct positive-kernel approximants with controlled error, and exact interpolants from super-resolution dual certificates. Matching upper and lower bounds show that the query cost is $\\Theta(1/\\delta)$, where $\\delta$ is the minimal separation of the encoded eigenphases: it is set by eigenphase geometry, not by algebraic degree. Since these phases depend on the encoding, so does the cost. We apply this framework to Hamiltonian simulation, where black-box methods need $\\Omega(t)$ queries: for a Hamiltonian $H_0$ with known eigenphase separation our constructions give a cost independent of $t$, so that $H_0$ is fast-forwarded for all times whenever $1/\\delta$ is polynomial in the number $n$ of qubits. These methods are robust to perturbations: for $H=H_0+\\eta V$ the polynomial built for $H_0$ approximates $e^{-itH}$ within $\\epsilon$ for times up to order $\\epsilon/\\eta$. Finally, we show that the invariants deciding fast-forwarding are recovered from the Chebyshev moments of the Hamiltonian, which makes the decision classical and polynomial in the number of qubits for Hamiltonians in the Bose--Mesner algebra of a distance-regular graph.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-30",
+  "submitted": "2026-12-29T15:29:52Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 199442,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-30T07:30:07+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "quantum-simulation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors study functions of an operator whose spectrum is known to lie in a finite set of points, and show that the number of queries needed to implement such a function is governed by how far apart the encoded eigenphases are, rather than by the degree of the polynomial. Bounded polynomial constructions reach this cost for Hamiltonian simulation at all times, and the cost changes with the choice of block-encoding. Matching lower bounds are proved.",
+    "key_facts": {
+      "main_claim": "For an operator with a known finite spectrum, the query cost of implementing a matrix function is set by the minimal separation of the encoded eigenphases, not by the algebraic degree.",
+      "method": "The target function is interpolated on the known spectrum, with bounded polynomial constructions based on angular smoothing and on dual certificates, and the results are checked against matching lower bounds and numerical experiments.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "query cost of the two encodings of the XY model on the Johnson graph",
+          "value": "Θ(n²) and Θ(n)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "query cost of the bounded constructions",
+          "value": "Θ(1/δ)",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "block-encoding",
+      "quantum signal processing",
+      "fast-forwarding",
+      "eigenphase separation",
+      "Lebesgue constant",
+      "Johnson graph"
+    ],
+    "builds_on": "Extends the QSP and QSVT framework and its standard degree-based query accounting, showing that the cost depends on the eigenphase geometry and the encoding instead."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1610.06546"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1806.01838"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2208.08272"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2304.13772"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1610.09619"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2105.07304"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2208.00948"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1401.1745"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2404.03644"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2212.14144"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1203.5871"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2406.02086"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2308.01501"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2401.10321"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.19688"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1507.07034"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1412.6254"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1402.5662"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1501.01825"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1408.1681"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1509.05386"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1607.05277"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

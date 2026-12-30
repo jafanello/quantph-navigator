@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "id": "2612.46149",
+  "version": 1,
+  "title": "Acoustic impedance inversion method based on quantum neural networks and tree tensor networks on superconducting quantum computers",
+  "authors": [
+    "Zhen Liu",
+    "Xinming Wu",
+    "Jing Yang",
+    "Cun Yang",
+    "Shili Pang",
+    "Lei Wang",
+    "Jiale Zhou"
+  ],
+  "affiliations": [],
+  "abstract": "Acoustic impedance inversion is limited by band-limited reflections and nonuniqueness: reflection data cannot recover the low-frequency background, whereas seismic-to-impedance mapping is strongly nonlinear and data-intensive. An initial-model-constrained quantum residual inversion framework is developed to address these limitations. A relative-geologic-time (RGT)-constrained 3D model built strictly from training wells supplies the low-frequency background, reducing the learning task to the standardized log-impedance residual. Seventeen principal components of 27 seismic attributes plus one initial-model feature form an 18-dimensional input; a ring-entangled quantum neural network (QNN) and a hierarchical tree tensor network (TTN) re-upload attributes onto six or eight qubits and map Pauli-Z expectations to the residual via affine readout, benchmarked against linear ridge regression, parameter-matched MLPs, and a 1D dilated CNN. Frozen circuits are executed on two superconducting processors, Tianyan-287 and Shishan-002 (11,600 circuits each). On the ideal simulator, QNN and TTN raise SEAM test-trace $R^2$ from 0.558 (initial model) and 0.736 (ridge) to 0.967 and 0.948--tracking a parameter-matched MLP (0.974) and CNN (0.988) with 1.03%-4.03% of the CNN parameter count. Directly decoded six-qubit Teapot Dome hardware runs achieve simulator-referenced $R^2 = 0.945/0.865$ on Tianyan-287 and $0.958/0.976$ on Shishan-002 ($0.992/0.995$ with readout mitigation), while eight-qubit SEAM TTN on Shishan-002 preserves layered trends ($R^2 = 0.527$, $r = 0.810$) and reduces ground-truth window RMSE by 57% relative to the initial model ($1.44$ to $0.62 \\times 10^6$ SI). Assigning low-frequency structure to a geological prior enables compact quantum circuits to recover band-limited impedance detail on noisy superconducting hardware.",
+  "categories": [
+    "physics.geo-ph",
+    "quant-ph"
+  ],
+  "primary_category": "physics.geo-ph",
+  "is_cross_list": true,
+  "announced": "2026-12-30",
+  "submitted": "2026-12-29T07:58:11Z",
+  "license": null,
+  "comment": "24 pages (14 pages main text and 10 pages supplementary material), 7 figures (3 main and 4 supplementary), 5 supplementary tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 45510,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-30T07:30:07+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-machine-learning",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "navigation-sensing"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors predict acoustic impedance from seismic attributes by letting small quantum circuits learn only the fine residual on top of a background model built from geological priors. Compact quantum neural network and tree tensor network circuits approach the accuracy of a classical convolutional network on synthetic seismic data while using a small fraction of its parameters. Frozen circuits were then run on two superconducting processors, where the six-qubit field case stayed close to simulator accuracy and the eight-qubit synthetic case favoured the hierarchical tree layout over the ring layout.",
+    "key_facts": {
+      "main_claim": "With the low-frequency background fixed by a geological prior, compact quantum residual circuits recover band-limited impedance detail, and frozen circuits keep most of that accuracy on two superconducting processors.",
+      "method": "Ring quantum neural network and tree tensor network circuits are trained on a state-vector simulator from 18 seismic-attribute inputs, then frozen and executed on hardware with the readout decoded from shot counts.",
+      "platform_or_code": "Tianyan-287 and Shishan-002 superconducting quantum processors",
+      "headline_numbers": [
+        {
+          "quantity": "R^2 on SEAM test traces, QNN on ideal simulator",
+          "value": "0.967",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "R^2 on Teapot Dome hardware, Shishan-002, with readout mitigation",
+          "value": "0.992/0.995",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "R^2 on Teapot Dome hardware, Shishan-002, raw",
+          "value": "0.958/0.976",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Circuits executed on the two processors",
+          "value": "11,600 circuits each",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Parameter count relative to the CNN",
+          "value": "1.03%-4.03%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Reduction in ground-truth window RMSE, eight-qubit SEAM TTN on Shishan-002",
+          "value": "57%",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "acoustic impedance inversion",
+      "quantum neural network",
+      "tree tensor network",
+      "seismic inversion",
+      "relative geologic time prior",
+      "readout mitigation",
+      "Tianyan-287",
+      "Shishan-002"
+    ],
+    "builds_on": "Prior gate-model quantum seismic inversion studies (Moradi et al., Vashisth et al.) that did not test finite-shot execution on physical hardware; here frozen circuits are run on two superconducting processors."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3997/2214-4609.2022.80007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1190/segam2015-5831164.1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.042605"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.petsci.2021.12.014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-01-20-385"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1190/geo2018-0838.1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.01273"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1190/geo2022-0253.1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-018-0116-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1190/segam2020-3424413.1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fcomp.2023.1235784"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3649329.3657363"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1190/image2025-4301526.1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1190/segam2018-2998507.1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-025-01188-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1190/1.1441413"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-02-06-226"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1710.05941"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2021.748285"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.10504"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1190/image2024-4093838.1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1190/geo-2025-0186"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.05009"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-27045-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/jge/gxae003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.12288/szjs.s2024-0957"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/cjg2.860"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1029/2024jh000473"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1190/geo2020-0564.1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1190/geo2024-0723.1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1511.07122"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.13810/j.cnki.issn.1000-7210.2018.01.019"
+      ]
+    }
+  ]
+}

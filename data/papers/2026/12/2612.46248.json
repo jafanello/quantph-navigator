@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "id": "2612.46248",
+  "version": 1,
+  "title": "DynaMAP: Multi-Mapping Routing with Adaptive Merging and Branch Prediction for Dynamic Quantum Circuits",
+  "authors": [
+    "Mingfei Zhang",
+    "Anbang Wu",
+    "Pu Pang"
+  ],
+  "affiliations": [
+    {
+      "name": "Mingfei Zhang",
+      "affiliations": [
+        "Shanghai Jiao Tong University , Shanghai , China"
+      ]
+    },
+    {
+      "name": "Anbang Wu",
+      "affiliations": [
+        "Shanghai Jiao Tong University , Shanghai , China"
+      ]
+    },
+    {
+      "name": "Pu Pang",
+      "affiliations": [
+        "Shanghai Jiao Tong University , Shanghai , China"
+      ]
+    }
+  ],
+  "abstract": "Dynamic quantum circuits (DQCs) rely on mid-circuit measurements and classical control flow to adapt execution at runtime, causing different branches to produce divergent qubit mappings. Existing compilers enforce a single mapping at branch joins and loop boundaries to keep compilation tractable, incurring substantial SWAP overhead for mapping reconciliation. We present DynaMAP, a multi-mapping routing framework that reduces execution overhead at an acceptable compilation cost by preserving multiple qubit mappings across control-flow boundaries. DynaMAP integrates three techniques: adaptive soft and hard merging to bound mapping growth under a configurable budget, multi-entry loop optimization to reduce per-iteration restoration cost for loops with unknown iteration counts, and prediction-guided routing that combines path-specific lookahead with cross-shot branch prediction to minimize expected SWAP and repair overhead without runtime recompilation. Across different dynamic benchmarks, DynaMAP reduces expected SWAP counts by up to 44.71% on average (peaking at 91.65%) over LightSABRE and up to 50.20% on average (peaking at 87.08%) over DynamiQ.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-30",
+  "submitted": "2026-12-29T09:04:56Z",
+  "license": null,
+  "comment": "7 pages, 5 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 32197,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-30T07:30:07+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The paper addresses qubit routing for dynamic quantum circuits, where mid-circuit measurements and classical branches cause the qubit layout to differ between execution paths. Instead of forcing a single layout at every branch join and loop boundary, the router keeps several layouts within a configurable budget, merges similar ones, and uses measurement statistics from early shots to choose the path expected to need the fewest SWAP gates. Simulated benchmark runs show large reductions in expected SWAP counts relative to two existing compilers.",
+    "key_facts": {
+      "main_claim": "Preserving multiple qubit mappings across branches and loops, with a bounded merging budget and cross-shot branch prediction, lowers expected SWAP overhead compared with single-mapping reconciliation.",
+      "method": "A multi-mapping routing framework with soft and hard merging of mappings, multi-entry loop compilation and prediction-guided lookahead, evaluated by simulation on 10 dynamic benchmark classes over 1,100 shots.",
+      "platform_or_code": "Qiskit 2.6.3, using 2D nearest-neighbour grid topologies with unit SWAP cost",
+      "headline_numbers": [
+        {
+          "quantity": "average reduction in expected SWAP count relative to LightSABRE",
+          "value": "up to 44.71%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "peak reduction in expected SWAP count relative to LightSABRE",
+          "value": "91.65%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "average reduction in expected SWAP count relative to DynamiQ",
+          "value": "up to 50.20%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "peak reduction in expected SWAP count relative to DynamiQ",
+          "value": "87.08%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "qubit count of the largest benchmark (Quantum Walk)",
+          "value": "133 qubits",
+          "section": "5.2 Experimental Results"
+        },
+        {
+          "quantity": "shots per compiled circuit in the evaluation",
+          "value": "1,100 shots",
+          "section": "5.1 Experimental Setup"
+        }
+      ]
+    },
+    "keywords": [
+      "dynamic quantum circuits",
+      "qubit routing",
+      "branch prediction",
+      "mapping merging",
+      "multi-entry loops",
+      "LightSABRE"
+    ],
+    "builds_on": "LightSABRE (Zou et al., 2024) and DynamiQ (Benbetka et al., 2027) reconcile branch and loop mappings to a single mapping; this work keeps several mappings alive and predicts branches from earlier shots."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.030339"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.05627"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.100501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/q8k6-mj9z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2025.3626447"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.03360"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.041058"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/gnq3-c2df"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.40740"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2409.08368"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.08075"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.25317"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3297858.3304023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.tqc.2019.5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.24816"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.24786396"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.040505"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.29218"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.2008.0443"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/4b99-xmqn"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-06-18-74"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.73.032341"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.121.050502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.78.2252"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2013.2292061"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/ps3r-wf84"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-015-0988-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1666-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.180501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/14/12/123011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-03-05-128"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.020342"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-59714-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.tqc.2019.3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3520434"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3544563"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.15860"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2204.13142"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1907.07113"
+      ],
+      "dois": []
+    }
+  ]
+}

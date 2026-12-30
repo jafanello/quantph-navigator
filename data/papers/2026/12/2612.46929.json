@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "id": "2612.46929",
+  "version": 1,
+  "title": "Realization of Qubit-Oscillator State Transfer and Algorithm Primitives on a Programmable Hybrid Quantum Processor",
+  "authors": [
+    "Xingxin Liu",
+    "Shubdeep Mohapatra",
+    "Anton Than",
+    "Joel Bierman",
+    "Huiyang Zhou",
+    "Alaina M. Green",
+    "Yuan Liu",
+    "Norbert M. Linke"
+  ],
+  "affiliations": [
+    {
+      "name": "Xingxin Liu",
+      "affiliations": [
+        "Joint Quantum Institute and Department of Physics, University of Maryland, College Park, MD 20742, USA",
+        "National Quantum Laboratory (QLab), University of Maryland, College Park, MD 20742, USA"
+      ]
+    },
+    {
+      "name": "Shubdeep Mohapatra",
+      "affiliations": [
+        "Department of Electrical and Computer Engineering, North Carolina State University, Raleigh, NC 27606, USA"
+      ]
+    },
+    {
+      "name": "Anton Than",
+      "affiliations": [
+        "Joint Quantum Institute and Department of Physics, University of Maryland, College Park, MD 20742, USA",
+        "National Quantum Laboratory (QLab), University of Maryland, College Park, MD 20742, USA"
+      ]
+    },
+    {
+      "name": "Joel Bierman",
+      "affiliations": [
+        "Department of Electrical and Computer Engineering, North Carolina State University, Raleigh, NC 27606, USA"
+      ]
+    },
+    {
+      "name": "Huiyang Zhou",
+      "affiliations": [
+        "Department of Electrical and Computer Engineering, North Carolina State University, Raleigh, NC 27606, USA"
+      ]
+    },
+    {
+      "name": "Alaina M. Green",
+      "affiliations": [
+        "Joint Quantum Institute and Department of Physics, University of Maryland, College Park, MD 20742, USA",
+        "National Institute of Standards and Technology, Gaithersburg, Maryland 20899, USA"
+      ]
+    },
+    {
+      "name": "Yuan Liu",
+      "affiliations": [
+        "Department of Electrical and Computer Engineering, North Carolina State University, Raleigh, NC 27606, USA",
+        "Department of Computer Science, North Carolina State University, Raleigh, NC 27606, USA",
+        "Department of Physics and Astronomy, North Carolina State University, Raleigh, NC 27607, USA"
+      ]
+    },
+    {
+      "name": "Norbert M. Linke",
+      "affiliations": [
+        "Joint Quantum Institute and Department of Physics, University of Maryland, College Park, MD 20742, USA",
+        "National Quantum Laboratory (QLab), University of Maryland, College Park, MD 20742, USA"
+      ]
+    }
+  ],
+  "abstract": "Hybrid spin-boson architectures combine discrete-variable (DV) qubits with continuous-variable (CV) bosonic modes, providing access to large Hilbert spaces and additional encoding resources for quantum information processing. Coherent interconversion between these encodings enables the combination of their complementary control and measurement capabilities, such as accessing CV-encoded information through qubit readout. Here, we experimentally realize bidirectional DV-CV state transfer on a trapped-ion quantum processor with up to four spin qubits and one phonon mode. DV computational-basis amplitudes are encoded in oscillator wavepackets centered on a position grid; conversely, samples of the oscillator position wavefunction are encoded in qubit amplitudes. We further combine both state-interconversions with a phase-space rotation of the oscillator that implements a DV quantum Fourier transform. This work establishes an experimental interface between qubit and oscillator encodings, and provides a basis for enhancing the power of quantum processors with hybrid quantum applications.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-30",
+  "submitted": "2026-12-29T16:50:55Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 49118,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-30T07:30:07+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "hardware-trapped-ions",
+        "quantum-algorithms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The team uses a chain of trapped ions in which one collective motional mode serves as an oscillator and the ion qubits as the discrete register. They move amplitudes between qubit registers and that oscillator in both directions, then combine the transfers with one oscillator rotation to implement a small quantum Fourier transform. Overlaps with ideal simulations are high for small registers and drop as more qubits are added, which the authors attribute to larger motional excitation during the displacements.",
+    "key_facts": {
+      "main_claim": "Qubit-to-oscillator state transfer works in both directions on a trapped-ion processor with up to four qubits, and combined with one oscillator rotation it gives a quantum Fourier transform on small registers.",
+      "method": "Qubit amplitudes are mapped onto binary-weighted spin-dependent displacements of a motional mode after a basis change, with the reverse sequence for the opposite direction; the Fourier step is a single free-evolution gate, and results are compared with simulated populations.",
+      "platform_or_code": "Trapped-ion processor with 171Yb+ ions in a linear Paul trap, using one collective motional mode as the oscillator",
+      "headline_numbers": [
+        {
+          "quantity": "DV population overlap with ideal simulation, two-qubit DV-to-CV transfer",
+          "value": "98.1%±0.4%",
+          "section": "V.2 DV-to-CV Transfer"
+        },
+        {
+          "quantity": "DV population overlap with ideal simulation, two-qubit CV-to-DV transfer of the vacuum state",
+          "value": "99.9%±0.1%",
+          "section": "V.3 CV-to-DV Transfer"
+        },
+        {
+          "quantity": "DV population overlap with ideal simulation, four-qubit DV-to-CV transfer",
+          "value": "65.0%±1.5%",
+          "section": "V.2 DV-to-CV Transfer"
+        },
+        {
+          "quantity": "population overlap with reference distribution, four-qubit CV-to-DV transfer of the vacuum state",
+          "value": "97.7%±0.5%",
+          "section": "V.3 CV-to-DV Transfer"
+        },
+        {
+          "quantity": "data-register population overlap with simulation at the implemented grid spacing, hybrid QFT",
+          "value": "94.3%±0.7%",
+          "section": "VI Hardware-efficient QFT"
+        }
+      ]
+    },
+    "keywords": [
+      "qubit-oscillator hybrid",
+      "state transfer",
+      "continuous-variable and discrete-variable interconversion",
+      "hybrid quantum Fourier transform",
+      "characteristic function measurement",
+      "spin-dependent displacement",
+      "trapped ions"
+    ],
+    "builds_on": "Implements the DV-CV state-transfer protocol of Ref. [25] on hardware, which previously existed only as theory, and extends the photonic demonstration of Ref. [27] to a trapped-ion oscillator with a quantum Fourier transform."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/4rf7-9tfx"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2511.13882"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2107.02151"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-05784-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-05782-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-08899-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.043072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-026-03400-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/r632-zl7s"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22323/1.453.0230"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/s5bn-z4jq"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.4c01400"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c00315"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jpclett.4c03480"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.09233"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.64.012310"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.020101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.040334"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.108.052413"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab1e69"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.030322"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41557-023-01303-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.13.011008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-026-03402-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tsp.2025.3599462"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.128.110503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-75903-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08404-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/xm61-ytf7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/1496-tlmm"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aea2c6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.28541"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1111/sapm.70047"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-65198-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-020-0257-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/7jwl-k8xg"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.104.140501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.76.1796"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.043602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-026-03222-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.12157"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-026-03222-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.125.043602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2025.10.001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.128.110503"
+      ]
+    }
+  ]
+}

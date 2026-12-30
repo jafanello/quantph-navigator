@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "id": "2612.46505",
+  "version": 1,
+  "title": "No free lunch: what Willow's error-correction data teach about scaling",
+  "authors": [
+    "Amit Hagar"
+  ],
+  "affiliations": [
+    {
+      "name": "Amit Hagar",
+      "affiliations": [
+        "Indiana University, Bloomington, Indiana 47405, USA"
+      ]
+    }
+  ],
+  "abstract": "I reanalyze three public records of error-correction runs on Google Quantum AI's Willow processors for guidance on how to build larger machines. All three runs protect idle qubits with a stream of microwave pulses (dynamical decoupling). The records show two problems that to my knowledge are still absent from resource estimates for transmon-based active quantum error correction: first, decoupling draws cooling power, its heat alone limits one refrigerator to far fewer logical qubits than those estimated to be required by factoring; second, the same check (running the same circuit on the same qubits) fails more often if the code around it is larger. Google expects this rise in physical error rate to saturate, but the rise, which appears in all three records, survives calibration by reinforcement learning on one side of the chip and shows no saturation up to 97 qubits. If it continues, enlarging the code stops lowering the logical error within the code distances used by estimates for factoring. I propose a simple rule for that limit from two measured numbers. Both problems can be studied on present and near-future hardware, and the paper lists measurements that would locate their causes.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-30",
+  "submitted": "2026-12-29T12:32:08Z",
+  "license": null,
+  "comment": "19 pages, 3 figures, 6 tables, 6 appendices. Code available at https://quantumaudits.tech/audits.html under Google or Scaling hardware",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 85599,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-30T07:30:07+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "hardware-superconducting",
+        "resource-estimation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The author reanalyses three public archives of surface-code error-correction runs on Google's Willow transmon processors, all of which apply dynamical decoupling to idle qubits. He estimates that the cooling power drawn by the decoupling pulses alone would cap the logical qubits per refrigerator well below what factoring estimates assume. He also finds that the same check fails more often when it sits inside a larger code, and proposes a simple rule for the code distance beyond which logical error stops falling.",
+    "key_facts": {
+      "main_claim": "Decoupling pulses alone would fill the cooling budget of one reference refrigerator at 7 to 71 distance-25 logical qubits, and the error of a fixed check rises with code size, with no sign of saturation up to 97 qubits.",
+      "method": "Reanalysis of three published data archives, a heat budget built from published pulse energies and refrigerator cooling powers, and a fitted model that gives the code distance where logical error stops falling.",
+      "platform_or_code": "Google Willow transmon processor, surface code",
+      "headline_numbers": [
+        {
+          "quantity": "logical qubits of distance 25 that decoupling alone can cool in the reference refrigerator",
+          "value": "7 to 71",
+          "section": "II The cooling cost of decoupling"
+        },
+        {
+          "quantity": "logical and physical qubits of the factoring estimate used",
+          "value": "1,537 logical qubits on 897,864 physical qubits",
+          "section": "II The cooling cost of decoupling"
+        },
+        {
+          "quantity": "idle error under decoupling per cycle",
+          "value": "1.115%",
+          "section": "II The cooling cost of decoupling"
+        },
+        {
+          "quantity": "logical error per cycle at distance 7 from the matching decoder",
+          "value": "0.169%",
+          "section": "IV Discussion"
+        },
+        {
+          "quantity": "suppression factor from distance 3 to distance 5",
+          "value": "2.06 ± 0.21",
+          "section": "IV Discussion"
+        }
+      ]
+    },
+    "keywords": [
+      "dynamical decoupling",
+      "cooling power",
+      "refrigerator heat budget",
+      "physical error rate scaling",
+      "code distance limit",
+      "Willow"
+    ],
+    "builds_on": "Google's below-threshold surface-code and calibration records [1-6] and the IBM decoupling study [11], whose scaling claims the paper tests against the heat cost and the size dependence of the error rate that those works leave out."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2408.13687"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.13273331"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.21578"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.24142014"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2511.08493"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.18896801"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.10814"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.09243"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.22276"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09848-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1910.11333"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.00990"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.15917"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.13694"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.22199"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2302.01296"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.29986"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2502.15034"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2008.01642"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2310.12448"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2502.17368"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2502.01945"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1609.02732"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.09879"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.27231"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1402.4848"
+      ],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "id": "2612.45847",
+  "version": 1,
+  "title": "Explicit Circuits for a Quantum BPX Preconditioner and Benchmarks on Solving Poisson Equations",
+  "authors": [
+    "Chuwen Ma",
+    "Zihao Tang"
+  ],
+  "affiliations": [
+    {
+      "name": "Chuwen Ma and Zihao Tang",
+      "affiliations": [
+        "a School of Mathematical Sciences, East China Normal University, Shanghai 200241, China b Key Laboratory of MEA, Ministry of Education, East China Normal University, Shanghai 200241, China c Shanghai Key Laboratory of PMMP, East China Normal University, Shanghai 200241, China d School of Mathematical Sciences, Shanghai Jiao Tong University, Shanghai 200240, China Email: (C. Ma), (Z. Tang)"
+      ]
+    }
+  ],
+  "abstract": "We construct explicit quantum circuits and derive exact gate counts to assess how Bramble--Pasciak--Xu (BPX) preconditioning affects the cost of solving the $d$-dimensional Poisson equation by finite differences. We prove that the condition number of the preconditioned matrix on its positive spectrum is $O(d)$ uniformly in the mesh size $h=2^{-L}$. This bound is sharp when $dh^2\\le 1$. Applying quantum singular value transformation (QSVT) to the preconditioned gradient and its adjoint, we prepare the normalized multilevel coefficient state to accuracy $\\epsilon$ with constant success probability. Including amplitude amplification, the algorithm uses $O(d)$ calls to the preparation oracle for the preconditioned right-hand side or its adjoint and $O(d^{5/2}\\sqrt{L}\\,(L+\\log d)\\log(d/\\epsilon))$ additional elementary gates. We compare the oracle requirements and query costs of representative quantum linear solvers. Circuit simulations show second-order spatial convergence. In our benchmarks, BPX--QSVT makes substantially fewer matrix queries than direct QSVT, reducing their total gate count despite the higher cost per query.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-30",
+  "submitted": "2026-12-29T03:22:09Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 121187,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-30T07:30:07+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "resource-estimation"
+      ],
+      "application_area": [
+        "differential-equations"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors build explicit quantum circuits for a BPX preconditioner applied to finite-difference Poisson systems in any dimension, and count their gates exactly. They prove that the preconditioned condition number grows only linearly with dimension and is independent of mesh size, then use QSVT on the preconditioned gradient to prepare the solution state. In their benchmarks the preconditioned method needs fewer matrix queries and fewer total gates than direct QSVT.",
+    "key_facts": {
+      "main_claim": "The BPX-preconditioned Poisson system has a condition number that is O(d) uniformly in mesh size, and the resulting QSVT solver uses fewer total gates than direct QSVT.",
+      "method": "Explicit block-encoding circuits for the preconditioned gradient were constructed, exact gate counts were derived, and QSVT with amplitude amplification was applied and compared with other quantum linear solvers in simulation.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "condition number of the preconditioned matrix on its positive spectrum",
+          "value": "O(d), uniform in mesh size",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "gate count ratio of direct QSVT to BPX-QSVT for matrix calls in one inversion sequence",
+          "value": "about 5.74 times",
+          "section": "7.3 Comparison with other linear solvers"
+        }
+      ]
+    },
+    "keywords": [
+      "BPX preconditioner",
+      "Poisson equation",
+      "finite differences",
+      "quantum singular value transformation",
+      "explicit quantum circuits",
+      "gate count",
+      "amplitude amplification"
+    ],
+    "builds_on": "Extends the BPX preconditioned quantum solvers of Jin et al. and the nodal BPX quantum finite element method of Deiml and Peterseim to finite-difference discretisations with explicit circuits and a sharp dimension bound."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1806.01838"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2403.19512"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.06866"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.06166"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2005.855930"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0410184"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.00370"
+      ],
+      "dois": []
+    }
+  ]
+}

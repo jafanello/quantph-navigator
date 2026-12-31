@@ -1,0 +1,539 @@
+{
+  "schema_version": 1,
+  "id": "2612.48234",
+  "version": 1,
+  "title": "Fault-Tolerant Resource Estimates for the Complete Orbital Spaces of Cytochrome P450 and FeMoco",
+  "authors": [
+    "Michael Streif",
+    "Gian-Luca R. Anselmetti",
+    "Matthias Degroote",
+    "Nikolaj Moll",
+    "Raffaele Santagati",
+    "Markus R. Hermann",
+    "Christofer S. Tautermann"
+  ],
+  "affiliations": [
+    {
+      "name": "Michael Streif",
+      "affiliations": [
+        "Quantum Lab, Boehringer Ingelheim, 55218 Ingelheim am Rhein, Germany"
+      ]
+    },
+    {
+      "name": "Gian-Luca R. Anselmetti",
+      "affiliations": [
+        "Quantum Lab, Boehringer Ingelheim, 55218 Ingelheim am Rhein, Germany"
+      ]
+    },
+    {
+      "name": "Matthias Degroote",
+      "affiliations": [
+        "Quantum Lab, Boehringer Ingelheim, 55218 Ingelheim am Rhein, Germany"
+      ]
+    },
+    {
+      "name": "Nikolaj Moll",
+      "affiliations": [
+        "Quantum Lab, Boehringer Ingelheim, 55218 Ingelheim am Rhein, Germany"
+      ]
+    },
+    {
+      "name": "Raffaele Santagati",
+      "affiliations": [
+        "Quantum Lab, Boehringer Ingelheim, 55218 Ingelheim am Rhein, Germany"
+      ]
+    },
+    {
+      "name": "Markus R. Hermann",
+      "affiliations": [
+        "Medicinal Chemistry, Boehringer Ingelheim Pharma GmbH & Co. KG, 88397 Biberach an der Riß, Germany"
+      ]
+    },
+    {
+      "name": "Christofer S. Tautermann",
+      "affiliations": [
+        "Medicinal Chemistry, Boehringer Ingelheim Pharma GmbH & Co. KG, 88397 Biberach an der Riß, Germany"
+      ]
+    }
+  ],
+  "abstract": "Fault-tolerant quantum resource estimates for molecules are almost always reported for small active-space models. However, the dynamic correlation outside them matters for chemistry, and a scheme that recovers it is worth using only if it costs less than encoding the full space. That full-space cost has not been computed beyond a few hundred orbitals, because the standard construction of the double-factorized Hamiltonian needs the dense four-index integral tensor. Here we combine a matrix-free pivoted Cholesky decomposition of the atomic-orbital integrals with an eigendecomposition of the Gram matrix of the Cholesky vectors, which is much smaller than the supermatrix and recovers its eigenvectors, into a pipeline that never forms a four-index object. The Cholesky factors also provide an alternative first factorization with a lower one-norm. With this method we cost the complete orbital spaces of P450 Compound I up to cc-pVQZ, the FeMoco model up to def2-TZVP and a model series that grows P450 from its 43-atom model into a more realistic protein surrounding. To our knowledge these are the first computed estimates for complete Gaussian orbital spaces of transition-metal complexes at this size. We find that the complete space of P450 costs three orders of magnitude more than its largest published active space, which sets the budget that a scheme recovering the dynamic correlation outside the active space has to stay below. We also compare the Gaussian-orbital estimates for P450 in the three basis sets with estimates for a first-quantized plane-wave algorithm. Matched on the Hartree-Fock total energy and on the Hartree-Fock spin gaps of Compound I, the plane-wave cost approaches the Gaussian cost as the basis set grows, at far fewer logical qubits.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-30T11:09:06Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 117183,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "resource-estimation",
+        "quantum-algorithms",
+        "quantum-simulation"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors compute the fault-tolerant cost of phase-estimation energy calculations on the complete orbital spaces of a cytochrome P450 model and of FeMoco. They avoid building the four-index integral tensor by using a pivoted Cholesky decomposition of atomic-orbital integrals and then an eigendecomposition of a small Gram matrix. The full P450 space costs about three orders of magnitude more than its largest published active space.",
+    "key_facts": {
+      "main_claim": "The complete orbital space of a P450 model costs far more than its largest published active space, and that full-space cost sets the budget for any scheme that recovers the dynamic correlation outside an active space.",
+      "method": "A matrix-free pivoted Cholesky decomposition over atomic-orbital integrals is followed by an eigendecomposition of the Gram matrix of the Cholesky vectors, which yields the double-factorized Hamiltonian without a four-index object.",
+      "platform_or_code": "Double-factorized qubitized phase estimation for Gaussian orbital spaces; integrals computed with PySCF; no specific hardware platform.",
+      "headline_numbers": [
+        {
+          "quantity": "One-norm of the full cc-pVDZ space of the 43-atom P450 model",
+          "value": "66,390 Ha",
+          "section": "4 Quantum resource estimates for the complete space"
+        },
+        {
+          "quantity": "Toffoli gates for the full cc-pVDZ space of the P450 model",
+          "value": "5.7×10^13",
+          "section": "4 Quantum resource estimates for the complete space"
+        },
+        {
+          "quantity": "Logical qubits for the full cc-pVDZ space of the P450 model",
+          "value": "81,203",
+          "section": "4 Quantum resource estimates for the complete space"
+        },
+        {
+          "quantity": "Toffoli gates for the full cc-pVQZ space of the P450 model",
+          "value": "1.13×10^16",
+          "section": "4 Quantum resource estimates for the complete space"
+        },
+        {
+          "quantity": "Cost of the full cc-pVDZ space relative to the largest published active space in Toffoli count",
+          "value": "about three thousand times",
+          "section": "1 Introduction"
+        },
+        {
+          "quantity": "Reduction of the one-norm from the Cholesky first factorization",
+          "value": "a factor of two to three",
+          "section": "1 Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "double factorization",
+      "pivoted Cholesky decomposition",
+      "P450 Compound I",
+      "FeMoco",
+      "Toffoli count",
+      "logical qubits",
+      "plane-wave comparison"
+    ],
+    "builds_on": "Extends the double-factorization costing of the published P450 active spaces in Ref. [9] to the full orbital space by avoiding the four-index tensor, rather than extrapolating from active spaces."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02411-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1619152114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.033055"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.121.010501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-12-02-208"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2203533119"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/j100377a012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1361246"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jpclett.6b01908"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.109.186404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.011004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.240501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-11-06-1164"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5094643"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-04351-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0146934"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ad2f67"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.19239"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.08151"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/b508541a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.023019"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.040303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qua.560120408"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1578621"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.2736701"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5083802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040332"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0006074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.456153"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.464303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1998907"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/cr030722j"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0009-2614%2898%2900111-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.462652"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02288367"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.456588"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.033127"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040352"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-06-13-1371"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.4c00352"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-021-00416-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.7b00605"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.032428"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1811.04968"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.51.4014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00896-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-00987-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.3c00912"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/yngp-5fpm"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.4c01722"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/pb2g-j9cw"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1809.05523"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-37587-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.040339"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab8ebc"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.5941130"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1074/jbc.m406225200"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.464913"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.37.785"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.448975"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01114537"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/jcc.20702"
+      ]
+    }
+  ]
+}

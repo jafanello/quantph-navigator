@@ -1,0 +1,937 @@
+{
+  "schema_version": 1,
+  "id": "2612.47342",
+  "version": 1,
+  "title": "Orbital-optimized SU(2) spin-adapted quantum-selected configuration interaction for transition-metal clusters",
+  "authors": [
+    "Hampus Brunander",
+    "Emanuele Ricci",
+    "Werner Dobrautz"
+  ],
+  "affiliations": [
+    {
+      "name": "Hampus Brunander",
+      "affiliations": [
+        "Center for Advanced Systems Understanding (CASUS), 02826 Görlitz, Germany",
+        "Helmholtz-Zentrum Dresden-Rossendorf (HZDR), 01328 Dresden, Germany",
+        "Technical University Dresden, 01069 Dresden, Germany"
+      ]
+    },
+    {
+      "name": "Emanuele Ricci",
+      "affiliations": [
+        "Technical University Dresden, 01069 Dresden, Germany",
+        "Center for Scalable Data Analytics and Artificial Intelligence (ScaDS.AI) Dresden/Leipzig, 01069 Dresden, Germany"
+      ]
+    },
+    {
+      "name": "Werner Dobrautz",
+      "affiliations": [
+        "Center for Advanced Systems Understanding (CASUS), 02826 Görlitz, Germany",
+        "Helmholtz-Zentrum Dresden-Rossendorf (HZDR), 01328 Dresden, Germany",
+        "Technical University Dresden, 01069 Dresden, Germany",
+        "Center for Scalable Data Analytics and Artificial Intelligence (ScaDS.AI) Dresden/Leipzig, 01069 Dresden, Germany"
+      ]
+    }
+  ],
+  "abstract": "Transition-metal clusters are important targets for quantum computing, since their strongly correlated electrons and energetically close spin states challenge classical methods. Quantum-selected configuration interaction (QSCI), or sample-based quantum diagonalization, diagonalizes the electronic Hamiltonian classically in a subspace of Slater determinants sampled on a quantum device. These determinants are generally not spin eigenfunctions, and the resulting states can be spin-contaminated. We develop a fully spin-adapted QSCI, which uses the graphical unitary group approach to diagonalize the Hamiltonian in all configuration state functions (CSFs) of the target spin on the sampled configurations. With a new socket interface, spin-adapted QSCI and other quantum solvers can serve as the active-space solver in complete active space self-consistent field (CASSCF) calculations with the open-source quantum chemistry code OpenMolcas. We sample Krylov states and randomized time evolutions (SqDRIFT) for N$_2$ and an iron-sulfur dimer. For N$_2$, the CSF subspace is up to 34 times smaller at equal error than the determinant subspace commonly used in QSCI. For the iron-sulfur dimer, the CSF subspace converges to the singlet ground state, while the determinant subspace remains spin-contaminated. From the same samples, we construct the CSF subspaces of all other spins and extract the magnetic exchange coupling $J$ from their energies. With an active space of 22 electrons in 16 orbitals, SqDRIFT samples from an IBM quantum processor reproduce $J$ from an exact classical calculation to within 7%. In CASSCF, the orbital optimization nearly doubles $J$, which our method with SqDRIFT samples reproduces to about 1%.",
+  "categories": [
+    "physics.chem-ph",
+    "cond-mat.str-el",
+    "quant-ph"
+  ],
+  "primary_category": "physics.chem-ph",
+  "is_cross_list": true,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-29T20:43:14Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 60141,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-algorithms",
+        "classical-simulation",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The authors build a sample-based quantum diagonalization solver whose basis consists of spin-adapted configuration state functions, so that the computed states keep a definite total spin. The solver is coupled to CASSCF orbital optimization in OpenMolcas. Tests on N2 and an iron-sulfur dimer, including samples measured on an IBM superconducting processor, show smaller subspaces and less spin contamination than the usual determinant-based approach.",
+    "key_facts": {
+      "main_claim": "Diagonalising the Hamiltonian in spin-adapted configuration state functions built on sampled configurations avoids the spin contamination of determinant-based sample-based diagonalization, and the method also works with samples measured on hardware.",
+      "method": "Quantum samples define spatial configurations, and the Hamiltonian is diagonalised classically in all configuration state functions of the target spin on those configurations, using a GUGA subspace solver.",
+      "platform_or_code": "IBM superconducting processor ibm_chicago; OpenMolcas CASSCF with the omq solver package and GUGA solver in NECI",
+      "headline_numbers": [
+        {
+          "quantity": "CSF subspace size compared with determinant subspace at equal error for N2",
+          "value": "up to 34 times smaller",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Deviation of the exchange coupling J from exact classical calculation for hardware samples",
+          "value": "within 7 %",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Deviation of J after orbital optimization with SqDRIFT samples",
+          "value": "about 1 %",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Active space of the iron-sulfur dimer hardware run",
+          "value": "22 electrons in 16 orbitals",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Connected qubits used on the IBM processor",
+          "value": "20 or 32 connected qubits",
+          "section": "II.5 Computational details"
+        }
+      ]
+    },
+    "keywords": [
+      "sample-based quantum diagonalization",
+      "QSCI",
+      "spin-adapted CSF",
+      "GUGA",
+      "CASSCF orbital optimization",
+      "SqDRIFT",
+      "iron-sulfur dimer",
+      "exchange coupling"
+    ],
+    "builds_on": "Extends the quantum-selected configuration interaction (sample-based quantum diagonalization) and the SqDRIFT sampler of Piccinelli et al., replacing the determinant Cartesian product with spin-adapted CSFs and coupling the solver to CASSCF orbital optimization."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41557-019-0337-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5063376"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nchem.1677"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/ja00320a017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0010-8545(95)07011-l"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nchem.2041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1619152114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.8b00803"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.9b00829"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.92.015003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/18/2/023023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/dmn4-snfx"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adu9991"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2516-1075/ad3592"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2501.09702"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.02578"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26434/chemrxiv.15006382/v2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5c00375"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1006/jcph.1998.5953"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/jcc.27203"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.9b01200"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1679199"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.2814150"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3695642"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4944921"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1681883"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qua.560120819"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5108908"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.104.235102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.25467502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0005754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.9b00963"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/d3sc02516k"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0301-0104(80)80045-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/9781119417774.ch6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.011004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.033421"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/abd334"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.3c00123"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jpca.3c05882"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.10435"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5141835"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abb9811"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.2883981"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.2883976"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4939000"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2533/chimia.2016.244"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4976644"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2014.01.019"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6b00714"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4959817"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6b00407"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6b01028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.7b00900"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5b00917"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.5b01190"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.1c00589"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/abe567"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.3c00319"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2206.12424"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2603914123"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0216512"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1904.01131"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.19018"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41524-024-01477-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.18877"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.12997"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.25467500"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.9b00532"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.3c00182"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0187-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.18071"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qua.560140803"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-1-4684-8526-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.18419/opus-10593"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/d5cp02202a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/bs.aiq.2021.04.001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0021-9991(75)90065-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.070503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9780898719628"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41592-019-0686-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-021-00416-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.440939"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/75pv-hbrx"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6c00521"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpletx.2018.100002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/sym14030624"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.7.013191"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.09151"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/dbnd-sl4j"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-11-27-2287"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2013.10.027"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2018.09.020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1678164"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.440892"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0006074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.9b01013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jpca.1c00397"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.105.195123"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.456153"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01120130"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/jp031064+"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/jp0581126"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0003-4916(74)90333-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.33.3742"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.35.457"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.25467506"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.3c00897"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.10203394"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/ic50159a023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.1c00830"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.25768111"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.19049"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/d3sc05269a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1969.0061"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0009-2614(00)01066-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5116024"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0028608"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0088981"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0147877"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2006.11181"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.023174"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/d0cp04106h"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.2c00520"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.4c00070"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/d4fd00039k"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.6c00274"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.39452"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.37285"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.17815/jlsrf-8-187"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.07401"
+      ],
+      "dois": []
+    }
+  ]
+}

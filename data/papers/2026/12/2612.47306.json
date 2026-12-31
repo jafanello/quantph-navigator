@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "id": "2612.47306",
+  "version": 1,
+  "title": "A Shared-Memory Programming Model for Distributed Quantum Computing",
+  "authors": [
+    "Le Chang",
+    "Runzhou Tao"
+  ],
+  "affiliations": [
+    {
+      "name": "Le Chang",
+      "affiliations": [
+        "University of Maryland , College Park , MD , USA"
+      ]
+    },
+    {
+      "name": "Runzhou Tao",
+      "affiliations": [
+        "University of Maryland , College Park , MD , USA"
+      ]
+    }
+  ],
+  "abstract": "Distributed quantum computing (DQC) is essential for scaling quantum programs beyond the capacity of a single QPU, and communication between QPUs dominates its cost. Most existing DQC compilers fix placement and communication plans before execution, even though entanglement generation is probabilistic and available resources change as programs arrive and finish. DQC lacks a programming model in which programs name quantum objects and the system decides where each object lives and how each remote access is served. In this work, we present Quantum Shared Memory (QSM), a shared-memory programming model that gives a program one logical quantum memory across all QPUs. This programming model leaves every communication decision to the runtime, which decides object placement, communication protocols, and auxiliary reuse online from current resources. To keep these decisions correct, QSM classifies every access to a quantum object as read-like or write-like, just like a shared memory distinguishes reads from writes. Read-like accesses preserve an object's computational-basis values and can reuse entangled auxiliaries across compatible operations. Write-like accesses require exclusive use and must follow program order relative to conflicting accesses. We prove that every completed execution the runtime selects yields the same result as the sequential program. We evaluate QSM against three static DQC compilers on six quantum benchmarks. Under a real trapped-ion setting QSM reduces completion time by 56.8% on average compared with QuComm, with speedups of up to 9.39x. QSM also reduces completion time by 56.1% on average compared with IRIS and by 66.6% compared with the DQC stack of Andreesen et al. QSM uses fewer entangled pairs than all three systems on nearly every benchmark. When three programs share two QPUs, placement decided at run time frees two of them from remote communication.",
+  "categories": [
+    "quant-ph",
+    "cs.PL"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-29T20:11:48Z",
+  "license": null,
+  "comment": "27 pages, 10 figures, 8 tables. Code: https://github.com/VerifiedQC/QSM",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 128453,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture",
+        "communication-networks"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "low",
+      "nature": "medium"
+    },
+    "summary": "The authors propose a shared-memory style programming layer for distributed quantum computing, in which the program names logical quantum objects and a runtime decides where each object lives and how each remote access is served. Each access is labelled read-like or write-like, which lets one entangled auxiliary serve several compatible operations, and a proof states that completed runs match the sequential program. In simulations with trapped-ion parameters, the approach reduces completion time by 56.8% on average relative to the QuComm compiler.",
+    "key_facts": {
+      "main_claim": "A runtime that makes placement and communication decisions online, behind one logical quantum memory across QPUs, completes benchmark programs faster and with fewer entangled pairs than static distributed compilers.",
+      "method": "An OpenMP-style frontend records phases of quantum operations, a planner and runtime controller choose placement and protocols, and execution is simulated in the SeQUeNCe network simulator and compared against three static compilers on six benchmarks.",
+      "platform_or_code": "Quantum Shared Memory (QSM) runtime with an OpenMP frontend, run on the SeQUeNCe quantum-network simulator with trapped-ion parameters",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in average completion time compared with QuComm (trapped-ion setting)",
+          "value": "56.8%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "maximum speedup over the compared systems",
+          "value": "9.39x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in average completion time compared with IRIS",
+          "value": "56.1%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in average completion time compared with the DQC stack of Andreesen et al.",
+          "value": "66.6%",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "distributed quantum computing",
+      "shared-memory programming model",
+      "read-like and write-like access",
+      "entangled auxiliary reuse",
+      "EPR pair consumption",
+      "OpenMP frontend",
+      "runtime scheduling"
+    ],
+    "builds_on": "Static DQC compilers such as QuComm, IRIS and the stack of Andreesen et al., which fix placement and communication before execution; this work defers those decisions to a runtime."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2609.15728"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.100.032308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.70.1895"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/pgec.1966.264565"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2211.07629"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1177/1094342007078442"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1094811.1094852"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0410184"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3579367"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2018436.2018466"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac753f"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.47.777"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.62.052317"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3655029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2023.3303935"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-04-15-433"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-94-017-0849-4_10"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3458817.3476172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3550488"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/75104.75105"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/263764.263772"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.14334"
+      ],
+      "dois": [
+        "10.1103/qpsf-nlp9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08404-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-032-06343-4_6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/iscas46773.2023.10181589"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icc52391.2025.11161115"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/2.214440"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/12.88484"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-031-38100-3_11"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11227-025-06955-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/299802a0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3613424.3614253"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/micro56248.2022.00074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac22f6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/conm/381/07096"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.21795"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/jsac.2026.3745715"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icdcs63083.2025.00024"
+      ]
+    }
+  ]
+}

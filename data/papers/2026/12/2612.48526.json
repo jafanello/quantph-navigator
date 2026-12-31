@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "id": "2612.48526",
+  "version": 1,
+  "title": "Enhancing Data Re-uploading Quantum Classifiers through Fourier Coefficient Flexibility and Margin-Based Learning",
+  "authors": [
+    "Xue Yang",
+    "Rigui Zhou",
+    "Dax Enshan Koh",
+    "Siong Thye Goh",
+    "Lai Wei",
+    "ShiZheng Jia",
+    "Young-Wook Cho",
+    "Xuezhi Ma",
+    "Hongyu Chen"
+  ],
+  "affiliations": [
+    {
+      "name": "Hongyu Chen",
+      "affiliations": [
+        "organization=School of Information Engineering, Shanghai Maritime University, city=Shanghai, postcode=201306, country=China",
+        "organization=Research Center of Intelligent Information Processing and Quantum Intelligent Computing, city=Shanghai, postcode=201306, country=China",
+        "organization=Quantum Innovation Centre (Q.InC), Agency for Science, Technology and Research (A*STAR), addressline=2 Fusionopolis Way, Innovis #08-03, city=Singapore, postcode=138634, country=Republic of Singapore",
+        "organization=Institute of Advanced Intelligence and Computing (IAIC), Agency for Science, Technology and Research (A*STAR), addressline=1 Fusionopolis Way, #16-16 Connexis, city=Singapore, postcode=138632, country=Republic of Singapore",
+        "organization=Engineering Cluster, Singapore Institute of Technology, addressline=1 Punggol Coast Road, city=Singapore, postcode=828608, country=Republic of Singapore",
+        "organization=Lee Kong Chian School of Business, Singapore Management University (SMU), city=Singapore, postcode=178899, country=Republic of Singapore",
+        "organization=School of Computer Science and Technology, Tongji University, city=Shanghai, postcode=201804, country=China"
+      ]
+    }
+  ],
+  "abstract": "Data re-uploading enables parameterized quantum circuits (PQCs) to represent complex nonlinear functions with only a few qubits by repeatedly encoding input data. However, even when repeated encoding provides access to a rich set of Fourier frequencies, the variational circuit architecture may still constrain the tunability of the corresponding Fourier coefficients. For multiclass classification, it is equally important to translate the expressive power of quantum circuits into discriminative capability through an effective learning objective. To address these challenges, we propose FM-DRU, a data re-uploading quantum classification framework that integrates enhanced Fourier coefficient parameterization with measurement-based margin learning. First, we analyze the role of trainable rotation gates in parameterizing Fourier coefficients and design enhanced variational blocks to improve coefficient flexibility without expanding the accessible frequency set. Second, we construct class scores directly from computational-basis measurement probabilities and introduce a multiclass margin loss to widen the probability gap between the correct class and its strongest competitor. Our theoretical analysis further establishes a quantitative relationship between the classification margin in probability space and the distinguishability of quantum states belonging to different classes. Numerical experiments on MNIST and Fashion-MNIST demonstrate that both strategies independently improve classification performance, with further gains in accuracy achieved when combined. Using a single five-qubit circuit, FM-DRU achieves test accuracies of 95.20% and 84.49% on ten-class MNIST and Fashion-MNIST, respectively, attaining classification performance comparable to that of a classical multilayer perceptron with approximately ten times as many trainable parameters.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-30T14:24:38Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 74258,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors propose FM-DRU, a classifier built from a single five-qubit data re-uploading circuit that uses deeper trainable rotation blocks and a loss enforcing a probability gap between the correct class and its strongest rival. In numerical simulations on MNIST and Fashion-MNIST it reaches accuracies close to a classical multilayer perceptron with about ten times more trainable parameters, and the paper proves a lower bound on the trace distance between output states of different classes.",
+    "key_facts": {
+      "main_claim": "A single five-qubit data re-uploading circuit, with enhanced rotation blocks and a margin loss on computational-basis probabilities, classifies ten classes with accuracy close to a classical multilayer perceptron.",
+      "method": "Fourier analysis of how rotation parameters enter the circuit output, design of repeated rotation-entangling blocks, and training with a multiclass margin loss on measurement probabilities, evaluated by numerical simulation.",
+      "platform_or_code": "Five-qubit data re-uploading parameterized quantum circuit, simulated numerically",
+      "headline_numbers": [
+        {
+          "quantity": "ten-class test accuracy on MNIST",
+          "value": "95.20%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "ten-class test accuracy on Fashion-MNIST",
+          "value": "84.49%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "ten-class MNIST accuracy with both strategies combined",
+          "value": "95.08%",
+          "section": "Conclusion and Discussion"
+        },
+        {
+          "quantity": "ten-class MNIST accuracy with enhanced variational blocks only",
+          "value": "91.32%",
+          "section": "Conclusion and Discussion"
+        },
+        {
+          "quantity": "ten-class MNIST accuracy with margin learning only",
+          "value": "92.29%",
+          "section": "Conclusion and Discussion"
+        },
+        {
+          "quantity": "number of qubits in the classifier circuit",
+          "value": "five",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "data re-uploading",
+      "Fourier coefficients",
+      "margin loss",
+      "single-circuit multiclass classification",
+      "MNIST",
+      "Fashion-MNIST"
+    ],
+    "builds_on": "Builds on the data re-uploading classifiers of Perez-Salinas et al. and the Fourier-series view of Schuld et al., adding trainable-rotation control of Fourier coefficients and a margin loss in place of the cross-entropy used by Zeng et al. and Mordacci et al."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cjph.2024.03.026"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-11-14-1523"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.94.015004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.140601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/diagnostics16213485"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.neunet.2026.109741"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.150502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1609/aaaiss.v10i1.43487"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-021-00061-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-024-00153-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.279.5349.342"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physleta.2022.128056"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-09-03-1847"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2404.12741"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1162/tacl_a_00675"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1911.03347"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-02-06-226"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jer.2026.10.040"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.08094"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-026-00452-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.24426"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2602.08485"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.032430"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539795293172"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2309.15056"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae8df8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.01314"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.87.307"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.16877"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/chandicon70877.2026.11767719"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s42484-025-00247-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce57702.2023.00031"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.11884"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.18554"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.eswa.2025.128865"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.36702"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qcnc69040.2026.00172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/e24030394"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

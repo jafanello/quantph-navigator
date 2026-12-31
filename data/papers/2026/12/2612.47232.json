@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "id": "2612.47232",
+  "version": 1,
+  "title": "A Brief Full of BLUs: Quantum Computing-Enhanced Parameterization of Ensemble Kohn-Sham Density Functional Approximations for Molecular Excited States",
+  "authors": [
+    "Martin J. Uttendorfer",
+    "Marc Landmann",
+    "Daniel Barragan-Yani"
+  ],
+  "affiliations": [
+    {
+      "name": "Martin J. Uttendorfer",
+      "affiliations": [
+        "Institute for Frontier Materials on Earth and in Space, German Aerospace Center (DLR), 51170 Cologne, Germany"
+      ]
+    },
+    {
+      "name": "Marc Landmann",
+      "affiliations": [
+        "Institute for Frontier Materials on Earth and in Space, German Aerospace Center (DLR), 51170 Cologne, Germany"
+      ]
+    },
+    {
+      "name": "Daniel Barragan-Yani",
+      "affiliations": [
+        "Institute for Frontier Materials on Earth and in Space, German Aerospace Center (DLR), 51170 Cologne, Germany"
+      ]
+    }
+  ],
+  "abstract": "We present a hybrid quantum-classical workflow for computing molecular ground- and excited-state energies within ensemble Kohn-Sham density functional theory (DFT). We use data obtained from simulations of variational quantum deflation (VQD) to parameterize local density and generalized gradient approximations to the ensemble exchange-correlation functional. This workflow extends the applicability of these functionals to larger molecular systems and higher excited states than those represented in the training data. When parameterized using noiseless data, both approximations yield lower median absolute errors in excited-state total energies than time-dependent DFT, while achieving comparable or better overall accuracy for energy differences. Simulations with a hardware-informed noise model demonstrate that, following additional corrections, competitive accuracy can be retained for excitation energies despite substantial systematic errors in the total energies. These findings highlight the potential of the proposed hybrid approach to mitigate the impact of hardware noise in quantum-assisted excited-state calculations. By employing quantum algorithms specifically to generate training data for parameterizing ensemble exchange-correlation functionals, the proposed workflow enables a systematic, quantum-enhanced characterization of molecular excited states at system sizes for whichthe direct application of VQD remains challenging on current noisy intermediate-scale quantum (NISQ) devices.",
+  "categories": [
+    "quant-ph",
+    "physics.chem-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-29T19:00:08Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 140661,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "application",
+      "research_area": [
+        "quantum-algorithms",
+        "classical-simulation",
+        "error-mitigation"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The authors fit local-density and gradient exchange-correlation functionals for ensemble Kohn-Sham density functional theory to energies that a variational quantum deflation run would supply for small molecules. They then recombine the fitted pieces to reach higher excited states and larger molecules. With noiseless data the resulting excited-state energies have lower median errors than TDDFT with PBE on small molecules, and a fit to noisy data gives useful excitation energies despite large total-energy offsets.",
+    "key_facts": {
+      "main_claim": "Functionals fitted to quantum-computed energies for small systems give excited-state energies that compete with TDDFT on small molecules.",
+      "method": "Local-density and gradient functionals are fitted to variational quantum deflation data for small systems, then recombined for larger molecules and higher states, with zero-noise extrapolation and a hardware-informed noise model.",
+      "platform_or_code": "Variational quantum deflation with a UCCSD ansatz, PySCF, noise model based on IQM hardware data",
+      "headline_numbers": [
+        {
+          "quantity": "molecules in the STO-3G comparison with TDDFT and FCI",
+          "value": "39",
+          "section": "III Results"
+        },
+        {
+          "quantity": "molecules in the 6-31G comparison with CCSD reference",
+          "value": "44",
+          "section": "III Results"
+        },
+        {
+          "quantity": "shot-noise Gaussian uncertainty around expectation values",
+          "value": "10^-3",
+          "section": "III Results"
+        }
+      ]
+    },
+    "keywords": [
+      "ensemble density functional theory",
+      "variational quantum deflation",
+      "recombined functional",
+      "ghost-interaction correction",
+      "PBE",
+      "PW92",
+      "excited states"
+    ],
+    "builds_on": "The ensemble DFT formalism of Gould et al. and the VQD method; this work fits the ensemble exchange-correlation functional to quantum data rather than deriving it classically, and adds recombination and corrections."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2408.12433"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.04694"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/andp.19273892002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.16539"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.37.2805"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.136.b864"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01331938"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.140.a1133"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.20.1445"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.1c00561"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.14665"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1515/crll.1909.135.1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5080088"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.14.3.055"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1039/d2cp02827a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2022.08.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.09133"
+      ],
+      "dois": []
+    }
+  ]
+}

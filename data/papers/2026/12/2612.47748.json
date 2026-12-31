@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "id": "2612.47748",
+  "version": 1,
+  "title": "Neural Calibration of Priors for Circuit-Level Quantum LDPC Decoding",
+  "authors": [
+    "Xiangjun Mi",
+    "Huiyang Zhou",
+    "Frank Mueller"
+  ],
+  "affiliations": [
+    {
+      "name": "Xiangjun Mi",
+      "affiliations": [
+        "Department of Computer Science , North Carolina State University , Raleigh , North Carolina , USA"
+      ]
+    },
+    {
+      "name": "Huiyang Zhou",
+      "affiliations": [
+        "Department of Electrical and Computer Engineering , North Carolina State University , Raleigh , North Carolina , USA"
+      ]
+    },
+    {
+      "name": "Frank Mueller",
+      "affiliations": [
+        "Department of Computer Science , North Carolina State University , Raleigh , North Carolina , USA"
+      ]
+    }
+  ],
+  "abstract": "We propose a syndrome-conditioned framework for the calibration of priors used in the decoding of error syndromes for quantum low-density parity-check (qLDPC) codes to increase both accuracy and speed. The method exploits a spacetime graph neural network (GNN) to adjust circuit error-mechanism probabilities on a per-shot basis. The framework may also extend to non-Clifford syndrome-extraction circuits admitting compatible spacetime representations. For three representative bivariate bicycle (BB) codes, including the Gross code, we train a 30-block GNN at one physical error rate and evaluate it without retraining across seven different error rates. Using identical decoding shots, GNN calibration of priors reduces the logical error rate (LER) per round for belief propagation (BP) in all combinations of code--rate settings, with a mean relative reduction of $71.7\\%$. For BP with ordered-statistics decoding (BP-OSD), calibration achieves a mean reduction of $48.8\\%$ across all settings with nonzero baseline LER. Both variants record zero logical failures over one million shots in the remaining setting. Accounting for the generation and delivery of priors, calibration reduces mean end-to-end latency in 19 of 21 settings for each decoder, yielding geometric mean speedups of $3.10\\times$ for BP and $3.68\\times$ for BP-OSD. Notably, calibrated BP outperforms original-prior BP-OSD in both accuracy and latency in 10 of 21 settings. Under a decoding deadline of 20\\,ms, calibration also increases the fraction of shots decoded correctly from $42.84\\%$ to $98.29\\%$ for Relay-BP and from $0.96\\%$ to $99.70\\%$ for Tesseract. These results demonstrate that the calibration of priors improves BP decoding accuracy and efficiency, reduces reliance on OSD post-processing, and enhances decoding performance under stringent time constraints.",
+  "categories": [
+    "cs.IT",
+    "quant-ph"
+  ],
+  "primary_category": "cs.IT",
+  "is_cross_list": true,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-30T04:44:20Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 48506,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors train a graph neural network that adjusts the per-error-mechanism probabilities fed to belief propagation and BP-OSD decoders, separately for each shot, using the detector record. Tested by circuit-level simulation on three bivariate bicycle codes, the calibrated priors lower the logical error rate and the decoding latency in most settings. The gains are largest at higher physical error rates and under a 20 ms deadline.",
+    "key_facts": {
+      "main_claim": "Shot-conditioned calibration of decoder priors by a spacetime graph neural network lowers the logical error rate of BP and BP-OSD and reduces their end-to-end latency for qLDPC memories.",
+      "method": "A spacetime GNN takes the detector record and the original detector-error-model priors of each shot and outputs calibrated fault probabilities, which are passed unchanged to standard BP and BP-OSD; the evaluation uses shared Monte Carlo shots.",
+      "platform_or_code": "Bivariate bicycle qLDPC codes BB72, BB144 and BB288 (Gross code included), simulated with circuit-level noise",
+      "headline_numbers": [
+        {
+          "quantity": "mean relative reduction of logical error rate per round for BP",
+          "value": "71.7%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean reduction of logical error rate per round for BP-OSD",
+          "value": "48.8%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "geometric mean end-to-end speedup for BP",
+          "value": "3.10x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "geometric mean end-to-end speedup for BP-OSD",
+          "value": "3.68x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "fraction of shots decoded correctly within a 20 ms deadline with Relay-BP",
+          "value": "42.84% to 98.29%",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "qLDPC decoding",
+      "bivariate bicycle codes",
+      "belief propagation",
+      "graph neural network",
+      "prior calibration",
+      "Relay-BP",
+      "Tesseract"
+    ],
+    "builds_on": "Extends standard BP and BP-OSD decoding of circuit-level detector error models by calibrating the priors per shot, where earlier prior estimators such as those of Sivak et al. and Takou and Brown fit priors across many shots."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2503.10988"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.010306"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/z1hc-nqw5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-06-30-2149"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.54.1098"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.12841"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.128.110504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-11-06-1905"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.412683"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1962.1057683"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1906.01629"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.08358"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cvpr.2016.90"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-63214-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/20-aos1991"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rspa.1946.0056"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.22347"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-026-70556-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2004.834737"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.06257"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2506.01779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/isit62367.2026.11653738"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.00837"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic8.10-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2007.907507"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.150603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.793"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.11496"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/qcz4-nx4r"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3315508.3329973"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icc.2007.158"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.200601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/hpca68181.2026.11408621"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/ghn4-8y96"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.27119"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/6k5x-ztqt"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.13111"
+      ],
+      "dois": []
+    }
+  ]
+}

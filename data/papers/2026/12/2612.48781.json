@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "id": "2612.48781",
+  "version": 1,
+  "title": "What machine learning learns about topological phases: gauge structure and principles of explainability",
+  "authors": [
+    "Nicolaus Linneu Holanda",
+    "Ivan Eugenio Cunha"
+  ],
+  "affiliations": [
+    {
+      "name": "N. L. Holanda",
+      "affiliations": [
+        "Independent researcher, São Paulo, Brazil"
+      ]
+    },
+    {
+      "name": "I. E. Cunha",
+      "affiliations": [
+        "Department of Biological Sciences, Santa Catarina State University (UDESC), Rua Coronel Fernandes Martins 270, Laguna, Santa Catarina 88790-000, Brazil"
+      ]
+    }
+  ],
+  "abstract": "Explanations of machine-learned classifiers are increasingly used to say what a model has learned about a physical system, but there is rarely a ground truth to check them against. We study a case where there is one. Decision trees trained on single real-space eigenvectors of Su-Schrieffer-Heeger (SSH) chains classify the winding number, and their feature importances concentrate on a few lattice sites [Phys. Rev. B 102, 054107 (2020)]. Here the input manifold is known in closed form: a bundle whose base is the physics (hopping ratio and wavenumber) and whose fibre is a gauge, the basis inside each degenerate +/-k subspace. The label is constant on fibres, and exact rules classify both single eigenvectors and the gauge-invariant ground-state projector. Against this ground truth we show that the site signatures are gauge-covariant, not physical: they move with the rule that fixes the basis and vanish when the gauge is randomized, while accuracy survives. Axis-aligned learners read whichever coordinates a gauge section aligns with, and most of their errors near the phase boundary are limits of the learner, not of the input; the three ways of fixing a gauge (by rule, by changing the physics, by removing it) give explanations with different meanings; and attributions on and off the data manifold give opposite position profiles. Permutation importance, TreeSHAP, on-manifold Shapley values and neural-network gradients behave alike, but a single trained model can be sparse in any gauge, so covariance must be tested over training draws. A Chern insulator shows that one eigenvector cannot determine the label, and Laplacian positional encodings on graphs reproduce the covariance and its remedies outside physics. Predictions were registered before each experiment. We condense the results into principles and a checklist for explainability in physics.",
+  "categories": [
+    "quant-ph",
+    "cond-mat.mes-hall",
+    "cs.LG",
+    "physics.comp-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-30T16:25:04Z",
+  "license": null,
+  "comment": "22 pages, 8 figures, 5 tables; 6 appendices",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 106370,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "many-body-physics"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors train decision trees and neural networks to classify the winding number of Su-Schrieffer-Heeger chains, where the exact label and the basis freedom of the eigenvectors are known in closed form. They compare feature-importance and Shapley attributions across several basis conventions and find that the attributions follow the convention rather than the physics, while accuracy stays high. They condense this into principles and a checklist for explainability in physics.",
+    "key_facts": {
+      "main_claim": "Attribution signatures of the trained classifiers are gauge covariant: they shift with the basis-fixing rule and flatten under random basis rotation, even though classification accuracy barely changes.",
+      "method": "Classifiers were trained on eigenvectors of SSH chains with exact rules as ground truth, and attributions were compared across gauge conventions, splits by ray, and several attribution methods.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "chain size",
+          "value": "L=50 unit cells (100 sites)",
+          "section": "II.1 Model and data"
+        },
+        {
+          "quantity": "per-eigenvector validation accuracy of the decision-tree ensemble (NumPy gauge)",
+          "value": "0.970",
+          "section": "II.1 Model and data"
+        },
+        {
+          "quantity": "per-Hamiltonian test accuracy (NumPy gauge)",
+          "value": "1.000",
+          "section": "II.1 Model and data"
+        },
+        {
+          "quantity": "top-6 share of importance in gauges fixed by a consistent rule",
+          "value": "0.57–0.79",
+          "section": "III Gauge covariance and invariant coordinates (A1, A2)"
+        },
+        {
+          "quantity": "top-6 share of importance under per-Hamiltonian random rotation",
+          "value": "0.08–0.10",
+          "section": "III Gauge covariance and invariant coordinates (A1, A2)"
+        },
+        {
+          "quantity": "per-eigenvector ceiling (eigenvectors with k not 0 or pi)",
+          "value": "0.981",
+          "section": "II.2 Eigenvectors, invariants and exact rules"
+        }
+      ]
+    },
+    "keywords": [
+      "SSH chain",
+      "winding number",
+      "gauge covariance",
+      "feature importance",
+      "Shapley values",
+      "decision trees",
+      "explainability",
+      "eigenvector bundle"
+    ],
+    "builds_on": "Extends the 2020 decision-tree winding-number protocol on SSH eigenvectors (Phys. Rev. B 102, 054107) by adding a closed-form ground truth and tests across gauges and attribution methods."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1901.01963"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1705.07874"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1905.04610"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1703.01365"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1705.05582"
+      ],
+      "dois": [
+        "10.1103/physrevb.96.184410"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2204.04198"
+      ],
+      "dois": [
+        "10.1017/9781009504942"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1810.03292"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1711.00867"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2304.06715"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "cond-mat/0505308"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "cond-mat/0503172"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2202.13013"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2312.02339"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2310.02579"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2310.18716"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2405.18378"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2003.00982"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2106.03893"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2402.16077"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2203.00199"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2006.01272"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2002.11097"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1910.13413"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1902.10186"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1908.04626"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1803.06992"
+      ],
+      "dois": [
+        "10.1038/s41598-017-11873-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

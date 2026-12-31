@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "id": "2612.49084",
+  "version": 1,
+  "title": "Efficient design of quantum repeater protocols under realistic noise",
+  "authors": [
+    "Lorenzo La Corte",
+    "Pritam Halder",
+    "Kenneth Goodenough",
+    "Marii Koyama",
+    "Siddhartha Santra",
+    "Patrick Eugster",
+    "David Elkouss"
+  ],
+  "affiliations": [
+    {
+      "name": "Lorenzo La Corte",
+      "affiliations": [
+        "Computer Systems Institute, Università della Svizzera italiana, Lugano, Switzerland"
+      ]
+    },
+    {
+      "name": "Pritam Halder",
+      "affiliations": [
+        "Networked Quantum Devices Unit, Okinawa Institute of Science and Technology (OIST), Okinawa, Japan"
+      ]
+    },
+    {
+      "name": "Kenneth Goodenough",
+      "affiliations": [
+        "Naturwissenschaftlich-Technische Fakultät, Universität Siegen, Siegen, Germany"
+      ]
+    },
+    {
+      "name": "Marii Koyama",
+      "affiliations": [
+        "Graduate School of Media and Governance, Keio University, Kanagawa, Japan"
+      ]
+    },
+    {
+      "name": "Siddhartha Santra",
+      "affiliations": [
+        "Department of Physics and CoE-QUICST, Indian Institute of Technology, Bombay, Powai, Maharashtra, India"
+      ]
+    },
+    {
+      "name": "Patrick Eugster",
+      "affiliations": [
+        "Computer Systems Institute, Università della Svizzera italiana, Lugano, Switzerland"
+      ]
+    },
+    {
+      "name": "David Elkouss",
+      "affiliations": [
+        "Networked Quantum Devices Unit, Okinawa Institute of Science and Technology (OIST), Okinawa, Japan"
+      ]
+    }
+  ],
+  "abstract": "Quantum repeater chains form the backbone of quantum networks, motivating the study of their performance in realistic settings. Such studies typically resort to simplified error models or to computationally expensive simulations. This makes it challenging to study chains in which entanglement is generated according to recent demonstrations (e.g., using trapped ions), where noise is best described as a combination of amplitude damping and Pauli noise. Here, we show that such noise processes can still be tracked efficiently, by generalizing the Pauli-Fourier representation often used for Pauli noise to also include amplitude damping, and implementing it in an efficient algorithm. This allows us to design protocols that deliver entangled states even when simplified models predict otherwise. We show that combining a cutoff with distillation or postselection can enable entanglement distribution in regimes where neither mechanism alone suffices, highlighting how our work can guide the efficient design of quantum repeater protocols.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-30T18:41:38Z",
+  "license": null,
+  "comment": "19 pages. Supplementary information (6 pages) is available as an ancillary PDF",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 67373,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "communication-networks",
+        "cryptography"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "low",
+      "nature": "medium"
+    },
+    "summary": "The authors extend a Pauli-based representation of two-qubit states so that it also tracks amplitude damping, which gives a fast deterministic way to evaluate repeater chains that combine swapping, distillation, time cutoffs and postselection. Applied to trapped-ion and optimistic link models, the evaluation shows that amplitude damping shifts the best placement of distillation and that cutoffs combined with distillation or postselection can deliver entanglement where swapping alone fails.",
+    "key_facts": {
+      "main_claim": "Amplitude damping and Pauli noise on X-state links can be tracked efficiently, and combining a cutoff with distillation or with postselection enables entanglement distribution where neither alone does.",
+      "method": "A generalised Pauli-Fourier representation of X states, with bilinear update rules for swapping and distillation, used in a recursive deterministic algorithm checked against Monte Carlo simulation and searched by brute force and Bayesian optimisation.",
+      "platform_or_code": "Trapped-ion and optimistic 10-km elementary-link models with parameters taken from experiments",
+      "headline_numbers": [
+        {
+          "quantity": "size of the swap-distill tree search space for a five-node chain with up to two distillation rounds per link",
+          "value": "10,935",
+          "section": "2.5 Optimal protocols under dephasing and amplitude damping"
+        },
+        {
+          "quantity": "secret-key rate of the optimal protocol under pure dephasing",
+          "value": "10.060 bits/s",
+          "section": "2.5 Optimal protocols under dephasing and amplitude damping"
+        },
+        {
+          "quantity": "secret-key rate of the optimal protocol with amplitude damping",
+          "value": "7.300 bits/s",
+          "section": "2.5 Optimal protocols under dephasing and amplitude damping"
+        },
+        {
+          "quantity": "median runtime of the X-state evaluation for 513 nodes",
+          "value": "31.7 s",
+          "section": "2.3 Efficient evaluation of protocols"
+        },
+        {
+          "quantity": "median runtime of the Werner-state evaluation for 513 nodes",
+          "value": "8.13 s",
+          "section": "2.3 Efficient evaluation of protocols"
+        },
+        {
+          "quantity": "secret-key rate of the best protocol in the slow-link heterogeneous chain",
+          "value": "0.850 bits per second",
+          "section": "2.6 Heterogeneous repeater chains"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum repeater",
+      "X states",
+      "amplitude damping",
+      "Pauli-Fourier representation",
+      "DEJMPS distillation",
+      "time cutoff",
+      "postselected swapping",
+      "secret-key rate"
+    ],
+    "builds_on": "Extends the Werner-state recursive protocol evaluation of Li et al. and the Werner and Bell-diagonal twirling analyses of Davies et al. to X states, so that amplitude damping and source errors are kept rather than twirled away; also generalises the amplitude-damping state tracking of Mondal et al., which covered only homogeneous swapping chains."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-36573-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.16689"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-57557-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2021.3099003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-023-00713-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tnsm.2024.3452326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.21.024041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-022-00637-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/acb004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.18064"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-05-15-1744"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.4.041038"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.18218281"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1807.02811"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

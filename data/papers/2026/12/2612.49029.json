@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "2612.49029",
+  "version": 1,
+  "title": "When error detection beats error mitigation in Hamiltonian simulation",
+  "authors": [
+    "Yichen Xie",
+    "Songqinghao Yang"
+  ],
+  "affiliations": null,
+  "abstract": "Simulating quantum dynamics on near-term and early fault-tolerant processors requires suppressing gate noise without the heavy qubit cost of full error correction. Two common approaches are quantum error detection (QED), which adds check gates and discards faulty runs, and probabilistic error cancellation (PEC), which removes noise on average at an exponential sampling cost. Yet benchmarks usually compare them by shot variance or logical fidelity, leaving unclear which method actually uses fewer physical gates to reach a target accuracy. Counting total physical CNOTs needed to reach a root-mean-square error of 0.01 across seven Trotterized spin and fermion models, we show that lower variance often fails to save gates. Even though compiled gate counts accurately predict where Iceberg-code QED beats unencoded PEC in variance, errors that slip past the checks leave a systematic bias that already exceeds 0.01 at over half of those crossovers. Combining QED with a targeted PEC inverse that cancels only undetected faults suppresses this bias without paying to cancel errors that checks already discard. An exact finite-sample analysis of the resulting ratio estimator shows that this hybrid cuts four-spin CNOT costs against exact evolution by 2.9x to 3.8x when encoding adds few gates (XXZ and fermion ring), but loses to unencoded methods when local fields inflate the circuit (transverse-field Ising). On noisy hardware, stopping failed runs early recovers most of the CNOT efficiency lost to 1% mid-circuit readout errors, whereas generic qubit routing on sparse chips introduces undetected faults inside check circuits. Finally, by tracking only the four stabilizer syndrome outcomes in time linear in the gate count, we select the check schedule and guarantee more than twofold CNOT savings over termwise-compiled, gatewise PEC on four-spin XXZ beforehand, without simulating the quantum state.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-30T18:19:56Z",
+  "license": null,
+  "comment": "31 pages, 17 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "abstract",
+  "fulltext_chars": null,
+  "truncated": null,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "error-mitigation",
+        "error-correction",
+        "quantum-simulation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors compare two ways to suppress gate noise in Trotterized simulations: quantum error detection with an Iceberg code, and probabilistic error cancellation. They measure cost as the number of physical CNOT gates needed to reach a fixed root-mean-square error rather than shot variance. A hybrid that detects errors and cancels only the undetected faults cuts CNOT cost for some four-spin models and loses for others.",
+    "key_facts": {
+      "main_claim": "Lower shot variance from error detection often does not reduce the physical CNOT count, and a hybrid of detection with targeted cancellation of undetected faults lowers the CNOT cost for some models.",
+      "method": "Counting physical CNOTs needed to reach a target error across seven Trotterized spin and fermion models, with an exact finite-sample analysis of the ratio estimator and noisy-hardware cases that include mid-circuit readout errors.",
+      "platform_or_code": "Iceberg-code quantum error detection, compared with probabilistic error cancellation",
+      "headline_numbers": [
+        {
+          "quantity": "target root-mean-square error",
+          "value": "0.01",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "CNOT cost reduction of the hybrid against exact evolution, four-spin XXZ and fermion ring",
+          "value": "2.9x to 3.8x",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mid-circuit readout error rate",
+          "value": "1%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "CNOT savings over termwise-compiled, gatewise PEC on four-spin XXZ",
+          "value": "more than twofold",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum error detection",
+      "probabilistic error cancellation",
+      "Iceberg code",
+      "Trotterized dynamics",
+      "CNOT cost",
+      "stabilizer syndrome schedule"
+    ],
+    "builds_on": "Extends benchmarks that compare error detection and error mitigation by shot variance or logical fidelity, by counting physical CNOTs instead, and adds a PEC inverse that cancels only undetected faults."
+  },
+  "references": []
+}

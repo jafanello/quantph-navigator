@@ -1,0 +1,438 @@
+{
+  "schema_version": 1,
+  "id": "2612.47572",
+  "version": 1,
+  "title": "Exact realization of quantum natural gradient descent by directly measuring the quantum Fisher information matrix",
+  "authors": [
+    "Qian Xie",
+    "Ben Wang",
+    "Qianyi Wang",
+    "Lijian Zhang"
+  ],
+  "affiliations": [
+    {
+      "name": "Qian Xie",
+      "affiliations": [
+        "National Laboratory of Solid State Microstructures, Key Laboratory of Intelligent Optical Sensing and Manipulation, College of Engineering and Applied Sciences, and Collaborative Innovation Center of Advanced Microstructures, Nanjing University, Nanjing, Jiangsu 210093, China"
+      ]
+    },
+    {
+      "name": "Ben Wang",
+      "affiliations": [
+        "National Laboratory of Solid State Microstructures, Key Laboratory of Intelligent Optical Sensing and Manipulation, College of Engineering and Applied Sciences, and Collaborative Innovation Center of Advanced Microstructures, Nanjing University, Nanjing, Jiangsu 210093, China",
+        "School of Materials Science and Physics, China University of Mining and Technology, Xuzhou, Jiangsu 221116, China"
+      ]
+    },
+    {
+      "name": "Qianyi Wang",
+      "affiliations": [
+        "National Laboratory of Solid State Microstructures, Key Laboratory of Intelligent Optical Sensing and Manipulation, College of Engineering and Applied Sciences, and Collaborative Innovation Center of Advanced Microstructures, Nanjing University, Nanjing, Jiangsu 210093, China"
+      ]
+    },
+    {
+      "name": "Lijian Zhang",
+      "affiliations": [
+        "National Laboratory of Solid State Microstructures, Key Laboratory of Intelligent Optical Sensing and Manipulation, College of Engineering and Applied Sciences, and Collaborative Innovation Center of Advanced Microstructures, Nanjing University, Nanjing, Jiangsu 210093, China"
+      ]
+    }
+  ],
+  "abstract": "Variational quantum algorithms are promising candidates for noisy intermediate-scale quantum devices. They combine parametrized quantum circuits with classical optimization routines, thereby reducing circuit-depth requirements while retaining quantum-state expressibility. A suitable choice of parametrized quantum circuits and optimization algorithms can significantly accelerate the convergence rate of the cost function. Different parametrization strategies will result in various parameter space geometric structures reflected by the quantum Fisher information (QFI) matrix in the quantum scenario. Meanwhile, employing parameter-shift rules (PSRs) to measure the QFI matrix has been proposed to enhance measurement accuracy, yet it has not been experimentally demonstrated. In this work we develop a PSR-based framework for QFI matrix estimation under a specific parametrized ansatz of arbitrary-dimensional pure states. As a demonstration, we experimentally measure the QFI matrix of a qubit state and use the measured matrix to implement the quantum natural gradient descent (QNGD) algorithm in a closed optimization loop. In the qubit experiment, QNGD reaches the same target fidelity as vanilla gradient descent with fewer optimization iterations and less cumulative integration time. Finite-shot simulations for higher-dimensional states further show that the natural gradient methods retain an advantage in iteration count. This work presents a systematic technique for measuring the QFI matrix and performing QNGD, thereby facilitating the advancement of rapidly scalable quantum computation practically.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-30T01:52:43Z",
+  "license": null,
+  "comment": "30 pages, 14 figures, 4 tables. Supplemental Material included after the references. Published in Physical Review A",
+  "journal_ref": "Phys. Rev. A 114, 062625 (2026)",
+  "doi": "10.1103/1lbz-chl9",
+  "source": "fulltext",
+  "fulltext_chars": 110261,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-algorithms",
+        "hardware-photonics"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors use parameter-shift rules on the fidelity Hessian to get exact elements of the quantum Fisher information matrix for pure states of any dimension. They measure this matrix for a photonic qubit and feed it into a closed-loop quantum natural gradient descent, which reaches a target fidelity in fewer iterations than plain gradient descent. Finite-sampling simulations for three, six and nine dimensions suggest the natural-gradient methods keep an iteration advantage, although the full-metric version costs more measurements.",
+    "key_facts": {
+      "main_claim": "Parameter-shift rules give the full quantum Fisher information matrix exactly, and natural gradient descent driven by that measured matrix needs fewer iterations than vanilla gradient descent on a photonic qubit.",
+      "method": "The fidelity Hessian is evaluated with shifted fidelity settings, using a sine distance in place of the Bures distance, and the overlaps are measured optically with a collective Schur-basis measurement.",
+      "platform_or_code": "Photonic qubits encoded in photon polarization and path, with photon pairs from spontaneous parametric down-conversion",
+      "headline_numbers": [
+        {
+          "quantity": "Iterations to reach the target fidelity, QNGD",
+          "value": "34",
+          "section": "Experiment"
+        },
+        {
+          "quantity": "Iterations to reach the target fidelity, VGD",
+          "value": "102",
+          "section": "Experiment"
+        },
+        {
+          "quantity": "Measured fidelity reached by both methods",
+          "value": "0.9964",
+          "section": "Experiment"
+        },
+        {
+          "quantity": "Reduction in cumulative integration time for QNGD relative to VGD",
+          "value": "26.7%",
+          "section": "Experiment"
+        },
+        {
+          "quantity": "RMSE of the PSR-based QFI estimates against theory",
+          "value": "0.089",
+          "section": "J.1 Root mean square error calculation"
+        }
+      ]
+    },
+    "keywords": [
+      "parameter-shift rules",
+      "quantum Fisher information",
+      "quantum natural gradient",
+      "sine distance",
+      "photonic qubit experiment",
+      "variational quantum algorithms"
+    ],
+    "builds_on": "Extends the parameter-shift QFI estimation proposals of refs. [30-33] by giving an exact construction for arbitrary-dimensional pure states and demonstrating it experimentally, which those works had not done."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0980-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.032309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.040504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23879"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.140504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.123.260505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-08-23-782"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01047-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1162/089976698300017746"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-05-25-269"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.062416"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043246"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-08-31-314"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-10-22-1503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.126.140502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.030338"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.043122"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.210401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.5.l032016"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.013083"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.260501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.12918"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.110802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce57702.2023.10367741"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-07-21-1798"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/3bwh-dhmv"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.012405"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-09-09-539"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjqt/s40507-023-00195-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.72.3439"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/ab5d4d"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-03-30-677"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.71.062310"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0602112"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-03-26-248"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.104.052417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.78.052330"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/abfbef"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic9.1-2-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.87.052330"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.060503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11433-025-2691-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41377-025-01755-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf02193559"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1402-4896/add05e"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-026-01425-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/ol.494560"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.030324"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "id": "2612.48607",
+  "version": 1,
+  "title": "Parallel, information-efficient characterization of qubit coherence, frequency offset and gate error with calibrated uncertainties and drift detection",
+  "authors": [
+    "Kanishka Singh"
+  ],
+  "affiliations": null,
+  "abstract": "Quantum computer performance is strongly dependent on the properties of individual qubits. Providers typically publish calibration data describing such properties at a set point in time, but qubits have been observed to drift over minutes or hours, meaning published values may no longer reflect the device's current state. Quantifying and verifying these changes is important for characterization and for experiments that rely on a stable noise model, but many characterization methods remain resource intensive. We introduce Quantum Canary, an open-source framework that uses 74 circuits and 8,640 shots per qubit to estimate $T_1$, $T_2$, $T_2^*$, frequency offset $\\Delta\\omega$, and single-qubit gate error $\\varepsilon$. It reports an uncertainty for each estimate and a health status per qubit, while executing in one job on an IBM QPU. In simulations with realistic noise, its $2\\sigma$ intervals contained the true values for 91.6-97.8% of qubits across nearly all tested parameters. Canary matched or outperformed IBM's Qiskit Experiments (QE) for seven of eight parameter-platform comparisons, with QE as configured in IBM's tutorial and QE's documentation using 92,000 shots per qubit. Across all 154 operational qubits of an IBM Heron r2 processor, Canary's $T_1$ agreed with QE's estimate once QE's decay floor was fixed, and on average Canary's $T_2$ and $\\Delta\\omega$ estimates agreed with QE's. However, Canary's and fixed-floor QE's $\\varepsilon$ differed by 10-14%. With its default randomized benchmarking analysis, QE's estimated gate error was 3.9 times IBM's calibrated value; with the decay floor fixed it was 1.1 times, and Canary's estimate was 0.96 times. Canary used 15 s of QPU time compared with QE's 63 s. On IonQ Forte-1, Canary's median gate-error estimate was consistent with IonQ's published value, and per-ion estimates revealed a fourfold difference between ions.",
+  "categories": [
+    "quant-ph",
+    "cs.ET",
+    "physics.app-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-30T15:09:45Z",
+  "license": null,
+  "comment": "27 pages, 8 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "abstract",
+  "fulltext_chars": null,
+  "truncated": null,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "hardware",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "control-characterisation",
+        "hardware-superconducting",
+        "hardware-trapped-ions"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "Quantum Canary is an open-source framework that estimates T1, T2, T2*, frequency offset and single-qubit gate error for each qubit in one job, with an uncertainty and a health status per qubit. It was checked in simulation and on an IBM Heron r2 processor and an IonQ Forte-1, where it matched or beat Qiskit Experiments in seven of eight parameter-platform comparisons. It does this with far fewer shots and less QPU time.",
+    "key_facts": {
+      "main_claim": "One job of 74 circuits per qubit yields T1, T2, T2*, frequency offset and gate error with uncertainties, agreeing with Qiskit Experiments on most quantities on IBM hardware while using less QPU time.",
+      "method": "Per-qubit circuits are run in a single job, the parameters are estimated with reported uncertainties, and the results are compared with Qiskit Experiments in simulation and on hardware.",
+      "platform_or_code": "IBM Heron r2 QPU and IonQ Forte-1; Quantum Canary open-source framework; Qiskit Experiments as the comparison",
+      "headline_numbers": [
+        {
+          "quantity": "circuits per qubit in one job",
+          "value": "74 circuits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "shots per qubit used by Quantum Canary",
+          "value": "8,640 shots per qubit",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "shots per qubit used by Qiskit Experiments in the tutorial configuration",
+          "value": "92,000 shots per qubit",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "operational qubits of the IBM Heron r2 processor tested",
+          "value": "154",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "QPU time for Canary compared with Qiskit Experiments",
+          "value": "15 s versus 63 s",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Qiskit Experiments gate-error estimate relative to IBM calibrated value with default analysis",
+          "value": "3.9 times",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "qubit characterisation",
+      "T1 and T2 measurement",
+      "drift detection",
+      "calibrated uncertainty",
+      "randomized benchmarking",
+      "Qiskit Experiments"
+    ],
+    "builds_on": "Compares against the default Qiskit Experiments characterisation routines as configured in IBM's tutorial, and aims to estimate several qubit properties from one job rather than separate experiments."
+  },
+  "references": []
+}

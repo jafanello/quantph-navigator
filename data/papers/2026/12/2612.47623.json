@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "id": "2612.47623",
+  "version": 1,
+  "title": "A Cycle-Level Simulator for FTQC Architecture Exploration",
+  "authors": [
+    "Takefumi Miyoshi",
+    "Toru Kawakubo",
+    "Toshi Sumida",
+    "Ryosuke Imai",
+    "Ryutaro Ohira",
+    "Yasuo Ozu",
+    "Yasunari Suzuki"
+  ],
+  "affiliations": [],
+  "abstract": "Fault-tolerant quantum computing (FTQC) requires coordinated control, communication, error decoding, and runtime processing. This paper presents a cycle-level simulator for exploring FTQC system architectures. The simulator models these functions as reusable components with configurable timing behavior, while separating workloads from system configurations. It also supports runtime feedback synchronization and execution tracing. Case studies demonstrate that the simulator captures packet queueing under different network bandwidths and the relationship between syndrome measurement intervals, decoder processing delays, and feedback latency. The proposed framework provides a basis for identifying system-level bottlenecks and exploring architectural trade-offs in FTQC systems.",
+  "categories": [
+    "quant-ph",
+    "cs.AR",
+    "cs.ET"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-30T02:57:34Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 27705,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "hardware",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture",
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors present a cycle-level simulator for the classical control, decoding and runtime layers of a fault-tolerant quantum computer, built from reusable timing components that are configured separately from the workload. Case studies vary network bandwidth, syndrome measurement interval and decoder processing delay to show how packet queueing and feedback latency arise. The results are intended as a basis for finding system-level bottlenecks rather than as predictions for a specific machine.",
+    "key_facts": {
+      "main_claim": "A modular cycle-level simulator can expose how network bandwidth, decoder throughput and parallelism limit feedback latency in a distributed fault-tolerant quantum computing system.",
+      "method": "Reusable Sequencer, Filter and Channel components are run by a common two-phase cycle runtime, and the simulator is exercised on a network-bandwidth case and a decoder-latency case.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "network bandwidths evaluated",
+          "value": "1, 10, and 100 Gbps",
+          "section": "IV-B Network Bandwidth Evaluation"
+        },
+        {
+          "quantity": "transition points of maximum packet latency",
+          "value": "approximately 1,200, 120, and 12 cycles",
+          "section": "IV-B Network Bandwidth Evaluation"
+        },
+        {
+          "quantity": "decoder processing delay range",
+          "value": "10 to 400 cycles",
+          "section": "IV-C Measurement and Decoder Latency"
+        },
+        {
+          "quantity": "simulation cycle duration assumed",
+          "value": "10 ns",
+          "section": "IV-C Measurement and Decoder Latency"
+        }
+      ]
+    },
+    "keywords": [
+      "cycle-level simulation",
+      "FTQC architecture",
+      "feedback latency",
+      "decoder parallelism",
+      "packet queueing",
+      "VCD tracing"
+    ],
+    "builds_on": "Contrasts with Stim, which simulates stabilizer circuits, and Quration, which compiles and estimates resources, by modelling system-level timing and communication of the classical control stack instead of quantum-state evolution."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2024716.2024718"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3123939.3123952"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/hpca.2019.00040"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3470496.3527417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3579371.3589036"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/micro56248.2022.00079"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.040344"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2001.06598"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41928-024-01319-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-66773-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-07-22-2170"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.30765"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3123939.3123940"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3123939.3123949"
+      ]
+    }
+  ]
+}

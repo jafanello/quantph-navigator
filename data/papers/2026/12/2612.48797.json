@@ -1,0 +1,474 @@
+{
+  "schema_version": 1,
+  "id": "2612.48797",
+  "version": 1,
+  "title": "Self-evolving AI agents acquire and transfer experimental know-how",
+  "authors": [
+    "Kailu Zhou",
+    "Abdur-Raheem Al-Hallak",
+    "Logan Sundaram",
+    "Ruhi Yusuf",
+    "Jianyao Gu",
+    "James Hu",
+    "Shawn Chen",
+    "Yulong Dong",
+    "Zheshen Zhang"
+  ],
+  "affiliations": [
+    {
+      "name": "Logan Sundaram",
+      "affiliations": [
+        "Department of Electrical Engineering and Computer Science, University of Michigan, Ann Arbor, Michigan 48109, USA"
+      ]
+    },
+    {
+      "name": "Ruhi Yusuf",
+      "affiliations": [
+        "Department of Electrical Engineering and Computer Science, University of Michigan, Ann Arbor, Michigan 48109, USA"
+      ]
+    },
+    {
+      "name": "Jianyao Gu",
+      "affiliations": [
+        "Department of Electrical Engineering and Computer Science, University of Michigan, Ann Arbor, Michigan 48109, USA"
+      ]
+    },
+    {
+      "name": "James Hu",
+      "affiliations": [
+        "Department of Electrical Engineering and Computer Science, University of Michigan, Ann Arbor, Michigan 48109, USA"
+      ]
+    },
+    {
+      "name": "Shawn Chen",
+      "affiliations": [
+        "Department of Electrical Engineering and Computer Science, University of Michigan, Ann Arbor, Michigan 48109, USA"
+      ]
+    },
+    {
+      "name": "Yulong Dong",
+      "affiliations": [
+        "Department of Electrical Engineering and Computer Science, University of Michigan, Ann Arbor, Michigan 48109, USA"
+      ]
+    },
+    {
+      "name": "Zheshen Zhang",
+      "affiliations": [
+        "Department of Electrical Engineering and Computer Science, University of Michigan, Ann Arbor, Michigan 48109, USA"
+      ]
+    }
+  ],
+  "abstract": "Scientific discovery hinges on scientific knowledge and on experimental know-how, the practical judgment that makes apparatus deliver a result. Know-how is largely tacit and travels with people, so it accumulates slowly and spreads poorly. Artificial-intelligence agents now run experiments and retain guidance or experience across sessions, but it has yet to be shown that know-how acquired through their own physical investigations can be transferred to other agents to advance experimental research. Here we demonstrate eSPIRIT, a framework in which agents acquire, refine, and share both forms of expertise through a closed loop of modeling, experimentation, and self-evolution. Collaborating agents consolidate their know-how (lessons, tool coordination, and workflows) and data into a shared memory, which improved their performance on two physical platforms. On a quantum optical receiver, agents that restructured the decision logic matched the best machine-learned design with one-third of the hardware resources. Agents that inherited memory from a six-state task learned faster on an eight-state task, reaching the same error in less than half the time taken by agents without it. Measured on the hardware, a receiver designed with the learned workflow had an error 29% below that of the best conventional design and is, to our knowledge, the first experimental eight-state quadrature-amplitude receiver to surpass the standard quantum limit. On a coupled-ring photonic chip, agents starting from one human demonstration steered a Kerr comb through Turing-roll states to a soliton. With this memory, extended by a few runs on a second chip, agents also reached a soliton there, whereas agents without memory did not within an hour. These results establish that agents can make experimental know-how cumulative and transferable, a capability that has so far rested with human researchers.",
+  "categories": [
+    "physics.optics",
+    "cs.AI",
+    "quant-ph"
+  ],
+  "primary_category": "physics.optics",
+  "is_cross_list": true,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-30T16:34:07Z",
+  "license": null,
+  "comment": "23 pages, 8 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 63910,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-machine-learning",
+        "hardware-photonics",
+        "communication-networks"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors present eSPIRIT, a closed loop in which LLM agents for theory, experiment and supervision refine a shared memory of workflows, tool use and data after each run. The memory is tested on a quantum optical receiver for 6QAM and 8QAM states and on a silicon nitride coupled-ring Kerr microcomb. Agents with memory reach better receiver designs and solitons faster than agents without it, and the memory carries over to a new task and a second chip.",
+    "key_facts": {
+      "main_claim": "AI agents that accumulate know-how from their own physical trials can pass it to other agents, which then perform better on experimental tasks, including an eight-state receiver that beats the standard quantum limit.",
+      "method": "Three LLM agents operate simulation and instrument tools in a closed loop; a supervisor distills each session into a shared memory, and runs with and without memory are compared on hardware and in a digital twin.",
+      "platform_or_code": "Quantum optical receiver with an SNSPD and FPGA decision tree; silicon nitride coupled-ring Kerr microcomb; eSPIRIT agent framework",
+      "headline_numbers": [
+        {
+          "quantity": "error of the 8QAM receiver relative to the best conventional design",
+          "value": "29% below",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "decision-tree nodes of the agent design relative to the best machine-learned 6QAM receiver",
+          "value": "one-third",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "measured 6QAM symbol error with 1,093 nodes",
+          "value": "2.46%",
+          "section": "II.2"
+        },
+        {
+          "quantity": "time to reach a soliton with memory, without a given resonance wavelength",
+          "value": "1.8 to 6.1 minutes",
+          "section": "II.4"
+        },
+        {
+          "quantity": "time to reach simulated 8QAM error below 9.35% with memory",
+          "value": "25 to 37 minutes",
+          "section": "II.5"
+        }
+      ]
+    },
+    "keywords": [
+      "eSPIRIT",
+      "LLM agents",
+      "shared memory",
+      "decision-tree receiver",
+      "QAM",
+      "Kerr soliton microcomb",
+      "self-driving laboratory"
+    ],
+    "builds_on": "Adaptive receivers of the cited prior work (conditional nulling and QREAL, refs. 3 and 16), and the optical-platform multi-agent memory of ref. 55; this work tests whether agents' own trial-based memory improves later experiments."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-26958-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphoton.2012.316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphoton.2014.280"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06792-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/ol.18.001896"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/oe.24.029312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.1.010308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1116/5.0036959"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-020-2442-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.patter.2025.101372"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/ol.38.001790"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1177/030631277400400203"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1177/030631201031001004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature05655"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41377-022-01039-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-026-10644-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys3893"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41566-020-00757-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41566-023-01280-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01007479"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphoton.2013.343"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.041002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42256-026-01350-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1116/5.0123880"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/osac.409200"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/ol.41.002565"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.7554/elife.77007"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aan8083"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.18653/2026.findings-emnlp.1458"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acsphotonics.4c02172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42256-024-00832-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/oe.23.021527"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-61288-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature17439"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-020-2358-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.52202/075280-0377"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/anie.202204647"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aah6516"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06734-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-01159-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41524-026-02005-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.27690"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41566-025-01617-0"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.40568"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/lpor.201500107"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41566-019-0436-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41524-025-01805-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/cleo%5ffs.2026.fm3a.3"
+      ]
+    }
+  ]
+}

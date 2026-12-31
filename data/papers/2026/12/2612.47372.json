@@ -1,0 +1,423 @@
+{
+  "schema_version": 1,
+  "id": "2612.47372",
+  "version": 1,
+  "title": "The Value and Limits of Application-Aware Planning for Hybrid Quantum Execution",
+  "authors": [
+    "Markiian Tsymbalista",
+    "Ihor Katernyak"
+  ],
+  "affiliations": [],
+  "abstract": "How much of a hybrid quantum planner's accuracy comes from choosing an execution mode, and how much from ranking plans within it? We exchanged these decisions in both orders on 144 simulated workloads with direct execution, circuit cutting and entanglement-assisted gates. The contribution attributed to mode choice depended on whether mode selection or within-mode ranking was changed first. Reranking only entanglement-assisted plans in a calibrated physical heuristic recovered 91.32% of a global random forest's advantage without changing any mode choice. We fixed this post hoc revision before simulating 320 new workloads. On 128 XXZ chains, global ranking reduced mean normalized error by 27.5% and 29.7% relative to the initial heuristic at two budgets. Keeping the initial mode choices, the revised heuristic reduced error by 23.6% and 22.2% relative to global ranking. Across budgets, the revised heuristic achieved lower mean error on depth-two MaxCut, while global ranking performed better at both Ising depths. The planned pooled comparison was not possible because no new depth-one MaxCut graph met the eligibility criteria. On ten Ising workloads executed on IBM Kingston, global ranking reduced mean error relative to both local controls, but joint statistical superiority was not established. Two simulated risk-aware planning studies (512 and 384 workloads) ruled out the targeted 10% reduction in mean loss among the worst 5% of returns relative to mean-only selection. In a service model with persistent link scarcity, flexible retry limits and actual-use accounting reduced mean loss by 56.35% relative to charging the full reservation at a fixed cap of four. Expected link attempts rose by 92.66%. With the revised rules, exact dynamic programming added little over the best tested conventional controller.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-29T21:08:53Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 124590,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "compilation-architecture",
+        "communication-networks",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The authors study a planner that decides how to run a circuit across several quantum processors, choosing between direct execution, circuit cutting and remote entanglement-assisted gates. They swap the order in which the execution mode and the ranking within a mode are changed, so that the credit given to each decision can be separated. A revised ranking for remote plans, fixed before a second set of simulations, recovers most of a learned model's advantage, while a small pilot on IBM hardware did not establish superiority.",
+    "key_facts": {
+      "main_claim": "The share of accuracy gain credited to mode choice depends on which decision is changed first, and a revised ranking of remote plans recovers most of a global random forest's advantage without changing any mode choice.",
+      "method": "Execution plans were scored and selected on simulated workloads with both decision orders compared, then a revised heuristic was fixed and tested on new simulated workloads plus ten Ising workloads run on an IBM processor.",
+      "platform_or_code": "IBM Kingston for the hardware pilot; simulated multi-QPU execution with circuit cutting and entanglement-assisted gates",
+      "headline_numbers": [
+        {
+          "quantity": "simulated workloads in the first study",
+          "value": "144",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "share of the global forest's advantage recovered by reranking entanglement-assisted plans",
+          "value": "91.32%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in mean normalized error of global ranking relative to the initial heuristic",
+          "value": "27.5% and 29.7%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in mean normalized error of the revised heuristic relative to global ranking",
+          "value": "23.6% and 22.2%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in mean loss under the service model with persistent link scarcity",
+          "value": "56.35%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "increase in expected link attempts under the service model",
+          "value": "92.66%",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "hybrid quantum execution",
+      "circuit cutting",
+      "entanglement-assisted gates",
+      "execution planning",
+      "random forest selector",
+      "IBM Kingston",
+      "mode choice versus ranking"
+    ],
+    "builds_on": "The scheduler of Howe et al. that scores intact execution, cutting and deferral, and the ranking of layouts by Hartnett et al.; here mode choice and within-mode ranking are exchanged in both orders on a common feasible menu, and the remote plans are modelled as consuming shared entangled pairs."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2202.03028"
+      ],
+      "dois": [
+        "10.1109/qce53715.2022.00042"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2310.06889"
+      ],
+      "dois": [
+        "10.1145/3673241"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2404.12433"
+      ],
+      "dois": [
+        "10.1109/qsw62656.2024.00028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-11-27-1542"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.22664"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2026.3690593"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.30482"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.08894"
+      ],
+      "dois": [
+        "10.1002/qute.70424"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2012.02333"
+      ],
+      "dois": [
+        "10.1145/3445814.3446758"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/abd7bc"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-02-18-1634"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2207.11674"
+      ],
+      "dois": [
+        "10.1109/micro56248.2022.00074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-12-05-1196"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2111.11332"
+      ],
+      "dois": [
+        "10.1038/s41534-022-00631-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2407.00835"
+      ],
+      "dois": [
+        "10.1038/s41586-024-08404-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2407.18306"
+      ],
+      "dois": [
+        "10.1038/s41586-025-08704-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.17296"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2408.04312"
+      ],
+      "dois": [
+        "10.1145/3712285.3759785"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/asap71856.2026.00022"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.17769"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.25875"
+      ],
+      "dois": [
+        "10.1109/qcnc69040.2026.00045"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-01-26-906"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2412.17704"
+      ],
+      "dois": [
+        "10.1002/qute.70536"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.16965"
+      ],
+      "dois": [
+        "10.1145/3841468"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.00811"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.20935/acadquant7627"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1710.08005"
+      ],
+      "dois": [
+        "10.1287/mnsc.2020.3922"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1903.09778"
+      ],
+      "dois": [
+        "10.1145/3341302.3342070"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-09-07-537"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.28795"
+      ],
+      "dois": [
+        "10.1109/infocom59046.2026.11571755"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/opre.49.1.26.11185"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2507.14812"
+      ],
+      "dois": [
+        "10.1007/978-3-031-93112-3%5f24"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1023/a%3a1010933404324"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.1.020319"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/aos/1176344552"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21314/jor.2000.038"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0378-4266%2802%2900271-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-04-20-256"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0004-3702%2899%2900052-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.97.022304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.109.052440"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10994-006-6226-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aeb8eb"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1810.08240"
+      ],
+      "dois": [
+        "10.1214/20-aos1991"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/16-ss113"
+      ]
+    }
+  ]
+}

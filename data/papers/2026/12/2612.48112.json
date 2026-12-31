@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "id": "2612.48112",
+  "version": 1,
+  "title": "Circuit-Specific Template Library Pruning for Quantum Circuit Optimization",
+  "authors": [
+    "Ruiyang Wang",
+    "Wenqi Zhang",
+    "Xiangzhen Zhou",
+    "Xin Hong",
+    "Pengcheng Zhu",
+    "Fanxu Meng",
+    "Shenggang Ying"
+  ],
+  "affiliations": [],
+  "abstract": "Template matching is an important method for quantum circuit optimization. Large template libraries provide more optimization opportunities for quantum circuits, yet they inflate the search cost of template matching. To balance template matching time and circuit optimization quality, we present a two-stage framework that prunes a full template library into circuit-specific sublibraries. In the first stage, we combine graph neural networks (GNNs) with multi-task learning to retrieve candidate templates. We rerank them using a cross-attention model trained with a pairwise ranking loss and retain a fixed number of top-ranked templates. In the second stage, a backend-specific kernel regression model adaptively determines how many templates to retain from this library based on five circuit features. To our knowledge, this is the first method to tailor the size of the template library for each individual circuit prior to the matching search. Evaluated on 26 circuits, our method reduces the template library size by more than 99\\% on average while improving both gate optimization quality and runtime efficiency. The mean gate reduction of our method is 13.43$\\times$, 6.80$\\times$, 9.12$\\times$, and 5.15$\\times$ relative to Quartz, QUESO, QCEL+Quartz, and QCEL+QUESO, respectively.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-30T09:46:52Z",
+  "license": null,
+  "comment": "11 pages, 11 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 49592,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "compilation-architecture",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "low"
+    },
+    "summary": "The authors shrink a large library of circuit rewrite rules to a small sublibrary chosen for each input circuit. A graph neural network with a learned ranker orders the candidate rules, and a kernel regression model sets how many of them to keep for the chosen search backend. On 26 benchmark circuits the pruned libraries remove most of the rules and give larger gate reductions than the static-library baselines within the same time budget.",
+    "key_facts": {
+      "main_claim": "Pruning the template library per input circuit gives larger gate-count reductions than static-library baselines under the same end-to-end time budget.",
+      "method": "Graph neural network encoders, a multi-head retrieval step and cross-attention reranking select the templates, then kernel regression chooses the library size per backend.",
+      "platform_or_code": "Quartz template generation and QUESO search, with QCEL rules as a baseline; NAM gate set (H, X, Rz, CNOT).",
+      "headline_numbers": [
+        {
+          "quantity": "Mean gate-reduction ratio relative to Quartz",
+          "value": "13.43×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Reduction of template library size",
+          "value": "more than 99%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Benchmark circuits evaluated",
+          "value": "26",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "End-to-end speed-up in reaching the same optimization quality",
+          "value": "7.12× – 8.23×",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "Size of the full template library",
+          "value": "378,354 templates",
+          "section": "III Framework Overview"
+        }
+      ]
+    },
+    "keywords": [
+      "template matching",
+      "circuit-specific library pruning",
+      "graph neural network",
+      "kernel regression",
+      "gate count reduction",
+      "NAM gate set"
+    ],
+    "builds_on": "Extends the Quartz rule generation and the QUESO and QCEL search methods, which use a static rewrite library, by choosing a library for each circuit and backend before the search."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab8e92"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3498325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2629537"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2005.847911"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-16-580"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-022-03649-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/axioms12070687"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3519939.3523433"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-032-32537-2%5f14"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3839450"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3591254"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3649831"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-018-0072-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2007.911334"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1606.08415"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ismvl.2008.43"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/1102351.1102363"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

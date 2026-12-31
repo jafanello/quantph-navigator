@@ -1,0 +1,659 @@
+{
+  "schema_version": 1,
+  "id": "2612.47974",
+  "version": 1,
+  "title": "Kolmogorov-Arnold networks on quantum data",
+  "authors": [
+    "Vu-Quoc-Minh Nguyen",
+    "Tuan-Vu Truong",
+    "Tuan-Long Nguyen",
+    "Van-Thuyet Tran",
+    "Ngoc-Ngoan Do",
+    "Hoang-Long Nguyen"
+  ],
+  "affiliations": [
+    {
+      "name": "Vu-Quoc-Minh Nguyen",
+      "affiliations": [
+        "Identity Quantum Computing JSC, 117 Tran Duy Hung, Hanoi, Vietnam 10000"
+      ]
+    },
+    {
+      "name": "Tuan-Vu Truong",
+      "affiliations": [
+        "Identity Quantum Computing JSC, 117 Tran Duy Hung, Hanoi, Vietnam 10000"
+      ]
+    },
+    {
+      "name": "Tuan-Long Nguyen",
+      "affiliations": [
+        "Identity Quantum Computing JSC, 117 Tran Duy Hung, Hanoi, Vietnam 10000"
+      ]
+    },
+    {
+      "name": "Van-Thuyet Tran",
+      "affiliations": [
+        "Identity Quantum Computing JSC, 117 Tran Duy Hung, Hanoi, Vietnam 10000"
+      ]
+    },
+    {
+      "name": "Ngoc-Ngoan Do",
+      "affiliations": [
+        "Identity Quantum Computing JSC, 117 Tran Duy Hung, Hanoi, Vietnam 10000"
+      ]
+    },
+    {
+      "name": "Hoang-Long Nguyen",
+      "affiliations": [
+        "Identity Quantum Computing JSC, 117 Tran Duy Hung, Hanoi, Vietnam 10000"
+      ]
+    }
+  ],
+  "abstract": "Kolmogorov-Arnold (KA) networks build functions of several variables out of functions of one variable and addition, and their quantum versions apply the same form to quantum data. How these networks process their data when the inputs are non-commuting operators is not yet understood. In this work, we show that plain KA networks of any depth fail to capture the noncommutative relationship in quantum data, since no such network outputs a commutator, and some of the quantities they can reach need a depth and a cost that grow quickly with the number of inputs. The reason is that the node, which adds the outputs of the edges, forgets their order. To address this, we build a network, which we call RegKAN, in which a small quantum register replaces the node. The register applies the edges one after another, with learned operations of its own in between, so that the network keeps track of the order of its inputs. We test the construction in simulations of several targets, including chains of nested anticommutators, time-evolved observables and second-order response functions. In these studies, at the same number of uses of the inputs, RegKAN outperforms both multivariable quantum signal processing (M-QSP) circuits and plain KA networks trained in the same way, and when it is trained without being told the target, its learned register and edges reveal the structure of the target, the order of its words, the direction of time, and hidden parameters such as times and delays.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-30T08:10:47Z",
+  "license": null,
+  "comment": "44 pages, 24 figures, 2 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 203826,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning",
+        "quantum-algorithms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "low",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors ask what Kolmogorov-Arnold style networks can compute when their inputs are non-commuting operators. They prove that plain networks of any depth cannot output a commutator, and that the chain of nested anticommutators needs depth growing with the number of inputs. They then propose RegKAN, in which a small quantum register replaces the summing node so that the order of inputs is kept, and report simulations where it outperforms multivariable QSP circuits and plain networks.",
+    "key_facts": {
+      "main_claim": "Plain Kolmogorov-Arnold networks cannot output commutators of non-commuting inputs, and a register-based variant (RegKAN) that keeps the order of its inputs outperforms them in simulations.",
+      "method": "Analytical results on the reachable set and depth of plain networks, plus numerical training of RegKAN circuits built from generalized QSP edges and block encodings against multivariable QSP and plain-network baselines on simulated operator data.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "depth needed to output the chain of m inputs",
+          "value": "m-1 layers",
+          "section": "III.3"
+        },
+        {
+          "quantity": "relative distance of the chain from depth m-2 networks for m=3",
+          "value": "58%",
+          "section": "III.3"
+        },
+        {
+          "quantity": "relative distance of the chain from depth m-2 networks for m=6",
+          "value": "7%",
+          "section": "III.3"
+        },
+        {
+          "quantity": "number of trainable parameters in the structured time-evolution model",
+          "value": "137",
+          "section": "Appendix E"
+        },
+        {
+          "quantity": "training tuples",
+          "value": "2000 training, 300 validation and 300 test tuples",
+          "section": "Appendix E.3"
+        }
+      ]
+    },
+    "keywords": [
+      "Kolmogorov-Arnold networks",
+      "non-commuting inputs",
+      "generalized quantum signal processing",
+      "quantum register",
+      "nested anticommutator",
+      "depth separation"
+    ],
+    "builds_on": "The quantum KAN of Ivashkov et al., whose inputs are commuting classical vectors; here the summing node is replaced by a quantum register that applies the edges in order, as in the register constructions of Shen et al."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23474"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-022-00311-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2008.08605"
+      ],
+      "dois": [
+        "10.1103/physreva.103.032430"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1907.02085"
+      ],
+      "dois": [
+        "10.22331/q-2020-02-06-226"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys3272"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2309.09342"
+      ],
+      "dois": [
+        "10.1038/s41467-024-49909-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2309.07902"
+      ],
+      "dois": [
+        "10.1038/s41467-024-49910-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.09121"
+      ],
+      "dois": [
+        "10.1038/s41467-025-63099-6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2101.02464"
+      ],
+      "dois": [
+        "10.1103/physrevlett.126.190505"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2112.00778"
+      ],
+      "dois": [
+        "10.1126/science.abn7293"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2111.05881"
+      ],
+      "dois": [
+        "10.1109/focs52979.2021.00063"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1810.03787"
+      ],
+      "dois": [
+        "10.1038/s41567-019-0648-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2205.02261"
+      ],
+      "dois": [
+        "10.1103/prxquantum.3.030341"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2205.06217"
+      ],
+      "dois": [
+        "10.1103/prxquantum.4.010328"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2210.08566"
+      ],
+      "dois": [
+        "10.1103/prxquantum.5.020328"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2406.04305"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2410.04435"
+      ],
+      "dois": [
+        "10.1038/s41534-026-01202-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2410.04218"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2411.04265"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.24386"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.01125"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.08714"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2403.03761"
+      ],
+      "dois": [
+        "10.1038/s41534-025-00979-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1606.02685"
+      ],
+      "dois": [
+        "10.1103/physrevlett.118.010501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.21567"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.03187"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2205.06261"
+      ],
+      "dois": [
+        "10.22331/q-2022-09-20-811"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2308.01501"
+      ],
+      "dois": [
+        "10.1103/prxquantum.5.020368"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2404.19756"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1806.01838"
+      ],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0002-9939-1950-0036751-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/1968117"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/coll/039"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/103418.103462"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0894-0347-2011-00694-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1610.06546"
+      ],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2105.02859"
+      ],
+      "dois": [
+        "10.1103/prxquantum.2.040203"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1309.7976"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2011.10031"
+      ],
+      "dois": [
+        "10.1103/physreva.109.032625"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1202.5822"
+      ],
+      "dois": [
+        "10.26421/qic12.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0511096"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1412.6980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1401.2430"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2404.01454"
+      ],
+      "dois": [
+        "10.1038/s41534-025-01026-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.13885"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.02784"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.16164"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1911.01645"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2312.08848"
+      ],
+      "dois": [
+        "10.1103/physrevresearch.7.013331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.83.022325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.91.147902"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2004.06832"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1143/jpsj.12.570"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.11829"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0208077"
+      ],
+      "dois": [
+        "10.1103/physreva.67.052301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.25783324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4153/cjm-1954-026-9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.08314"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1011.3683"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1903.05910"
+      ],
+      "dois": [
+        "10.1080/01630563.2020.1859530"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/surv/122"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/502090.502097"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/1968802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-1-4757-5579-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1070/im1974v008n04abeh002126"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0001-8708(76)90027-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0203016"
+      ],
+      "dois": [
+        "10.1103/physrevlett.88.217901"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2206.15405"
+      ],
+      "dois": [
+        "10.22331/q-2024-01-10-1220"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2109.10006"
+      ],
+      "dois": [
+        "10.1088/1367-2630/ad1a27"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0406176"
+      ],
+      "dois": [
+        "10.1109/tcad.2005.855930"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.03393"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

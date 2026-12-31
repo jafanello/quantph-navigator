@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "id": "2612.48996",
+  "version": 1,
+  "title": "Energy-based quantum diffusion model and associative memory with a single qudit",
+  "authors": [
+    "Marcin Płodzień"
+  ],
+  "affiliations": [
+    {
+      "name": "Marcin Płodzień",
+      "affiliations": [
+        "Institute of Theoretical Physics, Faculty of Physics, Astronomy and Applied Computer Science, Jagiellonian University, Łojasiewicza 11, 30-348 Kraków, Poland"
+      ]
+    }
+  ],
+  "abstract": "Recalling a stored image and generating a new one can both be understood as a descent in an energy landscape. We propose an energy-based quantum diffusion model in which classical images are embedded into Hermitian operators acting on a single qudit. Each pixel is represented by its own operator, and the intensities of an image combine these operators into a Hamiltonian, whose ground-state energy forms the landscape over the space of images. The operators are trained such that a measurement of the qudit moves a noisy image downhill, towards the images of the data. Without random kicks this descent completes an image from a part of it, and the qudit acts as an associative memory, whereas in the presence of the kicks it turns noise into new images of a requested class. If the operators commute, each level stores a single image, as in a classical associative memory, and the number of levels limits the number of classes which can be generated. Non-commuting operators replace these separate images by a continuous family, so that even a qubit is not bound by this limit, and a finite temperature makes the generated images more varied. As the gradients of the loss function are given analytically by expectation values, the training can be formulated entirely in terms of measurements, which opens the route to generative learning with many-qudit energy-based models.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-30T17:59:03Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 94795,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-machine-learning"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The author encodes classical images as Hermitian operators acting on a single qudit, so that the ground-state energy of the resulting Hamiltonian forms a landscape over images. Training makes one qudit measurement act as a downhill denoising step, and random kicks then turn noise into images of a requested class. Simulations on handwritten-digit and clothing image sets show that non-commuting operators let even a qubit go beyond the one-image-per-level limit of a classical associative memory.",
+    "key_facts": {
+      "main_claim": "Trained non-commuting operators on one qudit give a generative model and associative memory whose number of classes is not capped by the number of levels.",
+      "method": "Pixel, class and noise operators are combined into a Hamiltonian whose ground or Gibbs state is measured by tomography; gradients are obtained from expectation values and checked against automatic differentiation.",
+      "platform_or_code": "Single qudit with d=8 levels in simulation; training with exact diagonalisation and JAX automatic differentiation",
+      "headline_numbers": [
+        {
+          "quantity": "MNIST test images classified correctly at d=8",
+          "value": "95%",
+          "section": "Appendix D"
+        },
+        {
+          "quantity": "Fashion-MNIST test images classified correctly at d=8",
+          "value": "84%",
+          "section": "Appendix D"
+        },
+        {
+          "quantity": "generation steps per image",
+          "value": "600",
+          "section": "V Generation of new images"
+        }
+      ]
+    },
+    "keywords": [
+      "energy-based model",
+      "operator embedding",
+      "quantum diffusion",
+      "associative memory",
+      "modern Hopfield network",
+      "Gell-Mann matrices"
+    ],
+    "builds_on": "Modern Hopfield networks and classical diffusion models, and the single-qudit classifier of Ref. [33] built on the same operator embedding; here the operators are trained for denoising and generation rather than class separation."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "1503.03585"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1907.05600"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2006.11239"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.7551/mitpress/7443.003.0014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1162/neco_a_00142"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1903.08689"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.132.100602"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2311.15444"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.111.032610"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tpami.2026.3718311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae8881"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.202300401"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2401.07049"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.15362"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.79.8.2554"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.55.1530"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/e26050381"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2309.16750"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1606.01164"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10955-017-1806-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2008.02217"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-54281-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0020-0255(99)00101-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.87.067901"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/aaabcb"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.042308"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.14272"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/3966-8xs2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/ygc6-k78s"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/abd735"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.03235"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.44653"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.26833"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.05105"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.25986"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.062324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0157-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021050"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.96.062327"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1901.00848"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01064-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/3318418"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2207.12598"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0375-9601(03)00941-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8113/41/23/235303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.56.340"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1412.6980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.66.012303"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.10122"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/5.726791"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1708.07747"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "id": "2612.47783",
+  "version": 1,
+  "title": "Practical Lindbladian simulation via interpolated collision models",
+  "authors": [
+    "Kushagra Garg",
+    "Ruchira V Bhat",
+    "Aryan Prakash",
+    "Aritra Sarkar",
+    "Gumaro Rendon",
+    "Krishna Kumar Sabapathy"
+  ],
+  "affiliations": [
+    {
+      "name": "Kushagra Garg",
+      "affiliations": [
+        "Quantum Lab, Fujitsu Research of India, Bangalore, India"
+      ]
+    },
+    {
+      "name": "Ruchira V Bhat",
+      "affiliations": [
+        "Quantum Lab, Fujitsu Research of India, Bangalore, India"
+      ]
+    },
+    {
+      "name": "Aryan Prakash",
+      "affiliations": [
+        "Quantum Lab, Fujitsu Research of India, Bangalore, India"
+      ]
+    },
+    {
+      "name": "Gumaro Rendón",
+      "affiliations": [
+        "Fujitsu Research of America, Inc., Santa Clara, CA 95054, USA"
+      ]
+    },
+    {
+      "name": "Krishna Kumar Sabapathy",
+      "affiliations": [
+        "Quantum Lab, Fujitsu Research of India, Bangalore, India"
+      ]
+    }
+  ],
+  "abstract": "Markovian open quantum dynamics govern processes across quantum optics, condensed-matter physics, chemistry, and biology, from radiative decay and spin transport to energy transfer in photosynthetic complexes. Accurate simulation of these dynamics remains a central computational challenge in quantum science. We develop LINSIC, a quantum algorithm for estimating observable expectation values in states evolved under time-independent Lindblad dynamics. The algorithm uses a collision-model construction that needs only a single reusable ancilla qubit. At a fixed evolution time, observable expectation values obtained from collision circuits converge to those of the target Lindblad dynamics as the step size tends to zero, but at the cost of progressively longer circuits. We use polynomial interpolation to estimate these limiting expectation values from observable estimates obtained at several finite step sizes. For fixed problem parameters and confidence, LINSIC's maximum Pauli-rotation count per circuit scales polylogarithmically with the inverse of target precision $\\varepsilon$, providing an exponential improvement in precision dependence over the standard collision model based simulations. We benchmark the method on a dissipative transverse-field Ising model (TFIM) and a collective-emitter array, with additional tests of spin and excitation transport. The TFIM benchmark shows that interpolation can reduce both maximum circuit size and total Pauli-rotation count across all circuit executions. The collective-emitter study validates LINSIC for many-body subradiant dynamics and provides conditional circuit-cost projections for larger arrays, where accurate classical simulation remains challenging. These results provide a basis for assessing practical quantum advantage in radiative models relevant to photon storage and optical clocks.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-30T05:19:37Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 137351,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-simulation",
+        "open-systems"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors develop a quantum algorithm for expectation values of observables under Markovian open-system dynamics. It uses collision circuits with one reusable ancilla qubit, run at several step sizes, and extrapolates the outputs to zero step size with polynomial interpolation. Tests on a dissipative Ising chain and a collective-emitter array show smaller circuits and smaller errors than direct collision circuits.",
+    "key_facts": {
+      "main_claim": "Extrapolating expectation values from several finite-step collision circuits to zero step size gives Lindblad observables with a maximum Pauli-rotation count that grows polylogarithmically in the inverse precision.",
+      "method": "Collision circuits built from second-order product formulas are evaluated at Chebyshev-spaced step sizes and combined through polynomial interpolation, with error bounds derived for the interpolation bias and the sampling noise.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "full-step count of the longest diode circuits",
+          "value": "8172692 full steps",
+          "section": "F.3 Quantum diode"
+        },
+        {
+          "quantity": "maximum LINSIC error in the diode current ratio",
+          "value": "5.52 x 10^-7",
+          "section": "F.3 Quantum diode"
+        }
+      ]
+    },
+    "keywords": [
+      "Lindblad dynamics",
+      "collision model",
+      "polynomial interpolation",
+      "step-size extrapolation",
+      "Pauli rotations",
+      "open quantum systems"
+    ],
+    "builds_on": "The collision-model framework of Pocrnic et al. and Garg et al., extended with step-size interpolation that absorbs product-formula errors and uses one reusable ancilla, unlike the multi-ancilla dilation of Mohammadipour and Li."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06927-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-05782-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.010337"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/6r9l-lynr"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.93.015008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.15.021017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01608389"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/acprof:oso/9780199213900.001.0001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.2.883"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.94.045006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.12743/quanta.v7i1.77"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.522979"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01608499"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.68.580"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1364/josab.10.000524"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.46.4382"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.207204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.207205"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aae724"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1612.09512"
+      ],
+      "dois": [
+        "10.4230/lipics.icalp.2017.17"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2212.02051"
+      ],
+      "dois": [
+        "10.4230/lipics.icalp.2023.87"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2412.21062"
+      ],
+      "dois": [
+        "10.1103/2cx4-b82c"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2412.19453"
+      ],
+      "dois": [
+        "10.1103/91yq-swlv"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.05371"
+      ],
+      "dois": [
+        "10.1088/1751-8121/adebc4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2504.21564"
+      ],
+      "dois": [
+        "10.1103/3trk-smbh"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.031024"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.023802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.107.120501",
+        "10.1103/physrevlett.109.119904"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.012334"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-02-26-1266"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-11-06-2261"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.14385"
+      ],
+      "dois": [
+        "10.1103/kw39-yxq5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2507.22341"
+      ],
+      "dois": [
+        "10.1103/dzpc-m1p4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.28602"
+      ],
+      "dois": [
+        "10.1103/yt2x-h33t"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/e24091258"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2022.01.001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-025-02201-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.529425"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9781611975949"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.013097"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.04640"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2311.15533"
+      ],
+      "dois": [
+        "10.1103/prxquantum.5.020332"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2404.05998"
+      ],
+      "dois": [
+        "10.1007/s00220-025-05235-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

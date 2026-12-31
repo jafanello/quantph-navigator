@@ -1,0 +1,709 @@
+{
+  "schema_version": 1,
+  "id": "2612.49122",
+  "version": 1,
+  "title": "Accelerating Neural Quantum States learning with Hamiltonian geometry",
+  "authors": [
+    "M. Drissi",
+    "J. Rozalén Sarmiento",
+    "A. Rios"
+  ],
+  "affiliations": [
+    {
+      "name": "M. Drissi ​",
+      "affiliations": [
+        "Technische Universität Darmstadt, Department of Physics, 64289 Darmstadt, Germany",
+        "ExtreMe Matter Institute EMMI, GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany"
+      ]
+    },
+    {
+      "name": "J. Rozalén Sarmiento ​",
+      "affiliations": [
+        "Departament de Física Quàntica i Astrofísica, Universitat de Barcelona (UB), Martí i Franquès 1, E08028 Barcelona, Spain",
+        "Institut de Ciències del Cosmos, Universitat de Barcelona (UB), Martí i Franquès 1, E08028 Barcelona, Spain"
+      ]
+    },
+    {
+      "name": "A. Rios ​",
+      "affiliations": [
+        "Departament de Física Quàntica i Astrofísica, Universitat de Barcelona (UB), Martí i Franquès 1, E08028 Barcelona, Spain",
+        "Institut de Ciències del Cosmos, Universitat de Barcelona (UB), Martí i Franquès 1, E08028 Barcelona, Spain"
+      ]
+    }
+  ],
+  "abstract": "Neural Quantum States have achieved state-of-the-art accuracy in solving quantum many-body problems. To accelerate calculations, optimization algorithms are undergoing renewed scrutiny. In this work, we design a novel geometry capturing the global shape of the energy landscape to guide the optimization process. We demonstrate the versatility of the resulting Decisional Gradient Descent on discrete spin lattices and continuous nuclear systems, finding more robust and faster convergence than Stochastic Reconfiguration, with up to an order of magnitude fewer iterations for atomic nuclei. This demonstrates its potential to accelerate Neural Quantum States in realistic physics applications.",
+  "categories": [
+    "nucl-th",
+    "quant-ph"
+  ],
+  "primary_category": "nucl-th",
+  "is_cross_list": true,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-30T18:52:19Z",
+  "license": null,
+  "comment": "31 pages, 21 figures, 20 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 77029,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "many-body-physics"
+      ],
+      "application_area": [
+        "high-energy-nuclear",
+        "materials"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors design a new optimizer for neural quantum state calculations, where the update direction comes from a geometry built from the Hamiltonian itself through a divergence between wave functions weighted by energy above a lower bound. They test it on a frustrated spin lattice and on few-body atomic nuclei, comparing it with the standard Stochastic Reconfiguration method. The new optimizer reaches comparable or lower energies in fewer iterations, and the gain is larger for nuclei.",
+    "key_facts": {
+      "main_claim": "The Hamiltonian-based optimizer, called Decisional Gradient Descent, converges faster and more robustly than Stochastic Reconfiguration on both spin lattices and nuclei.",
+      "method": "A separable Bregman divergence defined on wave functions yields a local metric that replaces the quantum geometric tensor in the parameter update, which is solved with dense LU factorisation and compared against Stochastic Reconfiguration under matched settings.",
+      "platform_or_code": "Classical neural quantum state ansatze: a Vision Transformer on a 4x4 spin lattice and a Pfaffian-Jastrow ansatz for nuclei described by pionless effective field theory; no quantum hardware.",
+      "headline_numbers": [
+        {
+          "quantity": "reduction in iterations to convergence for atomic nuclei",
+          "value": "up to an order of magnitude fewer iterations",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reduction in iterations to convergence for nuclei",
+          "value": "a factor between 5 and 20",
+          "section": "Numerical experiments"
+        },
+        {
+          "quantity": "reduction in iterations to convergence for the J2 = 0.9 spin system",
+          "value": "up to a factor of 3",
+          "section": "Numerical experiments"
+        },
+        {
+          "quantity": "overall wall-time gain of the new optimizer over Stochastic Reconfiguration",
+          "value": "at least 20% faster",
+          "section": "Numerical experiments"
+        },
+        {
+          "quantity": "size of the spin-state basis with magnetization Sz = 0",
+          "value": "12,870 configurations",
+          "section": "Numerical experiments"
+        },
+        {
+          "quantity": "Monte Carlo samples for the nuclear calculations",
+          "value": "16 k",
+          "section": "Numerical experiments"
+        }
+      ]
+    },
+    "keywords": [
+      "decisional gradient descent",
+      "hamiltonian geometry",
+      "neural quantum states",
+      "stochastic reconfiguration",
+      "bregman divergence",
+      "pionless effective field theory",
+      "variational monte carlo"
+    ],
+    "builds_on": "The Stochastic Reconfiguration optimizer used for neural quantum states (Ref. [7]), whose metric is the quantum geometric tensor; this work replaces that metric with one derived from the Hamiltonian through a separable Bregman divergence, recovering Stochastic Reconfiguration only in a limit."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.177.4047.393"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9781139050807"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ppnp.2010.03.001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2020.00379"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ppnp.2026.104273"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.025002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-nucl-102622-020726"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevc.102.045501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.33879"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04750-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00159-022-00146-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41570-023-00516-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-conmatphys-031113-133829"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2020.00164"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/p297-y8vq"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.222502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2020.00340"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.ppnp.2012.10.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/9781316417041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aag2302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-024-01613-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.14.021030"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adn0137"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.110.035108"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-024-02566-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-024-01732-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.80.4558"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1162/089976698300017746"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-05-25-269"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-0-387-40065-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.03124"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-024-01678-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1412.6980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1146/annurev-statistics-042424-050626"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s40300-014-0039-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1198/016214506000001437"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/12-aos973"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/12-aos971"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-4-431-55978-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10463-006-0099-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/009053604000000553"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0041-5553(67)90040-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1412.1193"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.adg9774"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.109.l161103"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.236401"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/v5tw-yn1f"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.07825"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.32236"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevc.103.054003"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.09223"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1098/rsta.2024.0057"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

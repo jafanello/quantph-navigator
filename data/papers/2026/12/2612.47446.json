@@ -1,0 +1,742 @@
+{
+  "schema_version": 1,
+  "id": "2612.47446",
+  "version": 1,
+  "title": "Neural potential functional theory for self-consistent electron densities, energies, and forces without orbitals",
+  "authors": [
+    "Danish Khan",
+    "Miguel Nouman",
+    "Sandeep Sharma"
+  ],
+  "affiliations": [
+    {
+      "name": "Danish Khan",
+      "affiliations": [
+        "Division of Chemistry and Chemical Engineering, California Institute of Technology"
+      ]
+    },
+    {
+      "name": "Miguel Nouman",
+      "affiliations": [
+        "Division of Chemistry and Chemical Engineering, California Institute of Technology"
+      ]
+    },
+    {
+      "name": "Sandeep Sharma",
+      "affiliations": [
+        "Division of Chemistry and Chemical Engineering, California Institute of Technology",
+        "Marcus Center for Theoretical Chemistry, Pasadena, CA 91125, USA"
+      ]
+    }
+  ],
+  "abstract": "We introduce neural potential functional theory (NeuralPFT), an orbital-free framework for spin-polarized electronic structure at sub-quadratic scaling. An equivariant transformer learns the sum of occupied Kohn-Sham (KS) eigenvalues as a scalar functional of the KS spin potentials, and its functional derivative gives the spin density at each self-consistent field (SCF) step. Adding Hartree and exchange-correlation corrections to this sum gives a variational total-energy functional that is stationary at self-consistency, allowing evaluation of forces and dipole moments without computing the density response. On closed-shell organic molecules, NeuralPFT consistently converges within approximately ten SCF iterations, achieving substantially lower energy and density errors than a learned orbital-free density functional which remains variationally unstable at the same training set size. Across closed and open-shell organic molecules, NeuralPFT reduces errors in obtained spin-gaps, ionization potentials, electron affinities and fundamental gaps by 41-58% over the most competitive direct energy prediction models. Depending on initialization and spin constraints, it recovers restricted, triplet and broken-symmetry solutions similar to unrestricted DFT calculations in carbenes. In addition, NeuralPFT captures long-range charge redistribution upon protonation of carbon chains and generalizes to external electric fields unseen during training. Compared to a state-of-the-art polarizable machine learning potential trained on the same zero-field geometries, NeuralPFT achieves 73-90% lower errors in field-induced energy and force changes, dipole moments and polarizabilities. Learning from SCF trajectories also allows us to fine-tune the second-order response without Hessians at zero-fields, reducing NeuralPFT's finite-field dipole and polarizability errors by a further 48% each.",
+  "categories": [
+    "physics.chem-ph",
+    "cs.AI",
+    "cs.LG",
+    "quant-ph"
+  ],
+  "primary_category": "physics.chem-ph",
+  "is_cross_list": true,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-29T22:49:49Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 114043,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "theory",
+      "research_area": [
+        "classical-simulation",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors train a rotation-equivariant transformer to output the summed occupied Kohn-Sham eigenvalues as a function of spin potentials, and take its derivative to obtain the spin density. This lets self-consistent electronic-structure runs proceed without diagonalising orbitals, with a total energy that is stationary at convergence, so forces and dipoles follow directly. On small organic molecules the scheme converges in about ten iterations and gives more accurate energy differences than direct energy-prediction models.",
+    "key_facts": {
+      "main_claim": "A learned eigenvalue-sum functional yields variational, orbital-free self-consistent electron densities and energies for spin-polarised molecules.",
+      "method": "An equivariant transformer (KSFormer) is trained on spin eigenvalue sums and spin densities from Kohn-Sham SCF trajectories, with a Sobolev loss, and then used for self-consistent inference.",
+      "platform_or_code": "KSFormer, an equivariant transformer adapted from EquiformerV3 (NeuralPFT framework)",
+      "headline_numbers": [
+        {
+          "quantity": "error reduction for spin gaps, ionization potentials, electron affinities and gaps",
+          "value": "41–58%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "SCF iterations to convergence on closed-shell organic molecules",
+          "value": "approximately ten",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "error reduction for field-induced energy and force changes, dipoles, polarizabilities",
+          "value": "73–90%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "further reduction of finite-field dipole and polarizability errors from second-order fine-tuning",
+          "value": "48% each",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean relative L1 density error of the final model",
+          "value": "0.61%",
+          "section": "1 Introduction"
+        },
+        {
+          "quantity": "electronic states in the combined training set",
+          "value": "4,096",
+          "section": "3.2 Energy differences across spin and charge states"
+        }
+      ]
+    },
+    "keywords": [
+      "NeuralPFT",
+      "KSFormer",
+      "orbital-free electronic structure",
+      "Kohn-Sham potential functional theory",
+      "Sobolev training",
+      "spin-polarised SCF",
+      "classical machine learning"
+    ],
+    "builds_on": "Extends the learned orbital-free kinetic functional (M-OFDFT) of Zhang and co-workers and the density predictors NeuralSCF and KS-FNO of the same authors by learning the dual eigenvalue-sum functional instead, which removes the diagonalisation from the total-energy step."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01397394"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/s0305004100011683"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01351576"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.31.681"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0001-8708(77)90108-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.34.627"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.136.b864"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.140.a1133"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4869598"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.87.897"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/s0962492919000047"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.chemrev.2c00758"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01337700"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.45.13196"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.60.16350"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cplett.2009.04.059"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3685604"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5023926"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.108.253002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.0c00580"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0158275"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-024-00605-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.50.3827"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qua.25425"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.23895"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.92.146404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qua.560240302"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/ct9000334"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.236404"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.88.062505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-017-00839-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41524-026-02110-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.56.340"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.09130"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.31.1770"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.39.12520"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jctc.0c01195"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/sdata.2014.22"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2011.14115"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-27504-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf00549096"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.19411"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0022-3719/5/13/012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/jcc.540030413"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1706.04859"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2306.12059"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.32.26"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.108.062802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0009-2614(80)80396-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.464397"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0065-3276(08)60616-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2632-2153/abba6f"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1706.08566"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.3865"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/jacs.5c06219"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.24435/materialscloud:2020.0051/v1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41597-024-03933-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-020-20427-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0130668"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.51.4531"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.24435/materialscloud:f3-yh"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0006074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jpca.4c05876"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acscentsci.8b00551"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.447079"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0009-2614(92)85009-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/jcc.20393"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/ct400687b"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1912.01703"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1412.6980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1711.05101"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1608.03983"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2207.09453"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.08762"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.54.1703"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.58.3641"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00214-005-0655-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/jcc.23981"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00268979709482119"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.477923"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.3662863"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.softx.2017.11.002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.454033"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.469408"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0009-2614(96)00600-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00268976900100941"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.25.88"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0009-2614(93)89151-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cpc.2004.12.014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1021/acs.jcim.9b00725"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/jcc.20702"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1610.08423"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.4952956"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2203.04810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.186406"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1903.02428"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2206.07697"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/aos/1176344552"
+      ]
+    }
+  ]
+}

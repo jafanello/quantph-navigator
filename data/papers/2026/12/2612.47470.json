@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "id": "2612.47470",
+  "version": 1,
+  "title": "Scalable Quantum Feature Mapping for Predictive Analytics and Risk Intelligence in Healthcare",
+  "authors": [
+    "Arthur Guilherme da Frota Brito Machado",
+    "Rafael S. do Carmo",
+    "Eduardo Balbino de Andrade",
+    "Marlon Melo Moura",
+    "Luis Francisco S. L. Gomes",
+    "Victor Hugo C. de Albuquerque"
+  ],
+  "affiliations": [
+    {
+      "name": "Arthur Guilherme da Frota Brito Machado",
+      "affiliations": [
+        "Graduate Program in Teleinformatics Engineering (PPGETI), Federal University of Ceará (UFC)Fortaleza, CE, Brazil",
+        "AFPAR Multi Capital LTDA, Fortaleza, CE, Brazil"
+      ]
+    },
+    {
+      "name": "Rafael S. do Carmo",
+      "affiliations": [
+        "School of Sciences, São Paulo State University (UNESP), Bauru, SP, Brazil"
+      ]
+    },
+    {
+      "name": "Eduardo Balbino de Andrade",
+      "affiliations": [
+        "Department of Electrical Engineering, Federal University of Ceará (UFC), Fortaleza, CE, Brazil"
+      ]
+    },
+    {
+      "name": "Marlon Melo Moura",
+      "affiliations": [
+        "Graduate Program in Teleinformatics Engineering (PPGETI), Federal University of Ceará (UFC)Fortaleza, CE, Brazil"
+      ]
+    },
+    {
+      "name": "Victor Hugo C. de Albuquerque",
+      "affiliations": [
+        "Graduate Program in Teleinformatics Engineering (PPGETI), Federal University of Ceará (UFC)Fortaleza, CE, Brazil"
+      ]
+    }
+  ],
+  "abstract": "We investigate a Heisenberg projected quantum feature map (PQFM) for healthcare predictive analytics using two Brazilian datasets: chemotherapy authorizations (SIA-SUS) and health insurance claim denials (ANS). To enable scalable feature extraction, we extend the previously developed Python library pqfmlib by incorporating a TileLang backend alongside the existing Qiskit and CUDA-Q implementations. On a Colab A100, TileLang extracted features for ten fixed inputs in 3.4 ms on SIA-SUS and 4.3--4.4 ms on ANS. On the same local circuits, it was $14.6$--$16.7\\times$ faster than Qiskit Aer and $35.8$--$39.1\\times$ faster than CUDA-Q. We compare quantum and principal component analysis (PCA)-based feature engineering, employing SHAP-based feature selection to maintain a fixed number of predictors. Five classifiers are evaluated over ten consecutive test semesters. On SIA-SUS, the PCA-based approach outperforms the Heisenberg PQFM across four of the five classifiers, despite modest improvements of the latter over conventional classical models in some cases. On ANS, neither feature engineering approach surpasses the conventional classical baseline for four of the five classifiers. These findings highlight the importance of classical feature engineering controls for reliably assessing the predictive benefits of quantum feature maps in healthcare applications.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-29T23:24:19Z",
+  "license": null,
+  "comment": "23 pages, 7 figures, 8 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 61605,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "quantum-machine-learning",
+        "classical-simulation"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "other"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors apply a Heisenberg projected quantum feature map to two Brazilian healthcare datasets, one on chemotherapy authorization spikes and one on insurer claim denials. The quantum features are simulated classically with a new GPU backend added to the pqfmlib library, and they are compared with principal-component features and purely classical models under a temporal test protocol. The quantum features gave gains over classical models for some classifiers but were usually surpassed by the principal-component features, and the simulation speed-ups are not evidence of quantum advantage.",
+    "key_facts": {
+      "main_claim": "The Heisenberg quantum feature map gives no consistent predictive gain over classical feature engineering on the two healthcare datasets, although the new GPU backend makes its classical simulation much faster.",
+      "method": "Features from a shallow Heisenberg circuit driven by principal-component scores were computed with a TileLang backend, then fed to five classifiers with SHAP-based feature selection and expanding-window validation over ten test semesters.",
+      "platform_or_code": "pqfmlib (Heisenberg projected quantum feature map) with a new TileLang backend, alongside its Qiskit and CUDA-Q backends",
+      "headline_numbers": [
+        {
+          "quantity": "TileLang feature extraction time on SIA-SUS for ten inputs",
+          "value": "3.4 ms",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "TileLang feature extraction time on ANS for ten inputs",
+          "value": "4.3–4.4 ms",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "speed-up of TileLang over Qiskit Aer on the same local circuits",
+          "value": "14.6–16.7×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "speed-up of TileLang over CUDA-Q on the same local circuits",
+          "value": "35.8–39.1×",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "distinct observations across the two datasets",
+          "value": "46,428",
+          "section": "6 Conclusion"
+        }
+      ]
+    },
+    "keywords": [
+      "healthcare analytics",
+      "Heisenberg projected quantum feature map",
+      "pqfmlib",
+      "TileLang GPU backend",
+      "SHAP feature selection",
+      "temporal validation",
+      "health insurance claim denials",
+      "PCA baseline"
+    ],
+    "builds_on": "Extends the Heisenberg PQFM and the pqfmlib library of do Carmo et al. with a TileLang GPU backend, and uses the circuit parameters of Ciceri et al.; it adds a classical feature-engineering control that those works did not test."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.13641"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.20975"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.01129"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2509.17715"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2504.17577"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2403.07059"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1601.07195"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

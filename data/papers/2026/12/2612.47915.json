@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "id": "2612.47915",
+  "version": 1,
+  "title": "Phase-Coherent Multitone Microwave Generation for Quantum Control",
+  "authors": [
+    "Shihao Ru",
+    "Haifei Wang",
+    "Jiakai Chen",
+    "Weibo Gao"
+  ],
+  "affiliations": [],
+  "abstract": "Coherent excitation of multiple spin transitions depends on the amplitudes and relative phases of overlapping microwave fields. We present a microwave source that combines independently shaped tones on one output and controls their phase relative to a common time reference. After pilot correction, single-tone calibrations predicted the complex envelopes of five overlapping pulses and the second phase differences of equally spaced carrier triplets with root mean square errors of $0.682\\%$ and $0.342^\\circ$, respectively. These phase combinations reject a common oscillator reset delay that shifts each carrier relative to the sequencer gate. From the sequencer and generator clock frequencies, we predict how the gate-referenced phases cluster after program reloads and suppress this variation by aligning the sequence start to the generator clock. Two distinct controllers sharing a frequency reference and trigger maintained a stable phase difference at 100 MHz and a subnanosecond mean timing offset across a single delay-compensated pulse train. In a Ramsey experiment on nitrogen-vacancy centers in diamond, the final pulse phase programmed by a single controller selected the spin quadrature read out via spin-dependent fluorescence.",
+  "categories": [
+    "quant-ph",
+    "physics.ins-det"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-30T07:26:18Z",
+  "license": null,
+  "comment": "23 pages, 21 figures (9 pages main text with 8 figures and 2 tables; 14 pages Supplementary Material with 13 figures and 7 tables)",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 83692,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "hardware",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "control-characterisation",
+        "hardware-spins"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors built a microwave source on a commercial RFSoC board that places several independently shaped tones on one output and keeps their phases referenced to a common time base. Calibrations of single tones predict the summed multitone waveforms and phase relations to within fractions of a percent and fractions of a degree, and the phase is made repeatable across program reloads and between two controllers. The source is then used for pulsed and Ramsey measurements on an ensemble of nitrogen-vacancy centres in diamond.",
+    "key_facts": {
+      "main_claim": "Independently shaped microwave tones summed on one output can be predicted from single-tone calibrations, and aligning the sequence start to the generator clock makes the first-pulse phase repeatable relative to the sequencer gate.",
+      "method": "Calibration of each tone's gain, phase and delay on a ZCU216 board, comparison of measured and predicted demodulated envelopes and second phase differences, oscilloscope measurements of reload-to-reload phase, and NV-ensemble readout using a single RFSoC 4x2 board.",
+      "platform_or_code": "qickspin, an extension of the QICK framework, on Xilinx RFSoC boards (ZCU216, ZCU208, RFSoC 4x2); nitrogen-vacancy ensemble in 12C-enriched diamond",
+      "headline_numbers": [
+        {
+          "quantity": "normalized rms envelope error of predicted five-tone pulses",
+          "value": "0.682%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "rms error of second phase differences across equally spaced carrier triplets",
+          "value": "0.342°",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "wrapped rms spread of the gate-referenced first-pulse phase after alignment",
+          "value": "4.21°",
+          "section": "IV-A Start Alignment and First-Pulse Phase"
+        },
+        {
+          "quantity": "Rabi frequency of the NV ensemble fit",
+          "value": "4.55 ± 0.05 MHz",
+          "section": "VI-B Optical Readout of a Nitrogen-Vacancy Ensemble"
+        },
+        {
+          "quantity": "mean rms phase error in long XY8 and CPMG pulse trains without detrending",
+          "value": "0.370° to 0.548°",
+          "section": "V Relative Phase Errors Within Long Pulse Trains"
+        }
+      ]
+    },
+    "keywords": [
+      "qickspin",
+      "QICK",
+      "RFSoC",
+      "multitone synthesis",
+      "phase coherence",
+      "reset delay",
+      "NV center",
+      "XY8"
+    ],
+    "builds_on": "Extends the QubiC summation of independently modulated drives at one DAC [14] and the standard QICK generators [23] by giving each tone its own waveform generator on a common time base, so that envelope shaping of individual tones is kept on a shared output."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.9.031045"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04819-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.86.153"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abk0603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.031002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2013.02.001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.92.015004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/hmk5-d2dj"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.126.170506"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abe6437"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41565-025-01913-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tim.2019.2910921"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tmtt.2023.3254600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2021.3116540"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0076249"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.013305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tim.2023.3305656"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2311.18253"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjqt/s40507-026-00555-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.11743"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0301360"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.18977"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tmtt.2023.3297364"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0022-2364(90)90331-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2309.10333"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.10.034040"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/xw1s-dt16"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.15.044020"
+      ]
+    }
+  ]
+}

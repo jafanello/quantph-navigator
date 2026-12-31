@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "id": "2612.49078",
+  "version": 1,
+  "title": "Optimal quantum dissipative linear ordinary differential equation solver",
+  "authors": [
+    "Yohji Chin",
+    "Guo Naixu",
+    "Shiro Tamiya",
+    "Kaoru Mizuta"
+  ],
+  "affiliations": [
+    {
+      "name": "Yohji Chin",
+      "affiliations": [
+        "Department of Applied Physics, Graduate School of Engineering, The University of Tokyo, Hongo 7-3-1, Bunkyo, Tokyo 113-8656, Japan"
+      ]
+    },
+    {
+      "name": "Guo Naixu",
+      "affiliations": [
+        "Centre for Quantum Technologies, National University of Singapore, 117543, Singapore"
+      ]
+    },
+    {
+      "name": "Shiro Tamiya",
+      "affiliations": [
+        "Department of Applied Physics, Graduate School of Engineering, The University of Tokyo, Hongo 7-3-1, Bunkyo, Tokyo 113-8656, Japan",
+        "Photon Science Center, Graduate School of Engineering, The University of Tokyo, Hongo 7-3-1, Bunkyo, Tokyo 113-8656, Japan"
+      ]
+    },
+    {
+      "name": "Kaoru Mizuta",
+      "affiliations": [
+        "Center for Quantum Information and Quantum Biology, The University of Osaka, 1-2 Machikaneyama, Toyonaka, Osaka 560-0043, Japan",
+        "Department of Applied Physics, Graduate School of Engineering, The University of Tokyo, Hongo 7-3-1, Bunkyo, Tokyo 113-8656, Japan",
+        "RIKEN Center for Quantum Computing (RQC), Hirosawa 2-1, Wako, Saitama 351-0198, Japan"
+      ]
+    }
+  ],
+  "abstract": "Simulating dissipative linear ordinary differential equations is an important application of quantum computing across classical and quantum dynamical systems. Given block-encodings of a Hamiltonian and a factor of a positive-semidefinite dissipation operator, Hamiltonian evolution alone requires queries linear in time, while dissipation alone admits square-root-time fast-forwarding. A central question is whether a quantum algorithm can achieve both scalings together without assuming the Hamiltonian and the dissipation operator commute. We resolve this problem by constructing a transducer-based quantum algorithm that independently controls queries to the two block-encodings. Our algorithm uses a number of queries to each block-encoding that is optimal in evolution time and target precision, while completely decoupling the query count for each block-encoding. Furthermore, by combining our transducer-based algorithm with iterative amplitude amplification, we also achieve optimal query complexities for preparing the time-evolved state. These results accelerate quantum simulations of dissipative dynamics and offer a strategy for optimizing quantum algorithms across noncommuting inputs with distinct structures.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-30T18:40:38Z",
+  "license": null,
+  "comment": "40 pages, 2 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 190609,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "quantum-simulation"
+      ],
+      "application_area": [
+        "differential-equations"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The paper gives a quantum algorithm for linear ordinary differential equations whose generator splits into a Hamiltonian part and a dissipative part that need not commute. It builds a transducer from Cayley-transformed block-encodings, queries the two block-encodings independently, and combines the result with linear combinations and iterative amplitude amplification. The query counts match known lower bounds in evolution time and precision, and the dissipative part gains a square-root dependence on time.",
+    "key_facts": {
+      "main_claim": "A transducer-based algorithm prepares the solution of a dissipative linear ODE with query counts to the Hamiltonian and dissipation block-encodings that are each optimal, with square-root time scaling for the dissipative factor.",
+      "method": "A Cayley transducer is built from the two block-encodings with a tunable catalyst weight, then used in an LCU construction and iterative amplitude amplification.",
+      "platform_or_code": null,
+      "headline_numbers": []
+    },
+    "keywords": [
+      "transducer",
+      "dissipative linear ODE",
+      "fast-forwarding",
+      "block-encoding",
+      "Cayley transformation",
+      "amplitude amplification"
+    ],
+    "builds_on": "Extends the LCHS approach and the Low-Somma open problem on simultaneously optimal Hamiltonian and dissipative query costs, by decoupling the two block-encoding query counts with a balanced transducer instead of the factorised bound of prior work."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-025-05509-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.40073"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.150603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-01-27-1986"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-01-19-1969"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.03669"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9802049"
+      ],
+      "dois": [
+        "10.1145/502090.502097"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-08-23-1444"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.114.090502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-017-3002-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-06-13-1369"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.02939"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8113/47/10/105301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/conm/305/05215"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.30629"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.18757"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.06094"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.17542"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-10-574"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-020-03699-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.011020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic17.1-2-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01084-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.15358"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-03-20-955"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.21570"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.09575"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2508.19596"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.38091"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2505.00370"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.108.032603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.133.230602"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/m3fj-m4rm"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-02-02-913"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2507.10285"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.47144"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.25822"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-023-04857-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2026805118"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.273.5278.1073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/pb2g-j9cw"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2508.19238"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.01125"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.39541"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jcp.2026.115132"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.20760"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/cvl9-97qg"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.06759"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/120871997"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.17490"
+      ],
+      "dois": []
+    }
+  ]
+}

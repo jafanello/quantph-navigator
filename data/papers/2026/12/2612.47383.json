@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "id": "2612.47383",
+  "version": 1,
+  "title": "Classical and Quantum Error Correction for Image Transmission Over Quantum Channels: A Comparison at Equal Qubit Cost",
+  "authors": [
+    "Firdous Kausar",
+    "Hafiz M. Asif",
+    "Mayasa Al-Hinai",
+    "Kamran Abid"
+  ],
+  "affiliations": [
+    {
+      "name": "Firdous Kausar",
+      "affiliations": [
+        "Meharry Medical College , Department of Computer Science and Data Science, School of Applied Computational Sciences , Nashville , TN , USA"
+      ]
+    },
+    {
+      "name": "Hafiz M. Asif",
+      "affiliations": [
+        "Sultan Qaboos University , Department of Electrical and Computer Engineering , Muscat , Oman"
+      ]
+    },
+    {
+      "name": "Mayasa Al-Hinai",
+      "affiliations": [
+        "Sultan Qaboos University , Department of Electrical and Computer Engineering , Muscat , Oman"
+      ]
+    },
+    {
+      "name": "Kamran Abid",
+      "affiliations": [
+        "University of the Punjab , Institute of Electrical Electronics Computer Engineering , Lahore , Pakistan"
+      ]
+    }
+  ],
+  "abstract": "Several studies transmit a compressed image over a quantum channel by mapping each bit to a qubit and protecting the bits with a quantum error-correcting code. The payload is classical, and the receiver measures every qubit in one basis. This paper investigates which kind of code protects such an image better at equal qubit cost, measured in extra qubits per payload bit. We show that under amplitude and phase damping with transversal X-basis readout, the link acts on the measured string as a binary symmetric channel for any encoding, so quantum and classical codes can be compared on one channel. At the codeword level, the [[144, 12, 12]] bivariate bicycle code is compared with repetition codes of equal cost, and rate-1/3 polar codes with three-fold repetition. At the image level, JPEG-coded blocks from three medical image datasets are sent with uniform or importance-guided selective protection, and each scheme is scored by whether a classifier returns the same label before and after transmission. At a damping parameter of 0.12, twelve-fold repetition fails about 360 times less often than the quantum code at equal cost. A BCH(255, 131) code with about 0.95 extra qubits per payload bit keeps the class-balanced agreement above 0.998 on all three test sets. Full quantum protection costs about 12 for a slightly lower agreement, and selective quantum protection at about 3 reaches 0.435 to 0.879. Importance maps select blocks better than pixel variance, but selection rarely improves on uniform classical protection of equal cost. The results concern classical payloads with single-basis readout and make no statement about quantum codes for quantum data.",
+  "categories": [
+    "quant-ph",
+    "cs.IT"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-29T21:26:33Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 80413,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "application",
+      "research_area": [
+        "error-correction",
+        "communication-networks",
+        "information-theory"
+      ],
+      "application_area": [],
+      "impact_field": [
+        "navigation-sensing"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The authors compare classical error-correcting codes with a bivariate bicycle quantum code for sending compressed medical images as classical bits over a damping channel. When every qubit is read out in one basis, the channel reduces to a binary symmetric channel, so both code families can be scored on equal footing at the same number of extra qubits per bit. Classical BCH and repetition codes keep classifier predictions on the images more reliably than the quantum code at much lower overhead.",
+    "key_facts": {
+      "main_claim": "At equal extra-qubit cost, classical codes keep classifier predictions on medical images more reliably than the quantum code under damping with X-basis readout.",
+      "method": "The channel is analysed analytically as a binary symmetric channel, then images are transmitted in Monte Carlo simulation, with BP-OSD decoding for the quantum code, and scored by classifier agreement.",
+      "platform_or_code": "[[144,12,12]] bivariate bicycle QLDPC code",
+      "headline_numbers": [
+        {
+          "quantity": "failure ratio of 12-fold repetition relative to the quantum code at equal cost",
+          "value": "about 360 times less often",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "damping parameter",
+          "value": "0.12",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "extra qubits per payload bit for the BCH(255,131) code",
+          "value": "about 0.95",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "class-balanced agreement for the BCH(255,131) code",
+          "value": "above 0.998",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "extra qubits per payload bit for full quantum protection",
+          "value": "about 12",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "class-balanced agreement for selective quantum protection",
+          "value": "0.435 to 0.879",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "bivariate bicycle code",
+      "binary symmetric channel",
+      "amplitude damping",
+      "BCH codes",
+      "JPEG transmission",
+      "classifier agreement",
+      "medical image transmission"
+    ],
+    "builds_on": "Extends the variance-guided QLDPC image protection of Al-Hinai et al. by simulating the [[144,12,12]] code itself with BP-OSD, and checks the quantum-versus-classical comparisons of Jayasinghe et al. at equal qubit cost."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-026-51130-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2009.2021379"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0019-9958%2860%2990287-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040101"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.54.1098"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.062414"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/allerton.2012.6483269"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1214/aos/1176344552"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.14318"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.412683"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1962.1057683"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cvpr.2016.90"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.651037"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cvpr.2017.243"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ojcoms.2026.3728862"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/a19040304"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/a18090574"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcomm.2026.3725043"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icce63647.2025.10930032"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1049/ell2.70205"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tvt.2026.3663843"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cell.2018.02.010"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature07127"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-010-0177-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1155/2009/519417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.1967.1054054"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511976667"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-11-22-585"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2021.3119384"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic8.10-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11263-019-01228-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/j.1538-7305.1948.tb01338.x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1148/ryai.2019180041"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.r2493"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2013.2292061"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/30.125072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cvpr.2017.369"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aam9288"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2012.2218792"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1117/12.466999"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41597-022-01721-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-013-0567-z"
+      ]
+    }
+  ]
+}

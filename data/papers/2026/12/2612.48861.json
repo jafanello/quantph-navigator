@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "id": "2612.48861",
+  "version": 1,
+  "title": "Information-based feature unlearning: A quantum-inspired perspective on trustworthy AI",
+  "authors": [
+    "Maximilian R. Scharf",
+    "Marco Trenti",
+    "Timo Felser"
+  ],
+  "affiliations": [
+    {
+      "name": "Maximilian R. Scharf",
+      "affiliations": [
+        "Tensor AI Solutions GmbH, 89284 Pfaffenhofen an der Roth, Germany",
+        "Institute for Complex Quantum Systems, Ulm University, 89081 Ulm, Germany",
+        "Dipartimento di Fisica e Astronomia G. Galilei, Università degli Studi di Padova, I-35131 Padova, Italy"
+      ]
+    },
+    {
+      "name": "Marco Trenti",
+      "affiliations": [
+        "Tensor AI Solutions GmbH, 89284 Pfaffenhofen an der Roth, Germany",
+        "Institute for Complex Quantum Systems, Ulm University, 89081 Ulm, Germany"
+      ]
+    },
+    {
+      "name": "Timo Felser",
+      "affiliations": [
+        "Tensor AI Solutions GmbH, 89284 Pfaffenhofen an der Roth, Germany"
+      ]
+    }
+  ],
+  "abstract": "Machine learning systems increasingly influence high-impact decisions where accuracy alone is insufficient. To be trustworthy, AI requires transparency, bias control, and auditable evidence about learned decision mechanisms. We introduce Tensor Networks (TNs) as an information-based approach to explainable AI that provides model-intrinsic access to feature relevance and learned correlations, complementing conventional post-hoc explanation methods. Building on previous TN applications to feature analysis, model reduction, and robustness, we develop a framework for feature unlearning and removal. Using credit scoring as a representative high-risk application under the EU AI-Act, we study whether information associated with sensitive attributes and their proxies can be identified in the trained model and selectively suppressed while preserving task-relevant predictive information. This positions explainability not merely as retrospective justification, but as a mechanism for controlling learned information and generating technical evidence for fairness assessment, human oversight, and model governance.",
+  "categories": [
+    "cs.LG",
+    "quant-ph"
+  ],
+  "primary_category": "cs.LG",
+  "is_cross_list": true,
+  "announced": "2026-12-31",
+  "submitted": "2026-12-30T16:58:11Z",
+  "license": null,
+  "comment": "13 pages, 8 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 44176,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2026-12-31T07:34:53+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "application",
+      "research_area": [
+        "quantum-machine-learning",
+        "information-theory"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": [
+        "finance"
+      ]
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The authors use tree tensor networks, a model class borrowed from quantum many-body physics, as a classifier and read off how much each input feature matters from its entanglement entropy. They then remove a sensitive feature by adding a penalty on that entropy to the training loss, and compare the result with plain removal, fine-tuning and retraining on credit-scoring and census data. Accuracy stays close to retraining, but a proxy for the removed attribute can still be recovered from the model.",
+    "key_facts": {
+      "main_claim": "Feature entropy of a trained tensor-network model can be driven to zero to unlearn a feature, with predictive performance close to a model retrained from scratch.",
+      "method": "Feature entropy is computed from the Schmidt decomposition of a tree tensor network and added as a regularisation term to the loss; results are compared with removal, fine-tuning, retraining, permutation importance and a probe test.",
+      "platform_or_code": "Tree tensor network classifier (quantum-inspired, classical software)",
+      "headline_numbers": [
+        {
+          "quantity": "test accuracy of the baseline credit-scoring model",
+          "value": "60%",
+          "section": "V.1 Credit scoring"
+        },
+        {
+          "quantity": "precision of the baseline credit-scoring model",
+          "value": "90.2%",
+          "section": "V.1 Credit scoring"
+        },
+        {
+          "quantity": "number of samples in the German credit dataset",
+          "value": "1000",
+          "section": "V.1 Credit scoring"
+        },
+        {
+          "quantity": "test accuracy of the baseline model on the Adult dataset",
+          "value": "84.1%",
+          "section": "V.2 Bias analysis"
+        },
+        {
+          "quantity": "number of samples in the Adult dataset",
+          "value": "48842",
+          "section": "V.2 Bias analysis"
+        }
+      ]
+    },
+    "keywords": [
+      "tree tensor network",
+      "feature unlearning",
+      "feature entropy",
+      "entanglement entropy",
+      "credit scoring",
+      "explainable AI",
+      "proxy features"
+    ],
+    "builds_on": "Earlier tensor-network feature analysis for high-energy-physics classification and robustness studies; this work moves from analysing feature importance to actively unlearning features by suppressing their entropy during training."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.24432/c5xw20"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6560/ac01f2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-032-17635-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-021-00443-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22028/d291-35211"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.24432/c5nc77"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.06985"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42256-019-0048-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2010.09.012"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/aaba1a"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1186/1471-2105-9-307"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2507.21726"
+      ],
+      "dois": []
+    }
+  ]
+}

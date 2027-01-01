@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "id": "2612.49369",
+  "version": 1,
+  "title": "Error Propagation in VQLS-Based Time Stepping for Nonlinear Differential Equations",
+  "authors": [
+    "Narasimha Reddy Gosala"
+  ],
+  "affiliations": [
+    {
+      "name": "Narasimha Reddy Gosala",
+      "affiliations": [
+        "Department of Physics and Astronomy, University of Lethbridge, 4401 University Drive, Lethbridge T1K 3M4."
+      ]
+    }
+  ],
+  "abstract": "Quantum linear solvers are being explored as subroutines for solving differential equations. When used repeatedly in a time-stepping procedure, however, their performance depends on how local solve errors propagate through the numerical update. In this work, we investigate error propagation in a Variational Quantum Linear Solver (VQLS) based time-stepping approach using linear and nonlinear pendulum benchmarks. Our noiseless simulations show that trajectory accuracy depends jointly on the numerical parameters, variational settings and error propagation properties of the discretization. Neither deeper ansatz circuits nor local cost functions provide a uniform improvement. We derive a one-step error decomposition and an accumulated error bound that does not require the classical reference trajectory. The results highlight the importance of considering both local linear-system accuracy and the stability of the underlying numerical scheme when assessing VQLS-based time stepping.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-30T21:26:10Z",
+  "license": null,
+  "comment": "34 pages, 17 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 80755,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms"
+      ],
+      "application_area": [
+        "differential-equations"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The author runs noiseless simulations of a variational quantum linear solver used as the local solver in a forward-Euler time-stepping scheme, applied to linear and nonlinear pendulum equations on two and three qubits. Trajectory accuracy turns out to depend on the solver settings together with how the discretisation amplifies inherited errors, with no uniform gain from deeper ansatze or from the local cost. An accumulated error bound is derived that does not need the classical reference trajectory; it is tight for the linear case and conservative for the nonlinear one.",
+    "key_facts": {
+      "main_claim": "Trajectory accuracy of VQLS-based forward-Euler time stepping depends jointly on the solver settings and the error propagation of the update, and an accumulated error bound can be built without the classical reference trajectory.",
+      "method": "Noiseless statevector simulations of an auxiliary-variable linearised Euler update solved with VQLS using global and local cost functions, a hardware-efficient ansatz and COBYLA, scanned over step size, frequency and ansatz depth, combined with an analytical one-step error decomposition and a Lipschitz-based bound.",
+      "platform_or_code": "Qiskit Aer noiseless simulator",
+      "headline_numbers": [
+        {
+          "quantity": "Limiting condition number of the augmented matrix as the step size tends to zero",
+          "value": "approximately 2.618",
+          "section": "3.1 Linear pendulum"
+        },
+        {
+          "quantity": "Maximum trajectory errors for the linear pendulum at omega=1 and r=2, all step sizes",
+          "value": "O(10^-7) to O(10^-5)",
+          "section": "4.1 Linear pendulum: Baseline VQLS time-stepping behavior"
+        },
+        {
+          "quantity": "Normalized maximum trajectory error, global cost, h=0.01 and omega=5, from one to three ansatz repetitions",
+          "value": "2.1×10^-2 to 5.0×10^-7",
+          "section": "4.1 Linear pendulum: Baseline VQLS time-stepping behavior"
+        },
+        {
+          "quantity": "Amplification factor of the Euler solution after 99 updates at h=0.1 and omega=5",
+          "value": "6.27×10^4",
+          "section": "4.1 Linear pendulum: Baseline VQLS time-stepping behavior"
+        },
+        {
+          "quantity": "Pearson correlation between the logarithms of maximum residual and normalized maximum trajectory error",
+          "value": "approximately 0.96 and 0.97",
+          "section": "4.1 Linear pendulum: Baseline VQLS time-stepping behavior"
+        }
+      ]
+    },
+    "keywords": [
+      "variational quantum linear solver",
+      "time stepping",
+      "forward Euler",
+      "auxiliary-variable linearization",
+      "pendulum",
+      "error propagation",
+      "Lipschitz constant"
+    ],
+    "builds_on": "Uses the auxiliary-variable linearization of Ref. [12] and the VQLS of Refs. [5, 4]; the new part is the study of error propagation across repeated solves rather than a new solver."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/16m1087072"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s00220-017-3002-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8113/47/10/105301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-11-22-1188"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-21728-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.110.250504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.040303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.012323"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0040313"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0732001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/e26121009"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/3-540-30666-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-540-78862-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.150502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-02-02-913"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-022-14906-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.2026805118"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.010301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/x6gh-d8gh"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2310.19078"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.scib.2021.06.023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s201032472140004x"
+      ]
+    }
+  ]
+}

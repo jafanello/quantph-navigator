@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "id": "2612.50810",
+  "version": 1,
+  "title": "Evaluating the Contribution of Entangling Gates to Variational Quantum Machine Learning: Controlled Ablations and 145-Qubit Hardware Validation",
+  "authors": [
+    "Hussain Billah",
+    "Md Murad Hossain Sarker",
+    "Nasrullah Masud",
+    "Mahmudul Hasan"
+  ],
+  "affiliations": [],
+  "abstract": "An ablation is only as good as its control. The entangling gates of a variational quantum model are usually credited by comparing the full circuit with one whose parameters are all zero, which also removes the trainable single-qubit rotations. We train one 145-qubit circuit jointly on 18 supervised tasks from public datasets and compare it with a control that freezes only the 312 entangling angles. The circuit uses 156 native couplings of an IBM Heron r2 layout and two entangling layers, needs no SWAP gates, and is exactly simulable because each $\\langle Z_q\\rangle$ depends on at most 7 qubits. Against this control the entangling gates are worth +0.0108 in mean test score (14 of 18 tasks, sign test $P=0.031$), but the seed-level 95% interval (-0.026, +0.047) includes zero, so this is preliminary evidence from three seeds, not an established effect. Two earlier findings reverse: the correlation between entanglement entropy and per-task gain falls from $\\rho=0.858$ to $0.265$ ($P=0.287$), and the entangling gates add no fitting capacity, the control fitting the training splits better (0.829 vs 0.816) but generalising worse (0.719 vs 0.730). We prove that the two controls realise the same class of prediction functions. There is no quantum advantage: random forests reach 0.7600 and gradient boosting 0.7542 against 0.7296. Mean ROC-AUC over the 10 two-class tasks is 0.819, yet mean recall at the 0.5 threshold is only 0.579. All learning results are exact simulations; on ibm_fez the trained circuits reproduce 130,500 exact expectation values with correlation 0.977, at a mean score of 0.763 after readout correction against 0.773 exactly. We do not establish that 145 qubits help, that joint training beats independent training, or that per-task scores survive leakage-resistant re-splitting.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-31T16:22:09Z",
+  "license": null,
+  "comment": "16 pages, 6 figures, 17 tables (including supplementary tables)",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 102344,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-machine-learning",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors train one shared variational circuit on 145 qubits jointly across 18 supervised learning tasks from public datasets, with per-task linear encoders and heads. Its entangling gates sit on the native couplings of an IBM Heron layout, and the training uses exact light-cone simulation. A control that freezes only the entangling angles shows a small mean gain that the seed-level statistics do not establish, and classical tree ensembles score higher.",
+    "key_facts": {
+      "main_claim": "Against a control that freezes only the entangling angles, the entangling gates give a small mean test gain that is not established at the seed level, and random forests and gradient boosting outperform the circuit on average.",
+      "method": "Exact light-cone simulation of one shared circuit with per-task linear encoders and heads, trained with exact gradients and compared with ablation controls and four classical models on the same features and splits.",
+      "platform_or_code": "IBM Heron r2 layout (145 qubits, 156 native couplings); hardware check run on ibm_fez",
+      "headline_numbers": [
+        {
+          "quantity": "qubits in the shared circuit",
+          "value": "145",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "native couplings used by the circuit",
+          "value": "156",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "supervised tasks trained jointly",
+          "value": "18",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean test score gain of the entangling gates over the entangling-angle-frozen control",
+          "value": "+0.0108",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "expectation values compared on hardware and correlation with exact values",
+          "value": "130,500 values with correlation 0.977",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "variational quantum machine learning",
+      "entangling-gate ablation",
+      "light-cone simulation",
+      "IBM Heron",
+      "multi-task learning",
+      "readout correction"
+    ],
+    "builds_on": "Extends the first version of this work, whose all-zero control also removed the trainable single-qubit rotations; this version freezes only the entangling angles and withdraws the earlier entanglement-entropy diagnostic."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab4eb5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2403.07059"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-21728-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ssci.2015.33"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-45882-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0980-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.010313"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-22539-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.cell.2016.06.017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ai4i49448.2020.00023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.032309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.032331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.040504"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2101.11020"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.inffus.2021.11.011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cisda.2009.5356528"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-49287-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2641190.2641198"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.2307/3001968"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.eswa.2007.12.020"
+      ]
+    }
+  ]
+}

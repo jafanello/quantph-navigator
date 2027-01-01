@@ -1,0 +1,576 @@
+{
+  "schema_version": 1,
+  "id": "2612.50877",
+  "version": 1,
+  "title": "Fast multi-qubit gates compilation via global interactions",
+  "authors": [
+    "Edison Argüello",
+    "Alessio Belenchia",
+    "Benjamin Desef",
+    "Sabine Wölk"
+  ],
+  "affiliations": [
+    {
+      "name": "Edison Argüello",
+      "affiliations": [
+        "Institute of Quantum Technologies, German Aerospace Center (DLR), Wilhelm-Runge-Straße 10, 89081 Ulm, Germany"
+      ]
+    },
+    {
+      "name": "Alessio Belenchia",
+      "affiliations": [
+        "Institute of Quantum Technologies, German Aerospace Center (DLR), Wilhelm-Runge-Straße 10, 89081 Ulm, Germany"
+      ]
+    },
+    {
+      "name": "Benjamin Desef",
+      "affiliations": [
+        "Institute of Quantum Technologies, German Aerospace Center (DLR), Wilhelm-Runge-Straße 10, 89081 Ulm, Germany"
+      ]
+    },
+    {
+      "name": "Sabine Wölk",
+      "affiliations": [
+        "Institute of Quantum Technologies, German Aerospace Center (DLR), Wilhelm-Runge-Straße 10, 89081 Ulm, Germany",
+        "Center for Integrated Quantum Science and Technology (IQST), Ulm University, 89081 Ulm, Germany"
+      ]
+    }
+  ],
+  "abstract": "Some quantum computing platforms natively support interactions between more than two qubits. Compilation strategies can exploit this capability to achieve more shallow and faster circuits, important criteria that themselves mitigate relevant noise sources in NISQ devices. In this work, we use parametrized quantum circuits in a system with fixed multi-qubit Ising-type interactions to synthesize multi-controlled quantum gates with short execution time. This offers an advantage in terms of the number of optimization parameters with respect to well-known optimal control algorithms such as gradient ascent pulse engineering (GRAPE), while including the gate duration as one of the objectives. We benchmark our results via numerical experiments and detailed comparison with known quantum speed limit results. In a case study using a noise model from trapped-ion computing with Magnetic Gradient-Induced Coupling (MAGIC), we show three- to sevenfold speedups with respect to standard decomposition in terms of CNOT and local gates and two- to threefold speedups with respect to decompositions in terms of generic two-qubit controlled unitaries, as well as the corresponding gains in gate fidelity.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-31T16:51:37Z",
+  "license": null,
+  "comment": "39 pages, including appendices",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 145794,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "theory",
+      "research_area": [
+        "compilation-architecture",
+        "control-characterisation",
+        "hardware-trapped-ions"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors compile multi-controlled Toffoli gates for all-to-all Ising-coupled qubits by optimising a layered variational circuit that alternates free evolution under the global interaction with single-qubit rotations, and they include the gate duration in the objective. Numerical tests against a trapped-ion noise model show that the resulting pulse sequences are several times shorter than standard two-qubit decompositions and yield higher gate fidelity.",
+    "key_facts": {
+      "main_claim": "Short-duration pulse sequences for multi-controlled gates can be found on a fixed multi-qubit Ising interaction with far fewer optimisation parameters than GRAPE.",
+      "method": "Gradient-based optimisation of parametrised circuits with free-evolution layers and generalised single-qubit rotations, followed by duration minimisation and robustness tuning against coupling fluctuations, evaluated numerically.",
+      "platform_or_code": "Trapped 171Yb+ ions under the MAGIC magnetic-gradient coupling scheme (numerical noise model)",
+      "headline_numbers": [
+        {
+          "quantity": "speed-up of gate duration relative to standard decomposition into CNOT and local gates",
+          "value": "three- to sevenfold",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "speed-up of gate duration relative to decompositions into generic two-qubit controlled unitaries",
+          "value": "two- to threefold",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "multi-controlled gates",
+      "Toffoli-n gates",
+      "global Ising interaction",
+      "variational circuit",
+      "minimal-duration synthesis",
+      "MAGIC",
+      "composite pulses",
+      "coupling robustness"
+    ],
+    "builds_on": "Extends the ancilla-free variational ansatz of Refs. [29, 11] and the ACE protocol of [30], and compares with GRAPE [38]; here the duration is optimised directly, which the authors argue gives shorter Toffoli-3 and Toffoli-4 sequences than the optimal ones of [11]."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjqt/s40507-022-00138-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.automatica.2024.111987"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.adr0875"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6455/ad46a5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/j8c7-v2hd"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3731251"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3505181"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3505181"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aaa398"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.129.230501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.91.032311"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.02405"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.40642"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae3029"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2509.25345"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae36cc"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjqt/s40507-026-00520-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.06108"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/r78y-3q89"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/rfgl-6q15"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.72.042331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.85.052327"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/237814.237866"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0140-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.130503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2406.03867"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-662-04897-9_25"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/18/6/063029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1674-1056/ae56e0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.042318"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-04-20-984"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.66.012305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-05-14-1343"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-018-1835-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.052327"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jmr.2004.11.004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.110.200501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.80.032314"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.102.080501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.042329"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.104.090501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.132.193801"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.1600093"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.91.042340"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.124.220501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.60.1888"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0375-9601(02)01272-0"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1412.6980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3386/w26340"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0108011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcst.2015.2404292"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.17.014036"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.89.023402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/abdca6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.104.012422"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/nsr/nwaf269"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.90.012316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.106.042613"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2008.11.001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.88.237902"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.15.021079"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.3457"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic9.5-6-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.87.257904"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s1049-250x(03)80006-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0953-4075/42/15/154009"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.70.818"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.71.2753"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s003400050373"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.75.281"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrev.177.1857"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s0219749905000967"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/2/1/10"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

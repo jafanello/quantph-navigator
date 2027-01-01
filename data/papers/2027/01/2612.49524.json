@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "id": "2612.49524",
+  "version": 1,
+  "title": "QU-MERGE: A Unitary Parallel Quantum State Preparation Algorithm",
+  "authors": [
+    "Archie Butterworth",
+    "Jens Renders",
+    "Jingbo B. Wang"
+  ],
+  "affiliations": [
+    {
+      "name": "Archie Butterworth",
+      "affiliations": [
+        "Centre for Quantum Information, Simulation and AlgorithmsThe University of Western Australia, Perth, Australia"
+      ]
+    },
+    {
+      "name": "Jens Renders",
+      "affiliations": [
+        "Centre for Quantum Information, Simulation and AlgorithmsThe University of Western Australia, Perth, Australia"
+      ]
+    },
+    {
+      "name": "Jingbo B. Wang",
+      "affiliations": [
+        "Centre for Quantum Information, Simulation and AlgorithmsThe University of Western Australia, Perth, Australia"
+      ]
+    }
+  ],
+  "abstract": "Preparing an amplitude-encoded quantum state is a costly input step for many quantum algorithms. Optimisation-based methods can find shallow preparation circuits for small states, but often stall on large datasets. This motivates splitting the data into segments, preparing each one separately and merging the results. Existing merging schemes rely on mid-circuit measurement and feedforward, and some succeed only probabilistically. This also makes them non-unitary, so they cannot be used directly in algorithms that require the inverse of the state preparation circuit. Here we introduce QU-MERGE, a unitary merging protocol that succeeds with certainty and requires no measurement or feedforward. Each segment can be prepared by any unitary circuit. Controlling that circuit on a single flag qubit adds only a constant-factor overhead in gate count. For $M=2^m$ segments of $n$ qubits and a chosen number $K=2^k$ of reusable preparation registers, with $1\\le K\\le M$, QU-MERGE uses $O(nK+m)$ qubits and has depth $O(\\frac{M}{K}d_{\\mathrm{load}}+M+nK)$, where $d_{\\mathrm{load}}$ is the depth of the deepest controlled segment circuit. The number of registers can therefore be chosen to suit the available hardware, trading qubits for depth. In the absence of hardware noise, the merge is exact: the final fidelity is determined entirely by the segment preparations, and all ancillas and additional registers are returned to $|0\\rangle$, leaving them free for reuse in subsequent computation.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-31T00:51:56Z",
+  "license": null,
+  "comment": "11 pages, 2 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 26536,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors propose a way to assemble an amplitude-encoded quantum state from segments that are each prepared by a separate circuit. Each segment circuit is controlled by a single flag qubit and loaded onto a small set of reusable registers, so the number of registers sets the trade-off between qubits and depth. The whole procedure is unitary and deterministic, which allows it to be inverted inside larger algorithms, and the paper gives analytic qubit, depth and gate-count costs; numerical benchmarks are left for later work.",
+    "key_facts": {
+      "main_claim": "A unitary, deterministic protocol merges separately prepared state segments into one amplitude-encoded state, with qubit count and depth set by the number of preparation registers.",
+      "method": "Segment circuits are applied in batches, each controlled by a one-hot flag qubit on a reusable register, and the segments are then merged into one register with CNOT and Margolus gates; costs are derived analytically.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "qubits used by the merge",
+          "value": "O(nK+m)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "depth of the merge",
+          "value": "O(M/K d_load + M + nK)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "qubits in the cost count",
+          "value": "Kn+2m-k+K-1 qubits",
+          "section": "C Cost"
+        }
+      ]
+    },
+    "keywords": [
+      "state preparation",
+      "amplitude encoding",
+      "unitary merging",
+      "unary iteration",
+      "SelectSwap",
+      "flag qubit",
+      "Margolus gate"
+    ],
+    "builds_on": "Extends the measurement-based Q-MERGE protocol of the Q-MERGE authors and the combine-and-conquer scheme of Nmaju et al. by removing mid-circuit measurement, feedforward and post-selection, at the cost of controlled segment circuits."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys3272"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.060503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/dac18074.2021.9586240"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2023.3297972"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-03-21-1297"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.aop.2014.06.013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/acd9e7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/6zkx-g747"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/1mn6-j57y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.120502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-021-85474-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2510.08267"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.04247"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/320941.320947"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.93.022311"
+      ]
+    }
+  ]
+}

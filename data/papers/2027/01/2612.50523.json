@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "id": "2612.50523",
+  "version": 1,
+  "title": "Pure-state estimation and histogram simulation with delayed disclosure of the grouping rule",
+  "authors": [
+    "Zhiyi Wang",
+    "Xiaorui Xue",
+    "Xiaoxing Liu"
+  ],
+  "affiliations": [],
+  "abstract": "Fixed-basis measurement counts determine every grouped histogram, but reading them out exactly erases the relative phase information needed for pure-state estimation. We study how delayed disclosure of the grouping rule affects the copy complexity of estimating an unknown $d$-dimensional pure state and simulating the joint distribution of group counts for the same batch. After the parties share a classical preprocessing record at no cost, a grouping rule is drawn uniformly from a public set of at most $\\Lambda$ maps $[d]\\to[r]$ and revealed to both parties. We fix the total variation tolerance $0<\\tau<1$ and let the expected infidelity tolerance $\\epsilon$ tend to zero as $d\\ge r\\to\\infty$. With quantum memory and one classical reply after disclosure, the worst-case copy complexity is $\\Theta((d+r^{3/2})/\\epsilon)$, matching the order under early disclosure. If either resource is unavailable, it is $\\Theta((d+\\sqrt{r}\\min\\{d,\\Lambda r\\})/\\epsilon)$. For uniform, four-wise independent labels and sufficiently many copies, we determine the optimal peak memory cost and peak reply length to within $O(d)$ qubits and $O(r)$ bits, respectively. For $d=k^3$ and $r=k^2$, $\\Theta(k)$ Walsh queries achieve the largest asymptotic separation in copy complexity, a factor of $\\Theta(k)$. Set $\\epsilon=1/k$ and $N=\\lceil k^4\\log_2 k\\rceil$. We prove that a single sequence of query sets of size at most $\\Lambda_k$ can enforce the following bound for every protocol sequence with coverage bounded away from zero if and only if $\\Lambda_k/k\\to\\infty$. For each fixed $0<\\gamma<1$, conditional on the input-query pair meeting both error tolerances, both costs reach at least a fraction $1-\\gamma$ of their respective leading terms in the same run with probability at least $1-\\tau-o(1)$.",
+  "categories": [
+    "cs.CE",
+    "quant-ph"
+  ],
+  "primary_category": "cs.CE",
+  "is_cross_list": true,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-31T13:57:39Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 406844,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "information-theory",
+        "complexity"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors ask how the timing of revealing a grouping rule affects how many copies of an unknown pure quantum state are needed to estimate it while also simulating the histogram of grouped measurement counts. They show that delayed disclosure matches the early-disclosure bound when quantum memory and one classical reply are both available, while losing either resource raises the worst-case copy requirement by a polynomial factor. Matching bounds come from query sets built from Walsh functions.",
+    "key_facts": {
+      "main_claim": "Delayed disclosure of the grouping rule costs no more copies than early disclosure when quantum memory and one classical reply are both available, but removing either resource raises the worst-case copy complexity.",
+      "method": "Information-theoretic analysis with a copy-splitting upper bound, and lower bounds obtained from Fourier mass over phase variables for a Walsh-type query construction.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "Worst-case copy complexity with quantum memory and classical reply",
+          "value": "Θ((d+r^{3/2})/ε)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Worst-case copy complexity when either resource is unavailable",
+          "value": "Θ((d+√r min{d,Λr})/ε)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Factor of separation in copy complexity for d=k^3 and r=k^2",
+          "value": "Θ(k)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Infidelity tolerance in the separation setting",
+          "value": "ε=1/k",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Query set size condition for the joint lower bound",
+          "value": "Λ_k/k→∞",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "pure-state estimation",
+      "histogram simulation",
+      "delayed disclosure",
+      "copy complexity",
+      "quantum memory",
+      "Walsh queries"
+    ],
+    "builds_on": "Extends the copy-splitting protocol that pairs the Θ(d/ε) pure-state estimation bound of [HHH05, Chi11] with the sample amplification of [AGH+24]; here the grouping rule is disclosed after processing, and the paper gives optimal bounds for that case with and without quantum memory."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1802.04705"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1904.08747"
+      ],
+      "dois": [
+        "10.1145/3313276.3316378"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2201.04315"
+      ],
+      "dois": [
+        "10.1214/24-aos2444"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0608014"
+      ],
+      "dois": [
+        "10.1109/tit.2008.928276"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0004088"
+      ],
+      "dois": [
+        "10.1063/1.1459754"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0009117"
+      ],
+      "dois": [
+        "10.1103/physrevlett.85.5098"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1708.04898"
+      ],
+      "dois": [
+        "10.1007/s00023-018-0660-z"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1705.03445"
+      ],
+      "dois": [
+        "10.1214/17-aos1672"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.24491"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1010.1875"
+      ],
+      "dois": [
+        "10.1007/978-3-642-18073-6_2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2207.05722"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.28399"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1805.08539"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2211.11810"
+      ],
+      "dois": [
+        "10.22331/q-2024-06-17-1373"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0410207"
+      ],
+      "dois": [
+        "10.1103/physreva.72.032325"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1612.02542"
+      ],
+      "dois": [
+        "10.1109/tit.2017.2775612"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2202.12980"
+      ],
+      "dois": [
+        "10.1103/physrevlett.129.190401"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.31605"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2112.03717"
+      ],
+      "dois": [
+        "10.1103/prxquantum.5.010340"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0804.3876"
+      ],
+      "dois": [
+        "10.1007/s00220-009-0787-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.40266"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "0908.1457"
+      ],
+      "dois": [
+        "10.1007/978-3-642-02927-1_52"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1402.0608"
+      ],
+      "dois": [
+        "10.1109/tit.2015.2438831"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.38328"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1702.02070"
+      ],
+      "dois": [
+        "10.1088/1751-8121/aa83bc"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.01903"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9781107359949.008"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2505.20447"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2608.25010"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1502.04926"
+      ],
+      "dois": [
+        "10.1103/physreva.92.022354"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.21355"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.36972"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1561/0400000010"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1701.03372"
+      ],
+      "dois": [
+        "10.1109/tit.2017.2788407"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.90.042319"
+      ]
+    }
+  ]
+}

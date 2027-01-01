@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "id": "2612.49872",
+  "version": 1,
+  "title": "From Variational Quantum Eigensolver Theory to Runtime Test Oracles: A Testing Framework for Hybrid Quantum--Classical Software",
+  "authors": [
+    "Avner Bensoussan",
+    "Gunel Jahangirova",
+    "Mohammad Reza Mousavi"
+  ],
+  "affiliations": [
+    {
+      "name": "Avner Bensoussan",
+      "affiliations": [
+        "King’s College London , London , UK"
+      ]
+    },
+    {
+      "name": "Gunel Jahangirova",
+      "affiliations": [
+        "King’s College London , London , UK"
+      ]
+    },
+    {
+      "name": "Mohammad Reza Mousavi",
+      "affiliations": [
+        "King’s College London , London , UK"
+      ]
+    }
+  ],
+  "abstract": "Hybrid quantum-classical (HQC) software must be tested as an integrated system because correctness depends on interactions between quantum circuits, measurements, classical optimisers, and execution throughout optimisation. Testing circuits individually or checking only final objective values can miss faults in these interactions. We present a trace-driven runtime-oracle framework for testing HQC software as a whole. To our knowledge, it is the first unified framework to operationalise complementary runtime properties of HQC optimisation. Seven oracles, organised into four layers, assess trainability, expressibility, sampling adequacy, parameter sensitivity, optimiser contracts, physical consistency, and result quality. Each oracle specifies its evidence requirements and applies conservative verdicts when observations are incomplete. We evaluate the framework through fault injection, mutation analysis, and a study of 15 open-source VQE repositories. The study reveals faults that final-output checks can overlook, including parameter-insensitive circuits, insufficient measurement budgets, premature or silent optimiser termination, and misleading optimisation traces. We filed 14 reports with the original repositories and retracted one. Maintainers fixed six and promised a fix for a seventh. One fixed case returned correct energies but logged trial evaluations as optimiser steps. Mutation analysis shows that the suite kills 78% of 164 non-equivalent mutants. Process-level oracles kill 31 mutants missed by final-output checking and a specified relational testing baseline. These findings establish trace-driven runtime oracles as a complementary approach for making faults in quantum-classical interactions observable, diagnosable, and actionable. However, effectiveness on large instances or noisy quantum hardware remains unestablished.",
+  "categories": [
+    "cs.SE",
+    "quant-ph"
+  ],
+  "primary_category": "cs.SE",
+  "is_cross_list": true,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-31T06:14:37Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 71706,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "software",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "other"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors present a software testing framework for hybrid quantum-classical programs, focused on variational eigensolver runs. Seven checks are applied to the recorded optimisation traces, and the framework is evaluated by injected faults, mutation analysis and a survey of fifteen open-source repositories. The checks catch faults that a comparison of final outputs would miss, such as misleading optimiser logs and undersized measurement budgets.",
+    "key_facts": {
+      "main_claim": "Checking the runtime trace of a variational optimisation, rather than only its final output, exposes faults in the interaction between quantum circuits and classical optimisers.",
+      "method": "Seven trace-based oracles were implemented, then evaluated by fault injection, by mutation analysis of two small programs, and by running them on recorded runs from fifteen public repositories.",
+      "platform_or_code": "Variational quantum eigensolver software built on Qiskit, PennyLane, Cirq and OpenFermion, run on statevector simulation",
+      "headline_numbers": [
+        {
+          "quantity": "open-source VQE repositories studied",
+          "value": "15",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "non-equivalent mutants",
+          "value": "164",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "share of non-equivalent mutants killed by the suite",
+          "value": "78%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mutants killed by process-level oracles that both output checking and the relational baseline miss",
+          "value": "31",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reports filed with the original repositories",
+          "value": "14",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "reports whose faults maintainers fixed",
+          "value": "six",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "test oracles",
+      "variational quantum eigensolver",
+      "hybrid quantum-classical software",
+      "runtime verification",
+      "mutation analysis",
+      "quantum software testing"
+    ],
+    "builds_on": "The empirical fault taxonomy of Bensoussan et al. (2026) and the final-output and metamorphic testing of quantum programs; this work turns the taxonomy into executable runtime checks on optimisation traces."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3528230.3529189"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/9781316771273"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-35364-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3788677"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.120502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/q-se52541.2021.00013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-00982-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-21728-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.010309"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1411.4028"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3510454.3528649"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3663531.3664753"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2021.735321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.010313"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2503.23723"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-09-29-824"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ase51524.2021.9678563"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2203.06174"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3714468"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3527330"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icse48619.2023.00202"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3815169"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.109.042426"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/qute.201900070"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2022.08.003"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2311.16913"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1810.10310"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ase51524.2021.9678792"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-27045-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ase51524.2021.9678798"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3512290.3528869"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.042303"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/comjnl/25.4.465"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.29053"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.5110682"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/icse55347.2025.00137"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.14219"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qsw59989.2023.00018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/ase51524.2021.9678908"
+      ]
+    }
+  ]
+}

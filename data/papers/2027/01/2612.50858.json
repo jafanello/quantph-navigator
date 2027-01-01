@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "id": "2612.50858",
+  "version": 1,
+  "title": "Quantum Machine Learning through Quantum Jumps with Provable Guarantees",
+  "authors": [
+    "Muchun Yang",
+    "Xi Huang",
+    "Di Luo"
+  ],
+  "affiliations": [
+    {
+      "name": "Muchun Yang",
+      "affiliations": [
+        "Department of Physics, Tsinghua University, Beijing 100084, China"
+      ]
+    },
+    {
+      "name": "Xi Huang",
+      "affiliations": [
+        "Department of Mechanical Engineering, Santa Clara University, Santa Clara, California 95053, USA"
+      ]
+    },
+    {
+      "name": "Di Luo",
+      "affiliations": [
+        "Department of Physics, Tsinghua University, Beijing 100084, China",
+        "C.N. Yang Institute of Advanced Study, Tsinghua University, Beijing 100084, China"
+      ]
+    }
+  ],
+  "abstract": "Machine learning has attracted considerable interest as a potential application of quantum computing. However, training variational quantum models remains challenging and often computationally expensive. Here, we introduce quantum jump learning (QJL), a gradient-free framework for quantum machine learning with provable guarantees. For a fixed data encoding, QJL iteratively updates the quantum state through a local trace-preserving channel without requiring circuit optimization or postselection. We prove exponential convergence of the averaged dynamics, relate the prediction risk of the stationary state to the spectrum of the data Hamiltonian, and derive a uniform generalization bound. We further introduce a gradient-free search that adjusts the encoding schemes by comparing predictions across separate QJL runs without differentiating through the quantum evolution. Numerical simulations and experiments on a superconducting quantum processor demonstrate competitive performance on MNIST, Fashion-MNIST, and CIFAR-10 classification tasks. QJL combines rigorous theoretical guarantees with efficient experimental implementation, opening a path toward efficient, gradient-free quantum machine learning.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-31T16:43:17Z",
+  "license": null,
+  "comment": "7 pages, 4 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 24656,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-machine-learning",
+        "open-systems",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors train a classifier by repeatedly applying a dissipative quantum channel whose jump operators are set by each labelled training example, so no variational circuit is optimised. They prove exponential convergence of the averaged dynamics and a generalisation bound, then run the method on image classification tasks in simulation and on a superconducting processor, where accuracies are competitive with RBF support vector machines.",
+    "key_facts": {
+      "main_claim": "The jump-based learning dynamics converge exponentially, and the stationary state gives a bounded excess risk, with classification accuracy competitive with RBF support vector machines on image tasks.",
+      "method": "Each labelled example defines a trace-preserving channel that pushes the model state towards correct labels, and the encoder is tuned by a gradient-free rank-based evolution strategy between runs.",
+      "platform_or_code": "IBM Kingston superconducting processor, using ten system qubits and one resettable environment qubit",
+      "headline_numbers": [
+        {
+          "quantity": "Mean test accuracy for MNIST digits 1 versus 9 in simulation",
+          "value": "99.74%",
+          "section": "Numerical results"
+        },
+        {
+          "quantity": "Hardware accuracy for MNIST digits 1 versus 9 after 64 steps",
+          "value": "98.44%",
+          "section": "Experimental results"
+        },
+        {
+          "quantity": "Hardware accuracy for Fashion-MNIST sandal versus ankle boot after 64 steps",
+          "value": "96.88%",
+          "section": "Experimental results"
+        },
+        {
+          "quantity": "Hardware accuracy for CIFAR-10 frog versus ship after 64 steps",
+          "value": "95.31%",
+          "section": "Experimental results"
+        },
+        {
+          "quantity": "Shots per classified test image on hardware",
+          "value": "128 shots per image",
+          "section": "Experimental results"
+        },
+        {
+          "quantity": "System qubits used on the processor",
+          "value": "ten system qubits",
+          "section": "Experimental results"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum jump learning",
+      "dissipative dynamics",
+      "gradient-free training",
+      "natural evolution strategies",
+      "data Hamiltonian",
+      "IBM Kingston"
+    ],
+    "builds_on": "Contrasts with variational quantum classifiers (Lu, Duan and Deng) and Hamiltonian embedding (Molteni et al.) by replacing circuit-parameter training with data-driven dissipative updates."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3188745.3188802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3544489"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.040321"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature09801"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-020-14454-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab4eb5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23474"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.127.120502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-022-32550-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-025-63099-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-21728-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0024-3795%2875%2990075-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2022.01.001"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.icalp.2017.17"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf00994018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01099-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.6.033147"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-026-03389-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.8.024030"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-45882-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.522979"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0980-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.3.010313"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-22539-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-0932-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-023-01233-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-024-49877-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.107.120501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.78.042307"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-025-00813-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/5.726791"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0283315"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01608499"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01287-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tevc.2018.2855049"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.033212"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-018-07090-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.032309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-02-06-226"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.4728"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.130503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-540-87700-4%5f30"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00875-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2001576.2001692"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys2630"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.131.100803"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.032331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.101.032308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.040504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.103.032430"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature12802"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2005.855930"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1090/s0002-9939-1955-0069403-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.automatica.2009.05.005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10208-011-9099-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nphys1342"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.111.130504"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-021-27045-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.109.050505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/wzb3-dbg9"
+      ]
+    }
+  ]
+}

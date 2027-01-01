@@ -1,0 +1,637 @@
+{
+  "schema_version": 1,
+  "id": "2612.50416",
+  "version": 1,
+  "title": "Fast and Scalable Generation of GHZ States via Machine Learning",
+  "authors": [
+    "Zekai Wen",
+    "Yong-Chun Liu"
+  ],
+  "affiliations": [
+    {
+      "name": "Zekai Wen",
+      "affiliations": [
+        "State Key Laboratory of Low-Dimensional Quantum Physics, Department of Physics, Tsinghua University, Beijing 100084, China"
+      ]
+    },
+    {
+      "name": "Yong-Chun Liu",
+      "affiliations": [
+        "State Key Laboratory of Low-Dimensional Quantum Physics, Department of Physics, Tsinghua University, Beijing 100084, China",
+        "Frontier Science Center for Quantum Information, Beijing 100084, China"
+      ]
+    }
+  ],
+  "abstract": "The Greenberger-Horne-Zeilinger (GHZ) state possesses unique quantum entanglement properties and holds great potential for the development of quantum information science and quantum metrology. Existing preparation methods, however, are generally slow, lack scalability, or have limited experimental feasibility. Here we propose a machine-learning framework for the fast and scalable generation of GHZ states. Using a single trained model, we generate smooth, continuous control protocols that prepare GHZ states with near-unit fidelity across a wide range of system sizes. Our analysis reveals strongly nonadiabatic dynamics and a three-stage mechanism of critical stretching, nonadiabatic transport, and terminal capture. We further identify a smooth, low-dimensional control manifold and demonstrate robust zero-shot extrapolation to larger system sizes. This work highlights the potential of machine learning in quantum optimal control, providing an efficient new pathway for the large-scale, fast preparation of many-body entangled states.",
+  "categories": [
+    "quant-ph",
+    "physics.atom-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-31T12:56:32Z",
+  "license": null,
+  "comment": "27 pages, 13 figures, 1 table",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 110604,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "control-characterisation",
+        "quantum-machine-learning",
+        "sensing-metrology"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "low",
+      "nature": "high"
+    },
+    "summary": "The authors train a single neural network that outputs a control pulse for a collective spin model, covering every spin count from 10 to 2000. The pulses drive an initial spin-coherent state into a GHZ state with fidelity close to one in a time near the quantum speed limit. A frozen copy of the controller also extrapolates to larger spin counts, which matters for metrological use.",
+    "key_facts": {
+      "main_claim": "One trained controller generates pulses that prepare GHZ states with near-unit fidelity for all spin counts from 10 to 2000.",
+      "method": "An amortized neural optimal controller is trained with adjoint gradients through a fixed-duration propagation, with the endpoint conditions built into the network output.",
+      "platform_or_code": "Lipkin-Meshkov-Glick collective spin model",
+      "headline_numbers": [
+        {
+          "quantity": "mean GHZ fidelity over training range",
+          "value": "0.9992",
+          "section": "III.1 Preparation performance"
+        },
+        {
+          "quantity": "mean normalized z-axis QFI over training range",
+          "value": "0.9998",
+          "section": "III.1 Preparation performance"
+        },
+        {
+          "quantity": "minimum GHZ fidelity (at N=10)",
+          "value": "0.9948",
+          "section": "III.1 Preparation performance"
+        },
+        {
+          "quantity": "largest system size for GHZ fidelity above 0.99 under zero-shot extrapolation",
+          "value": "N=2655",
+          "section": "III.3 Cross-size generalization"
+        },
+        {
+          "quantity": "normalized z-axis QFI at N=8000 under zero-shot extrapolation",
+          "value": "0.9961",
+          "section": "III.3 Cross-size generalization"
+        },
+        {
+          "quantity": "training range of system sizes",
+          "value": "N=10 to 2000",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "GHZ state preparation",
+      "amortized neural optimal controller",
+      "Lipkin-Meshkov-Glick model",
+      "quantum speed limit",
+      "cross-size generalization",
+      "Heisenberg-limited metrology"
+    ],
+    "builds_on": "Extends GRAPE, CRAB and single-size reinforcement-learning controllers, and the fast quasiadiabatic (FAQUAD) schemes, by learning one control family shared across system sizes instead of optimizing each size separately."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature02643"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature03350"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/16/4/045014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.66.023819"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1104149"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.89.035002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.90.035005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.54.r4649"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1097576"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1119/1.16243"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01491891"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.65.1838"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.47.5138"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.50.67"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.86.4431"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/11/7/073049"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.107.013601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2011.08.003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.87.051801"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.90.013604"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-021-00505-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.108.023722"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.107.042613"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06414-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.63.055601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1250147"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.023603"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.022329"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.132.113402"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature09416"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.180511"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aay0600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/35005011"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.130506"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/nt1d-76lq"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aax9743"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.65.042308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.78.104426"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.78.052329"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.91.041115"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.92.043406"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1140/epjqt/s40507-022-00138-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/j8c7-v2hd"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.84.012312"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.2798382"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.114.177206"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/aaa117"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1073/pnas.1619826114"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/bzcf-gm89"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1201/9781584888833"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/abb1df"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0167-2789(98)00054-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.160502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.103.240501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jmr.2004.11.004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.84.022326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1361-6633/ac723c"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.106.190501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.100.041801"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-019-0201-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/ac8285"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.134.120803"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/34yc-wj82"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.109.042428"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.100.040403"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.67.013607"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.237204"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.51.960"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jcp.2011.04.006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.448136"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1412.6980"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf01589116"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.aar3102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.25833530"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.63.063410"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.030345"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.72.3439"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.95.032330"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.010102"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.119.193601"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0729014"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/09074721x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-540-78862-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2001.01013"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.24.2889"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.49.4101"
+      ]
+    }
+  ]
+}

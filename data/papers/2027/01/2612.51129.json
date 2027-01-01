@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "id": "2612.51129",
+  "version": 1,
+  "title": "Optimal fermionic overlap estimation without classical shadows",
+  "authors": [
+    "Aaron Fitzpatrick",
+    "Gerardo Adesso",
+    "Aaron Miller",
+    "Guillermo García-Pérez"
+  ],
+  "affiliations": [
+    {
+      "name": "Aaron Fitzpatrick",
+      "affiliations": [
+        "Algorithmiq UK Ltd, 1 Blossom Yard, Fourth Floor, London, United Kingdom, E1 6RS"
+      ]
+    },
+    {
+      "name": "Gerardo Adesso",
+      "affiliations": [
+        "Algorithmiq UK Ltd, 1 Blossom Yard, Fourth Floor, London, United Kingdom, E1 6RS"
+      ]
+    },
+    {
+      "name": "Aaron Miller",
+      "affiliations": [
+        "Algorithmiq Computing Ltd, 104 Lower Baggot Street, Dublin, Dublin 2, D02 Y940, Ireland"
+      ]
+    },
+    {
+      "name": "Guillermo García-Pérez",
+      "affiliations": [
+        "Algorithmiq UK Ltd, 1 Blossom Yard, Fourth Floor, London, United Kingdom, E1 6RS"
+      ]
+    }
+  ],
+  "abstract": "Many quantum algorithms for chemistry and materials need only the overlaps of a trial state, prepared on a quantum computer, with many classically known Slater determinants, often chosen only after the experiment. Most approaches to overlap estimation rely on some classical shadow variant. We introduce \\textit{Equinox}, a protocol that computes these overlaps from a single measurement setting where each qubit is measured in the equatorial plane of its Bloch sphere, thus requiring no entangling gates. Each shot yields an unbiased estimator of all overlaps, computed classically through one Pfaffian. Equinox offers four advantages over shadow-based approaches: (i) entangling-gate-free measurement, versus $O(n^2)$ gates for standard fermionic shadows; (ii) optimal-on-average estimator variance that does not grow with system size; (iii) orders-of-magnitude faster, numerically stable classical post-processing, with faster quantum hardware execution; and (iv) no ancilla needed even for odd particle numbers. In exact benchmarks at half filling on $8$ to $48$ qubits, matchgate and orbital-rotation shadows require $2$ to $18$ times more shots than Equinox. We test the protocol on a superconducting device with no noise mitigation. For a $20$-qubit H$_{10}$ trial state, Equinox recovers the noiseless quantum-classical auxiliary-field quantum Monte Carlo (QC-AFQMC) and tailored coupled-cluster energies within statistical error, whereas matchgate shadows with the same number of shots cannot resolve even the largest overlaps. For a stretched $24$-qubit H$_{12}$ chain, Equinox resolves overlaps in circuits of up to $415$ two-qubit gates, and QC-AFQMC converges to $0.9\\pm2.9$ mHa below the active-space density matrix renormalisation group energy.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-31T18:44:49Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 47011,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-algorithms",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "chemistry"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors introduce Equinox, a way to estimate the complex overlaps of a prepared fermionic trial state with many classically specified Slater determinants from one fixed measurement setting. Every qubit is read in the equatorial plane, so no entangling gates are needed, and each shot is decoded with a single Pfaffian. Unmitigated runs on a superconducting processor for 20- and 24-qubit hydrogen chains gave overlaps that supported tailored coupled cluster and phaseless AFQMC energies, where a matchgate shadow baseline with the same shot count did not.",
+    "key_facts": {
+      "main_claim": "A single fixed equatorial measurement against the vacuum recovers all target overlaps of a fermionic trial state, with an estimator whose variance does not grow with system size, and the resulting overlaps remain usable on noisy hardware.",
+      "method": "Interference between the vacuum and the trial state is measured in the X basis with two or four phases, and the overlaps are decoded classically with a Pfaffian, compared against matchgate shadows on an IBM processor.",
+      "platform_or_code": "IBM superconducting processor ibm_phoenix",
+      "headline_numbers": [
+        {
+          "quantity": "shots required by shadow methods relative to Equinox for equal statistical error",
+          "value": "2 to 18 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "two-qubit gates in the largest circuits run",
+          "value": "up to 415",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "QC-AFQMC energy offset from active-space DMRG for the 24-qubit H12 chain",
+          "value": "0.9±2.9 mHa",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "classical decoding time per walker and shot on one GPU",
+          "value": "1.2 to 11 ns",
+          "section": "Performance and scaling"
+        },
+        {
+          "quantity": "quantum processing unit time for the same 10^4 shots",
+          "value": "4 s versus 80 s",
+          "section": "Hardware experiments and applications"
+        }
+      ]
+    },
+    "keywords": [
+      "Equinox",
+      "fermionic overlap estimation",
+      "Pfaffian estimator",
+      "classical shadows",
+      "tailored coupled cluster",
+      "QC-AFQMC",
+      "equatorial measurement"
+    ],
+    "builds_on": "The matchgate and orbital-rotation classical shadow protocols for fermionic overlaps, which need random measurement circuits and classical inversion; Equinox uses one fixed measurement with no entangling gates."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.26689"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.19239"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2208.08964"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.03103"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.37819"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.27254"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.26677"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.08151"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

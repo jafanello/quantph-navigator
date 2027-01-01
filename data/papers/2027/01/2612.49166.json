@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "id": "2612.49166",
+  "version": 1,
+  "title": "MFAD: model-factory machine sounds for anomaly detection and identification under day-to-day drift",
+  "authors": [
+    "Takao Tomono",
+    "Kazuya Tsujimura",
+    "Hideori Tanaka"
+  ],
+  "affiliations": [
+    {
+      "name": "Takao Tomono",
+      "affiliations": [
+        "Japan Aerospace Exploration Agency (JAXA), Japan",
+        "Prefectural University of Kumamoto, Japan (from April 2027)",
+        "Keio University, Japan (at the time of the recordings)"
+      ]
+    },
+    {
+      "name": "Kazuya Tsujimura",
+      "affiliations": [
+        "TOPPAN Holdings Inc., Japan"
+      ]
+    },
+    {
+      "name": "Hidenori Tanaka",
+      "affiliations": [
+        "TOPPAN Holdings Inc., Japan"
+      ]
+    }
+  ],
+  "abstract": "Unsupervised acoustic anomaly detection is usually benchmarked on single machines recorded under conditions that may differ between normal and anomalous data. We present MFAD, a dataset of a model factory line with four devices -- a conveyor, a vacuum evaporator and two spray units -- in a soundproof room, recorded simultaneously by three directional microphones and a four-channel 360-degree microphone. MFAD contains 2730 files (390 takes per channel, 29 GB) covering normal operation, one anomalous device running alone, one anomalous device running with the others, and two simultaneous anomalies (13 pairs), for eight anomaly types, with per-file metadata and recording dates. Comparing normal recordings of the same device made on the same day and five to seven weeks apart, we find that machine tones shift by a median of about 1-4 dB and by up to 11 dB between days, against 0.1-0.8 dB within a day. We therefore provide a benchmark in which normal and anomalous recordings are at most one day apart, together with a drift control of normal recordings made weeks later. With autoregressive features, one-class SVMs reach frame-level ROC-AUCs of 0.74-0.89 on the directional microphones; a quantum fidelity kernel with the standard ZZ feature map is never significantly better than the RBF kernel. Conveyor speed faults are detected on every channel and belt-tension faults on one, but spray-nozzle faults are not, while the same detectors flag 80-95% of the windows of a normal spray-unit recording made five weeks later. Replacing the AR features by MFCCs raises the AUCs to 0.79-0.94 but makes the detectors flag that later-day normal recording on all seven channels, so feature choice trades detection against day sensitivity. For anomalies with all devices running, which were recorded on other days, we give cross-day reference results.",
+  "categories": [
+    "quant-ph",
+    "cs.SD",
+    "physics.data-an"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-30T14:27:16Z",
+  "license": null,
+  "comment": "12 pages, 6 figures. Submitted to PRX Intelligence. Dataset: https://doi.org/10.5281/zenodo.25626424 ; code: https://github.com/q-tomono-lab/MFAD",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 40171,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "neither",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "quantum-machine-learning",
+        "other"
+      ],
+      "application_area": [
+        "machine-learning"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors release MFAD, a sound dataset of four machines in a model factory line, recorded by several microphones on different days. They show that stationary machine tones of a normal device drift by several decibels between days, so a detector can mistake the recording day for a fault, and they provide a benchmark that controls for this. Classical one-class detectors reach moderate AUCs, and an 8-qubit quantum fidelity kernel, simulated exactly, is never significantly better than a classical RBF kernel.",
+    "key_facts": {
+      "main_claim": "In the benchmark, the quantum kernel with the ZZ feature map does not significantly outperform the classical RBF kernel.",
+      "method": "Multi-microphone recordings were split by recording day, then one-class SVMs and other detectors were run on autoregressive and MFCC features with a later-day drift control.",
+      "platform_or_code": "Qiskit ZZFeatureMap fidelity kernel, simulated exactly on 8 qubits",
+      "headline_numbers": [
+        {
+          "quantity": "number of files in the dataset",
+          "value": "2730",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "size of the dataset",
+          "value": "29 GB",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "takes per channel",
+          "value": "390",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "median shift of machine tone levels between days",
+          "value": "1-4 dB",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "maximum shift of machine tone levels between days",
+          "value": "11 dB",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "frame-level ROC-AUC of one-class SVM with autoregressive features on directional microphones",
+          "value": "0.74-0.89",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "acoustic anomaly detection",
+      "day-to-day drift",
+      "model factory",
+      "one-class SVM",
+      "ZZ feature map",
+      "fidelity kernel",
+      "MFCC"
+    ],
+    "builds_on": "The machine-sound benchmarks MIMII and ToyADMOS and the DCASE domain-shift tasks; this adds a multi-day, multi-device recording set with a drift control and tests a quantum kernel baseline on it."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5220/0010865000003124"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/cyswater.2016.7469060"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce65121.2025.00195"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-0980-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41598-026-61786-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "id": "2612.49906",
+  "version": 1,
+  "title": "Look before you SWAP",
+  "authors": [
+    "Mayank Goel",
+    "Maaz Khan",
+    "Subhadip Mitra"
+  ],
+  "affiliations": [
+    {
+      "name": "Subhadip Mitra",
+      "affiliations": [
+        "Center for Computational Natural Sciences and BioinformaticsInternational Institute of Information Technology Hyderabad, Hyderabad 500 032, India"
+      ]
+    }
+  ],
+  "abstract": "Quantum algorithms are typically designed under the assumption of all-to-all qubit connectivity, whereas quantum processing units (QPUs) built on superconducting and spin qubits offer only limited qubit connectivity. As a result, running a two-qubit gate between non-adjacent qubits requires SWAP gates. These extra SWAP gates raise the gate count and circuit depth, degrading circuit fidelity. This is called the qubit-routing problem and is known to be NP-hard. In this paper, we introduce MINIONs, a classical qubit-routing compiler built around breaking a circuit into smaller, self-contained units and optimising at that level through recursive circuit splitting. MINIONs takes calibration error into account among physical couplers on QPUs and is aware of commuting gates. Across public benchmark suites and application circuits including Hamiltonian simulation, block encoding, quantum singular value transformation, the quantum approximate optimisation algorithm (QAOA), and quantum arithmetic subroutines, MINIONs achieves on average about $40\\%$ lower SWAP count, about $35\\%$ lower estimated error on IBM QPUs, and about $30\\%$ lower circuit depth than Qiskit's default router SABRE (the strongest baseline overall in our testing), with even wider gains over TKET and MQT QMAP. MINIONs is open-source and available as a drop-in Qiskit add-on package (\\texttt{qiskit-add-swap}).",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-31T06:41:19Z",
+  "license": null,
+  "comment": "15 figures, 28 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 88817,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors present MINIONs, an open-source qubit-routing compiler written in Rust, with a Qiskit plugin. It splits circuits into self-contained routing units, runs a beam search over SWAP and BRIDGE moves, and scores candidates using calibrated coupler errors and commuting-gate freedom. On public benchmark suites and application circuits it lowers SWAP counts, estimated error and depth relative to Qiskit's default router and other compilers.",
+    "key_facts": {
+      "main_claim": "A beam-search router that uses calibration error and commutation freedom reduces routing overhead compared with Qiskit's default router, TKET and MQT QMAP.",
+      "method": "Classical beam search over SWAP and BRIDGE moves, with recursive circuit splitting, commutation-aware dependency graphs and error-weighted edge costs, benchmarked on calibrated IBM processors.",
+      "platform_or_code": "IBM superconducting QPUs (Heron, Eagle, Nighthawk) via the qiskit-add-swap package",
+      "headline_numbers": [
+        {
+          "quantity": "SWAP count reduction relative to Qiskit SABRE",
+          "value": "about 40% lower",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "estimated error reduction on IBM QPUs",
+          "value": "about 35% lower",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "circuit depth reduction relative to Qiskit SABRE",
+          "value": "about 30% lower",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "qubit routing",
+      "SWAP insertion",
+      "beam search",
+      "Qiskit",
+      "BRIDGE gate",
+      "commutation-aware routing",
+      "calibration-aware compilation"
+    ],
+    "builds_on": "Replaces the greedy single-step SWAP heuristic of Qiskit's LightSABRE, the default router, with a beam search that also reorders commuting gates and uses measured coupler errors."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2604.11781"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2010.07965"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1811.04968"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4230/lipics.tqc.2019.5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1311.0543"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.04643"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tssc.1968.300136"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.vlsi.2019.10.004"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.dam.2018.02.018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06096-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.13196"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3297858.3304023"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1143/ptp.127.791"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-021-04257-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3297858.3304075"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-025-00792-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.19184"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3520434"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-07-20-1062"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-12-11-1559"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1609/aaai.v36i9.21231"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab8e92"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tc.2020.3009140"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0507171"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3569052.3578928"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.08368"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2018.2846658"
+      ]
+    }
+  ]
+}

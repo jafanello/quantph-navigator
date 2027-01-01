@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "id": "2612.50099",
+  "version": 1,
+  "title": "Universal Logical Gates with Bounded Error Propagation in Stabilizer Codes",
+  "authors": [
+    "Qingyun Qian",
+    "Xiao Huang",
+    "Xiang Hao",
+    "Yueheng Shi",
+    "Yixiong Chen",
+    "Alan Yuille"
+  ],
+  "affiliations": [
+    {
+      "name": "Qingyun Qian",
+      "affiliations": [
+        "The Hong Kong University of Science and Technology (Guangzhou), Nansha, Guangzhou, Guangdong 511400, China"
+      ]
+    },
+    {
+      "name": "Xiao Huang",
+      "affiliations": [
+        "Department of Chemistry, Duke University, Durham, North Carolina 27708, USA"
+      ]
+    },
+    {
+      "name": "Xiang Hao",
+      "affiliations": [
+        "School of Physical Science and Technology, Suzhou University of Science and Technology, Suzhou, Jiangsu 215009, China",
+        "Pacific Institute of Theoretical Physics, Department of Physics and Astronomy, University of British Columbia, Vancouver, British Columbia V6T 1Z1, Canada"
+      ]
+    },
+    {
+      "name": "Yueheng Shi",
+      "affiliations": [
+        "Department of Applied Physics, Stanford University, Stanford, California 94305, USA"
+      ]
+    },
+    {
+      "name": "Yixiong Chen",
+      "affiliations": [
+        "Department of Computer Science, Johns Hopkins University, Baltimore, Maryland 21218, USA"
+      ]
+    },
+    {
+      "name": "Alan Yuille",
+      "affiliations": [
+        "Department of Computer Science, Johns Hopkins University, Baltimore, Maryland 21218, USA"
+      ]
+    }
+  ],
+  "abstract": "The Eastin--Knill theorem rules out universal transversal gates on any error detecting quantum code, motivating logical gates that relax transversality while keeping error propagation bounded. Here we ask whether unitary gates preserving one fixed stabilizer codespace can be universal as the code distance $d$ grows when each gate spreads a single qubit fault to at most $s$ qubits and ideal recovery acts between gates. We construct a stabilizer code family encoding $\\Theta(\\log d)$ logical qubits with three generators of spread $s\\le2$ that form a dense logical group at every size by advancing parallel logical qubits along stages of a protected Hadamard circuit. Under local stochastic input noise at rate $p<1/210$, the logical error per gate vanishes as $d$ grows. A variant with five generators of depth one also achieves growing partition distance in every layer. Conversely, for any stabilizer code and universal gates with spread $s$ larger than one, even acting jointly across arbitrarily many identical blocks, both the logical qubits per block and the worst case gate count for addressed single qubit $\\pi/4$ rotations grow at least logarithmically in the minimum fractional disjointness of the logical Pauli operators, matching our construction. For stabilizer codes with geometrically local checks in any spatial dimension $D$ of two or higher, we show this disjointness is $\\Omega(d^{1/(D-1)})$ regardless of excitation mobility, forcing logarithmic scaling of both resources in $d$ even with nonlocal gates.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-31T09:08:20Z",
+  "license": null,
+  "comment": "22 pages, 5 figures, 1 table. Code and data available at https://github.com/QingyunQian/BoundedErrorPropagation-code",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 108536,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors ask whether unitary gates that keep one fixed stabilizer codespace can still form a universal set as the code distance grows, when each gate spreads a single physical fault to only a few qubits. They build a code family in which several logical qubits per block store successive stages of a protected Hadamard circuit, and they show that the logical error per gate vanishes under bounded input noise. A converse argument gives logarithmic lower bounds on the logical width and the gate count needed for such constructions.",
+    "key_facts": {
+      "main_claim": "Unitary gates preserving one stabilizer codespace can be universal on a code family whose distance grows, with the number of logical qubits per block growing logarithmically, and logarithmic lower bounds show this scaling is required.",
+      "method": "Analytic construction of a concatenated stabilizer code family in which slots hold successive layers of a protected Hadamard circuit, combined with error-propagation bounds and a fractional-disjointness argument for the converse.",
+      "platform_or_code": "Concatenated 15-qubit quantum Reed-Muller and Steane stabilizer codes",
+      "headline_numbers": [
+        {
+          "quantity": "Input noise rate below which the logical error per gate vanishes",
+          "value": "p<1/210",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Maximum spread of a single qubit fault under the three universal generators",
+          "value": "s≤2",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Number of generators in the depth-one variant",
+          "value": "five",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "Eastin-Knill theorem",
+      "stabilizer codes",
+      "bounded error propagation",
+      "fractional disjointness",
+      "code conversion",
+      "universal logical gates"
+    ],
+    "builds_on": "Extends the partial universality results of Dua et al. and the shallow-gate constructions of Yoder et al. by letting the number of tolerated faulty parts grow with the code distance, rather than staying bounded."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.r2493"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.793"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.54.1862"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539799359385"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.279.5349.342"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic6.2-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05434-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-023-06927-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9807006"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.71.022316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-12-02-205"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.111.090505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.080501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/17/8/083002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.91.032330"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.5.020345"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23460"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.2.020341"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.1996.548464"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.57.127"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.102.110502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2011.2161917"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.110.170503"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.91.012305"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.041018"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-03-23-245"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2012.05260"
+      ],
+      "dois": [
+        "10.1103/physrevresearch.4.013092"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.25305117"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.6.031039"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.06730"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.02000"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9608012"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.112.010505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-023-03829-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.021047"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.3.043192"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic14.15-16-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9610011"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0020-0190(00)00084-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.55.900"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.13521"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.83.042330"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.94.235157"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.25305117"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.02388"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1367-2630/11/4/043029"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.032308"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

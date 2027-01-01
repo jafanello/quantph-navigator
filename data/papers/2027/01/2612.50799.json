@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "id": "2612.50799",
+  "version": 1,
+  "title": "AtomLossFEED: decoding delayed erasures with an effective energy",
+  "authors": [
+    "Mingxin He",
+    "Yingfei Gu",
+    "Chao Xu"
+  ],
+  "affiliations": [
+    {
+      "name": "Mingxin He",
+      "affiliations": [
+        "Chen-Ning Yang Institute for Advanced Study, Tsinghua University, Beijing 100084, China",
+        "Beijing Key Laboratory of Cold Atom Quantum Computation, Tsinghua University, Beijing 100084, China",
+        "Qosmos Technology (Beijing) Co., Ltd, Beijing 100176, China"
+      ]
+    },
+    {
+      "name": "Yingfei Gu",
+      "affiliations": [
+        "Chen-Ning Yang Institute for Advanced Study, Tsinghua University, Beijing 100084, China",
+        "Beijing Key Laboratory of Cold Atom Quantum Computation, Tsinghua University, Beijing 100084, China"
+      ]
+    },
+    {
+      "name": "Chao Xu",
+      "affiliations": [
+        "Chen-Ning Yang Institute for Advanced Study, Tsinghua University, Beijing 100084, China",
+        "Beijing Key Laboratory of Cold Atom Quantum Computation, Tsinghua University, Beijing 100084, China"
+      ]
+    }
+  ],
+  "abstract": "Atom loss is a leading source of errors in neutral-atom quantum computers. In many experiments, it constitutes a delayed erasure: the lost atoms are identified only at readout, and the loss times remain unknown. To find the most probable logical class, the decoder then has to sum over the loss times in addition to the fault configurations. Here we treat the loss times in the spirit of the Born-Oppenheimer approximation: we sum over them at each fixed fault configuration, which yields an effective energy for the faults. In terms of the effective energy, the decoding problem retains the form it has without loss, namely the search for the logical class of lowest free energy. We therefore introduce the AtomLossFEED decoder, which extends the free energy estimator for decoding (FEED) to atom loss and evaluates the effective energy by belief propagation over the loss times. As a post-processor, it can be combined with any decoder that returns fault configurations. On the $[[144,12,12]]$ bivariate bicycle code under circuit-level noise with loss and Pauli errors in equal parts, AtomLossFEED achieves a logical error rate $3.6$ to $5.6$ times lower than reported for BLT-8, a recent latency-limited decoder that combines a neural network with belief propagation, at physical error rates from $0.2\\%$ to $0.6\\%$. On surface codes, AtomLossFEED matches the reported accuracy of most-likely-error decoding by integer programming.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-31T16:11:48Z",
+  "license": null,
+  "comment": "6 pages, 4 figures, 1 table",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 20325,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "hardware-neutral-atoms"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "low",
+      "nature": "medium"
+    },
+    "summary": "The authors propose a decoder for atom loss that is only revealed at readout, so the loss times are unknown. They sum over the loss times at each candidate set of faults, which gives an effective energy with the same form as in the loss-free case, and then estimate the free energy of each logical class with a local-descent method. On the bivariate bicycle gross code under circuit-level noise, the decoder gives lower logical error rates than a recent neural-network and belief-propagation decoder.",
+    "key_facts": {
+      "main_claim": "Summing over unknown atom-loss times at fixed faults gives an effective energy, and a decoder built on it lowers the logical error rate of the gross code below a reported latency-limited decoder.",
+      "method": "Belief propagation evaluates the sum over loss times for each candidate fault configuration, and the free-energy estimator FEED then works on that effective energy.",
+      "platform_or_code": "[[144,12,12]] bivariate bicycle (gross) code under a neutral-atom loss model; surface codes for comparison",
+      "headline_numbers": [
+        {
+          "quantity": "logical error rate of the gross code relative to BLT-8",
+          "value": "3.6 to 5.6 times lower",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "physical error rates of the gross-code comparison",
+          "value": "0.2% to 0.6%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "logical error rate of surface codes relative to BMPE",
+          "value": "1.3 to 2.2 times lower",
+          "section": "I Introduction and main result"
+        },
+        {
+          "quantity": "mean decoding time per shot of the gross code at 0.6% physical error rate",
+          "value": "8.2 ms",
+          "section": "I Introduction and main result"
+        }
+      ]
+    },
+    "keywords": [
+      "atom loss",
+      "delayed erasure",
+      "effective energy",
+      "Born-Oppenheimer approximation",
+      "FEED decoder",
+      "belief propagation",
+      "bivariate bicycle code"
+    ],
+    "builds_on": "Extends the FEED free-energy decoder of Ref. 19 to atom loss; it differs by summing over the unknown loss times before the free-energy estimate and is compared with BLT-8 and BMPE."
+  },
+  "references": [
+    {
+      "arxiv_ids": [
+        "2506.20661"
+      ],
+      "dois": [
+        "10.1038/s41586-025-09848-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.25987"
+      ],
+      "dois": [
+        "10.1126/science.aei1312"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.04079"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2412.07841"
+      ],
+      "dois": [
+        "10.22331/q-2025-10-13-1884"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.20558"
+      ],
+      "dois": [
+        "10.1103/ycwc-3myc"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.04156"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.30843"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.35183"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.40386"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.41187"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.14269"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.34891"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.16311"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.17014"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4171/aihpd/105"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2005.850085"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.35012"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2015.2422294"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic8.10-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.12135"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.06400"
+      ],
+      "dois": []
+    }
+  ]
+}

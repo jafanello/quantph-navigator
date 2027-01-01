@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "id": "2612.50206",
+  "version": 1,
+  "title": "Unitary synthesis with optimal T and total gate counts",
+  "authors": [
+    "Dominic W. Berry",
+    "Abhishek S. Rawat",
+    "Sophia Simon",
+    "Guang Hao Low"
+  ],
+  "affiliations": [
+    {
+      "name": "Dominic W. Berry",
+      "affiliations": [
+        "School of Mathematical and Physical Sciences, Macquarie University, Sydney, NSW 2109, Australia",
+        "School of Electrical Engineering and Computer Science, University of Queensland, Brisbane, QLD 4072, Australia"
+      ]
+    },
+    {
+      "name": "Abhishek S. Rawat",
+      "affiliations": [
+        "School of Mathematical and Physical Sciences, Macquarie University, Sydney, NSW 2109, Australia"
+      ]
+    },
+    {
+      "name": "Sophia Simon",
+      "affiliations": [
+        "School of Electrical Engineering and Computer Science, University of Queensland, Brisbane, QLD 4072, Australia"
+      ]
+    },
+    {
+      "name": "Guang Hao Low",
+      "affiliations": [
+        "Google Quantum AI, Venice, CA 90291, United States"
+      ]
+    }
+  ],
+  "abstract": "We show that an arbitrary unitary of dimension $N=2^n$ can be implemented to fixed accuracy using only $\\mathcal{O}(N)$ $T$ gates. This closes the gap between the $\\widetilde{\\mathcal{O}}(N^{8/7})$ upper bound of Liu \\emph{et al.}\\ and the $\\Omega(N)$ lower bound of Gosset, Kothari and Wu. Our adaptive Clifford+$T$ circuits use $\\mathcal{O}(N^2/\\log N)$ elementary operations in total and $\\mathcal{O}(N)$ qubits. We also show that achieving a $T$ count of $\\mathcal{O}(N)$ at fixed accuracy requires $\\Omega(N)$ qubits in the worst case. More generally, we show that the worst-case $T$ count for unitary synthesis to diamond-norm error $\\epsilon\\le1/2$ is $\\Theta\\big(N\\sqrt{\\log(1/\\epsilon)}+\\log(1/\\epsilon)\\big)$. We achieve this bound and the asymptotically optimal total gate count simultaneously using $\\mathcal{O}\\big(N\\sqrt{\\log(1/\\epsilon)}\\big)$ qubits. Given the matrix elements of the unitary to sufficient precision, our classical algorithm constructs the circuit in expected time polynomial in $N$ and $\\log(1/\\epsilon)$.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-31T10:36:38Z",
+  "license": null,
+  "comment": "87 pages, 4 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 351346,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "compilation-architecture",
+        "resource-estimation"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors give a classical algorithm that compiles an arbitrary N-dimensional unitary into an adaptive Clifford+T circuit. The circuit is built recursively from block encodings, with a product over block-sparse pieces and a cancellation of cubic error terms. The resulting T count is linear in N at fixed accuracy, which matches the known lower bound, and the worst-case T count for general accuracy is matched as well.",
+    "key_facts": {
+      "main_claim": "An arbitrary unitary of dimension N can be implemented to fixed accuracy with a number of T gates linear in N, which is optimal.",
+      "method": "A recursive block-encoding construction with adaptive Clifford+T circuits, using a lookup scheme with shared phase states and a classical compilation step; lower bounds come from counting the information needed to specify the branch map.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "T gate count for unitary synthesis at fixed accuracy",
+          "value": "O(N)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "total elementary operations of the adaptive circuits",
+          "value": "O(N^2/log N)",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "number of qubits of the adaptive circuits",
+          "value": "O(N)",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "unitary synthesis",
+      "T gate count",
+      "block encoding",
+      "amplitude amplification",
+      "diamond norm",
+      "Clifford+T circuits"
+    ],
+    "builds_on": "The unitary synthesis bound of Liu et al. (O(N^{8/7}) T gates, via block-sparse decomposition); this work uses the same product idea but adds basis changes and a cancellation of cubic error terms, reaching the Omega(N) lower bound of Gosset, Kothari and Wu."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.93.130502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2005.855930"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.71.022316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-04-30-135"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-03-05-128"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9508006"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1495899"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2024-06-17-1375"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.6.020327"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/pxhd-9s9q"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2608.17846"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.12907"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.18589"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-07-22-2168"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/fms.2017.2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.114.090502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-06-30-2144"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tcad.2013.2244643"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/276698.276708"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2019-07-12-163"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3313276.3316366"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic12.11-12-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/46503"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1505.06241"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4171/jems/398"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1.9781611977912.89"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.26421/qic8.3-4-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ab8963"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1805.00675"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2023-03-20-955"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/060673096"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1142/s1793536911000787"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.8.041015"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.6028/jres.071b.033"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.70.052328"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-79876-5_37"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.7.021006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/focs57990.2023.00073"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-36030-6_10"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/0196-6774(86)90019-2"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/01621459.1963.10500830"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/j.1538-7305.1964.tb04102.x"
+      ]
+    }
+  ]
+}

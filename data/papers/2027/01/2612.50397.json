@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "id": "2612.50397",
+  "version": 1,
+  "title": "High-Performance Neural Decoding with Fault-Configuration Estimates and Crosstalk-Aware Training",
+  "authors": [
+    "Gao-Xiang Tang",
+    "Wen-Ding Zhao"
+  ],
+  "affiliations": [
+    {
+      "name": "Gao-Xiang Tang",
+      "affiliations": [
+        "Center for Quantum Information, Institute for Interdisciplinary Information Sciences, Tsinghua University, Beijing 100084, PR China",
+        "Hefei National Laboratory, Hefei 230088, PR China"
+      ]
+    },
+    {
+      "name": "Wen-Ding Zhao",
+      "affiliations": [
+        "School of Interdisciplinary Science, Beijing Institute of Technology, 100081 Beijing, China",
+        "Beijing Key Laboratory of Quantum Matter State Control and Ultra-Precision Measurement Technology, 100081 Beijing, China",
+        "Huayi Boao (Beijing) Quantum Technology Co., Ltd., 100176 Beijing, China",
+        "Huayi Boao (Hunan) Quantum Technology Co., Ltd., 410000 Hunan, China"
+      ]
+    }
+  ],
+  "abstract": "Fault-tolerant quantum computing requires fast and accurate decoders, and machine learning (ML) offers a competitive approach. Many high-performance ML decoders are trained to predict only final logical flips, which do not provide the intermediate corrections needed for non-Clifford feedforward. We propose an ML decoder based on message passing that returns an estimated fault configuration and achieves lower logical error rates in memory experiments and more accurate feedforward information in lattice surgery than Tesseract and RelayBP. Furthermore, our model can be trained for specific noise models. Under a noise model with many crosstalk channels, training the decoder at the expected crosstalk strength lowers the logical error rate without enlarging the decoding graph.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-31T12:44:25Z",
+  "license": null,
+  "comment": "14 pages, 8 figures",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 56238,
+  "truncated": false,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "error-correction",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "low"
+    },
+    "summary": "The authors propose a neural decoder for quantum error correction that, instead of predicting only the final logical flip, returns an estimate of the fault configuration. A randomized post-processing search then makes that estimate consistent with the syndrome record. On Gross codes it gives lower logical error rates than RelayBP and Tesseract and better feedforward decisions for lattice-surgery T-gate injection, and training at the expected crosstalk strength lowers errors under a trapped-ion style noise model.",
+    "key_facts": {
+      "main_claim": "A message-passing neural decoder that outputs a full fault configuration, combined with randomized unconstrained statistics decoding, gives lower logical error rates than RelayBP and Tesseract on Gross codes and more accurate feedforward bits for lattice-surgery T-gate injection.",
+      "method": "A feature-passing graph network is trained with binary cross-entropy on sampled faults, and its marginal fault probabilities seed a randomized greedy search that enforces the detector constraints.",
+      "platform_or_code": "Gross bivariate bicycle codes and the pair-partition [[296,78,12]] code under trapped-ion style crosstalk noise",
+      "headline_numbers": [
+        {
+          "quantity": "ratio of RelayBP to FP+RUSD logical error rate on Gross576",
+          "value": "approximately 183",
+          "section": "IV.1 Gross codes under phenomenological noise"
+        },
+        {
+          "quantity": "geometric mean single-shot latency of FP+RUSD",
+          "value": "below 1 ms per cycle",
+          "section": "IV.1 Gross codes under phenomenological noise"
+        },
+        {
+          "quantity": "geometric mean ratio of RelayBP to FP+RUSD feedforward error probability",
+          "value": "4.61",
+          "section": "IV.2 Feedforward for T-gate injection on Gross288"
+        },
+        {
+          "quantity": "block logical error rate per cycle of FP+RUSD on the phenomenological graph at crosstalk 2e-6",
+          "value": "5.37 x 10^-7",
+          "section": "IV.3 PP296 under circuit-level noise with crosstalk"
+        },
+        {
+          "quantity": "size of the largest Gross code",
+          "value": "up to 576 data qubits",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "neural decoder",
+      "fault configuration",
+      "randomized unconstrained statistics decoding",
+      "lattice surgery feedforward",
+      "crosstalk-aware training",
+      "bivariate bicycle codes"
+    ],
+    "builds_on": "Extends BP-based and neural decoders such as RelayBP, Tesseract and Astra by returning a full fault configuration rather than only final logical flips; also compared with the message-passing decoder of Hu et al. on the lifted-product code."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539795293172"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.r2493"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.77.793"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3519935.3520017"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2603.28627"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2404.02280"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2609.03194"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09848-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2606.04079"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-025-09061-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-025-03157-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.043423"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.01779"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2503.10988"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2510.25213"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.122.200501"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01033-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.08358"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.12841"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08148-8"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2512.07737"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/vjn1-mbxl"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2607.28795"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-42482-1"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.26447"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.910572"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.25777"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.11.041058"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2506.03094"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1427-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-019-1428-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/c7w3-pxls"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.04081"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2607.14091"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/1.1499754"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.71.022316"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.113.080501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2409.17595"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/prxquantum.4.040344"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2511.13560"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-020-16790-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2399-1984/aceba6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2605.04892"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.40490"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

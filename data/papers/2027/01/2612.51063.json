@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "id": "2612.51063",
+  "version": 1,
+  "title": "Depth-Optimal Circuits for Coined Quantum Walks on Arbitrary Graphs",
+  "authors": [
+    "Jonas Stein",
+    "Mark V. Seebode",
+    "David Bucher",
+    "Claudia Linnhoff-Popien"
+  ],
+  "affiliations": [
+    {
+      "name": "Jonas Stein",
+      "affiliations": [
+        "LMU Munich, Department of Computer Science, Munich, Germany"
+      ]
+    },
+    {
+      "name": "Mark V. Seebode",
+      "affiliations": [
+        "LMU Munich, Department of Computer Science, Munich, Germany"
+      ]
+    },
+    {
+      "name": "David Bucher",
+      "affiliations": [
+        "Aqarios GmbH, Munich, Germany"
+      ]
+    },
+    {
+      "name": "Claudia Linnhoff-Popien",
+      "affiliations": [
+        "LMU Munich, Department of Computer Science, Munich, Germany"
+      ]
+    }
+  ],
+  "abstract": "Quantum walks generalize classical random walks on graphs by allowing different paths to interfere. In a discrete-time coined walk, a coin at each vertex mixes the amplitudes for outgoing directions, and a shift carries them to neighboring vertices. Such walks support universal quantum computation and have yielded exponential speedups in the oracle model. On arbitrary graphs, assigning one qubit to each directed edge lets all coins act in parallel. For the standard Grover coin, the most efficient published circuit has depth linear in the maximum degree $\\Delta$ because of its chosen decomposition of a multicontrolled phase. Here we prove that the optimal depth of one exact Grover step on every graph is $\\Theta(\\log(\\Delta+1))$ when any pair of qubits can interact. We attain this depth without ancillas using known techniques for unary state preparation and reflection, and prove that even unlimited ancillas cannot improve the scaling. This yields an exponential reduction relative to that specific linear schedule, although other decompositions of the controlled phase also achieve logarithmic depth on the walk subspace. We extend the matching bounds to independently weighted reflections. For arbitrary unitary coins, we establish the optimal worst-case depth $\\Theta\\!\\left(\\log(\\Delta+1)+\\frac{\\sum_v d_v^2}{2|E|+A}\\right)$ for every graph and every ancilla budget $A$, where $d_v$ is the degree of vertex $v$ and $|E|$ is the number of edges. On regular graphs, arbitrary coins can therefore require linear depth in $\\Delta$ without ancillas.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-31T18:18:27Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 192714,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "compilation-architecture"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "high"
+    },
+    "summary": "The authors determine the minimum circuit depth needed for one exact step of a discrete-time coined quantum walk on an arbitrary graph, where each directed edge has its own qubit. For the Grover coin they give a circuit without ancillas whose depth grows only logarithmically with the maximum vertex degree, and they extend the matching bounds to weighted reflections, arbitrary unitary coins and multi-step walks.",
+    "key_facts": {
+      "main_claim": "The optimal depth of one exact Grover step on any graph scales as the logarithm of the maximum degree plus one, and this is achieved without ancillas, which is exponentially better than the linear schedule of the earlier construction.",
+      "method": "Analytical construction of circuits using unary state preparation and reflection, with matching lower bounds from information propagation and parameter counting, and numerical comparison of compiled walk products against baseline schedules.",
+      "platform_or_code": null,
+      "headline_numbers": [
+        {
+          "quantity": "Walk products for which the new schedule improved on the best of four baseline schedules",
+          "value": "291 of 768",
+          "section": "I Introduction"
+        },
+        {
+          "quantity": "Layers needed to run two coins in parallel for a star with sixteen leaves",
+          "value": "seven layers",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "coined quantum walk",
+      "circuit depth",
+      "Grover coin",
+      "unary state preparation",
+      "arbitrary graphs",
+      "matching lower bounds"
+    ],
+    "builds_on": "Extends the coined walk on arbitrary graphs with one qubit per directed edge from Dubovitskii et al., whose Grover coin used a multicontrolled phase with depth linear in the maximum degree; here the phase is built from a unary reflection instead."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1080/00107151031000110776"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0806.1972"
+      ],
+      "dois": [
+        "10.1103/physrevlett.102.180501"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "0910.1024"
+      ],
+      "dois": [
+        "10.1103/physreva.81.042330"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2210.14450"
+      ],
+      "dois": [
+        "10.1103/physreva.107.042405"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0209131"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2304.08395"
+      ],
+      "dois": [
+        "10.1007/s00453-024-01273-w"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0608026"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1804.02321"
+      ],
+      "dois": [
+        "10.26421/qic19.3-4-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.79.052335"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.86.042338"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2211.05271"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2304.10460"
+      ],
+      "dois": [
+        "10.1007/s11128-024-04400-2"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2408.15653"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2512.16400"
+      ],
+      "dois": [
+        "10.1007/s11128-026-05203-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.24053"
+      ],
+      "dois": [
+        "10.1038/s41534-026-01332-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s11128-018-1983-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2502.21232"
+      ],
+      "dois": [
+        "10.1007/s11047-026-10078-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2507.00400"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2012.04145"
+      ],
+      "dois": [
+        "10.1038/s41534-021-00456-5"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2109.09685"
+      ],
+      "dois": [
+        "10.1103/physrevresearch.4.033034"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1807.05572"
+      ],
+      "dois": [
+        "10.1002/qute.201900015"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2202.00054"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/1751-8121/aa8c17"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.4036/iis.2017.a.15"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.111.032216"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1603.08788"
+      ],
+      "dois": [
+        "10.1364/optica.3.001460"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2609.40351"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.07010"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2611.34740"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2402.01854"
+      ],
+      "dois": [
+        "10.3390/e26040313"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1102.5480"
+      ],
+      "dois": [
+        "10.1103/physreva.83.022318"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1703.06286"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0701088"
+      ],
+      "dois": [
+        "10.1103/physreva.75.062321"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1505.04990"
+      ],
+      "dois": [
+        "10.1103/physreva.91.062309"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2404.02279"
+      ],
+      "dois": [
+        "10.1103/8blx-nfcr"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2312.13206"
+      ],
+      "dois": [
+        "10.1038/s41467-024-50065-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0312208"
+      ],
+      "dois": [
+        "10.26421/qic6.1-3"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1803.02466"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2412.09320"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0308033"
+      ],
+      "dois": [
+        "10.1103/physreva.69.062321"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2205.06977"
+      ],
+      "dois": [
+        "10.1007/s00220-023-04720-x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9508006"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.85.012323"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2411.05560"
+      ],
+      "dois": [
+        "10.37236/13764"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.73.58"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/322047.322054"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1205.1850"
+      ],
+      "dois": [
+        "10.1166/jctn.2013.3104"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1205.3782"
+      ],
+      "dois": [
+        "10.1126/science.1229957"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.93.012323"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1312.1414"
+      ],
+      "dois": [
+        "10.1145/2591796.2591854"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1412.4687"
+      ],
+      "dois": [
+        "10.1103/physrevlett.114.090502"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.84.621"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1505.08010"
+      ],
+      "dois": [
+        "10.1137/16m106176x"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1604.03544"
+      ],
+      "dois": [
+        "10.1109/focs.2016.37"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.10693"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.52.3457"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/9906054"
+      ],
+      "dois": []
+    }
+  ]
+}

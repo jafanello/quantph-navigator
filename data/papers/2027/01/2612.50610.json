@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "id": "2612.50610",
+  "version": 1,
+  "title": "Machine-learning-based characterization and tuning of quantum dot arrays from simulated charge-sensor data",
+  "authors": [
+    "Jacob R. Taylor",
+    "Katharina Laubscher",
+    "Sankar Das Sarma"
+  ],
+  "affiliations": [
+    {
+      "name": "Jacob R. Taylor",
+      "affiliations": [
+        "Condensed Matter Theory Center and Joint Quantum Institute, Department of Physics, University of Maryland, College Park, Maryland 20742-4111 USA"
+      ]
+    },
+    {
+      "name": "Katharina Laubscher",
+      "affiliations": [
+        "Condensed Matter Theory Center and Joint Quantum Institute, Department of Physics, University of Maryland, College Park, Maryland 20742-4111 USA"
+      ]
+    },
+    {
+      "name": "Sankar Das Sarma",
+      "affiliations": [
+        "Condensed Matter Theory Center and Joint Quantum Institute, Department of Physics, University of Maryland, College Park, Maryland 20742-4111 USA"
+      ]
+    }
+  ],
+  "abstract": "We develop a machine-learning framework for the automated characterization and tuning of quantum dot arrays from realistically simulated charge-sensor data generated with the electrostatic modeling package QDFlow. First, a sensor-to-occupation network reconstructs absolute charge occupations from the noisy sensor signals, achieving a classification accuracy of $\\approx98\\%$ on the test set. The network can identify charge sectors even when no recognizable zero-occupation reference is present and retains reconstruction fidelities above $95\\%$ on local four-dot windows in arrays containing up to 20 dots. Second, using the reconstructed occupations as inputs to separate networks, we infer effective onsite energies and charging interactions with only a modest reduction in accuracy compared with exact occupation inputs. Finally, a target-conditioned tuning network predicts plunger-voltage adjustments that bring the normalized onsite energies toward specified targets. Using reconstructed occupations, iterative tuning reduces the RMSE of the normalized onsite energies from $2.221$ initially to $0.283$ after one plunger-voltage update and $0.280$ after three updates. Together, these results provide a proof-of-principle demonstration of a machine-learning pipeline for quantum-dot array characterization and tuning based on simulated charge-sensor measurements.",
+  "categories": [
+    "cond-mat.mes-hall",
+    "quant-ph"
+  ],
+  "primary_category": "cond-mat.mes-hall",
+  "is_cross_list": true,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-31T14:43:25Z",
+  "license": null,
+  "comment": null,
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 68501,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "hardware",
+      "nature": "theory",
+      "research_area": [
+        "control-characterisation",
+        "hardware-spins",
+        "quantum-machine-learning"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors train neural networks on simulated charge-sensor maps of linear semiconductor quantum-dot arrays to recover the charge on each dot, then use those reconstructions to estimate effective onsite energies and interactions. A further network predicts gate-voltage changes that move the simulated device toward a chosen target. Occupation reconstruction reaches about 98 percent accuracy, and three tuning steps reduce the error in the onsite energies.",
+    "key_facts": {
+      "main_claim": "A machine-learning pipeline can characterise and tune simulated quantum-dot arrays from noisy charge-sensor signals alone.",
+      "method": "A vision-transformer occupation network is followed by separate networks for charging parameters and a target-conditioned voltage-tuning network, all trained on QDFlow simulations.",
+      "platform_or_code": "Gate-defined semiconductor quantum-dot arrays in a nanowire; QDFlow electrostatic simulator",
+      "headline_numbers": [
+        {
+          "quantity": "classification accuracy of the occupation network on the test set",
+          "value": "approximately 98%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "occupation reconstruction fidelity on local four-dot windows in arrays of up to 20 dots",
+          "value": "above 95%",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "RMSE of normalized onsite energies before tuning",
+          "value": "2.221",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "RMSE of normalized onsite energies after one plunger-voltage update",
+          "value": "0.283",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "RMSE of normalized onsite energies after three plunger-voltage updates",
+          "value": "0.280",
+          "section": "Abstract"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum-dot arrays",
+      "charge stability diagrams",
+      "QDFlow simulation",
+      "occupation reconstruction",
+      "automated tuning",
+      "extended Hubbard model"
+    ],
+    "builds_on": "The authors' earlier neural-network Hubbard-parameter studies (refs. 18-20) used clean occupation diagrams from a Hubbard model; here the inputs are noisy simulated sensor signals from QDFlow."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.025003"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.011006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0349472"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-018-0118-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.13.054019"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.13.034075"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41928-025-01562-4"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.18874"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphys.13.4.084"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.18.064040"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2025.3596392"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2508.15710"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.newton.2026.100600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.15.021034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1063/5.0215622"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevb.111.035301"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/tzgq-ndgn"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2604.18711"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2612.26880"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.21468/scipostphyscodeb.65"
+      ]
+    }
+  ]
+}

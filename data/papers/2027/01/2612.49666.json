@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "id": "2612.49666",
+  "version": 1,
+  "title": "Perfect Quantum Encrypted Cloning: Share Dimension and Clifford Realizations",
+  "authors": [
+    "Yingxian Hui",
+    "Yuwen Huang"
+  ],
+  "affiliations": [
+    {
+      "name": "Yuwen Huang",
+      "affiliations": [
+        "Data Science and Analytics Thrust",
+        "The Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China"
+      ]
+    }
+  ],
+  "abstract": "For any positive integer $n$, quantum encrypted cloning maps an unknown quantum state into $2n$ shares arranged in $n$ copy-key pairs. The $n$ key subsystems form a single-use decryption key that allows recovery of the state from any one encrypted copy. A subset is authorized if it contains at least one complete pair and at least one share from every other pair. Ideally, every authorized subset recovers the input state exactly, whereas every other subset reveals no information about the input state. For a single-qubit input, the Yamaguchi-Kempf (YK) protocol [Phys. Rev. Lett. 136, 010801 (2026)] uses single-qubit shares and achieves exact recovery and zero information leakage for even $n$. However, Gianini et al. [arXiv:2604.10155] showed that certain unauthorized subsets leak partial information for odd $n$. Whether single-qubit shares suffice for odd $n$ remains open. In this paper, we prove that for every odd $n$, no protocol using single-qubit subsystems achieves exact recovery and zero information leakage for a single-qubit input state. We then construct a three-level (qutrit) protocol that achieves both properties for every $n \\geq 1$. Together with the even-$n$ YK protocol, these results show that the minimum share dimension for a single-qubit input state is two for even $n$ and three for odd $n$. For qubit-based hardware, we also construct a stabilizer-code protocol with two-qubit subsystems that achieves exact recovery and zero information leakage for any two-qubit input state (and hence any single-qubit input state) for every $n \\geq 1$. The circuits of this stabilizer-code protocol use only controlled-$X$ gates, with linear gate complexity and logarithmic depth. In noisy simulations at $n = 50$ and two-qubit gate error rate $0.002$, our logarithmic-depth circuit attains entanglement fidelity $0.6016$ versus $0.4254$ for a two-copy YK baseline.",
+  "categories": [
+    "quant-ph",
+    "cs.IT"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-31T03:16:46Z",
+  "license": null,
+  "comment": "46 pages, 6 figures, 3 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 138600,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "not-applicable",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "cryptography",
+        "information-theory"
+      ],
+      "application_area": [],
+      "impact_field": [
+        "cybersecurity"
+      ]
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors study quantum encrypted cloning, a scheme that spreads an unknown qubit over paired copy and key shares so that any complete pair recovers it while other subsets learn nothing. They prove that single-qubit shares cannot do this for odd numbers of pairs, then give a qutrit protocol and a two-qubit-block stabilizer code that work for every pair count. Noisy Qiskit simulations at 50 pairs show the logarithmic-depth circuit keeps a higher entanglement fidelity than a two-copy baseline.",
+    "key_facts": {
+      "main_claim": "For odd numbers of copy-key pairs, no protocol using single-qubit shares gives exact recovery with zero leakage for a qubit input, while qutrit shares achieve it for every pair count.",
+      "method": "Analytic proof via a parity lemma for quantum secret sharing, followed by explicit unitary encoders and decoders, and Qiskit noisy simulations of the circuits.",
+      "platform_or_code": "Two-qubit-block CSS stabilizer code over F4 using controlled-X gates, for qubit hardware",
+      "headline_numbers": [
+        {
+          "quantity": "entanglement fidelity at n=50 pairs, two-qubit gate error 0.002, logarithmic-depth circuit",
+          "value": "0.6016",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "entanglement fidelity at n=50 pairs, same noise, two-copy YK baseline",
+          "value": "0.4254",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "storage qubits at n=50 in the two-qubit-block construction",
+          "value": "200",
+          "section": "I Introduction"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum encrypted cloning",
+      "Yamaguchi-Kempf protocol",
+      "share dimension",
+      "qutrit encoding",
+      "CSS stabilizer code",
+      "access structure"
+    ],
+    "builds_on": "The Yamaguchi-Kempf single-qubit protocol, whose leakage for odd n Gianini et al. identified; here single-qubit shares are shown insufficient for odd n and qutrit or two-qubit-block shares are used, alongside the concurrent qutrit work of Calvi et al."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.83.648"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.61.042311"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/sfcs.2000.892142"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/299802a0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/y4y1-1ll6"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2602.10695"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.27421"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2604.10155"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2605.26866"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2606.06552"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/b32z-r5p7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/z468-6mz9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.20944/preprints202611.2049.v1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.20944/preprints202612.2492.v1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/cbo9780511976667"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0311136"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/9781316809976"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.83.042324"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.96.052333"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10773-018-3905-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/18.681315"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tit.2006.883612"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0211014"
+      ],
+      "dois": [
+        "10.1142/s0129054103002011"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "quant-ph/0605041"
+      ],
+      "dois": [
+        "10.26421/qic7.1-2-6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.80.2245"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    }
+  ]
+}

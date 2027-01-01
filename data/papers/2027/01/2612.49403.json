@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "id": "2612.49403",
+  "version": 1,
+  "title": "iQuantum2: An Integrated Toolkit with Multi-Architecture, Networking and Fault-Tolerance for Next-Generation Quantum Computing",
+  "authors": [
+    "Koustav Kumar Mondal",
+    "Rajkumar Buyya"
+  ],
+  "affiliations": [
+    {
+      "name": "Rajkumar Buyya",
+      "affiliations": [
+        "Quantum Cloud Computing and Distributed Systems (qCLOUDS) Lab, School of Computing and Information Systems, The University of Melbourne, \\state Victoria, Australia"
+      ]
+    }
+  ],
+  "abstract": "Quantum processing units (QPUs) of different architectures are offered as cloud services, quantum networks link them, error correction protects their workloads and quantum key distribution (QKD) secures links. Each existing simulator covers one part: iQuantum, a CloudSim-based toolkit for quantum clouds, describes every QPU by a few attributes and models neither networks nor failures, while network and error-correction simulators keep separate clocks. We have developed models for multi-architecture QPUs, quantum networking and fault tolerance and integrated them with iQuantum as iQuantum2, which now supports all of CloudSim~7 and its examples. Quantum tasks run on calibration-faithful digital twins of seven commercial QPUs, repeater networks, qubit-level communication and QKD links share the event clock with the cloud, and QPU failures, recovery and surface-code planning act on the same workloads. It also audits every accepted QKD key against what the eavesdropper learned. In three case studies and comparisons with seven tools and theory, iQuantum2 reproduces iQuantum, runs up to 95 times faster once two inherited quadratic list operations are made linear, and computes swapped fidelities exactly where SeQUeNCe errs by up to 0.245. The attribute model departs from the twins' hardware-time estimates by up to 6.7 times, a photon-number-splitting attack hides behind an accepted key, and checkpoints cut wasted QPU time from 2,604 to 0.72 s. Against GHZ states measured on four processors, the twins miss absolute fidelities by $-0.18$ to $+0.61$ and rank IQM Emerald below IBM Nighthawk, the reverse of the hardware, so their results are predictions of calibrated models.",
+  "categories": [
+    "quant-ph",
+    "cs.DC",
+    "cs.ET"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-30T22:06:18Z",
+  "license": null,
+  "comment": "31 pages, 22 figures, 15 tables, 4 algorithms. Code: https://github.com/Cloudslab/iQuantum. Docs: https://koustavmondal.com/iquantum2-docs/",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 102893,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "both",
+      "layer": "both",
+      "nature": "tooling-benchmark",
+      "research_area": [
+        "other",
+        "communication-networks",
+        "error-correction"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "medium",
+      "nature": "high"
+    },
+    "summary": "The authors extend a CloudSim-based simulator of quantum clouds so that it runs jobs on digital twins of seven commercial quantum processors, models repeater networks and QKD links, injects processor failures, and plans surface-code workloads, all on one shared event clock. Compared with the earlier tool and with several network, decoder and circuit simulators, it reproduces earlier results, runs much faster on large workloads, and shows where attribute-based timing models and one network simulator's fidelity rule go wrong.",
+    "key_facts": {
+      "main_claim": "One event-driven toolkit can couple quantum cloud scheduling, device-level execution, quantum networks, QKD and error correction on a single clock, and it agrees with reference tools wherever an exact value exists.",
+      "method": "New models for multi-architecture processors, networking and fault tolerance were added to the CloudSim 7 engine, with calibrated digital twins, exact swap and density-matrix emulation, and a ground-truth audit of QKD keys, then compared with existing tools in three case studies.",
+      "platform_or_code": "iQuantum2 on CloudSim 7; QPUTwin digital twins of seven commercial QPUs; rotated surface code",
+      "headline_numbers": [
+        {
+          "quantity": "speed-up over iQuantum on the reported workloads",
+          "value": "up to 95 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "largest swapped-fidelity error of SeQUeNCe",
+          "value": "up to 0.245",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "departure of the attribute model from the twins' hardware-time estimates",
+          "value": "up to 6.7 times",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "wasted QPU time with and without checkpoints",
+          "value": "2 604 to 0.72 s",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "wall time for 100 000 QTasks, iQuantum2 against iQuantum",
+          "value": "1.0 s against 94.3 s",
+          "section": "4.6 Comparison with existing tools"
+        },
+        {
+          "quantity": "weighted union-find decoder threshold",
+          "value": "0.0908",
+          "section": "4.6 Comparison with existing tools"
+        }
+      ]
+    },
+    "keywords": [
+      "quantum cloud simulation",
+      "discrete-event simulation",
+      "digital twin",
+      "QKD ground-truth audit",
+      "repeater network",
+      "surface code",
+      "CloudSim"
+    ],
+    "builds_on": "iQuantum, the CloudSim-based quantum cloud simulator that this work extends; it replaces the single abstract QPU model of iQuantum with digital twins and adds networks, QKD and failures."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-08449-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-05434-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/spe.3413"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-06-15-475"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.95.045006"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.future.2024.06.058"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/spe.3049"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07107-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.comnet.2024.110672"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/comst.2022.3144219"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2025.3567322"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42005-021-00647-8"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.future.2024.04.030"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jss.2022.111326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-12-02-595"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tqe.2021.3092395"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.future.2025.108095"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-04-15-433"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-06-497"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/spe.3039"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04697-y"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.14114"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/spe.3290"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2025-01-20-1600"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.comnet.2022.109092"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2405.08810"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-024-07252-z"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3715106"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevlett.130.210801"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.jss.2022.111351"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ae20b9"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2612.00700"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/tse.2024.3462974"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04941-5"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/spe.3331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.future.2024.01.018"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2601.05286"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.abg1919"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.94.025008"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01409-7"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/spe.3168"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41467-023-39519-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.future.2025.107980"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/comst.2021.3109944"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2026-03-23-2037"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/spe.3417"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac22f6"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41586-022-04891-y"
+      ]
+    }
+  ]
+}

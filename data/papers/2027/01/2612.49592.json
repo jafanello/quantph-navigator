@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "id": "2612.49592",
+  "version": 1,
+  "title": "Certifying a Frozen Dynamic Quantum Circuit with Deferred Corrections in Lean",
+  "authors": [
+    "Jung Jun Park"
+  ],
+  "affiliations": [
+    {
+      "name": "Jung Jun Park",
+      "affiliations": [
+        "Independent Researcher, Seoul, Republic of Korea"
+      ]
+    }
+  ],
+  "abstract": "Measurement-based uncomputation reduces the cost of fault-tolerant arithmetic circuits: an ancilla is erased by a mid-circuit measurement, and the sign that the measurement may leave on the state is corrected afterwards. Automated search now finds compact circuits of this kind, but usually checks them only by classical testing. Existing Lean proofs mostly cover corrections that directly follow their measurement; when a correction is deferred, the gates in between can change the wires on which the sign depends. We present a framework, built on an existing Lean library, for proving circuits with deferred corrections correct without modifying them. The framework rests on a single rule: for any well-formed list of classical gates, resets, $X$-measurements and conditional phases, quantum realization of the classical run follows from a condition on that run. In particular, each measured bit must equal modulo 2 the sum of the sign exponents of the later corrections that read its outcome, each evaluated when it runs. We apply the framework to a 108-qubit, 38,376-instruction arcsine circuit, frozen before any proof of it, in which 133 measurements have deferred corrections. Lean verifies the classical condition for every input with clean ancillas, and a solution built on the unmodified circuit passes an arcsine benchmark's official check for correctness and cost.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-31T02:18:53Z",
+  "license": null,
+  "comment": "22 pages, 2 figures, 6 tables. Lean code and circuit: https://github.com/jjpark-qalg/frozen-dynamic-circuit-lean",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 68992,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "fault-tolerant",
+      "layer": "software",
+      "nature": "theory",
+      "research_area": [
+        "quantum-algorithms",
+        "error-correction",
+        "other"
+      ],
+      "application_area": [],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "medium",
+      "layer": "high",
+      "nature": "medium"
+    },
+    "summary": "The author builds a Lean framework that proves correct a fault-tolerant arithmetic circuit whose phase corrections are deferred past later gates, without editing the circuit. The proof reduces correctness to a condition checked on a classical run of the circuit for each input. The framework is applied to a frozen 108-qubit arcsine circuit, and a solution built on it passes the benchmark's official correctness and cost checks.",
+    "key_facts": {
+      "main_claim": "A circuit with deferred measurement corrections can be proved correct for all inputs and outcomes in Lean, without modifying the circuit.",
+      "method": "A chain rule for deferred phase debts is proved in Lean by induction over instruction lists, then instantiated on the frozen arcsine circuit with kernel-checked validity and accuracy proofs.",
+      "platform_or_code": "Lean 4 with the kickmix circuit format and the Shirobokov et al. Lean library",
+      "headline_numbers": [
+        {
+          "quantity": "Qubits in the arcsine circuit",
+          "value": "108",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Instructions in the arcsine circuit",
+          "value": "38,376",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "Measurements with deferred corrections",
+          "value": "133",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "T gates in the translated circuit",
+          "value": "4,552",
+          "section": "5 Case study: certifying a frozen arcsine circuit"
+        },
+        {
+          "quantity": "Accuracy of the table against arcsine",
+          "value": "1.25x10^-7",
+          "section": "5 Case study: certifying a frozen arcsine circuit"
+        }
+      ]
+    },
+    "keywords": [
+      "measurement-based uncomputation",
+      "phase debt",
+      "Lean 4",
+      "formal verification",
+      "arcsine circuit",
+      "T gate count",
+      "dynamic circuits"
+    ],
+    "builds_on": "The Lean library and arcsine benchmark of Shirobokov et al.; this extends their list-level rule, which covers immediate corrections and unitary gadgets, to measurement-created debts repaid after later gates."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.87.022328"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1709.06648"
+      ],
+      "dois": [
+        "10.22331/q-2018-06-18-74"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1902.02134"
+      ],
+      "dois": [
+        "10.22331/q-2019-12-02-208"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2110.08973"
+      ],
+      "dois": [
+        "10.22331/q-2025-02-18-1636"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.23832"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.22367"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2603.28846"
+      ],
+      "dois": [
+        "10.1103/j3xf-bw18"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.31352"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-79876-5_37"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.09822"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2407.20167"
+      ],
+      "dois": [
+        "10.1109/dac63849.2025.11132981"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2401.10579"
+      ],
+      "dois": [
+        "10.46298/lmcs-21(4:29)2025"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3453483.3454040"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.02345"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "1912.02250"
+      ],
+      "dois": [
+        "10.1145/3434318"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2207.11350"
+      ],
+      "dois": [
+        "10.1145/3571222"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/978-3-030-25543-5_12"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.17708"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2610.31694"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.24302652"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2610.30216"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.6084/m9.figshare.35411197"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.25344752"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2611.19618"
+      ],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [
+        "2106.01099"
+      ],
+      "dois": [
+        "10.1145/3489517.3530482"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2106.01658"
+      ],
+      "dois": [
+        "10.1145/3508352.3549479"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.5281/zenodo.23721373"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/3372885.3373824"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "2008.06812"
+      ],
+      "dois": [
+        "10.1145/3456877"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1017/s0960129506005251"
+      ]
+    },
+    {
+      "arxiv_ids": [
+        "1805.12445"
+      ],
+      "dois": []
+    }
+  ]
+}

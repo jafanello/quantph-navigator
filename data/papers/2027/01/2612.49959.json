@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "id": "2612.49959",
+  "version": 1,
+  "title": "CDF-based Adaptive Thresholding QAOA",
+  "authors": [
+    "Kyeongan Park",
+    "Hanwool Shin",
+    "Gwonhak Lee",
+    "Joonsuk Huh"
+  ],
+  "affiliations": [
+    {
+      "name": "Kyeongan Park",
+      "affiliations": [
+        "Department of Chemistry, Yonsei University, Seoul 03722, Republic of Korea"
+      ]
+    },
+    {
+      "name": "Hanwool Shin",
+      "affiliations": [
+        "Department of Chemistry, Yonsei University, Seoul 03722, Republic of Korea"
+      ]
+    },
+    {
+      "name": "Gwonhak Lee",
+      "affiliations": [
+        "IBM Quantum, Seoul 07335, Republic of Korea"
+      ]
+    },
+    {
+      "name": "Joonsuk Huh",
+      "affiliations": [
+        "Department of Chemistry, Yonsei University, Seoul 03722, Republic of Korea",
+        "Department of Quantum Information, Yonsei University, Incheon 21983, Republic of Korea",
+        "Department of Computational Science and Engineering, Yonsei University, Seoul 03722, Republic of Korea"
+      ]
+    }
+  ],
+  "abstract": "The Quantum Approximate Optimization Algorithm (QAOA) minimizes the expectation value of a cost Hamiltonian, which does not maximize the probability of sampling optimal solutions. Tail objectives such as the Conditional Value-at-Risk (CVaR) are effective, but their best tail fraction depends on the problem and is known only after the optimization. Here, we propose CDF-based Adaptive Thresholding QAOA (CAT-QAOA), which maximizes the probability mass below an energy threshold, smoothed by a Gaussian cumulative distribution function (CDF). The threshold is a quantile of recent measurement samples and requires neither additional measurements nor the optimal energy. Only the classical objective changes, and CAT-QAOA uses the standard QAOA circuit without modification. We compare CAT-QAOA with standard QAOA and CVaR-QAOA under the same shot budget, in simulations of Ising spin glasses and random 3-regular graphs with up to 24 qubits. With a single fixed tail fraction, CAT-QAOA had a higher optimal-solution probability than standard QAOA for every problem class and size. Relative to CVaR-QAOA with its best tail fraction, it was comparable or lower on the spin glasses. On the 3-regular graphs, however, it had a higher optimal-solution probability at every size. CAT-QAOA was also more robust to the choice of the tail fraction than CVaR-QAOA. During the optimization, the threshold moved toward the optimal energy level. On 48 and 80 qubits of a superconducting processor, CAT-QAOA performed comparably to the baselines.",
+  "categories": [
+    "quant-ph"
+  ],
+  "primary_category": "quant-ph",
+  "is_cross_list": false,
+  "announced": "2027-01-01",
+  "submitted": "2026-12-31T07:18:12Z",
+  "license": null,
+  "comment": "20 pages, 9 figures, 6 tables",
+  "journal_ref": null,
+  "doi": null,
+  "source": "fulltext",
+  "fulltext_chars": 68716,
+  "truncated": true,
+  "classification": {
+    "taxonomy_version": "1.0.1",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "classified_at": "2027-01-01T07:34:44+00:00",
+    "tags": {
+      "regime": "nisq",
+      "layer": "both",
+      "nature": "experiment",
+      "research_area": [
+        "quantum-algorithms",
+        "hardware-superconducting"
+      ],
+      "application_area": [
+        "optimisation"
+      ],
+      "impact_field": []
+    },
+    "confidence": {
+      "regime": "high",
+      "layer": "medium",
+      "nature": "medium"
+    },
+    "summary": "The authors change the QAOA objective so that it rewards the probability of measuring low-energy bitstrings, using a smoothed count of samples that fall below an energy threshold. The threshold is set automatically from a quantile of recent measurement outcomes, so no tail fraction has to be tuned and no extra circuits are needed. In noise-free simulations of spin glasses and random 3-regular MaxCut instances up to 24 qubits, the new objective gives a higher chance of sampling an optimal solution than standard QAOA in every case, and it matches or beats tuned CVaR-QAOA; small runs on 48 and 80 superconducting qubits perform comparably to the baselines.",
+    "key_facts": {
+      "main_claim": "A smoothed sub-threshold probability objective, with an automatically set quantile threshold, raises the optimal-solution probability above standard QAOA for every tested problem class and size in simulation.",
+      "method": "Finite-shot statevector simulations compare the new objective with standard QAOA and CVaR-QAOA at several tail fractions, under the same shot budget, update count and optimiser; hardware runs use a small number of QAOA layers on 48 and 80 qubits.",
+      "platform_or_code": "Superconducting processor for the 48- and 80-qubit runs; QAOA on Ising spin glasses and random 3-regular MaxCut graphs in simulation",
+      "headline_numbers": [
+        {
+          "quantity": "largest system size in classical simulations",
+          "value": "24 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "system sizes on the superconducting processor",
+          "value": "48 and 80 qubits",
+          "section": "Abstract"
+        },
+        {
+          "quantity": "mean optimal-solution probability, Hardware Grid N=16, new objective with tail fraction 0.05",
+          "value": "26.8%",
+          "section": "III.2 Hardware Grid problems"
+        },
+        {
+          "quantity": "mean optimal-solution probability, random 3-regular N=12, new objective with tail fraction 0.05",
+          "value": "73.5%",
+          "section": "III.3 Random 3-regular graphs"
+        },
+        {
+          "quantity": "training shots per run in simulations",
+          "value": "2.2 million",
+          "section": "III.1 Problems and settings"
+        }
+      ]
+    },
+    "keywords": [
+      "CAT-QAOA",
+      "Gaussian CDF score",
+      "quantile threshold",
+      "CVaR-QAOA",
+      "SPSA",
+      "Hardware Grid problems",
+      "3-regular MaxCut"
+    ],
+    "builds_on": "Extends the CVaR-QAOA tail objective, which averages the lowest sampled energies and needs a tail fraction chosen after optimisation; here a sub-threshold probability mass with a threshold reset from the samples replaces the tail average and needs no such search."
+  },
+  "references": [
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-024-00770-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.90.015002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/2058-9565/ac3e54"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1093/biomet/68.1.326"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1002/9781118755815.ch05"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/sciadv.aax1950"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1088/0305-4470/15/10/028"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2020-04-20-256"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-024-00709-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce49297.2020.00020"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/revmodphys.94.015004"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/j.physrep.2024.03.002"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/937503.937505"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/16m1080173"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s42254-021-00348-9"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/2925416"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/mnsc.6.1.80"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevapplied.21.034036"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0363012995283789"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/ijoc.2017.0798"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-06-17-479"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.1057726"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10288-019-00424-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/227683.227684"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce52317.2021.00030"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3390/a12020034"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-020-01105-y"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/502090.502098"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.043013"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreve.58.5355"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/nature23879"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/s0097539705447372"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1126/science.220.4598.671"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s43588-026-00991-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/s10878-014-9734-0"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.4.023225"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1016/s0167-5060%2808%2970743-x"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevresearch.2.023074"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.3389/fphy.2014.00005"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1287/trsc.18.1.1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.98.032309"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-025-01082-1"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/1109069"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-024-00906-w"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/srep00571"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/ncomms5213"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1137/0330046"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2018-08-06-79"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41534-021-00368-4"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2021-07-01-491"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.99.032331"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1145/103724.103725"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/9.119632"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/7.705889"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": []
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1038/s41567-021-01356-3"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.105.032620"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.58.2733"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physreva.94.052325"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/bf00175354"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1109/qce57702.2023.00058"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.22331/q-2022-03-30-677"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1007/3-540-36478-1%5f17"
+      ]
+    },
+    {
+      "arxiv_ids": [],
+      "dois": [
+        "10.1103/physrevx.10.021067"
+      ]
+    }
+  ]
+}
